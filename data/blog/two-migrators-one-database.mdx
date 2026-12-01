@@ -1,0 +1,66 @@
+---
+title: "Two migrators, one database"
+href: /blog/two-migrators-one-database
+excerpt: "Test packages in my shop repo ran migrations in parallel against one Postgres, and two of them raced on the same CREATE TYPE. A Postgres advisory lock fixed it, as long as the lock lived on its own connection."
+publishedAt: "2026-12-13"
+tags: ["ceraghit", "postgres", "testing", "drizzle"]
+status: published
+---
+
+[Ceraghit](https://github.com/FindMalek/ceraghit) is the online shop I built for a ceramics studio. It's a monorepo with Turborepo, and the test task runs every package's tests in parallel. `packages/db`, `packages/orpc`, `apps/api` and the dashboard all have tests that need a real database, and they all point at the same `DATABASE_URL`.
+
+Each of them starts the same way: run the migrations, then seed. That's fine one at a time. It isn't fine four at a time.
+
+## The race
+
+Two packages would start on a fresh database together. Both saw no migrations applied. Both started applying them. The second one failed on `CREATE TYPE "currency"`, with a duplicate on `pg_type_typname_nsp_index`, the unique index Postgres keeps on type names.
+
+Seeds had the same shape of problem. The seed checks if a category exists and inserts it if not. Two seeds at once can both check, both see nothing, and both insert, and one of them hits `categories_slug_unique`.
+
+None of this touches production, which migrates once per deploy, before anything else runs. But a test suite that fails at random teaches you to rerun it until it's green, and then it stops telling you anything.
+
+## An advisory lock
+
+Postgres has advisory locks for this. They're locks on a number you pick, with no table behind them. `pg_advisory_lock(n)` waits until nobody else holds `n`. So every migrator takes the same lock, they go one after another, and the second one finds nothing left to apply.
+
+Here's the version from [#368](https://github.com/FindMalek/ceraghit/pull/368) ([`d1cba5c`](https://github.com/FindMalek/ceraghit/commit/d1cba5c53ea8d1fec84d507b7dbd1cd8bbc17db0)):
+
+```ts
+async function withLock<T>(db: Db, key: number, fn: () => Promise<T>): Promise<T> {
+  const lock = postgres(db.url, { max: 1, onnotice: () => {} })
+  try {
+    await lock`select pg_advisory_lock(${key})`
+    try {
+      return await fn()
+    } finally {
+      await lock`select pg_advisory_unlock(${key})`
+    }
+  } finally {
+    await lock.end()
+  }
+}
+```
+
+`runMigrations` wraps Drizzle's `migrate` in it, and `seed` takes a second key the same way. The keys are `327_001` and `327_002`, after [#327](https://github.com/FindMalek/ceraghit/issues/327), the issue the PR refers to.
+
+## Why the lock has its own connection
+
+This is the part that took thought. A lock taken with `pg_advisory_lock` belongs to the session, the one connection that took it. A pool decides which connection runs each query, so a lock taken through the caller's pool might be released on a different connection than the one holding it. And the caller's pool can be tiny: some tests use a pool of one connection.
+
+So the lock gets a dedicated connection with `max: 1`, opened just for the lock and closed in `finally`. The migrations still run on the caller's pool, which is free. `createDb` now returns its `url` too, so the lock connection can be opened from it.
+
+## The tests
+
+There are three in `packages/db/test/migrate-concurrent.test.ts`:
+
+- Two `runMigrations` at once on a fresh scratch database. Both must succeed, and the `currency` type must exist after. Without the lock, it failed 3 runs out of 3.
+- A pool of one connection runs the migrations and then the seed without hanging.
+- Two seeds at once both succeed.
+
+The PR is honest about the third one, and so should I be: it passes without the lock too. The race window in the seed is small enough that the test doesn't hit it. Only the migration test proves its lock.
+
+## The limit I wrote down
+
+The api calls `seed()` at boot with Neon's pooled url, which goes through pgbouncer in transaction mode. There, the lock and the unlock can land on different backends. At worst, a second boot's seed waits until the pooler recycles that backend. Nothing fails, and the demo seed and bootstrap are off in production anyway. Migrations use the direct url, so their lock is reliable.
+
+What I like about this one is how little it changes. A migration does exactly what it did before. It just waits its turn.
