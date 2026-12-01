@@ -96,7 +96,7 @@ export function Intro() {
 
       <Reveal delay={0.25} className="mt-10">
         <p className="eyebrow mb-3">Shipped code for</p>
-        <div className="-mx-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:mx-0">
+        <div className="-mx-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:hidden sm:mx-0">
           <Marquee
             pauseOnHover
             repeat={3}
@@ -126,6 +126,30 @@ export function Intro() {
             ))}
           </Marquee>
         </div>
+        {/* Reduced motion: the same logos, wrapped, all visible. */}
+        <ul className="hidden flex-wrap gap-2 motion-reduce:flex">
+          {SHIPPED_FOR.map((item) => (
+            <li key={item.name}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                className="border-glass-border text-muted-foreground hover:text-foreground flex h-10 items-center gap-2.5 rounded-full border py-1 pl-1 pr-4 text-[0.875rem]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.logo}
+                  alt=""
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  className="size-7 rounded-full bg-white object-contain p-[3px]"
+                />
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </section>
   )
