@@ -18,15 +18,16 @@ export function Section({
   className,
 }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-20 py-14", className)}>
+    <section id={id} className={cn("scroll-mt-20 py-12", className)}>
       <div className="mb-7 flex items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <p className="eyebrow" aria-hidden={title ? undefined : true}>
-            {eyebrow}
-          </p>
-          {!title && <h2 className="sr-only">{eyebrow}</h2>}
+          {title ? (
+            <p className="eyebrow">{eyebrow}</p>
+          ) : (
+            <h2 className="eyebrow">{eyebrow}</h2>
+          )}
           {title && (
-            <h2 className="font-display text-[1.75rem] leading-none tracking-[-0.01em]">
+            <h2 className="font-display text-[1.5rem] leading-tight">
               {title}
             </h2>
           )}

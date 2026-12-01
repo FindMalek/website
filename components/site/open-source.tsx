@@ -40,7 +40,7 @@ export async function OpenSourceSection() {
     infos.find((info) => info.url.toLowerCase() === repo.toLowerCase())?.stars
 
   return (
-    <Section id="open-source" eyebrow="Open source" title="Contributing to">
+    <Section id="open-source" eyebrow="Open source">
       <ul className="grid gap-2 sm:grid-cols-2">
         {contributions.map((contribution) => {
           const { owner, name } = repoName(contribution.repo)
