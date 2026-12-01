@@ -18,7 +18,7 @@ tags:
     "WhatsApp",
     "i18n",
   ]
-eyebrow: "Side project · Open source"
+eyebrow: "Personal project · Public repo"
 role: "Solo: landing, dashboard, api, infra, docs"
 timeline: "November 2026"
 platform: "Web, phone"
@@ -47,7 +47,7 @@ The code is on [GitHub](https://github.com/FindMalek/ritorno) and the landing ru
 
 - **Capture.** QR codes per spot: a room, the front desk, a restaurant table. The guest page asks for a name, a phone and, separately, consent for WhatsApp and for email. Both toggles start off. Staff can also quick add a guest or import a CSV.
 - **Messages.** A welcome after sign up, a birthday offer on the day, holiday messages, and campaigns to a segment, for example last summer's guests when the low season comes. Every message has an unsubscribe link or a STOP line.
-- **After the stay.** A short survey goes out 24 hours after check out. A score at or under the hotel's threshold, 6 out of 10 by default ([`survey.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/common/src/survey.ts)), emails the manager and lands in an unhappy guests inbox. The "Share on Google" button then shows to every guest, whatever the score.
+- **After the stay.** A short survey goes out 24 hours after check out. A score at or under the hotel's threshold, 6 out of 10 by default ([`survey.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/common/src/survey.ts)), emails the manager and lands in an unhappy guests inbox. If the hotel has set its Google link, the thank you screen shows a "Share on Google" button to every guest, whatever the score.
 - **Recognition.** A returning guest is flagged at the front desk with what the team noted last time.
 
 ![Three phones side by side with the guest sign up page of the demo hotel Sunset Bay Resort in English, French and Arabic: the hotel name, a welcome drink perk, name and phone fields and the consent toggles.](/project/ritorno/capture-mobile.webp)
@@ -61,10 +61,6 @@ The dashboard is what the hotel uses every day, at the desk or on a phone. Home 
 _Home, signed in as the demo owner. Local seed data._
 
 In Arabic the sidebar moves to the right and the whole shell mirrors, because every class is logical (`ms-`, `pe-`, `start-`, never `ml-` or `left-`). At phone width the sidebar becomes a bottom bar. There's also a view only demo account for sales meetings ([#315](https://github.com/FindMalek/ritorno/pull/315)): the api refuses every write and export from it, so a hotel owner can hold the phone without breaking anything.
-
-![The metrics page in Arabic, right to left: a stacked bar chart of guests captured per week by room QR, table QR, front desk QR and staff, and reach tiles for WhatsApp consent, email consent, messages delivered and failed.](/project/ritorno/dashboard-metrics-ar.webp)
-
-_Metrics in Arabic. Local seed data._
 
 ## The landing page
 
@@ -92,39 +88,43 @@ The server renders that checklist finished, so no JS, a crawler or reduced motio
   n={1}
   title="Consent is an append-only log"
   context="Tunisian law 2004-63 asks for clear consent, and an editable record isn't proof."
-  considered="A consent flag per guest and channel that gets updated."
-  chose="Keep the current answer in guest_consents, and write every change as a new row in consent_events: channel, yes or no, source, the wording version, a salted hash of the ip and the staff member, if any. The api never updates a row there."
+  considered="A consent boolean on the guest row."
+  chose="Keep the current answer in guest_consents, and write every change as a new row in consent_events: channel, yes or no, source, the wording version, a salted hash of the ip (never the ip), and which staff member made the change, if any. The api never updates a row there."
   tradeoff="More rows and two tables to keep in step. A guest asking to be deleted is the one exception: a hard delete, with an audit row that has no personal data."
 />
 
 <Decision
   n={2}
-  title="Every message goes through one function"
-  context="Welcome, birthday, holiday, survey and campaign messages all go out on two channels."
-  considered="Each feature sending through the providers on its own."
-  chose="sendToGuest loads the guest inside the hotel, reads the current consent for the channel, and with no consent writes a skipped row and stops. Providers only send for real in production with MESSAGING_LIVE=true."
-  tradeoff="One choke point every feature has to go through. Everywhere else, previews and staging included, the dashboard shows a stored preview marked not sent."
+  title="Email and WhatsApp first, SMS later"
+  context="Hotels in Tunisia reach guests through several channels, and SMS is the obvious one."
+  considered="SMS on day one. It's one way only, there are three operators, an operator API needs a direct contract, and sender ID registration is slow."
+  chose="Email and WhatsApp template messages in V1, since WhatsApp is where Tunisians already talk. SMS comes in V2."
+  tradeoff="WhatsApp templates need Meta's approval, which takes time. That approval is still the open item for live WhatsApp sending."
 />
 
 <Decision
   n={3}
   title="Claim the send before sending"
   context="Automations are pg-boss jobs on a separate worker. Birthday and holiday jobs run every minute."
-  considered="Trusting the job runner not to run a job twice."
-  chose="Every automatic send first claims a row in automation_sends, unique per guest, kind, period and channel. Only failures that can't have sent anything are retried, up to three times."
-  tradeoff="A row per send, and a failure that might have sent is not retried. A retry or a second worker sends nothing twice."
+  considered="Letting pg-boss retry a failed job."
+  chose="Every automatic send first claims a row in automation_sends, unique per guest, kind, period and channel, and retries live inside the send while the claim is held. A failure that can't have sent anything, a 429 or a refused connection, is tried up to three times."
+  tradeoff="A row per send, and a send still failing after the last try stays failed. A rerun of the job finds the claim and sends nothing twice."
 />
 
-The decision records are in the repo, each with a why and a why not: [consent log](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/consent-log-append-only.mdx), [recognition over points](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/recognition-over-points.mdx), [hotel equals organization](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/hotel-is-organization.mdx). The code: [`guests.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/db/src/schema/guests.ts), [`messages.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/lib/messages.ts), [`automations.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/lib/automations.ts). Every hotel is one organization, every query carries the hotel id, and an [isolation test](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/routers/tests/isolation.test.ts) checks it.
+The decision records are in the repo, each with a why and a why not: [consent log](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/consent-log-append-only.mdx), [email and WhatsApp first](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/email-and-whatsapp-first.mdx), [recognition over points](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/recognition-over-points.mdx), [hotel equals organization](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/hotel-is-organization.mdx).
+
+Every message goes through one function, `sendToGuest` ([`messages.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/lib/messages.ts)). It loads the guest inside the hotel, reads the current consent for the channel, and with no consent writes a `skipped_no_consent` row and stops. Providers only send for real in production with `MESSAGING_LIVE=true`. Everywhere else, previews and staging included, the dashboard shows a stored preview marked not sent. The claim logic is in [`automations.ts`](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/lib/automations.ts), and every query carries the hotel id, checked by an [isolation test](https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/routers/tests/isolation.test.ts).
 
 ## What broke
 
-The worst bugs were all about consent, the one thing this product can't get wrong.
+The worst bugs were about consent, the one thing this product can't get wrong.
 
 - **Rescanning wiped a returning guest.** The capture toggles start off, and a merge from a QR source could override consent. A guest who scanned again without ticking anything withdrew their own consent, and anyone who knew the phone number could do it to them ([#201](https://github.com/FindMalek/ritorno/issues/201)). Now a public QR merge can only add consent and fill empty fields ([#231](https://github.com/FindMalek/ritorno/pull/231)).
 - **An old CSV could message the whole list.** Importing queued a welcome per consented row, and the survey fell back to the creation date without a check out date. Imports skip both now ([#235](https://github.com/FindMalek/ritorno/pull/235)).
 - **A CSV could undo an unsubscribe.** Re-importing a list put consent back for a guest who had sent STOP. An import now keeps a withdrawal and reports the row as skipped ([#242](https://github.com/FindMalek/ritorno/pull/242)).
 - **STOP without a phone number.** With WhatsApp usernames, Kapso can send only a business scoped user id, and the handler returned early when the phone was missing. I found it by reading the code, not from a real payload ([#391](https://github.com/FindMalek/ritorno/pull/391)).
+Two more that weren't about consent:
+
 - **The landing failed its own budget.** Lighthouse CI on [#250](https://github.com/FindMalek/ritorno/pull/250) gave an LCP of 7.2 s against 2.5 s ([#251](https://github.com/FindMalek/ritorno/issues/251)). The headline was the LCP element, and its word reveal started at opacity 0 while the serif was still loading. [#253](https://github.com/FindMalek/ritorno/pull/253) took the reveal off the hero and lazy loaded the phone menu and the error SDK.
 - **Passwords in public comments.** The preview deploys posted their passwords in PR comments, on a public repo. [#240](https://github.com/FindMalek/ritorno/pull/240) stopped that.
 
