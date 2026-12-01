@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useChatDock } from "@/providers/chat-provider"
 import {
@@ -10,6 +11,7 @@ import {
   FileTextIcon,
   FolderIcon,
   MailIcon,
+  MessagesSquareIcon,
 } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
@@ -20,14 +22,41 @@ import { getChatActivityLabel } from "@/lib/chatbot-activity"
 import { cn } from "@/lib/utils"
 import { useContactChat } from "@/hooks/use-contact-chat"
 
-import { ChatActivityStatus } from "@/components/app/chat-activity-status"
-import { ContactChatBotErrorMessage } from "@/components/app/contact-chat-bot-error-message"
-import { ContactChatMessage } from "@/components/app/contact-chat-message"
-import { ContactSuggestedPrompts } from "@/components/app/contact-suggeted-prompts"
 import { AskOrb } from "@/components/site/ask-orb"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/site/brand-icons"
 import { PromptInputSubmit } from "@/components/ui/prompt-input"
 import { Textarea } from "@/components/ui/textarea"
+
+// The transcript renderer pulls in markdown, code highlighting and math, so
+// it only loads once someone opens the chat.
+const ContactChatMessage = dynamic(
+  () =>
+    import("@/components/app/contact-chat-message").then(
+      (m) => m.ContactChatMessage
+    ),
+  { ssr: false }
+)
+const ContactSuggestedPrompts = dynamic(
+  () =>
+    import("@/components/app/contact-suggeted-prompts").then(
+      (m) => m.ContactSuggestedPrompts
+    ),
+  { ssr: false }
+)
+const ChatActivityStatus = dynamic(
+  () =>
+    import("@/components/app/chat-activity-status").then(
+      (m) => m.ChatActivityStatus
+    ),
+  { ssr: false }
+)
+const ContactChatBotErrorMessage = dynamic(
+  () =>
+    import("@/components/app/contact-chat-bot-error-message").then(
+      (m) => m.ContactChatBotErrorMessage
+    ),
+  { ssr: false }
+)
 
 const AT_BOTTOM_THRESHOLD = 24
 const SPRING = { type: "spring", bounce: 0.16, duration: 0.5 } as const
@@ -113,6 +142,8 @@ export function Dock() {
       : "links"
 
   const containerRef = useRef<HTMLDivElement>(null)
+  const askRef = useRef<HTMLButtonElement>(null)
+  const previousMode = useRef(mode)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const messageRefs = useRef(new Map<string, HTMLDivElement>())
   const lastScrolledMessageId = useRef<string | null>(null)
@@ -156,6 +187,24 @@ export function Dock() {
       document.removeEventListener("keydown", handleKeyDown)
     }
   }, [mode, closeChat, input])
+
+  // Back to the links: give focus back to "Ask me" instead of the body.
+  useEffect(() => {
+    if (mode === "links" && previousMode.current !== "links") {
+      askRef.current?.focus({ preventScroll: true })
+    }
+    previousMode.current = mode
+  }, [mode])
+
+  // The open chat covers the page, so the page behind it leaves the tab order.
+  useEffect(() => {
+    if (!isOpen) return
+    const behind = document.querySelectorAll<HTMLElement>(
+      "body > header, main, footer, [data-site-nav]"
+    )
+    behind.forEach((el) => (el.inert = true))
+    return () => behind.forEach((el) => (el.inert = false))
+  }, [isOpen])
 
   useEffect(() => {
     if (mode === "compose") {
@@ -211,7 +260,9 @@ export function Dock() {
           {isOpen && (
             <motion.section
               key="dock-transcript"
-              aria-label="Chat"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Ask about my work"
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -244,6 +295,8 @@ export function Dock() {
               <div
                 ref={scrollAreaRef}
                 onScroll={checkIsAtBottom}
+                aria-live="polite"
+                aria-busy={isLoading}
                 className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto p-4"
               >
                 {messages.map((message) => (
@@ -314,6 +367,7 @@ export function Dock() {
                 className="flex items-center gap-1"
               >
                 <button
+                  ref={askRef}
                   type="button"
                   onClick={() => {
                     emitChatActivity({ type: "focus" })
@@ -392,10 +446,7 @@ export function Dock() {
                     ref={inputRef}
                     value={input}
                     onChange={handleInputChange}
-                    onFocus={() => {
-                      emitChatActivity({ type: "focus" })
-                      if (messages.length > 1) openChat()
-                    }}
+                    onFocus={() => emitChatActivity({ type: "focus" })}
                     onBlur={() => emitChatActivity({ type: "blur" })}
                     onKeyDown={(e) => {
                       if (
@@ -411,8 +462,18 @@ export function Dock() {
                     aria-label="Ask a question"
                     disabled={isLoading || isCancelling}
                     rows={1}
-                    className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-[0.9375rem] shadow-none focus-visible:ring-0 dark:bg-transparent"
+                    className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
                   />
+                )}
+                {!isOpen && messages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={openChat}
+                    aria-label="Show the conversation"
+                    className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
+                  >
+                    <MessagesSquareIcon className="size-4" />
+                  </button>
                 )}
                 <PromptInputSubmit
                   status={isLoading ? "streaming" : undefined}
