@@ -33,7 +33,11 @@ export function ThemeSwitch({ className }: { className?: string }) {
       return
     }
 
-    const { clientX: x, clientY: y } = event
+    // Keyboard clicks report 0,0; grow from the button's centre instead.
+    const rect = event.currentTarget.getBoundingClientRect()
+    const fromPointer = event.clientX !== 0 || event.clientY !== 0
+    const x = fromPointer ? event.clientX : rect.left + rect.width / 2
+    const y = fromPointer ? event.clientY : rect.top + rect.height / 2
     const radius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
@@ -50,7 +54,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
 
   return (
     <div
-      role="radiogroup"
+      role="group"
       aria-label="Theme"
       className={cn(
         "glass flex items-center gap-0.5 rounded-full p-1",
@@ -68,9 +72,8 @@ export function ThemeSwitch({ className }: { className?: string }) {
           <button
             key={mode}
             type="button"
-            role="radio"
-            aria-checked={selected}
-            aria-label={label}
+            aria-pressed={selected}
+            aria-label={`${label} theme`}
             onClick={(event) => choose(mode, event)}
             className={cn(
               "relative grid size-7 place-items-center rounded-full transition-colors",

@@ -28,10 +28,14 @@ const INITIAL: SendMessageState = { status: "idle" }
 
 export function MessageBox() {
   const [message, setMessage] = useState("")
+  const [email, setEmail] = useState("")
   const [state, action, pending] = useActionState(
     async (prev: SendMessageState, formData: FormData) => {
       const result = await sendMessage(prev, formData)
-      if (result.status === "sent") setMessage("")
+      if (result.status === "sent") {
+        setMessage("")
+        setEmail("")
+      }
       return result
     },
     INITIAL
@@ -85,7 +89,7 @@ export function MessageBox() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="A role, a project, an idea, or just a hello."
-            className="placeholder:text-faint-foreground block w-full resize-none bg-transparent px-3.5 pt-3 text-[0.9375rem] outline-none"
+            className="placeholder:text-faint-foreground block w-full resize-none bg-transparent px-3.5 pt-3 text-base outline-none sm:text-[0.9375rem]"
           />
           <input
             type="text"
@@ -114,8 +118,10 @@ export function MessageBox() {
                     type="email"
                     required
                     autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email, so I can reply"
-                    className="placeholder:text-faint-foreground h-8 w-full rounded-lg bg-transparent px-1.5 text-[0.8125rem] outline-none"
+                    className="placeholder:text-faint-foreground h-8 w-full rounded-lg bg-transparent px-1.5 text-base outline-none sm:text-[0.8125rem]"
                   />
                 </motion.div>
               )}
