@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { allProjects } from "content-collections"
 
 import { ARCHIVE } from "@/config/archive"
@@ -44,9 +45,9 @@ export default function ArchivePage() {
           Experiments, old products and things I stopped. None of these get a
           demo anymore; they&apos;re here because they&apos;re how I learned.
           The work I&apos;d point you to first is on the{" "}
-          <a href="/#work" className="link-underline text-foreground">
+          <Link href="/#work" className="link-underline text-foreground">
             homepage
-          </a>
+          </Link>
           .
         </p>
       </Reveal>
