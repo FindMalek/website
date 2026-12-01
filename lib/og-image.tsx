@@ -52,7 +52,7 @@ const font = (file: string) =>
 
 // Satori lays words out without GPOS kerning but draws them with it, so
 // kerned words leave a visible gap after them. Dropping the table from the
-// sans keeps word spacing even; the serif and the mono don't show the bug.
+// sans keeps word spacing even; the mono has no kerning to lose.
 function withoutKerning(font: Buffer) {
   const count = font.readUInt16BE(4)
   const records = Array.from({ length: count }, (_, i) => 12 + i * 16).filter(
@@ -68,15 +68,16 @@ function withoutKerning(font: Buffer) {
 // Cached for the whole build so each card doesn't re-read the fonts.
 let assets: ReturnType<typeof loadAssets> | undefined
 async function loadAssets() {
-  const [sans, sansMedium, mono, display, galaxy, avatar] = await Promise.all([
-    font("Geist-Regular.ttf").then(withoutKerning),
-    font("Geist-Medium.ttf").then(withoutKerning),
-    font("GeistMono-Regular.ttf"),
-    font("InstrumentSerif-Regular.ttf"),
-    // Baked by scripts/og-texture.mjs.
-    readDataUrl(join(process.cwd(), "assets", "og", "galaxy.png")),
-    readPublicImage("/author.jpg"),
-  ])
+  const [sans, sansMedium, sansSemiBold, mono, galaxy, avatar] =
+    await Promise.all([
+      font("Geist-Regular.ttf").then(withoutKerning),
+      font("Geist-Medium.ttf").then(withoutKerning),
+      font("Geist-SemiBold.ttf").then(withoutKerning),
+      font("GeistMono-Regular.ttf"),
+      // The homepage banner, rendered by scripts/galaxy-banner.mjs.
+      readDataUrl(join(process.cwd(), "assets", "og", "galaxy-dark.png")),
+      readPublicImage("/author.jpg"),
+    ])
   return {
     galaxy,
     avatar,
@@ -84,7 +85,7 @@ async function loadAssets() {
       { name: "Geist", data: sans, weight: 400 as const },
       { name: "Geist", data: sansMedium, weight: 500 as const },
       { name: "Geist Mono", data: mono, weight: 400 as const },
-      { name: "Instrument Serif", data: display, weight: 400 as const },
+      { name: "Geist", data: sansSemiBold, weight: 600 as const },
     ],
   }
 }
@@ -98,15 +99,16 @@ function truncate(text: string, max: number) {
 function pickTitleSize(length: number, withImage: boolean) {
   const steps = withImage
     ? [
-        [14, 88],
-        [28, 72],
+        [10, 72],
+        [20, 60],
       ]
     : [
-        [20, 104],
-        [40, 84],
-        [60, 72],
+        [14, 80],
+        [28, 64],
+        [48, 52],
+        [72, 44],
       ]
-  return steps.find(([max]) => length <= max)?.[1] ?? 60
+  return steps.find(([max]) => length <= max)?.[1] ?? (withImage ? 48 : 40)
 }
 
 export function yearOf(...dates: (string | undefined)[]) {
@@ -332,10 +334,10 @@ export async function renderOgCard({
             >
               <div
                 style={{
-                  fontFamily: "Instrument Serif",
                   fontSize: titleSize,
-                  lineHeight: 0.98,
-                  letterSpacing: -titleSize * 0.015,
+                  fontWeight: 600,
+                  lineHeight: 1.04,
+                  letterSpacing: -titleSize * 0.035,
                 }}
               >
                 {truncate(title, 110)}
@@ -348,7 +350,7 @@ export async function renderOgCard({
                     color: COLOR.muted,
                   }}
                 >
-                  {truncate(description, image || titleSize < 72 ? 115 : 150)}
+                  {truncate(description, image || titleSize <= 44 ? 115 : 160)}
                 </div>
               )}
             </div>
