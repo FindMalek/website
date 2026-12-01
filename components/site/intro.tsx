@@ -25,17 +25,17 @@ const OPEN_SOURCE_PRS = [
   {
     name: "hevier",
     href: "https://github.com/hamzaamry/hevier",
-    logo: "https://avatars.githubusercontent.com/u/101558330?v=4&s=64",
+    logo: "/logos/hevier.jpg",
   },
   {
     name: "Databuddy",
     href: "https://www.databuddy.cc",
-    logo: "https://avatars.githubusercontent.com/u/190393139?v=4&s=64",
+    logo: "/logos/databuddy.png",
   },
   {
     name: "Midday",
     href: "https://midday.ai",
-    logo: "https://avatars.githubusercontent.com/u/145366395?v=4&s=64",
+    logo: "/logos/midday.png",
   },
 ]
 
@@ -110,10 +110,7 @@ export function Intro() {
         <MessageBox />
       </Reveal>
 
-      <Reveal
-        delay={0.25}
-        className="mt-10 flex flex-col gap-6"
-      >
+      <Reveal delay={0.25} className="mt-10 flex flex-col gap-6">
         {[
           { label: "Shipped code for", items: SHIPPED_FOR },
           { label: "Open source PRs to", items: OPEN_SOURCE_PRS },

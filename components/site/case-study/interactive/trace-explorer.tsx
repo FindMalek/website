@@ -221,7 +221,7 @@ export function TraceExplorer() {
 
   return (
     <Frame
-      caption="Illustrative trace, shaped like the real ones: one tree per conversation, so a slow or wrong answer leads straight to the step that caused it."
+      caption="Illustrative trace, shaped like the real ones: nested spans so one conversation reads as one tree, and a slow or wrong answer leads to the step that caused it."
       hint="Fold, select, replay"
     >
       <div ref={viewRef} className="grid sm:grid-cols-[1fr_210px]">

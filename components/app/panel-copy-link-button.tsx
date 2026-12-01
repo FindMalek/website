@@ -1,10 +1,8 @@
 "use client"
 
-import { useCopyClipboard } from "@/hooks/use-copy-clipboard"
-
 import { siteConfig } from "@/config/site"
-
 import { cn } from "@/lib/utils"
+import { useCopyClipboard } from "@/hooks/use-copy-clipboard"
 
 import { Icons } from "@/components/shared/icons"
 
@@ -34,7 +32,7 @@ export function PanelCopyLinkButton({
       onClick={handleClick}
       aria-label={`Copy link to this section`}
       className={cn(
-        "text-muted-foreground hover:text-foreground inline-flex items-center justify-center opacity-0 transition-opacity duration-500 group-hover/title:opacity-100 focus-visible:opacity-100",
+        "text-muted-foreground hover:text-foreground inline-flex items-center justify-center opacity-0 transition-opacity duration-500 focus-visible:opacity-100 group-hover/title:opacity-100",
         className
       )}
     >

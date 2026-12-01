@@ -102,7 +102,7 @@ export function EvalPlayground() {
 
   return (
     <Frame
-      caption="Illustrative cases, not Jobflow data. The shape is real: no model or prompt change ships until the eval set agrees."
+      caption="Illustrative cases and prompts, not Jobflow data. The idea is real: the same eval sets decided a model change before it shipped."
       hint="Switch versions to rerun"
     >
       <div ref={viewRef} className="p-4 sm:p-5">
@@ -126,8 +126,8 @@ export function EvalPlayground() {
                 )}
               >
                 {v === "baseline"
-                  ? "Prompt v1 (live)"
-                  : "Prompt v2 (candidate)"}
+                  ? "Prompt A (baseline)"
+                  : "Prompt B (candidate)"}
               </button>
             ))}
           </div>
@@ -213,7 +213,7 @@ export function EvalPlayground() {
             {!finished
               ? "Gate waiting for a run"
               : failures
-                ? `Blocked: ${failures} regressions against v1`
+                ? `Blocked: ${failures} regressions against A`
                 : "Gate open: safe to ship"}
           </span>
           {finished && (

@@ -132,14 +132,14 @@ export function Stats({ items }: StatsProps) {
           <p
             className={
               item.detail
-                ? "text-muted-foreground mt-3 text-[0.8125rem] leading-snug transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0"
+                ? "text-muted-foreground mt-3 text-[0.8125rem] leading-snug transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0"
                 : "text-muted-foreground mt-3 text-[0.8125rem] leading-snug"
             }
           >
             {item.label}
           </p>
           {item.detail && (
-            <p className="bg-background text-foreground/85 absolute inset-x-0 bottom-0 translate-y-full p-4 pt-2 text-[0.75rem] leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
+            <p className="bg-background text-foreground/85 absolute inset-x-0 bottom-0 translate-y-full p-4 pt-2 text-[0.75rem] leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus:translate-y-0">
               {item.detail}
             </p>
           )}

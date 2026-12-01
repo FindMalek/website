@@ -7,6 +7,8 @@ const TEXT_INPUT = "input,textarea,[contenteditable=true]"
 const QUERIES = [
   "(hover: hover) and (pointer: fine)",
   "(prefers-reduced-motion: no-preference)",
+  // Forced colours and large system pointers stay the user's own.
+  "(forced-colors: none)",
 ]
 
 function readPointer() {
@@ -89,6 +91,8 @@ export function Cursor() {
     window.addEventListener("pointermove", onMove, { passive: true })
     window.addEventListener("pointerdown", onDown)
     window.addEventListener("pointerup", onUp)
+    window.addEventListener("pointercancel", onUp)
+    window.addEventListener("dragend", onUp)
     document.documentElement.addEventListener("pointerleave", onLeave)
 
     return () => {
@@ -97,6 +101,8 @@ export function Cursor() {
       window.removeEventListener("pointermove", onMove)
       window.removeEventListener("pointerdown", onDown)
       window.removeEventListener("pointerup", onUp)
+      window.removeEventListener("pointercancel", onUp)
+      window.removeEventListener("dragend", onUp)
       document.documentElement.removeEventListener("pointerleave", onLeave)
     }
   }, [enabled])
