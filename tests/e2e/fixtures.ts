@@ -19,6 +19,8 @@ export const test = base.extend<{ consoleErrors: string[] }>({
         errors.push(message.text())
       })
       await use(errors)
+      // Hydration runs after the SSR markup the tests assert on is visible.
+      await page.waitForLoadState("networkidle")
       expect(errors, "console errors").toEqual([])
     },
     { auto: true },
