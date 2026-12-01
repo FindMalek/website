@@ -198,7 +198,7 @@ export default async function Home() {
       <Panel>
         <PanelHeader>
           <PanelTitle className="text-lg">
-            Companies I&apos;ve worked with
+            Companies I&apos;ve shipped code for
             <PanelTitleSup>({CLIENTS.length})</PanelTitleSup>
           </PanelTitle>
         </PanelHeader>

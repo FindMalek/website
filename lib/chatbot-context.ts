@@ -135,7 +135,7 @@ function getPersonalData() {
         "Artweave: co-founded clothing brand, acquired by Tunisian Design in 2023",
       ],
       otherRoles:
-        "CTO at QTech AI (now Qorelo) in 2025, technical advisor at DeepMetis, contractor at 8Returns and Function03, full-time at Jobflow and Hortensia, freelancer at Digital Army",
+        "founding engineer at QTech AI (now Qorelo) in 2025, technical advisor at DeepMetis, contractor at 8Returns and Function03, full-time at Jobflow and Hortensia, freelancer at Digital Army",
       socials: siteConfig.links,
     },
     photosAndStories: OVERVIEW_CARDS.map((card) =>
