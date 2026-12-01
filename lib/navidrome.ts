@@ -13,13 +13,6 @@ export interface NowPlayingTrack {
   playedAt: string | null
 }
 
-interface SubsonicAlbum {
-  name: string
-  artist: string
-  coverArt?: string
-  played?: string
-}
-
 interface SubsonicEntry {
   title: string
   artist: string
@@ -83,7 +76,7 @@ async function subsonic<T>(
 
 // One in-process answer shared by every visitor for 45s, and the last good
 // one kept when Navidrome is down, so polling never fans out to the lab.
-const CACHE_MS = 45_000
+const CACHE_MS = 15_000
 let cached: { at: number; track: NowPlayingTrack | null } | null = null
 let inflight: Promise<NowPlayingTrack | null> | null = null
 
@@ -107,8 +100,11 @@ export async function getCurrentTrack(): Promise<NowPlayingTrack | null> {
     {},
     0
   )
+  // getNowPlaying lists every user's live plays, so a read-only service
+  // account can report Malek's. NAVIDROME_LISTENER is whose plays to show.
+  const listener = process.env.NAVIDROME_LISTENER ?? process.env.NAVIDROME_USER
   const playing = live?.nowPlaying?.entry?.find(
-    (entry) => entry.username === process.env.NAVIDROME_USER
+    (entry) => entry.username === listener
   )
 
   if (playing) {
@@ -122,22 +118,7 @@ export async function getCurrentTrack(): Promise<NowPlayingTrack | null> {
     }
   }
 
-  const recent = await subsonic<{ albumList2?: { album?: SubsonicAlbum[] } }>(
-    "getAlbumList2",
-    { type: "recent", size: "1" },
-    60
-  )
-  const album = recent?.albumList2?.album?.[0]
-  if (!album) return null
-
-  return {
-    title: album.name,
-    artist: album.artist,
-    coverArt: album.coverArt ?? null,
-    isLive: false,
-    kind: "album",
-    playedAt: album.played ?? null,
-  }
+  return null
 }
 
 export async function fetchCoverArt(id: string): Promise<Response | null> {
