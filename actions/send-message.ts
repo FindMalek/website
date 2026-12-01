@@ -11,13 +11,13 @@ const messageSchema = z.object({
   message: z.string().trim().min(2, "Write a few words first.").max(4000),
   email: z.string().trim().email("That email doesn't look right."),
   // Bots fill every field; people never see this one.
-  website: z.string().max(0).optional(),
+  website: z.string().optional(),
 })
 
 export type SendMessageState =
   | { status: "idle" }
   | { status: "sent" }
-  | { status: "error"; message: string }
+  | { status: "error"; message: string; email?: string }
 
 export async function sendMessage(
   _prev: SendMessageState,
@@ -28,18 +28,23 @@ export async function sendMessage(
     email: formData.get("email"),
     website: formData.get("website") ?? undefined,
   })
+  const email = String(formData.get("email") ?? "")
   if (!parsed.success) {
-    return { status: "error", message: parsed.error.issues[0].message }
+    return { status: "error", message: parsed.error.issues[0].message, email }
   }
   if (parsed.data.website) return { status: "sent" }
 
   const ip = clientIp(await headers())
-  const perIp = rateLimit(`message:${ip}`, 3, 60 * 60 * 1000)
-  const global = rateLimit("message:all", 60, 60 * 60 * 1000)
-  if (!perIp.ok || !global.ok) {
+  const hour = 60 * 60 * 1000
+  const allowed = rateLimit(
+    { key: `message:${ip}`, limit: 3, windowMs: hour },
+    { key: "message:all", limit: 60, windowMs: hour }
+  )
+  if (!allowed.ok) {
     return {
       status: "error",
       message: `That's a lot of messages. Email me at ${siteConfig.author.email} instead.`,
+      email,
     }
   }
 
@@ -48,6 +53,7 @@ export async function sendMessage(
     return {
       status: "error",
       message: `The form is offline right now. Email me at ${siteConfig.author.email}.`,
+      email,
     }
   }
 
@@ -66,6 +72,7 @@ export async function sendMessage(
     return {
       status: "error",
       message: `Something broke on my side. Email me at ${siteConfig.author.email}.`,
+      email,
     }
   }
 }
