@@ -11,14 +11,14 @@ eyebrow: "Product · Co-founded"
 role: "Founder and main engineer: apps, api, infra, reviews"
 timeline: "November 2025 to now"
 platform: "Web, Telegram"
-chips: ["Storefront per merchant", "Orders on Telegram", "Preview stack per PR", "Early beta", "4 contributors"]
+chips: ["Storefront per merchant", "Orders on Telegram", "A stack per PR", "English, French, Arabic", "Live at dukkani.co"]
 ---
 
 ## The problem
 
-E-commerce platforms aren't built for how Tunisian merchants sell. Most of them sell through Facebook, Instagram and messaging. Payment systems are fragmented. WhatsApp Business APIs are restricted and paid. Shopify is expensive and too much for a small local shop.
+Tunisian merchants mostly sell through Facebook, Instagram and messaging. Orders come in as DMs, payment is cash on delivery, and the shop is a phone. Shopify is expensive and too much for a small local shop, and the WhatsApp Business API is restricted and paid.
 
-Dukkani is a commerce platform built for that. A merchant creates a storefront, lists products, gets orders on Telegram and manages them from a dashboard, without any technical knowledge.
+Dukkani is a shop for that merchant. They create a storefront, list products, and get each new order on Telegram, then manage it from a dashboard made for a phone. No technical knowledge needed.
 
 It started between two friends. [Adam Nouira](https://github.com/ademNr) and I first looked at a gym and coaching platform, and dropped it: gyms aren't digitally mature yet, and adoption and money would both be slow. We pivoted to a Shopify-like platform for Tunisia, knowing competitors like Convert and Kick Tech Pro were already there. The rule was an MVP in two weeks or kill the idea. Adam couldn't contribute code, so I took the build over.
 
@@ -30,72 +30,154 @@ It started between two friends. [Adam Nouira](https://github.com/ademNr) and I f
   workedWith="Adam Nouira, co-founder, on the idea and early discussions. Skander Souissi, who I hired as a contributor. Two more people shipped small PRs."
 />
 
-## What merchants get
+## One order, two phones
 
-- **A storefront per merchant.** Public stores live on their own subdomains, in English, French and Arabic.
-- **A dashboard** for products, orders and settings, built mobile-first.
-- **Orders on Telegram.** A new order reaches the merchant through a Telegram bot. The [webhook handler](https://github.com/FindMalek/dukkani/blob/3a8b1a3/apps/api/src/app/api/webhooks/%5Bprovider%5D/route.ts#L12-L33) in the API checks the secret token and hands the update to `TelegramService`.
-- **A typed API.** One [oRPC root router](https://github.com/FindMalek/dukkani/blob/3a8b1a3/packages/orpc/src/routers/index.ts#L10-L14) split into dashboard, storefront and web namespaces, with an [OpenAPI reference](https://github.com/FindMalek/dukkani/blob/3a8b1a3/apps/api/src/app/api/%5B%5B...rest%5D%5D/route.ts#L46-L77) mounted in the API app.
+The product is one moment: a customer taps "Place order" on a storefront, and the merchant's phone buzzes. Try it. Switch the setting on top to see what the merchant gets when they didn't pick Telegram.
 
-It's a pnpm and Turborepo monorepo with four Next.js apps, `api`, `dashboard`, `storefront` and `web`, and shared packages. [Apps never import from other apps](https://github.com/FindMalek/dukkani/blob/3a8b1a3/docs/architecture.md#L28-L29). Prisma on PostgreSQL with the [schema split per domain](https://github.com/FindMalek/dukkani/tree/3a8b1a3/packages/db/prisma/schema), Better Auth, Cloudflare R2 for images, and Vercel for hosting.
+<OrderToTelegram />
+
+The order is saved in one transaction: the order, its items, and the stock coming down. Then the notification is [fired and not awaited](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/order.service.ts#L647-L661). The customer gets their confirmation without waiting on Telegram, and a failed send only leaves a log line.
+
+The message is plain Telegram HTML, built in [`sendOrderNotification`](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/telegram.service.ts#L296-L353), with two buttons under it. "Contact Customer" opens a WhatsApp chat with the customer's number. "Mark as Shipped" comes back to the API as a callback, and the [handler checks that this Telegram account owns the store](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/telegram.service.ts#L603-L660) before it touches the order.
+
+All of it enters through one [webhook route](https://github.com/FindMalek/dukkani/blob/4245f8c/apps/api/src/app/api/webhooks/%5Bprovider%5D/route.ts#L12-L33) in the API app. A request without Telegram's secret token gets a `200` and nothing else, so nobody can drive the bot by guessing the URL. Linking is a 6-digit code: the dashboard shows it, the merchant sends `/link 123456` to the bot, and the code [expires after 10 minutes](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/telegram.service.ts#L45-L48) and works once.
+
+The demo is honest about two rough edges. Email is the [default in onboarding](https://github.com/FindMalek/dukkani/blob/4245f8c/apps/dashboard/src/components/app/auth/onboarding-store-setup-form.tsx#L27), and [sending email is still a TODO](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/notification.service.ts#L61-L75), so a merchant who keeps the default only sees orders by opening the dashboard. And the Telegram total is the items only, with no currency: 18.99, where the checkout said TND 30.990 with shipping.
+
+## What the customer and the merchant see
+
+Each store lives on its own subdomain. These are the public demo store at [demo.dukkani.co](https://demo.dukkani.co) and the dashboard running on my laptop with seed data. No real merchant or customer is on any of them.
+
+<PhonePair
+  label="Storefront · two languages"
+  screens={[
+    {
+      src: "/project/dukkani/storefront-en.webp",
+      alt: "The Dukkani demo storefront in English on a phone: a banner, a Products heading with a Filter button, and a grid of demo products with prices in TND.",
+      title: "English",
+      caption: "The demo store's home, left to right.",
+    },
+    {
+      src: "/project/dukkani/storefront-ar.webp",
+      alt: "The same demo storefront in Arabic: the layout is mirrored right to left, the Products heading and Filter button are in Arabic, and prices read in dinars.",
+      title: "Arabic",
+      caption: "The layout flips right to left. The merchant's own text stays as they wrote it.",
+    },
+  ]}
+/>
+
+<PhonePair
+  label="Storefront · product to order"
+  screens={[
+    {
+      src: "/project/dukkani/product.webp",
+      alt: "A demo product page on a phone: Demo Coffee Mug, a Demo Store card marked Open now, a description, and a sticky Add to Cart button with the price.",
+      title: "Product",
+      caption: "The store card says if the shop is open. The cart button keeps the price in view.",
+    },
+    {
+      src: "/project/dukkani/checkout.webp",
+      alt: "The demo checkout on a phone: name, Tunisian phone number, a This number is on WhatsApp checkbox, address, Use phone location, Cash on Delivery selected, Credit Card marked Coming soon, and Place order for TND 30.990.",
+      title: "Checkout",
+      caption: "Cash on delivery, a WhatsApp checkbox, and the phone's location for the address. Cards are still coming soon.",
+    },
+  ]}
+/>
+
+<PhonePair
+  label="Dashboard · seed data"
+  screens={[
+    {
+      src: "/project/dukkani/dashboard-products.webp",
+      alt: "The Dukkani dashboard products list on a phone: search, All, Published and Draft filters, product cards with photo, price in TND, stock and a Published badge, a floating add button and a bottom tab bar.",
+      title: "Products",
+      caption: "Made for a thumb: filters on top, tabs at the bottom, one button to add.",
+    },
+    {
+      src: "/project/dukkani/dashboard-edit-product.webp",
+      alt: "The edit product screen on a phone for Demo LED Lamp: name, a rich text description, a Generate with AI button, price in TND, stock with plus and minus buttons, category and photos.",
+      title: "Edit product",
+      caption: "Price, stock and photos on one screen, with a button to draft the description.",
+    },
+  ]}
+/>
 
 ## A stack per pull request
 
-Each of the four apps is its own Vercel project, so every PR gets four preview URLs. What Vercel doesn't give you is a database for them. Every preview shares one `DATABASE_URL`, so one PR's migration lands under every other open PR.
+Each of the four apps is its own Vercel project, so every PR gets four preview URLs. What Vercel doesn't give you is a database for them. Every preview shares one `DATABASE_URL`, so one PR's migration lands under every other open PR, and a product deleted on one preview disappears from all of them.
 
-![Diagram of a Dukkani PR preview. On every push, Vercel builds the four apps, Neon creates a database branch named after the git branch, the api build runs prisma migrate deploy then the seed, and the frontends find the api preview while uploads go to R2 under a pr-number prefix. When the PR closes, a cleanup workflow deletes the R2 prefix and the Neon branch.](/blog/a-database-per-pull-request/preview-flow.webp)
+So each PR gets its own little world ([#290](https://github.com/FindMalek/dukkani/pull/290)): its own database, its own folder of uploads, its own seed, and a clean death when the PR closes.
 
-Now each PR is its own little universe ([#290](https://github.com/FindMalek/dukkani/pull/290)). A Neon branch per preview, migrated to that commit's schema and seeded with a demo store. Uploads go under a [`pr-N/` prefix](https://github.com/FindMalek/dukkani/blob/3a8b1a3/packages/storage/src/service.ts#L136-L145) in R2. The frontends find the API preview from the same branch. Closing the PR [deletes the R2 objects](https://github.com/FindMalek/dukkani/blob/3a8b1a3/packages/ci-tools/src/commands/cleanup-preview.ts#L21-L38) and the Neon branch. The full story is in [Every pull request gets its own database](/blog/a-database-per-pull-request).
+<PreviewStack />
 
-Around it, [`lighthouse-ci.yml`](https://github.com/FindMalek/dukkani/blob/3a8b1a3/.github/workflows/lighthouse-ci.yml) waits for the preview of the exact commit and audits the marketing site and the storefront in English and Arabic, desktop and mobile ([#267](https://github.com/FindMalek/dukkani/pull/267)). When a CI, Lighthouse, migration or translation run fails, [a workflow](https://github.com/FindMalek/dukkani/blob/3a8b1a3/.github/workflows/ci-failure-analysis.yml) pulls the job logs and the PR diff, asks an LLM what broke, and posts one comment on the PR.
+The pieces are small: a [`pr-N/` prefix](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/storage/src/service.ts#L136-L149) in the storage service, a [cleanup command](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/ci-tools/src/commands/cleanup-preview.ts#L21-L38) and its [workflow](https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/cleanup-preview.yml). The parts that took more than one try are in [Every pull request gets its own database](/blog/a-database-per-pull-request).
+
+Two things lean on those previews. [`lighthouse-ci.yml`](https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/lighthouse-ci.yml) waits for the preview of the exact commit and audits the marketing site and the storefront in English and Arabic, desktop and mobile ([#267](https://github.com/FindMalek/dukkani/pull/267)). And when a CI, Lighthouse, migration or translation run fails, [a workflow](https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/ci-failure-analysis.yml) pulls the job logs and the PR diff, asks a model on Groq what broke, and posts one comment on the PR.
 
 ## Key decisions
+
+<Decisions>
 
 <Decision
   n={1}
   title="Orders on Telegram"
-  context="Merchants already run their shops through messaging, but WhatsApp Business APIs are restricted and paid."
+  context="Merchants already run their shops through messaging, but the WhatsApp Business API is restricted and paid."
   considered="WhatsApp Business."
-  chose="A Telegram bot that sends new orders to the merchant, through a webhook in the API app that checks a secret token."
-  tradeoff="The merchant needs Telegram for order alerts, on top of the apps they already sell on."
+  chose="A Telegram bot that sends each new order with a button to mark it shipped, through a webhook in the API that checks a secret token."
+  tradeoff="The merchant needs Telegram for order alerts, on top of the apps they already sell on, and has to link it with a code once."
 />
 
 <Decision
   n={2}
-  title="A database branch per pull request"
-  context="Four Vercel previews per PR, all reading one shared preview database."
-  considered="The default: one preview database for every open PR."
-  chose="A Neon copy-on-write branch per preview, migrated and seeded in the API build, R2 uploads under a per-PR prefix, and a workflow that deletes both when the PR closes."
-  tradeoff="Every API preview runs migrations and a seed, and four projects on every push cost build minutes. #608 skips apps nothing changed in. Seeders have to be safe to run on every push."
+  title="The customer never waits on Telegram"
+  context="An order and its notification happen in the same request."
+  considered="Awaiting the Telegram send before answering the customer."
+  chose="Save the order in one transaction, answer the customer, and fire the notification without awaiting it."
+  tradeoff="If Telegram is down, the order is safe but the merchant isn't told. There's no retry yet, only a log line."
 />
 
 <Decision
   n={3}
+  title="A database branch per pull request"
+  context="Four Vercel previews per PR, all reading one shared preview database."
+  considered="The default: one preview database for every open PR."
+  chose="A Neon copy-on-write branch per preview, migrated and seeded in the API build, uploads under a per-PR prefix, and a workflow that deletes both when the PR closes."
+  tradeoff="Every API preview runs migrations and a seed, and four projects on every push cost build minutes. #608 skips apps nothing changed in."
+/>
+
+<Decision
+  n={4}
   title="Pin one dependency in CI"
-  context="A Dependabot bump of sharp once brought back a crash on Vercel, and it stayed for weeks."
+  context="A Dependabot bump of sharp brought back a crash on Vercel, and nobody noticed for weeks."
   considered="Letting Dependabot keep bumping it like everything else."
-  chose="A small script in packages/ci-tools that fails CI if sharp drifts from ^0.34.4."
+  chose="A small script in packages/ci-tools that fails CI if sharp drifts from ^0.34.4, with the reason written next to it."
   tradeoff="Upgrading sharp is a deliberate, manual change now."
 />
 
-The pin is [`check-pinned-deps.ts`](https://github.com/FindMalek/dukkani/blob/3a8b1a3/packages/ci-tools/src/commands/check-pinned-deps.ts#L29-L36), and the build-minute fix is [#608](https://github.com/FindMalek/dukkani/pull/608).
+</Decisions>
+
+The pin is [`check-pinned-deps.ts`](https://github.com/FindMalek/dukkani/blob/4245f8c/packages/ci-tools/src/commands/check-pinned-deps.ts#L29-L36), and the build-minute fix is [#608](https://github.com/FindMalek/dukkani/pull/608).
 
 ## What broke
 
 - **The cleanup job failed on every PR, silently.** The root `package.json` pinned pnpm 11, which needs Node 22.13 or newer, and the cleanup workflow pinned Node 20. pnpm crashed during setup, so the R2 cleanup never ran. A red job on an already-closed PR is easy to never look at. I found it weeks later, chasing Neon provisioning errors on previews. The fix was `"20"` to `"22"` in three workflows ([#514](https://github.com/FindMalek/dukkani/pull/514)).
 - **Skipped builds could skip production forever.** Without an explicit base, `turbo query affected` on a production build of `main` compares `main` with itself and finds nothing changed. The ignore script always passes the previous deployed SHA, and builds anyway if it's missing.
-- **The sharp crash on Vercel**, from a Dependabot bump, which is why it's pinned now.
-- **CI doesn't test much yet.** The build job only builds the shared packages, `db`, `auth` and `orpc`, because a full build needs a live database and env vars CI doesn't have. There is no test job in [`ci.yml`](https://github.com/FindMalek/dukkani/blob/3a8b1a3/.github/workflows/ci.yml) today.
+- **sharp crashed on Vercel, twice.** Version 0.35 broke with Turbopack on Vercel ([#570](https://github.com/FindMalek/dukkani/issues/570)), so I pinned it. A Dependabot group bump widened the pin again in [#582](https://github.com/FindMalek/dukkani/pull/582), and it was almost four weeks before [#593](https://github.com/FindMalek/dukkani/issues/593) caught it. That's why the pin is checked in CI now.
+- **CI doesn't test much yet.** The build job only builds the shared packages, `db`, `auth` and `orpc`, because a full build needs a live database and env vars CI doesn't have. There is no test job in [`ci.yml`](https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/ci.yml) today.
 
 ## Impact
 
 <Stats
   items={[
-    { value: "216", label: "merged pull requests" },
-    { value: "169", label: "of them mine" },
-    { value: "4", label: "people who shipped code" },
-    { value: "4", label: "apps in one monorepo" },
+    { value: "216", label: "merged pull requests", detail: "169 of them mine, 18 from three other people, 29 from Dependabot and other bots. November 2025 to November 2026." },
+    { value: "4", label: "Next.js apps on one typed API", detail: "api, dashboard, storefront and web, plus 13 shared packages. Apps never import from each other." },
+    { value: "3", label: "languages: English, French, Arabic", detail: "Arabic flips the layout right to left. A workflow translates changed English strings and opens a PR." },
+    { value: "8", label: "Lighthouse audits per PR commit", detail: "web and storefront, English and Arabic, desktop and mobile, run against that commit's own preview." },
   ]}
 />
 
-Dukkani is live in early beta and used by real merchants. I'm not putting merchant or order numbers here. It's also my biggest monorepo so far, the first platform I built with real users, and the first time I onboarded merchants myself.
+Dukkani is live at [dukkani.co](https://dukkani.co). It's my biggest monorepo so far.
+
+<Callout>
+**What's not here.** Merchant counts, orders and revenue. They're not mine to publish. Every screen on this page is the public demo store or a local run on seed data, and the customer in the Telegram demo is made up.
+</Callout>
