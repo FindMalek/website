@@ -7,7 +7,7 @@ status: "published"
 link: "https://github.com/FindMalek/lodesong"
 href: "/projects/lodesong"
 tags: ["TypeScript", "React", "Bun", "Navidrome", "Self-hosted", "Open Source"]
-eyebrow: "Side project · Open source"
+eyebrow: "Personal project · Open source"
 role: "Solo: player, server, iPhone app, infra"
 timeline: "October to November 2026"
 platform: "Web, iOS, desktop, Android"
@@ -80,17 +80,17 @@ CI runs `swift test` and builds the app. Anything a simulator can't show goes in
 <Decision
   n={2}
   title="My own search index"
-  context="I wanted typos and half-remembered lyrics to still find the song."
+  context="I wanted search that forgives typos, and lyrics to be searchable too."
   considered="Navidrome's built-in search."
   chose="A SQLite FTS5 index on the server with one table for words and one for trigrams, ranked exact, prefix, word, then fuzzy, with songs I like and play often first."
-  tradeoff="An index to build and keep in sync. On the demo library a typo like atlsa came back in a median of 13.2 ms on loopback."
+  tradeoff="An index the server has to build and keep in sync with Navidrome. It stayed fast on the demo library: a typo like atlsa came back in a median of 13.2 ms on loopback."
 />
 
 <Decision
   n={3}
   title="Sideload the iPhone app"
   context="I don't pay Apple 99 USD a year, so the app is not in the App Store."
-  considered="The App Store, or staying on a web view."
+  considered="The App Store, at 99 USD a year."
   chose="Every release attaches an IPA and an AltStore feed, installed with SideStore and a free Apple ID. A beta source publishes a build for every iOS change merged to main."
   tradeoff="A free Apple ID signature lasts 7 days and the app can't tell when SideStore refreshed it. So settings show the days left and the phone warns me 2 days and 1 day before."
 />
@@ -117,7 +117,7 @@ The code behind these: [`api.ts`](https://github.com/FindMalek/lodesong/blob/db4
 
 The repo also has 129 unit test files and 17 Swift test files. Every PR gets its own preview with the demo library, and release-please turns PR titles into the changelog. Errors, logs, traces and metrics go to my own GlitchTip and OpenObserve, opt-in, with no song titles or tokens ([#668](https://github.com/FindMalek/lodesong/pull/668), [#742](https://github.com/FindMalek/lodesong/pull/742), [#747](https://github.com/FindMalek/lodesong/pull/747)).
 
-It's my own player, so there are no usage numbers beyond me: I use the web player at my desk and the iPhone app on the go, every day. What's still rough: my home internet is slow, and streaming from the lab over it is the weakest part. The phone hand-off with Arpeggi has a manual test plan ([`docs/sync.md`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/docs/sync.md)) with every row still pending, so I won't claim it works. I'm calling the project done. What's left is a [roadmap](https://github.com/FindMalek/lodesong/blob/main/docs/ROADMAP.md) of nice-to-haves, not gaps.
+It's my own player, so there are no usage numbers beyond me: I use the web player at my desk and the iPhone app on the go, every day. What's still rough: my home internet is slow, and streaming from the lab over it is the weakest part. The phone hand-off with Arpeggi, the iPhone Subsonic app I used before lodesong had its own, has a manual test plan ([`docs/sync.md`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/docs/sync.md)) with every row still pending, so I won't claim it works. I'm calling the project done. What's left is a [roadmap](https://github.com/FindMalek/lodesong/blob/main/docs/ROADMAP.md) of nice-to-haves, not gaps.
 
 ## Links
 
