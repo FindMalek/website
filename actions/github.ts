@@ -23,9 +23,10 @@ export async function getRepoInfo(
 
     const apiUrl = `https://api.github.com/repos/${owner}/${repo}`
     const response = await fetch(apiUrl, {
-      headers: {
-        Authorization: `token ${env.GITHUB_TOKEN}`,
-      },
+      // Unauthenticated works for public repos, at a lower rate limit.
+      headers: env.GITHUB_TOKEN
+        ? { Authorization: `token ${env.GITHUB_TOKEN}` }
+        : undefined,
       next: { revalidate: 3600 }, // Cache responses for 1 hour (3600 seconds)
     })
 
@@ -69,6 +70,12 @@ export async function getMultipleRepoInfo(
 ): Promise<OpenSourceProject[]> {
   if (!repoUrls || repoUrls.length === 0) {
     return []
+  }
+
+  // GraphQL needs a token; without one go straight to the REST fallback.
+  if (!env.GITHUB_TOKEN) {
+    const results = await Promise.all(repoUrls.map(getRepoInfo))
+    return results.filter((repo): repo is OpenSourceProject => repo !== null)
   }
 
   // First try using GraphQL for all repositories

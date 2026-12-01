@@ -16,7 +16,10 @@ interface AccessTokenResponse {
 /**
  * Get an access token from Spotify using client credentials flow
  */
-async function getAccessToken(): Promise<string> {
+async function getAccessToken(
+  client_id: string,
+  client_secret: string
+): Promise<string> {
   const tokenEndpoint = "https://accounts.spotify.com/api/token"
 
   const response = await fetch(tokenEndpoint, {
@@ -48,8 +51,12 @@ export async function getUserPlaylists(
   limit = 20,
   offset = 0
 ): Promise<PlaylistsResponse> {
+  if (!client_id || !client_secret || !client_user_id) {
+    return { items: [], total: 0, limit, offset }
+  }
+
   try {
-    const accessToken = await getAccessToken()
+    const accessToken = await getAccessToken(client_id, client_secret)
 
     const response = await fetch(
       `https://api.spotify.com/v1/users/${client_user_id}/playlists?limit=${limit}&offset=${offset}`,
