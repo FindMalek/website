@@ -66,8 +66,8 @@ export const ARCHIVE: ArchiveEntry[] = [
   {
     name: "FindMalek",
     year: 2023,
-    state: "Live",
-    line: "This site's first life. Every version since has been rebuilt on the same repo.",
+    state: "Open source",
+    line: "The first version of this site, from 2023. Every version since was rebuilt on the same repo.",
   },
   {
     name: "Syncify",
