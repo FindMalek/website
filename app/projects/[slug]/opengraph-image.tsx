@@ -1,10 +1,13 @@
+import { basename } from "node:path"
+
 import { notFound } from "next/navigation"
 import { allProjects } from "content-collections"
 
 import {
   OG_IMAGE_CONTENT_TYPE,
   OG_IMAGE_SIZE,
-  renderCaseStudyOgImage,
+  renderOgCard,
+  yearOf,
 } from "@/lib/og-image"
 
 export const alt = "Project case study by Malek Gara-Hellal"
@@ -29,10 +32,19 @@ export default async function Image({
     notFound()
   }
 
-  return renderCaseStudyOgImage({
-    eyebrow: project.tags?.slice(0, 3).join(" · ") || "Project",
+  const specs = [
+    project.role && { label: "Role", value: project.role },
+    project.platform && { label: "Platform", value: project.platform },
+    { label: "Stack", value: project.tags?.slice(0, 2).join(", ") || "-" },
+  ].filter((spec) => !!spec)
+
+  return renderOgCard({
+    section: "project",
+    stamp: yearOf(project.timeline, project.endDate, project.startDate),
     title: project.name,
     description: project.overview,
+    specs,
     imagePath: project.image,
+    imageCaption: basename(project.image),
   })
 }
