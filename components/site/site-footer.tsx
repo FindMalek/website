@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="mb-10 min-h-11">
         <NowPlaying />
       </div>
-      <p className="font-display text-muted-foreground text-[1.75rem] italic leading-none">
+      <p className="font-display text-muted-foreground text-[1.75rem] leading-none">
         Thanks for stopping by.
       </p>
       <div className="text-faint-foreground mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem]">

@@ -9,7 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  --font-display: var(--font-sans);
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
   --color-faint-foreground: var(--faint-foreground);
@@ -512,4 +512,40 @@ html:not(.cursor-visible) .site-cursor {
     opacity: 0;
     transform: rotate(var(--spark-angle)) translateY(-12px);
   }
+}
+
+/* Display type is Geist too: heavier and tighter instead of a second face. */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Scrollbars in the brand: a thin pill in the signal blue on a clear track. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--signal) 55%, transparent)
+    transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--signal) 55%, transparent);
+  border: 3px solid var(--background);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
