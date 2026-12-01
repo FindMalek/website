@@ -12,6 +12,7 @@ import { HighlightAskAction } from "@/components/app/highlight-ask-action"
 import { Analytics } from "@/components/layout/analytics"
 import { LayoutWrapper } from "@/components/layout/layout-wrapper"
 import { TailwindIndicator } from "@/components/layout/tailwind-indicator"
+import { Starfield } from "@/components/site/cosmos/starfield"
 import { Dock } from "@/components/site/dock"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteNav } from "@/components/site/site-nav"
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       >
         <LayoutWrapper>
           <ChatProvider>
+            <Starfield />
             <SiteNav />
             <div className="relative mx-auto flex min-h-screen w-full max-w-[680px] flex-col px-5 print:max-w-none">
               <main className="flex-1">{children}</main>

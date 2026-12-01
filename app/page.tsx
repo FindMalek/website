@@ -1,3 +1,4 @@
+import { GalaxyBanner } from "@/components/site/cosmos/galaxy-banner"
 import { Intro } from "@/components/site/intro"
 import { OpenSourceSection } from "@/components/site/open-source"
 import { SelectedWorkSection } from "@/components/site/selected-work"
@@ -7,6 +8,7 @@ import { WritingSection } from "@/components/site/writing"
 export default function Home() {
   return (
     <>
+      <GalaxyBanner />
       <Intro />
       <SelectedWorkSection />
       <TrajectorySection />
