@@ -5,6 +5,8 @@ import { Compare } from "@/components/site/case-study/interactive/compare"
 import { EvalPlayground } from "@/components/site/case-study/interactive/eval-playground"
 import { Gallery } from "@/components/site/case-study/interactive/gallery"
 import { GuessTerminal } from "@/components/site/case-study/interactive/guess-terminal"
+import { GateLab } from "@/components/site/case-study/interactive/guesswork/gate-lab"
+import { ProviderSwitch } from "@/components/site/case-study/interactive/guesswork/provider-switch"
 import { LiveEmbed } from "@/components/site/case-study/interactive/live-embed"
 import { LocationRace } from "@/components/site/case-study/interactive/location-race"
 import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch"
@@ -160,6 +162,8 @@ export const CASE_MDX_COMPONENTS = {
   ...LODESONG_BLOCKS,
   ...DUKKANI_BLOCKS,
   Compare,
+  GateLab,
+  ProviderSwitch,
   CheckoutSimulator,
   OrderJourney,
   ShotSwitch,
