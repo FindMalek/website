@@ -83,26 +83,39 @@ export function GalaxyBanner() {
       scale: gl.getUniformLocation(program, "uScale"),
     }
 
-    let dpr = 1
+    // One fragment per dither cell: the canvas is drawn at cell resolution
+    // and scaled up with image-rendering: pixelated, same look, far fewer
+    // fragments than shading every device pixel.
+    const CELL_CSS_PX = 2
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const { width, height } = canvas.getBoundingClientRect()
-      canvas.width = Math.max(1, Math.round(width * dpr))
-      canvas.height = Math.max(1, Math.round(height * dpr))
+      canvas.width = Math.max(1, Math.round(width / CELL_CSS_PX))
+      canvas.height = Math.max(1, Math.round(height / CELL_CSS_PX))
       gl.viewport(0, 0, canvas.width, canvas.height)
     }
     resize()
 
     const skipBirth = reduceMotion || alreadyBorn()
+    let born = skipBirth
+    let lastDraw = 0
     const start = performance.now()
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
     let visible = true
     let raf = 0
 
     const draw = (now: number) => {
+      // After the Big Bang the galaxy turns slowly; 30fps is plenty.
+      if (born && !reduceMotion && now - lastDraw < 33) {
+        if (visible && !document.hidden) raf = requestAnimationFrame(draw)
+        return
+      }
+      lastDraw = now
       const elapsed = now - start
       const birth = skipBirth ? 1 : Math.min(1, elapsed / BIRTH_MS)
-      if (birth >= 1 && !skipBirth) markBorn()
+      if (birth >= 1 && !born) {
+        born = true
+        markBorn()
+      }
       mouse.x += (mouse.tx - mouse.x) * 0.04
       mouse.y += (mouse.ty - mouse.y) * 0.04
 
@@ -112,7 +125,7 @@ export function GalaxyBanner() {
       gl.uniform1f(u.birth, 1 - Math.pow(1 - birth, 3))
       gl.uniform2f(u.mouse, mouse.x, mouse.y)
       gl.uniform1f(u.dark, dark ? 1 : 0)
-      gl.uniform1f(u.pixel, Math.max(2, Math.round(2 * dpr)))
+      gl.uniform1f(u.pixel, 1)
       gl.uniform2f(u.center, wide ? 0.54 : 0.2, wide ? 0.14 : 0.36)
       gl.uniform1f(u.scale, wide ? 1 : 2.1)
       gl.clearColor(0, 0, 0, 0)
@@ -157,7 +170,10 @@ export function GalaxyBanner() {
       window.removeEventListener("pointermove", onPointerMove)
       document.removeEventListener("visibilitychange", restart)
       gl.deleteProgram(program)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
     }
   }, [dark, reduceMotion])
 

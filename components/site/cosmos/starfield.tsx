@@ -76,13 +76,23 @@ export function Starfield() {
     }
 
     const resize = () => {
+      const nextWidth = window.innerWidth
+      const nextHeight = window.innerHeight
+      // Mobile URL bars resize the viewport while scrolling; only a width
+      // change gets a new sky, a height change just stretches this one.
+      const reseed = nextWidth !== width || stars.length === 0
+      if (!reseed && height > 0) {
+        const ratio = nextHeight / height
+        for (const star of stars) star.y *= ratio
+      }
       dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = window.innerWidth
-      height = window.innerHeight
+      width = nextWidth
+      height = nextHeight
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      seed()
+      if (reseed) seed()
+      if (reduceMotion) frame(performance.now())
     }
 
     const starColor = (tint: number, alpha: number) => {
@@ -216,7 +226,8 @@ export function Starfield() {
     }
 
     const onPointerDown = (event: PointerEvent) => {
-      if (reduceMotion || event.button !== 0) return
+      if (reduceMotion || event.button !== 0 || event.pointerType !== "mouse")
+        return
       const target = event.target as Element | null
       if (target?.closest(INTERACTIVE)) return
       if (window.getSelection()?.toString()) return
