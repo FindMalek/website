@@ -13,7 +13,9 @@ import { Analytics } from "@/components/layout/analytics"
 import { LayoutWrapper } from "@/components/layout/layout-wrapper"
 import { TailwindIndicator } from "@/components/layout/tailwind-indicator"
 import { Starfield } from "@/components/site/cosmos/starfield"
+import { Cursor } from "@/components/site/cursor"
 import { Dock } from "@/components/site/dock"
+import { REVEAL_SCRIPT } from "@/components/site/reveal"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteNav } from "@/components/site/site-nav"
 import { Toaster } from "@/components/ui/sonner"
@@ -78,9 +80,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(fontSans.variable, fontMono.variable, fontDisplay.variable)}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
         className="bg-background text-foreground overflow-x-clip font-sans antialiased"
@@ -95,6 +101,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             </div>
             <div className="print:hidden">
               <Dock />
+              <Cursor />
               <Analytics />
               <Toaster />
               <TailwindIndicator />

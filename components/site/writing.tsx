@@ -5,6 +5,7 @@ import { getVisiblePosts } from "@/lib/blog"
 
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
+import { WritingList } from "@/components/site/writing-list"
 
 const dateFormat = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -29,26 +30,19 @@ export function WritingSection() {
         </Link>
       }
     >
-      <ul className="-mx-3">
-        {posts.map((post) => (
-          <Reveal as="li" key={post.href}>
-            <Link
-              href={post.href}
-              className="hover:bg-foreground/[0.04] group flex items-baseline justify-between gap-6 rounded-xl px-3 py-3 transition-colors"
-            >
-              <span className="group-hover:text-foreground text-foreground/90 text-[0.9375rem] leading-snug">
-                {post.title}
-              </span>
-              <time
-                dateTime={post.publishedAt}
-                className="text-faint-foreground shrink-0 font-mono text-[0.75rem]"
-              >
-                {dateFormat.format(new Date(post.publishedAt))}
-              </time>
-            </Link>
-          </Reveal>
-        ))}
-      </ul>
+      <Reveal>
+        <WritingList
+          posts={posts.map((post) => ({
+            href: post.href,
+            title: post.title,
+            date: post.publishedAt,
+            dateLabel: dateFormat.format(new Date(post.publishedAt)),
+            excerpt: post.excerpt,
+            image: post.image,
+            imageAlt: post.imageAlt,
+          }))}
+        />
+      </Reveal>
     </Section>
   )
 }

@@ -5,6 +5,7 @@ import { groupWorkByCompany, sortWorkExperiences } from "@/lib/utils"
 
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
+import { TrajectoryRail } from "@/components/site/trajectory-rail"
 
 function yearOf(date: string) {
   if (date.toLowerCase() === "present") return "Now"
@@ -28,54 +29,49 @@ export function TrajectorySection() {
 
   return (
     <Section id="trajectory" eyebrow="Experience" title="Trajectory">
-      <ol className="relative">
-        <span
-          aria-hidden
-          className="absolute bottom-3 left-[5px] top-2 w-px bg-[linear-gradient(to_bottom,var(--signal),color-mix(in_oklch,var(--signal)_10%,transparent))]"
-        />
-        {groups.map((group) => {
-          const latest = group.positions[0]
-          const earliest = group.positions[group.positions.length - 1]
-          return (
-            <Reveal
-              as="li"
-              key={group.company}
-              className="relative pb-9 pl-8 last:pb-0"
-            >
-              <span
-                aria-hidden
-                className={
-                  group.isCurrentEmployer
-                    ? "bg-signal absolute left-0 top-[7px] size-[11px] rounded-full shadow-[0_0_0_4px_var(--signal-soft),0_0_18px_var(--signal)]"
-                    : "border-signal/60 bg-background absolute left-[1px] top-[8px] size-[9px] rounded-full border"
-                }
-              />
-              <Link href={latest.href} className="group block">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="group-hover:text-signal font-medium transition-colors">
-                    {group.company}
-                  </h3>
-                  <span className="text-faint-foreground shrink-0 font-mono text-[0.75rem]">
-                    {span(earliest.startDate, latest.endDate)}
-                  </span>
-                </div>
-                <p className="text-faint-foreground mt-0.5 text-[0.8125rem]">
-                  {group.positions.map((p) => p.position).join(", then ")}
-                  {country(latest.location) && (
-                    <span className="uppercase tracking-wide">
-                      {" "}
-                      · {country(latest.location)}
+      <TrajectoryRail>
+        <ol className="relative">
+          {groups.map((group) => {
+            const latest = group.positions[0]
+            const earliest = group.positions[group.positions.length - 1]
+            return (
+              <Reveal
+                as="li"
+                key={group.company}
+                data-rail-item
+                className="group/item relative pb-9 pl-8 last:pb-0"
+              >
+                <span
+                  aria-hidden
+                  className="border-signal/50 bg-background group-data-[lit]/item:bg-signal group-data-[lit]/item:border-signal absolute left-[1px] top-[8px] size-[9px] rounded-full border transition-colors duration-500"
+                />
+                <Link href={latest.href} className="group block">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="group-hover:text-signal font-medium transition-colors">
+                      {group.company}
+                    </h3>
+                    <span className="text-faint-foreground shrink-0 font-mono text-[0.75rem]">
+                      {span(earliest.startDate, latest.endDate)}
                     </span>
-                  )}
-                </p>
-                <p className="text-muted-foreground mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed">
-                  {latest.overview}
-                </p>
-              </Link>
-            </Reveal>
-          )
-        })}
-      </ol>
+                  </div>
+                  <p className="text-faint-foreground mt-0.5 text-[0.8125rem]">
+                    {group.positions.map((p) => p.position).join(", then ")}
+                    {country(latest.location) && (
+                      <span className="uppercase tracking-wide">
+                        {" "}
+                        · {country(latest.location)}
+                      </span>
+                    )}
+                  </p>
+                  <p className="text-muted-foreground mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed">
+                    {latest.overview}
+                  </p>
+                </Link>
+              </Reveal>
+            )
+          })}
+        </ol>
+      </TrajectoryRail>
     </Section>
   )
 }

@@ -19,19 +19,33 @@ const SOCIALS = [
 ]
 
 const ACTIONS = [
-  { label: "Email", href: `mailto:${siteConfig.author.email}`, Icon: MailIcon },
-  { label: "Book a call", href: BOOK_A_CALL_URL, Icon: CalendarIcon },
-  { label: "CV", href: CV_URL, Icon: FileTextIcon },
+  {
+    label: "Email",
+    short: "Email",
+    href: `mailto:${siteConfig.author.email}`,
+    Icon: MailIcon,
+  },
+  {
+    label: "Book a call",
+    short: "Call",
+    href: BOOK_A_CALL_URL,
+    Icon: CalendarIcon,
+  },
+  { label: "CV", short: "CV", href: CV_URL, Icon: FileTextIcon },
 ]
 
 const INITIAL: SendMessageState = { status: "idle" }
 
 export function MessageBox() {
   const [message, setMessage] = useState("")
+  const [email, setEmail] = useState("")
   const [state, action, pending] = useActionState(
     async (prev: SendMessageState, formData: FormData) => {
       const result = await sendMessage(prev, formData)
-      if (result.status === "sent") setMessage("")
+      if (result.status === "sent") {
+        setMessage("")
+        setEmail("")
+      }
       return result
     },
     INITIAL
@@ -40,7 +54,7 @@ export function MessageBox() {
 
   return (
     <div className="glass rounded-2xl">
-      <div className="flex items-center justify-between gap-2 px-3 pt-2.5">
+      <div className="flex items-center justify-between gap-1 px-2 pt-2.5 sm:gap-2 sm:px-3">
         <div className="flex items-center gap-0.5">
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
@@ -56,17 +70,19 @@ export function MessageBox() {
           ))}
         </div>
         <div className="flex items-center gap-0.5">
-          {ACTIONS.map(({ label, href, Icon }) => (
+          {ACTIONS.map(({ label, short, href, Icon }) => (
             <a
               key={label}
               href={href}
+              aria-label={label}
               {...(href.startsWith("http")
                 ? { target: "_blank", rel: "noreferrer" }
                 : {})}
-              className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[0.75rem] transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.75rem] transition-colors sm:px-2.5"
             >
-              <Icon className="size-3.5" aria-hidden />
-              {label}
+              <Icon className="size-3.5 shrink-0" aria-hidden />
+              <span className="sm:hidden">{short}</span>
+              <span className="hidden sm:inline">{label}</span>
             </a>
           ))}
         </div>
@@ -85,7 +101,7 @@ export function MessageBox() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="A role, a project, an idea, or just a hello."
-            className="placeholder:text-faint-foreground block w-full resize-none bg-transparent px-3.5 pt-3 text-[0.9375rem] outline-none"
+            className="placeholder:text-faint-foreground block w-full resize-none bg-transparent px-3.5 pt-3 text-base outline-none sm:text-[0.9375rem]"
           />
           <input
             type="text"
@@ -114,8 +130,10 @@ export function MessageBox() {
                     type="email"
                     required
                     autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email, so I can reply"
-                    className="placeholder:text-faint-foreground h-8 w-full rounded-lg bg-transparent px-1.5 text-[0.8125rem] outline-none"
+                    className="placeholder:text-faint-foreground h-8 w-full rounded-lg bg-transparent px-1.5 text-base outline-none sm:text-[0.8125rem]"
                   />
                 </motion.div>
               )}
