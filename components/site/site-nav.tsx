@@ -19,7 +19,10 @@ export function SiteNav() {
   const active = useActiveSection(SECTION_IDS, isHome)
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 print:hidden">
+    <header
+      data-site-nav
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 print:hidden"
+    >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4">
         <div className="flex flex-1 justify-start">
           {!isHome && (
