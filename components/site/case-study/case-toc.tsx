@@ -74,7 +74,7 @@ export function CaseToc() {
                     "max-w-[12rem] truncate text-[0.75rem] transition-all duration-300",
                     selected
                       ? "text-foreground opacity-100"
-                      : "text-muted-foreground opacity-0 group-hover:opacity-100"
+                      : "text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                   )}
                 >
                   {heading.text}
