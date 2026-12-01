@@ -1,22 +1,15 @@
-import Image from "next/image"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MDXContent } from "@content-collections/mdx/react"
 import { allProjects } from "content-collections"
 
-import {
-  convertProjectStatus,
-  convertProjectStatusColor,
-} from "@/config/converter"
-import { link as linkStyle } from "@/config/styles"
-import { cn } from "@/lib/utils"
-
 import { ArticleContent } from "@/components/app/article-content"
-import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
-import { Icons } from "@/components/shared/icons"
-import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Badge } from "@/components/ui/badge"
-import { buttonVariants } from "@/components/ui/button"
+import {
+  CaseHeader,
+  type CaseMeta,
+} from "@/components/site/case-study/case-header"
+import { CASE_MDX_COMPONENTS } from "@/components/site/case-study/case-mdx"
+import { CaseNext } from "@/components/site/case-study/case-next"
+import { CaseToc } from "@/components/site/case-study/case-toc"
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>
@@ -68,75 +61,42 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound()
   }
 
-  const { image, name, overview, status, link, html } = project
+  const timeline =
+    project.timeline ??
+    (project.startDate
+      ? `${project.startDate.replace(",", "")}${project.endDate ? ` to ${project.endDate.replace(",", "")}` : " to now"}`
+      : undefined)
+
+  const meta: CaseMeta[] = [
+    project.role && { label: "Role", value: project.role },
+    timeline && { label: "Timeline", value: timeline },
+    project.platform && { label: "Platform", value: project.platform },
+  ].filter((item): item is CaseMeta => Boolean(item))
 
   return (
-    <div className="container max-w-4xl px-4 py-16 md:py-24">
-      <div className="relative mx-auto">
-        <Link
-          href="/#projects"
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "sm" }),
-            "absolute -top-8 left-0"
-          )}
-        >
-          <Icons.chevronLeft className="mr-1 size-4" />
-          Back to Projects
-        </Link>
+    <article>
+      <CaseToc />
+      <CaseHeader
+        eyebrow={
+          project.eyebrow ?? project.tags?.slice(0, 3).join(" · ") ?? "Project"
+        }
+        title={project.name}
+        lead={project.overview}
+        meta={meta}
+        chips={project.chips}
+        link={project.link}
+        cover={{ src: project.image, alt: `${project.name}` }}
+      />
 
-        <div className="mb-8 pt-2">
-          <div className="border-secondary relative min-h-[120px] w-full overflow-hidden rounded-lg border-2 bg-white md:min-h-[250px]">
-            <AspectRatio ratio={16 / 9}>
-              <Image
-                src={image}
-                alt={`${name} cover image`}
-                className="object-cover"
-                fill
-                priority
-              />
-            </AspectRatio>
+      {project.html && (
+        <ArticleContent className="blog-prose prose prose-gray mt-14 max-w-none">
+          <div data-case-body>
+            <MDXContent code={project.html} components={CASE_MDX_COMPONENTS} />
           </div>
-        </div>
+        </ArticleContent>
+      )}
 
-        <h1 className="mb-4 text-center text-4xl font-bold">{name}</h1>
-
-        <p className="text-muted-foreground mb-8 text-center text-lg">
-          {overview}
-        </p>
-
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-4">
-          <Badge
-            variant="outline"
-            className={cn(
-              "px-3 py-1 font-medium capitalize",
-              convertProjectStatusColor(status)
-            )}
-          >
-            {convertProjectStatus(status)}
-          </Badge>
-          {link && (
-            <>
-              <span className="hidden md:inline">•</span>
-              <Link
-                href={link}
-                target="_blank"
-                className={cn(
-                  "hover:text-foreground text-muted-foreground transition-colors",
-                  linkStyle
-                )}
-              >
-                {link.replace(/^https?:\/\/(www\\.)?/, "")}
-              </Link>
-            </>
-          )}
-        </div>
-
-        {html && (
-          <ArticleContent className="blog-prose prose prose-gray mx-auto max-w-3xl">
-            <MDXContent code={html} components={POST_MDX_COMPONENTS} />
-          </ArticleContent>
-        )}
-      </div>
-    </div>
+      <CaseNext href={project.href} />
+    </article>
   )
 }
