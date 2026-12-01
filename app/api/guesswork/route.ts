@@ -6,13 +6,16 @@ import { clientIp, rateLimit } from "@/lib/rate-limit"
 const UPSTREAM = "https://guesswork.findmalek.com/api/suggest"
 
 export async function POST(request: Request) {
+  // Under the upstream's own limits (30 a minute, 3,000 a day, and every
+  // visitor here shares one upstream IP), so one person can't drain it.
   const allowed = rateLimit(
     {
       key: `guesswork:${clientIp(request.headers)}`,
-      limit: 40,
+      limit: 12,
       windowMs: 60_000,
     },
-    { key: "guesswork:all", limit: 400, windowMs: 60_000 }
+    { key: "guesswork:all", limit: 25, windowMs: 60_000 },
+    { key: "guesswork:day", limit: 2_500, windowMs: 86_400_000 }
   )
   if (!allowed.ok) return Response.json({ ok: false, reason: "rate_limited" })
 

@@ -14,7 +14,9 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   gl.shaderSource(shader, source)
   gl.compileShader(shader)
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error(gl.getShaderInfoLog(shader))
+    // A lost context reports failure with no log; that isn't a shader bug.
+    const log = gl.getShaderInfoLog(shader)
+    if (log && !gl.isContextLost()) console.warn("galaxy shader:", log)
     gl.deleteShader(shader)
     return null
   }
@@ -49,7 +51,7 @@ export function GalaxyBanner() {
       antialias: false,
       alpha: true,
     })
-    if (!canvas || !gl) return
+    if (!canvas || !gl || gl.isContextLost()) return
 
     const vs = compile(gl, gl.VERTEX_SHADER, VERTEX)
     const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
@@ -173,7 +175,6 @@ export function GalaxyBanner() {
       gl.deleteShader(vs)
       gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
-      gl.getExtension("WEBGL_lose_context")?.loseContext()
     }
   }, [dark, reduceMotion])
 

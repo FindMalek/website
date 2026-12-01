@@ -14,7 +14,10 @@ export function Analytics() {
       data-website-id={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
       // Only the host this build is for counts: www in production, the
       // pr-N host on a preview (previews report to their own Umami site).
-      data-domains={new URL(env.NEXT_PUBLIC_APP_URL).host}
+      data-domains={new URL(env.NEXT_PUBLIC_APP_URL).hostname}
+      // Query strings (blog search, UTM tags) never reach Umami as page
+      // views; referrers still record where visits came from.
+      data-exclude-search="true"
       strategy="afterInteractive"
     />
   )
