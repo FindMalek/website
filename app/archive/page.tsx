@@ -18,7 +18,9 @@ export const metadata: Metadata = {
 export default function ArchivePage() {
   const rows: ArchiveRow[] = ARCHIVE.flatMap((entry) => {
     const project = allProjects.find((p) => p.name === entry.name)
-    if (!project) return []
+    if (!project) {
+      throw new Error(`config/archive.ts: no project named "${entry.name}"`)
+    }
     return [
       {
         ...entry,
