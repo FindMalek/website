@@ -121,6 +121,8 @@ export function Intro() {
                 <li key={item.name}>
                   <a
                     href={item.href}
+                    data-umami-event="logo-click"
+                    data-umami-event-target={item.name}
                     {...(item.href.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}

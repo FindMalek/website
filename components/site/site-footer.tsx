@@ -26,6 +26,8 @@ export function SiteFooter() {
           <Link
             key={link.href}
             href={link.href}
+            data-umami-event="footer-click"
+            data-umami-event-target={link.label}
             className="hover:text-foreground transition-colors"
           >
             {link.label}

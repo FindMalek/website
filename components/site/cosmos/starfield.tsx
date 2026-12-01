@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react"
 
+import { track } from "@/lib/track"
+
 import { useCosmosEnv } from "@/components/site/cosmos/use-cosmos-env"
 
 interface Star {
@@ -241,6 +243,7 @@ export function Starfield() {
       )
         return
       novas.push({ x: event.clientX, y: event.clientY, age: 0, duration: 3000 })
+      track("supernova")
       if (novas.length > 6) novas.shift()
     }
 

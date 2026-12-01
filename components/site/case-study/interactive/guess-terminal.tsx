@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { track } from "@/lib/track"
+
 import { Frame } from "./frame"
 
 interface Line {
@@ -52,6 +54,10 @@ export function GuessTerminal() {
           setSuggestion(null)
           return
         }
+        track("demo-guesswork", {
+          matched: Boolean(data.suggestion),
+          sample: SAMPLES.includes(typed),
+        })
         setSuggestion(data.suggestion?.command ?? null)
         setScore(data.suggestion?.score ?? null)
         setStatus(data.suggestion ? "ready" : "none")

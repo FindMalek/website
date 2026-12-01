@@ -4,6 +4,8 @@ import { useState } from "react"
 import Image from "next/image"
 import { ArrowUpRightIcon, PlayIcon } from "lucide-react"
 
+import { track } from "@/lib/track"
+
 import { Frame } from "./frame"
 
 // The real app, running on my home lab, inside the page. It loads only when
@@ -49,7 +51,7 @@ export function LiveEmbed({
             src={src}
             title={title}
             loading="lazy"
-            allow="autoplay; fullscreen"
+            allow="autoplay; clipboard-write; fullscreen"
             className="absolute inset-0 h-full w-full"
           />
         ) : (
@@ -65,7 +67,10 @@ export function LiveEmbed({
               {embeddable ? (
                 <button
                   type="button"
-                  onClick={() => setLive(true)}
+                  onClick={() => {
+                    track("demo-embed-open", { title })
+                    setLive(true)
+                  }}
                   className="bg-foreground text-background flex h-11 items-center gap-2 rounded-full px-5 text-[0.875rem] font-medium shadow-xl"
                 >
                   <PlayIcon className="size-4" /> Try {title} here

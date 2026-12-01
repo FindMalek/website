@@ -6,6 +6,7 @@ import { motion } from "motion/react"
 import { useTheme } from "next-themes"
 import { flushSync } from "react-dom"
 
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 type Mode = "light" | "dark"
@@ -24,6 +25,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
 
   const choose = (next: Mode, event: React.MouseEvent<HTMLButtonElement>) => {
     if (next === current) return
+    track("theme", { to: next })
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"

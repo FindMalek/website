@@ -3,6 +3,8 @@
 import { useRef, useState } from "react"
 import Image from "next/image"
 
+import { track } from "@/lib/track"
+
 import { Frame } from "./frame"
 
 interface Shot {
@@ -24,6 +26,7 @@ export function Compare({
   aspect?: string
 }) {
   const [split, setSplit] = useState(50)
+  const tracked = useRef(false)
   const ref = useRef<HTMLDivElement>(null)
 
   const moveTo = (clientX: number) => {
@@ -41,6 +44,10 @@ export function Compare({
         className="relative w-full touch-pan-y select-none"
         style={{ aspectRatio: aspect }}
         onPointerDown={(event) => {
+          if (!tracked.current) {
+            tracked.current = true
+            track("demo-compare", { pair: `${before.label}/${after.label}` })
+          }
           event.currentTarget.setPointerCapture(event.pointerId)
           moveTo(event.clientX)
         }}

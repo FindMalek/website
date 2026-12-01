@@ -12,6 +12,8 @@ export function CaseNext({ href }: { href: string }) {
   return (
     <Link
       href={next.href}
+      data-umami-event="case-next"
+      data-umami-event-to={next.title}
       className="border-glass-border hover:border-signal/40 group mt-20 flex items-center justify-between gap-6 rounded-2xl border p-5 transition-colors"
     >
       <div>

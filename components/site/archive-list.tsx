@@ -50,6 +50,8 @@ export function ArchiveList({ groups }: { groups: [string, ArchiveRow[]][] }) {
               <li key={row.name}>
                 <Link
                   href={row.href}
+                  data-umami-event="archive-click"
+                  data-umami-event-project={row.name}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setHovered(row)
                   }}

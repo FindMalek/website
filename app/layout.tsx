@@ -18,6 +18,7 @@ import { Dock } from "@/components/site/dock"
 import { REVEAL_SCRIPT } from "@/components/site/reveal"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteNav } from "@/components/site/site-nav"
+import { Telemetry } from "@/components/site/telemetry"
 import { Toaster } from "@/components/ui/sonner"
 
 interface RootLayoutProps {
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
               <Dock />
               <Cursor />
               <Analytics />
+              <Telemetry />
               <Toaster />
               <TailwindIndicator />
               <HighlightAskAction />
