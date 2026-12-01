@@ -34,12 +34,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/work", destination: "/#work", permanent: true },
-      { source: "/projects", destination: "/#projects", permanent: true },
-      { source: "/stack", destination: "/#stack", permanent: true },
-      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/projects", destination: "/archive", permanent: true },
+      { source: "/stack", destination: "/", permanent: true },
+      { source: "/about", destination: "/#intro", permanent: true },
       { source: "/contact", destination: "/", permanent: true },
       { source: "/resume", destination: "/cv.pdf", permanent: true },
       { source: "/projects/keep-player", destination: "/projects/lodesong", permanent: true },
+      { source: "/projects/spammerjs", destination: "/archive", permanent: true },
     ]
   },
 };
