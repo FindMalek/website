@@ -1,13 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { CheckIcon, PlayIcon, XIcon } from "lucide-react"
+import { CheckIcon, RotateCcwIcon, XIcon } from "lucide-react"
 import { motion } from "motion/react"
 
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Frame } from "./frame"
+import { useInViewOnce } from "./use-in-view-once"
 
 interface Case {
   message: string
@@ -77,8 +78,8 @@ export function EvalPlayground() {
     []
   )
 
-  const run = () => {
-    track("demo-eval-run", { version })
+  const run = (target: Version = version) => {
+    track("demo-eval-run", { version: target })
     if (timer.current) clearInterval(timer.current)
     setDone(-1)
     setRunning(true)
@@ -93,16 +94,18 @@ export function EvalPlayground() {
     }, 380)
   }
 
+  const viewRef = useInViewOnce<HTMLDivElement>(() => run())
+
   const results = CASES.map((c) => c.got[version] === c.expected)
   const finished = done >= CASES.length - 1 && !running
   const failures = results.filter((ok) => !ok).length
 
   return (
     <Frame
-      caption="Illustrative cases, not Jobflow data. The shape is real: no model or prompt change ships until the eval set agrees."
-      hint="Pick a version, run it"
+      caption="Illustrative cases and prompts, not Jobflow data. The idea is real: the same eval sets decided a model change before it shipped."
+      hint="Switch versions to rerun"
     >
-      <div className="p-4 sm:p-5">
+      <div ref={viewRef} className="p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="border-glass-border flex gap-0.5 rounded-full border p-1">
             {(["baseline", "candidate"] as const).map((v) => (
@@ -111,8 +114,9 @@ export function EvalPlayground() {
                 type="button"
                 aria-pressed={version === v}
                 onClick={() => {
+                  if (v === version && running) return
                   setVersion(v)
-                  setDone(-1)
+                  run(v)
                 }}
                 className={cn(
                   "rounded-full px-3 py-1 text-[0.75rem] transition-colors",
@@ -122,18 +126,20 @@ export function EvalPlayground() {
                 )}
               >
                 {v === "baseline"
-                  ? "Prompt v1 (live)"
-                  : "Prompt v2 (candidate)"}
+                  ? "Prompt A (baseline)"
+                  : "Prompt B (candidate)"}
               </button>
             ))}
           </div>
           <button
             type="button"
-            onClick={run}
+            onClick={() => run()}
             disabled={running}
             className="bg-foreground text-background flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[0.75rem] font-medium disabled:opacity-60"
           >
-            <PlayIcon className="size-3" />
+            <RotateCcwIcon
+              className={running ? "size-3 animate-spin" : "size-3"}
+            />
             {running ? "Running…" : "Run evals"}
           </button>
         </div>
@@ -207,7 +213,7 @@ export function EvalPlayground() {
             {!finished
               ? "Gate waiting for a run"
               : failures
-                ? `Blocked: ${failures} regressions against v1`
+                ? `Blocked: ${failures} regressions against A`
                 : "Gate open: safe to ship"}
           </span>
           {finished && (

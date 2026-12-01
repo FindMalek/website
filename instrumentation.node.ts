@@ -1,14 +1,28 @@
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-proto"
-import { resourceFromAttributes } from "@opentelemetry/resources"
-import { NodeSDK } from "@opentelemetry/sdk-node"
-import { ATTR_SERVICE_NAME } from "@opentelemetry/semantic-conventions"
-import * as Sentry from "@sentry/node"
+// Loaded only on the Node.js runtime. Each tool is imported only when its
+// env is set, so a run without them pays for none of it.
 
 const environment = process.env.OBS_ENVIRONMENT ?? process.env.NODE_ENV
 
-// The exporter reads OTEL_EXPORTER_OTLP_ENDPOINT and _HEADERS itself.
-// Next.js and the AI SDK emit their spans once a provider is registered.
-if (process.env.OTEL_EXPORTER_OTLP_ENDPOINT) {
+async function startTracing() {
+  if (!process.env.OTEL_EXPORTER_OTLP_ENDPOINT) return
+  const [
+    { NodeSDK },
+    { OTLPTraceExporter },
+    { resourceFromAttributes },
+    { ATTR_SERVICE_NAME },
+    { registerTelemetry },
+    { OpenTelemetry },
+  ] = await Promise.all([
+    import("@opentelemetry/sdk-node"),
+    import("@opentelemetry/exporter-trace-otlp-proto"),
+    import("@opentelemetry/resources"),
+    import("@opentelemetry/semantic-conventions"),
+    import("ai"),
+    import("@ai-sdk/otel"),
+  ])
+
+  // The exporter reads OTEL_EXPORTER_OTLP_ENDPOINT (OpenObserve's
+  // /api/<org> base; it appends /v1/traces) and OTEL_EXPORTER_OTLP_HEADERS.
   new NodeSDK({
     resource: resourceFromAttributes({
       [ATTR_SERVICE_NAME]: process.env.OTEL_SERVICE_NAME ?? "website",
@@ -17,16 +31,50 @@ if (process.env.OTEL_EXPORTER_OTLP_ENDPOINT) {
     traceExporter: new OTLPTraceExporter(),
     instrumentations: [],
   }).start()
+
+  // AI SDK 7 only emits spans through a registered integration.
+  registerTelemetry(new OpenTelemetry())
 }
 
-if (process.env.GLITCHTIP_DSN) {
-  Sentry.init({
+let sentry: typeof import("@sentry/node") | null = null
+
+async function startErrors() {
+  if (!process.env.GLITCHTIP_DSN) return
+  sentry = await import("@sentry/node")
+  sentry.init({
     dsn: process.env.GLITCHTIP_DSN,
     environment,
     release: process.env.APP_RELEASE,
-    // GlitchTip gets errors only; traces live in OpenObserve.
-    tracesSampleRate: 0,
+    // Errors only. Leaving tracesSampleRate unset keeps Sentry's own
+    // performance integrations off; traces go to OpenObserve.
     skipOpenTelemetrySetup: true,
     sendDefaultPii: false,
   })
+}
+
+export const ready = Promise.all([startTracing(), startErrors()])
+
+export async function captureRequestError(
+  error: unknown,
+  request: { method: string; path: string },
+  context: { routePath: string; routeType: string; routerKind: string }
+) {
+  await ready
+  if (!sentry) return
+  const client = sentry
+  client.withScope((scope) => {
+    scope.setTag("route", context.routePath)
+    scope.setTag("route_type", context.routeType)
+    scope.setTag("router", context.routerKind)
+    // The query string can carry anything; keep the path only.
+    scope.setContext("request", {
+      method: request.method,
+      path: request.path.split("?")[0],
+    })
+    if (typeof error === "object" && error && "digest" in error) {
+      scope.setTag("digest", String((error as { digest: unknown }).digest))
+    }
+    client.captureException(error)
+  })
+  await client.flush(2000)
 }

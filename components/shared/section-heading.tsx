@@ -58,9 +58,7 @@ export function SectionHeading({
           )}
         </h2>
         {description && (
-          <p className="text-secondary-foreground/80 text-sm">
-            {description}
-          </p>
+          <p className="text-secondary-foreground/80 text-sm">{description}</p>
         )}
       </div>
       {direct && (

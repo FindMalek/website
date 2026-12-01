@@ -50,7 +50,15 @@ function matchesQuery(post: PostSummary, terms: string[]) {
   return terms.every((term) => haystack.includes(term))
 }
 
+let syncTimer: ReturnType<typeof setTimeout> | undefined
+
+// Debounced so typing doesn't rewrite the URL on every keystroke.
 function syncQueryToUrl(query: string) {
+  clearTimeout(syncTimer)
+  syncTimer = setTimeout(() => writeQueryToUrl(query), 500)
+}
+
+function writeQueryToUrl(query: string) {
   const url = new URL(window.location.href)
   if (query) {
     url.searchParams.set(SEARCH_PARAM, query)

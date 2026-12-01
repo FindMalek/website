@@ -10,6 +10,9 @@ interface Item {
   src: string
   alt: string
   caption: string
+  // Width over height of the image. Every item shares one height, so this
+  // sets its width and nothing gets cropped.
+  aspect?: number
   wide?: boolean
 }
 
@@ -71,34 +74,31 @@ export function Gallery({ items, title }: { items: Item[]; title?: string }) {
           if (ref.current) ref.current.style.scrollSnapType = ""
         }}
       >
-        {items.map((item) => (
-          <figure
-            key={item.src}
-            className={
-              item.wide
-                ? "w-[85%] shrink-0 snap-start sm:w-[560px]"
-                : "w-[62%] shrink-0 snap-start sm:w-[300px]"
-            }
-          >
-            <div
-              className="ring-glass-border bg-muted relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 data-[wide=true]:aspect-[16/10]"
-              data-wide={item.wide ? "true" : undefined}
+        {items.map((item) => {
+          const aspect = item.aspect ?? (item.wide ? 1.6 : 0.8)
+          return (
+            <figure
+              key={item.src}
+              className="shrink-0 snap-start [--gallery-h:220px] sm:[--gallery-h:320px]"
+              style={{ width: `calc(var(--gallery-h) * ${aspect})` }}
             >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                draggable={false}
-                unoptimized={item.src.endsWith(".gif")}
-                sizes="(min-width: 680px) 560px, 85vw"
-                className="pointer-events-none object-cover object-top"
-              />
-            </div>
-            <figcaption className="text-muted-foreground mt-2 px-1 text-[0.8125rem] leading-snug">
-              {item.caption}
-            </figcaption>
-          </figure>
-        ))}
+              <div className="ring-glass-border bg-muted relative h-[var(--gallery-h)] overflow-hidden rounded-2xl ring-1">
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  draggable={false}
+                  unoptimized={item.src.endsWith(".gif")}
+                  sizes="(min-width: 640px) 520px, 360px"
+                  className="pointer-events-none object-cover"
+                />
+              </div>
+              <figcaption className="text-muted-foreground mt-2 px-1 text-[0.8125rem] leading-snug">
+                {item.caption}
+              </figcaption>
+            </figure>
+          )
+        })}
       </div>
     </div>
   )

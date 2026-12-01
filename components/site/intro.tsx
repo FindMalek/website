@@ -14,24 +14,28 @@ const SHIPPED_FOR = [
     href: "https://www.8returns.com",
     logo: "/work/8returns.webp",
   },
-  { name: "Ceraghit", href: "/projects/ceraghit", logo: "/work/ceraghit.webp" },
+  {
+    name: "Ceraghit",
+    href: "https://ceraghit.com",
+    logo: "/work/ceraghit.webp",
+  },
 ]
 
 const OPEN_SOURCE_PRS = [
   {
     name: "hevier",
     href: "https://github.com/hamzaamry/hevier",
-    logo: "https://avatars.githubusercontent.com/u/101558330?v=4&s=64",
+    logo: "/logos/hevier.jpg",
   },
   {
     name: "Databuddy",
-    href: "/blog/databuddy-what-i-built",
-    logo: "https://avatars.githubusercontent.com/u/190393139?v=4&s=64",
+    href: "https://www.databuddy.cc",
+    logo: "/logos/databuddy.png",
   },
   {
     name: "Midday",
-    href: "https://github.com/midday-ai/midday",
-    logo: "https://avatars.githubusercontent.com/u/145366395?v=4&s=64",
+    href: "https://midday.ai",
+    logo: "/logos/midday.png",
   },
 ]
 
@@ -106,10 +110,7 @@ export function Intro() {
         <MessageBox />
       </Reveal>
 
-      <Reveal
-        delay={0.25}
-        className="mt-10 grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-x-10"
-      >
+      <Reveal delay={0.25} className="mt-10 flex flex-col gap-6">
         {[
           { label: "Shipped code for", items: SHIPPED_FOR },
           { label: "Open source PRs to", items: OPEN_SOURCE_PRS },
