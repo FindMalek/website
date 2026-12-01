@@ -489,3 +489,16 @@
     height: 100%;
   }
 }
+
+/* components/site/cursor.tsx draws the cursor; the system one hides only
+   while it's on screen, so leaving the window never loses the pointer. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor.cursor-visible,
+  html.has-cursor.cursor-visible * {
+    cursor: none !important;
+  }
+}
+
+html:not(.cursor-visible) .site-cursor {
+  opacity: 0;
+}
