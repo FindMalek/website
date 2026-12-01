@@ -265,7 +265,15 @@ export const CONTRIBUTIONS: Contribution[] = [
   },
   {
     repo: "https://github.com/midday-ai/midday",
-    pullRequests: [{ number: 39, title: "Typesafe theme-switch" }],
+    // PRs are disabled on the repo now and #39 returns 404, so it links to the
+    // commit that landed on main.
+    pullRequests: [
+      {
+        number: 39,
+        title: "Typesafe theme-switch",
+        url: "https://github.com/midday-ai/midday/commit/a65d642b65d4a743552f77e89b808612794c1ab4",
+      },
+    ],
   },
   {
     repo: "https://github.com/withtally/tally-zero",
