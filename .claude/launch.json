@@ -1,0 +1,49 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "redesign",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/malek.gara/Projects/website/.claude/worktrees/redesign && SKIP_ENV_VALIDATION=1 NAVIDROME_URL=http://127.0.0.1:4599 NAVIDROME_USER=malek NAVIDROME_PASSWORD=x exec pnpm exec next dev --turbopack -p 3107"
+      ],
+      "port": 3107
+    },
+    {
+      "name": "mock-subsonic",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/private/tmp/claude-502/-Users-malek-gara-Projects-website--claude-worktrees-job-search-portfolio-d617de/978e9978-2007-47e8-bd5d-2b334fe5129b/scratchpad/mock-subsonic.mjs"
+      ],
+      "port": 4599
+    },
+    {
+      "name": "intro-facts",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/malek.gara/Projects/website/.claude/worktrees/intro-facts && SKIP_ENV_VALIDATION=1 exec pnpm exec next dev --turbopack -p 3201"
+      ],
+      "port": 3201
+    },
+    {
+      "name": "case-pages",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/malek.gara/Projects/website/.claude/worktrees/case-pages && SKIP_ENV_VALIDATION=1 pnpm exec next dev -p 3216"
+      ],
+      "port": 3216
+    },
+    {
+      "name": "lazy-chat",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/malek.gara/Projects/website/.claude/worktrees/lazy-chat && SKIP_ENV_VALIDATION=1 pnpm exec next dev -p 3210"
+      ],
+      "port": 3210
+    }
+  ]
+}
