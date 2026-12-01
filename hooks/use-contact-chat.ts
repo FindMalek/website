@@ -6,6 +6,25 @@ import { useChatDock } from "@/providers/chat-provider"
 import { MAX_MESSAGES_ALLOWED } from "@/config/consts"
 import { emitChatActivity } from "@/lib/chat-activity"
 
+// Non-2xx responses surface the raw body as the message, e.g. {"error":"..."}
+function readErrorMessage(error: Error | undefined): string {
+  if (!error?.message) return "Something went wrong"
+  try {
+    const body: unknown = JSON.parse(error.message)
+    if (
+      body &&
+      typeof body === "object" &&
+      "error" in body &&
+      typeof body.error === "string"
+    ) {
+      return body.error
+    }
+    return error.message
+  } catch {
+    return error.message
+  }
+}
+
 /**
  * Reads the single shared chat instance from ChatProvider instead of
  * calling useChatWithTools() itself. Calling it again here would spin up a
@@ -88,7 +107,7 @@ export function useContactChat() {
     chatContext,
     messages,
     hasError: !!error,
-    errorMessage: error?.message || "Something went wrong",
+    errorMessage: readErrorMessage(error),
     isLoading,
     isCancelling,
     showSuggestions,
