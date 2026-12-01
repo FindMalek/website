@@ -4,7 +4,7 @@ href: /blog/databuddy-typed-alarm-triggers
 excerpt: "Databuddy let you save traffic spike and error rate alarms that had no code behind them. I typed the trigger conditions with a discriminated union and made the API refuse anything it can't evaluate."
 publishedAt: "2026-10-23"
 tags: [open-source, typescript, zod, api-design, databuddy]
-status: published
+status: draft
 image: /blog/databuddy-typed-alarm-triggers/gate.png
 imageAlt: "Diagram of the alarm write path in Databuddy. A create or update request is resolved against the stored row, gated on whether an evaluator exists for the trigger type, then validated against a per-type schema before it reaches the database. Only uptime passes the gate."
 ---

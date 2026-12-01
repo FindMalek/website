@@ -1,0 +1,68 @@
+---
+title: "A rescan should never withdraw consent"
+href: /blog/a-rescan-should-never-withdraw-consent
+excerpt: "In Ritorno, a guest who scanned the hotel's QR code a second time without ticking anything lost their consent and their profile. So could anyone who knew their phone number. The bug was a rule I wrote on purpose."
+publishedAt: "2026-12-10"
+tags: ["ritorno", "privacy", "consent", "typescript"]
+status: published
+---
+
+[Ritorno](https://github.com/FindMalek/ritorno) is a guest relationship tool for small hotels in Tunisia. A guest scans a QR code in the room or at the desk, leaves a name and a phone, and says yes or no to WhatsApp and to email, one by one. Both toggles start off. Consent is the one thing the product can't get wrong, so every change is a new row in an append-only log.
+
+The bug I'm writing about wasn't a typo. It was a rule I wrote on purpose, and the old test checked that it worked.
+
+## One phone, one guest
+
+A hotel shouldn't end up with three copies of the same guest. So the same hotel and the same phone is the same guest, and a second capture merges into the existing one. `upsertGuest` in `packages/orpc/src/lib/guests.ts` fills empty fields and passes each consent answer to `recordConsent`.
+
+The interesting question is what a "no" means on a merge. My first answer was: it depends on who said it.
+
+```ts
+/** Staff and imports must not undo what a guest agreed to: from them only a first answer or a "yes" counts. */
+const OVERRIDES_CONSENT = new Set<ConsentSource>(["qr_room", "qr_table", "qr_front_desk"])
+```
+
+Staff and CSV imports can't withdraw a guest's "yes". A QR scan can, because a scan is the guest talking. The docs said the same thing: "A guest scanning again can withdraw (it is logged)". And if the profile toggle came back off from a QR source, the merge also called `clearExtras`, which wiped the optional details like the city.
+
+It sounds respectful. It isn't, because of two facts I already knew.
+
+## Two facts that turn it into a hole
+
+**The toggles start off.** A returning guest who scans again and doesn't touch the toggles sends "no" to everything. By my rule, that's a withdrawal. They lose WhatsApp, email and their profile, and the hotel loses a guest who never meant to leave.
+
+**The form is public and the key is a phone number.** The capture page doesn't log anyone in. Anyone who knows a guest's phone can submit it on the hotel's page with every toggle off. That's someone else withdrawing your consent and erasing your details, logged as a QR answer, as if it came from you.
+
+I filed it as [#201](https://github.com/FindMalek/ritorno/issues/201), with the rule I wanted: a merge from a public QR source can only add consent and fill empty fields. Withdrawal stays on the unsubscribe link, a STOP reply and staff. Done when a test shows a second capture with empty toggles keeps consent and extras.
+
+## The fix is mostly deletion
+
+[#231](https://github.com/FindMalek/ritorno/pull/231) ([`99aab56`](https://github.com/FindMalek/ritorno/commit/99aab56da70c6c0f17ddf6d238cccccdb25743a2)) is 23 lines added and 12 removed, docs and tests included. The source change removes the special case:
+
+```ts
+for (const channel of CONSENT_CHANNELS) {
+  const granted = consents[channel]
+  if (!granted && current[channel]) continue
+  await recordConsent(tx, { hotelId, guestId: id, channel, granted, source: fields.source, at })
+}
+```
+
+A "no" never overrides an existing "yes" on a merge, whoever sends it. The `OVERRIDES_CONSENT` set is gone, and so is the `clearExtras` call. A guest who really wants out still has three ways: the unsubscribe link, replying STOP, or asking the staff, who change it with `guests.setConsent`. Each of those is logged as what it is.
+
+## The tests
+
+The new test does exactly what the issue said. It captures a guest, gives them profile consent and a city, then captures the same phone again with WhatsApp and email off:
+
+```ts
+expect(await client.guests.get({ id })).toMatchObject({ city: "Lyon", consents: { whatsapp: true, profile: true } })
+expect(await client.guests.consentHistory({ id })).toHaveLength(before.length)
+```
+
+The second line matters as much as the first. The rescan doesn't write a single row to the consent log.
+
+The other change is the part I find most useful to remember. An existing test was called "a second capture merges, and only a guest can withdraw consent", and it asserted that a rescan turned WhatsApp off. The test was green the whole time. It was guarding the bug.
+
+## What I took from it
+
+When I decide who can change something, I now ask a second question: how does the system know it's them? "The guest" on a public form with no login is just "whoever has the phone number". And a default that starts at "no" means silence looks like a refusal. Put those together with a rule that honours a refusal, and you get a feature that lets strangers erase people.
+
+Imports had two cousins of this bug, fixed the same week: an old CSV could message the whole list ([#235](https://github.com/FindMalek/ritorno/pull/235)), and re-importing a list could undo a STOP ([#242](https://github.com/FindMalek/ritorno/pull/242)).

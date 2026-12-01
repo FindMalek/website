@@ -1,0 +1,72 @@
+---
+title: "The first x-forwarded-for entry belongs to the client"
+href: /blog/the-first-forwarded-address-belongs-to-the-client
+excerpt: "The login lockout in a shop I built keyed on the first address in x-forwarded-for. In production that was fine. On my preview environments anyone could write their own address and get a fresh bucket on every try."
+publishedAt: "2026-12-07"
+tags: ["ceraghit", "security", "rate-limiting", "proxies"]
+status: published
+---
+
+[Ceraghit](https://github.com/FindMalek/ceraghit) is an online shop I built for a ceramics studio in Tunisia. The owner logs in to a dashboard to manage orders, so the login has a lockout: 5 failed attempts per 15 minutes per address, and 10 per hour per email. The limits live in a Postgres table so every api instance shares them.
+
+"Per address" is the part that was wrong.
+
+## Where the address came from
+
+This was `clientAddress` in `packages/orpc/src/lib/rate-limit.ts`:
+
+```ts
+export function clientAddress(headers: Headers, proxySecret?: string): string {
+  const forwarded = headers.get(CLIENT_IP_HEADER)?.trim()
+  if (forwarded && proxySecret && sameSecret(headers.get(PROXY_SECRET_HEADER), proxySecret)) return forwarded
+  return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip") || "local"
+}
+```
+
+The first line is fine. The web and dashboard apps proxy `/api` to the api, and they forward the visitor's address in a header signed with a shared secret. Without the secret, that header is ignored.
+
+The fallback is the problem. `x-forwarded-for` is a list. Each proxy on the way adds the address it saw to the end. So the first entry is whatever the client sent, and the client can send anything.
+
+Whether that matters depends on the edge. Vercel overwrites the header, so in production the first entry was the real one. My preview environments run on my home lab behind Traefik, and Traefik appends. On a preview, a client could send `x-forwarded-for: 9.9.9.1`, then `9.9.9.2`, and so on, and each try landed in a fresh bucket. The per address lockout did nothing there.
+
+I found it while reviewing a different PR and wrote it up as [#380](https://github.com/FindMalek/ceraghit/issues/380). The 10 per email lockout still capped guessing on a single account, so it wasn't wide open. But the same per address buckets also limit orders, unique piece requests and photo uploads.
+
+## Never take the address from the client
+
+The fix, [#381](https://github.com/FindMalek/ceraghit/pull/381), changes the order of trust:
+
+1. The address signed by our own proxy, when the secret matches.
+2. The `x-forwarded-for` entry our own edge appended, counted from the right. `TRUSTED_PROXY_HOPS` says how many proxies in front of the api append to it. The default is 0, which trusts the header not at all.
+3. The socket address. Bun exposes it with `requestIP`.
+4. Otherwise `unknown`.
+
+```ts
+export function clientAddress(headers: Headers, trust: AddressTrust = {}, peer?: string): string {
+  const signed = headers.get(CLIENT_IP_HEADER)?.trim()
+  if (signed && trust.proxySecret && sameSecret(headers.get(PROXY_SECRET_HEADER), trust.proxySecret)) return signed
+  const hops = trust.trustedProxyHops ?? (trust.trustForwardedFor ? 1 : 0)
+  return forwardedAddress(headers, hops) ?? peer ?? "unknown"
+}
+```
+
+Counting from the right is the whole idea. The entries your own proxies added are at the end, and you know how many there are. Everything to their left came from outside.
+
+`TRUSTED_PROXY_HOPS=1` is set on the preview api by the Dokploy deploy script and on the production api by the Vercel setup script, and `docs/deploy.md` has a table of what each environment sets. Locally, with `APP_ENV=local`, the rightmost entry is still honoured, so the end to end fixtures can still pick their own address. The same bug was in `visitorAddress` in the SDK's proxy, which also took the first entry and fell back to `x-real-ip`. It takes the rightmost entry now.
+
+## The test that matters
+
+There are unit tests for each rule, but the one I care about goes through the real login on a real database ([`login-lockout.test.ts`](https://github.com/FindMalek/ceraghit/blob/85e80356329a48e8a258bcce4a5aa3d633289277/packages/orpc/test/login-lockout.test.ts)). From one socket address, it fails the login 5 times with a different spoofed `x-forwarded-for` each time, then tries once more:
+
+```ts
+await expect(login("preview", peer, "9.9.9.200", `${tag}-last@x.test`)).rejects.toMatchObject({
+  code: "TOO_MANY_REQUESTS",
+})
+```
+
+With the old code, that last call is another `UNAUTHORIZED`, because the spoofed entry makes it a new address.
+
+## What I didn't verify
+
+The PR says it plainly: I didn't check the real Traefik and Vercel header behaviour on a live preview or in production. The tests prove the code does what I described. Whether `TRUSTED_PROXY_HOPS=1` is the right number for each edge, I haven't confirmed on a live request.
+
+The thing I'll remember: a header with "forwarded" in its name is a claim, and the only parts you can trust are the ones your own servers wrote.

@@ -2,7 +2,8 @@ import { getPostBySlug, getPostMarkdown, getVisiblePosts } from "@/lib/blog"
 
 // Served publicly as /blog/<slug>.md via the rewrite in next.config.ts.
 export const dynamic = "force-static"
-export const dynamicParams = false
+export const dynamicParams = true
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return getVisiblePosts().map((post) => ({ slug: post.slug }))
