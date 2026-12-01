@@ -27,7 +27,7 @@ export function CaseHeader({
   link,
 }: CaseHeaderProps) {
   return (
-    <header id="intro" className="scroll-mt-24 pt-32">
+    <div id="intro" className="scroll-mt-24 pt-32">
       <Reveal>
         <p className="eyebrow text-signal">{eyebrow}</p>
         <h1 className="font-display mt-4 text-balance text-[2.75rem] leading-[1] tracking-[-0.015em] sm:text-[3.25rem]">
@@ -55,6 +55,7 @@ export function CaseHeader({
               href={link}
               target="_blank"
               rel="noreferrer"
+              title={link}
               className="link-underline mt-2 block truncate text-[0.9375rem]"
             >
               {link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
@@ -96,6 +97,6 @@ export function CaseHeader({
           </div>
         </Reveal>
       )}
-    </header>
+    </div>
   )
 }
