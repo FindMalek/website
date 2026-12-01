@@ -6,14 +6,14 @@ overview: "An online shop I built as a freelancer for Ceraghit Creation, a ceram
 status: "published"
 link: "https://github.com/FindMalek/ceraghit"
 href: "/projects/ceraghit"
-tags: ["TypeScript", "Next.js", "oRPC", "PostgreSQL", "Drizzle", "Freelance", "Open Source"]
+tags: ["TypeScript", "Next.js", "oRPC", "PostgreSQL", "Drizzle", "Freelance"]
 startDate: "October, 2026"
 endDate: "November, 2026"
 eyebrow: "Ceraghit Creation · Freelance"
 role: "Sole engineer: storefront, dashboard, api, infra"
 timeline: "October to November 2026"
 platform: "Web, phone"
-chips: ["3 languages", "Dinar and euro prices", "Phone-first dashboard", "Preview per PR", "Open source"]
+chips: ["3 languages", "Dinar and euro prices", "Phone-first dashboard", "Preview per PR", "Public repo"]
 ---
 
 ## The brief
@@ -76,7 +76,7 @@ _Confirming a transfer by hand. The one path to paid that doesn't come from a ga
   context="The studio sells in Tunisia and abroad, and the owner prices each market himself."
   considered="One price with a currency conversion, or a currency switch for the visitor."
   chose="Every piece has a dinar price in millimes and a euro price in cents, both required. The code never converts or adds them, and an order keeps the currency it was paid in. Country picks the currency."
-  tradeoff="The owner types two prices per piece. Production ignores the currency cookie, so only local runs and previews can show both."
+  tradeoff="The owner types two prices per piece. Production ignores the currency cookie. Local runs and previews read it, so I can test both."
 />
 
 <Decision
@@ -91,22 +91,22 @@ _Confirming a transfer by hand. The one path to paid that doesn't come from a ga
 <Decision
   n={3}
   title="Compress photos on the phone"
-  context="The studio's Cloudflare R2 plan is 2.5 GB, and the owner uploads from his phone."
-  considered="Uploading the original photos and resizing them later."
-  chose="The dashboard turns every photo into WebP, 2400 px on the long side, before it goes straight to the bucket. Every file is a row, the dashboard shows the usage, and an upload past the quota is refused."
-  tradeoff="Safari's canvas can't encode WebP, so Safari lazy loads a wasm encoder. A nightly job has to clean up uploads that were never confirmed and photos nothing uses."
+  context="The studio's Cloudflare R2 plan is 2.5 GB. The dashboard turns every photo into WebP, 2400 px on the long side, before it goes straight to the bucket. But Safari's canvas can't encode WebP."
+  considered="The browser's canvas encoder everywhere, which leaves Safari out."
+  chose="The canvas on Chrome, and a wasm encoder on Safari only, lazy loaded so Chrome never downloads it."
+  tradeoff="Two encode paths to keep working. Every file is also a row, so the dashboard shows the usage, refuses an upload past the quota, and a nightly job cleans up what nothing uses."
 />
 
 <Decision
   n={4}
-  title="A full copy of the shop per pull request"
-  context="Production deploys on every merge to main, so a change has to be checked running before it merges."
-  considered="Shared staging only."
-  chose="Every PR gets its own storefront, dashboard, api, seeded Postgres and a Mailpit that keeps every email, on my home lab, with the links and login in a sticky PR comment. Closing the PR deletes all of it."
-  tradeoff="More moving parts on my home lab. Images are only rebuilt for the apps a PR touches, the others are retagged from main."
+  title="Split CI between GitHub and my home lab"
+  context="Every PR gets its own storefront, dashboard, api, seeded Postgres and Mailpit on my home lab, and staging runs there too."
+  considered="All of CI on my home lab runners, which is how it started on Oct 23."
+  chose="Tests and housekeeping on GitHub's hosted runners. Deploy, preview and staging image builds stay on the home lab, next to Dokploy and its local build cache."
+  tradeoff="Previews and staging depend on the home lab being up. Images are only rebuilt for the apps a PR touches, the others are retagged from main."
 />
 
-The sources: [`docs/payments.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/payments.md), [#68](https://github.com/FindMalek/ceraghit/pull/68) and [#405](https://github.com/FindMalek/ceraghit/pull/405) for photos, [#280](https://github.com/FindMalek/ceraghit/pull/280) for the cleanup job, [`preview.yml`](https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/preview.yml) and [#216](https://github.com/FindMalek/ceraghit/pull/216) for previews.
+The sources: [`docs/payments.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/payments.md), [#68](https://github.com/FindMalek/ceraghit/pull/68) and [#405](https://github.com/FindMalek/ceraghit/pull/405) for photos, [#280](https://github.com/FindMalek/ceraghit/pull/280) for the cleanup job, [#49](https://github.com/FindMalek/ceraghit/pull/49) for the runner split, [`preview.yml`](https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/preview.yml) and [#216](https://github.com/FindMalek/ceraghit/pull/216) for previews. A sticky comment on each PR has the links and the dashboard login, and closing the PR deletes the apps, the database and the uploads.
 
 The repo is public and it handles orders, bank details and the owner's login, so security is tested end to end ([`test/e2e/specs/security`](https://github.com/FindMalek/ceraghit/tree/main/test/e2e/specs/security)). Each app's `/api` proxy only forwards its own namespace, so the storefront can't reach an admin procedure even by hand. Every admin route answers 401 to a visitor and to a forged cookie. Prices and payment status are never taken from the request, and [forged price and payment requests](https://github.com/FindMalek/ceraghit/blob/main/test/e2e/specs/checkout/forged-requests.e2e.ts) change nothing.
 
@@ -131,7 +131,7 @@ The repo is public and it handles orders, bank details and the owner's login, so
 
 The Playwright suite runs every flow in French, English and Arabic, on desktop Chromium and an iPhone in WebKit, on every PR and every night ([#354](https://github.com/FindMalek/ceraghit/pull/354)). Production deploys on every merge, after migrations and before a smoke test ([`deploy.yml`](https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/deploy.yml)).
 
-It's a client's store, so order and sales numbers are his and they aren't here. Going live is a series of switches only he can flip: the real catalogue with his prices and stock, the Aramex contract and keys, his Payoneer account ([`docs/release.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/release.md)). The Aramex side was built against the sandbox, so some values are still guesses in [`docs/aramex.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/aramex.md). The mobile LCP budget for the product page is 4 s, not the 3.5 s I wanted ([#414](https://github.com/FindMalek/ceraghit/issues/414)).
+There are no order or sales numbers here. Going live is still a series of switches only the owner can flip: the real catalogue with his prices and stock, the Aramex contract and keys, his Payoneer account ([`docs/release.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/release.md)). The Aramex side was built against the sandbox, so some values are still guesses in [`docs/aramex.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/aramex.md). The mobile LCP budget for the product page is 4 s, not the 3.5 s I wanted ([#414](https://github.com/FindMalek/ceraghit/issues/414)).
 
 ## Links
 
