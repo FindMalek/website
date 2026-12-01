@@ -32,27 +32,34 @@ const vars = [`NEXT_PUBLIC_APP_URL=${url}`, "SITE_NOINDEX=1", env.PREVIEW_ENV ??
 
 async function ensureApplication(environment) {
   const existing = environment.applications?.find((a) => a.name === appName(pr))
-  if (existing) return existing.applicationId
+  const applicationId =
+    existing?.applicationId ??
+    (
+      await dokploy("application.create", {
+        name: appName(pr),
+        appName: appName(pr),
+        description: `PR #${pr} of ${repo}`,
+        environmentId: environment.environmentId,
+      })
+    ).applicationId
 
-  const created = await dokploy("application.create", {
-    name: appName(pr),
-    appName: appName(pr),
-    description: `PR #${pr} of ${repo}`,
-    environmentId: environment.environmentId,
-  })
-  // Covered by the *.preview.findmalek.engineer wildcard cert, so Traefik
-  // issues nothing new for this host.
-  await dokploy("domain.create", {
-    applicationId: created.applicationId,
-    host,
-    path: "/",
-    port: 3000,
-    https: true,
-    certificateType: "custom",
-    customCertResolver: "vercel",
-    domainType: "application",
-  })
-  return created.applicationId
+  // Checked every run so a failed domain.create gets retried.
+  const domains = await dokploy(`domain.byApplicationId?applicationId=${applicationId}`)
+  if (!domains?.some((d) => d.host === host)) {
+    // Covered by the *.preview.findmalek.engineer wildcard cert, so Traefik
+    // issues nothing new for this host.
+    await dokploy("domain.create", {
+      applicationId,
+      host,
+      path: "/",
+      port: 3000,
+      https: true,
+      certificateType: "custom",
+      customCertResolver: "vercel",
+      domainType: "application",
+    })
+  }
+  return applicationId
 }
 
 async function waitForDeployment(applicationId, known) {
