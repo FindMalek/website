@@ -14,6 +14,12 @@ export default async function sitemap() {
         changeFrequency: "weekly",
         priority: 1,
       },
+      {
+        url: `${siteConfig.url}/archive`,
+        lastModified: currentDate,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      },
     ]
 
     const workUrls = allWorks.map((work) => ({

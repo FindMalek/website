@@ -5,7 +5,7 @@ export const TIMEZONE = "Africa/Tunis"
 export const siteConfig: SiteConfig = {
   name: "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
   description:
-    "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals, search, and full products like Dukkani and Sonaraem. Explore his work, projects and writing.",
+    "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
   url: "https://www.malekgarahellal.com",
   images: {
     default: "https://www.malekgarahellal.com/og.png",
