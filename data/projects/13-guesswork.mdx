@@ -8,8 +8,8 @@ startDate: "September, 2026"
 link: "https://guesswork.findmalek.com"
 href: "/projects/guesswork"
 tags: ["Zsh", "TypeScript", "CLI", "AI", "Terminal", "Open Source"]
-eyebrow: "Side project · Open source"
-role: "Solo: plugin, providers, setup wizard, landing page"
+eyebrow: "Personal project · Open source"
+role: "Solo: providers, setup wizard, installer, landing page"
 timeline: "September 2026"
 platform: "zsh, web"
 chips: ["zsh plugin", "4 model providers", "Setup wizard", "Live playground", "Open source"]
@@ -23,23 +23,25 @@ guesswork keeps the ghost text and changes the matching. An AI model ranks your 
 
 ![guesswork suggesting git status from "gst" and git log from "last 5 commits" in a real terminal session](/project/guesswork-demo.gif)
 
-It started as a rebrand and rebuild of an open source plugin, `jev-shell-history`, which already ranked history with a model and did it well. My work was making it something a stranger can install in one command: a choice of provider, real cost numbers, an arrow-key setup wizard, a hosted install URL and a landing page.
+It started as a rebrand and rebuild of [`jev-shell-history`](https://github.com/mrnugget/jev-shell-history), a plugin that already ranked history with a model and did it well. The ranking is its work, and I kept it. My work was making it something a stranger can install in one command: a choice of provider, real cost numbers, an arrow-key setup wizard, a hosted install URL and a landing page.
 
 ## My role
 
 <RoleTable
-  owned="Everything in the repo: the zsh plugin, the ranking logic, the four providers, the setup wizard, CI, the install script and the landing page."
-  decided="How a suggestion gets gated, how providers plug in, and what to fall back to when someone has no TypeSafe or Cloudflare account."
-  workedWith="Solo. The ranking idea comes from jev-shell-history, the plugin guesswork was rebuilt from."
+  owned="Everything around the ranking: the three extra providers, the setup wizard, CI, the install script, the hosted install URL and the landing page with its playground."
+  decided="How providers plug in and what to fall back to when someone has no TypeSafe or Cloudflare account."
+  workedWith="Solo. The ranking, the history parsing and the zsh hooks come from jev-shell-history, the plugin guesswork was rebuilt from."
 />
 
 ## How a suggestion happens
 
+This part is `jev-shell-history`'s design, kept as is.
+
 1. **Candidates.** It reads the [last N distinct history entries](https://github.com/FindMalek/guesswork/blob/2b79a31/src/history.ts#L100-L114), multi-line commands included. If some of them [literally start with what you typed](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L85-L103), only those go to the model. Otherwise every recent entry does.
 2. **One request, two questions.** A [`Choice` question](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L121-L135) asks which candidate you are most likely typing. A [`Noul` question](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L136-L142) asks whether anything in the list matches at all.
-3. **Gate.** Prefix matches always show. Anything else shows only when the signals [clear their thresholds](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L50-L62).
+3. **Gate.** Prefix matches always show. Anything else shows only when both signals [clear their thresholds](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L50-L62).
 
-The exact rules, prefix matching, dedup and score thresholds, [live in code](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L13-L15). The model only judges which entry fits.
+The second question is there because a Choice always has a winner: its probabilities sum to 1, so without the gate the closest irrelevant command would always win. The exact rules, prefix matching, dedup and score thresholds, [live in code](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L13-L15). The model only judges which entry fits.
 
 On the zsh side, the plugin [hooks the line editor's redraw](https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L146-L148) and [runs the ranking in the background](https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L72-L89), so the prompt never waits on the network. If you kept typing while a request was out, the [stale answer is dropped](https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L101-L110) instead of flashing the wrong suggestion.
 
@@ -53,24 +55,15 @@ Setup is a wizard built on `@clack/prompts`: pick a provider with the arrow keys
 
 <Decision
   n={1}
-  title="A second question to say no"
-  context="A Choice question always has a winner. Its probabilities sum to 1, so the closest irrelevant command wins even when nothing fits."
-  considered="Rank with the Choice question alone and show its top pick."
-  chose="Ask a Noul question in the same request, whether anything matches at all, and gate fuzzy suggestions on both signals."
-  tradeoff="Two signals and their thresholds to tune. They fail in different places: Noul under-fires on tiny histories, Choice spreads thin on nonsense, so both are checked."
+  title="Providers swap the fetch, nothing else"
+  context="guesswork runs on four backends: TypeSafe direct, Cloudflare Workers AI, Anthropic and Groq. The three after TypeSafe came one at a time as needs came up."
+  considered="Forking the core logic for each provider."
+  chose="Swap only the HTTP client's fetch. Each non-native provider translates the request into its own API shape and the answer back into the one shape the core expects."
+  tradeoff="Every new provider needs a translator both ways. Retries, timeouts and logging stay unchanged, so a new provider is additive."
 />
 
 <Decision
   n={2}
-  title="Providers swap the fetch, nothing else"
-  context="guesswork runs on four backends: TypeSafe direct, Cloudflare Workers AI, Anthropic and Groq. They came one at a time as needs came up."
-  considered="A separate code path per provider."
-  chose="Swap only the HTTP client's fetch. Each provider translates the request into its own API shape and the answer back into the one shape the core expects."
-  tradeoff="Every new provider needs a translator both ways. In return retries, timeouts and logging work the same on all four, and a new provider is additive."
-/>
-
-<Decision
-  n={3}
   title="A fallback that is not Jev"
   context="The cheapest path is TypeSafe's purpose-built Jev model, at 42 USD per billion input tokens. Some people won't want a TypeSafe or Cloudflare account."
   considered="A local or self-hosted Jev. I looked into it in issue #1, and no self-hosted Jev exists publicly."
