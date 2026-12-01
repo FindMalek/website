@@ -502,3 +502,14 @@
 html:not(.cursor-visible) .site-cursor {
   opacity: 0;
 }
+
+@keyframes star-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--spark-angle)) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--spark-angle)) translateY(-12px);
+  }
+}
