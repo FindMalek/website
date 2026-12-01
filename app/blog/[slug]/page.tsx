@@ -28,7 +28,10 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>
 }
 
-export const dynamicParams = false
+// Slugs outside the build (a scheduled post) render on request and 404 until
+// their date, then the page is regenerated within the hour.
+export const dynamicParams = true
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   return getVisiblePosts().map((post) => ({ slug: post.slug }))

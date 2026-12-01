@@ -12,6 +12,9 @@ import {
 } from "@/components/app/panel"
 import { BlogIndex } from "@/components/blog/blog-index"
 
+// Scheduled posts go live on their date, see isPostLive in lib/blog.ts.
+export const revalidate = 3600
+
 const DESCRIPTION =
   "Notes from building things: what broke, what I tried, and what actually worked."
 

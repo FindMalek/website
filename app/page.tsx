@@ -45,6 +45,10 @@ import { LatestPosts } from "@/components/blog/latest-posts"
 import { getMultipleRepoInfo } from "@/actions/github"
 import { getUserPlaylists } from "@/actions/spotify"
 
+// The latest posts panel shows scheduled posts on their date, see
+// isPostLive in lib/blog.ts.
+export const revalidate = 3600
+
 const SOURCE_REPO_URL = REPOSITORIES[0]
 const GITHUB_USERNAME = SOURCE_REPO_URL.split("/").at(-2) ?? "findmalek"
 

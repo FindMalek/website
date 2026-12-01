@@ -3,6 +3,9 @@ import { allProjects, allWorks } from "content-collections"
 import { siteConfig } from "@/config/site"
 import { getVisiblePosts } from "@/lib/blog"
 
+// Scheduled posts go live on their date, see isPostLive in lib/blog.ts.
+export const revalidate = 3600
+
 export default async function sitemap() {
   try {
     const currentDate = new Date().toISOString()
