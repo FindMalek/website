@@ -86,11 +86,14 @@ The comment is one per PR, edited in place on every push, like Vercel's:
 ```
 
 Its state (status, commit, links, scores) is JSON in the leading HTML comment
-`<!-- website-preview {...} -->`; each job reads it back, merges its part and
-re-renders (`.github/scripts/preview-lib.mjs`). "What changed" maps changed
-`data/{projects,work,blog}/*.mdx` files to their `href` and `app/**/page.tsx`
-to their route. Calls to Dokploy and GitHub retry network and 502/503/504
-errors, since the home line drops a connection now and then.
+`<!-- website-preview {...} -->` of the comment posted by `github-actions[bot]`
+(a marker in anyone else's comment is ignored); each job reads it back, merges
+its part and re-renders (`.github/scripts/preview-lib.mjs`). "What changed"
+maps changed `data/{projects,work,blog}/*.mdx` files to their `href` and
+`app/**/page.tsx` to their route. The home line drops a connection now and
+then, so reads from Dokploy and GitHub retry network and 502/503/504 errors;
+writes only retry when the connection never opened, so a retry can't queue a
+second build.
 
 `preview-cleanup.yml` deletes the app when the PR closes and sets the comment
 to **Removed**.
