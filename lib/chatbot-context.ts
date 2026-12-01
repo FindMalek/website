@@ -213,6 +213,8 @@ export async function generateChatbotContext() {
   const context = {
     professionalBackground: {
       summary: stripHtml(resumeData.summary.content).slice(0, 1200),
+      yearsOfExperience:
+        "Shipping production software since 2021 (studying and working at the same time), full-time since 2024",
       contact: {
         email: resumeData.basics.email,
         location: resumeData.basics.location,

@@ -96,6 +96,17 @@ Eval("findmalek-chatbot", {
       name: "calls_expected_tool",
       score: !expected?.tool || output.tools.includes(expected.tool) ? 1 : 0,
     }),
+    ({
+      output,
+      expected,
+    }: {
+      output: ChatResult
+      expected?: ChatEvalCase
+    }) => ({
+      name: "avoids_wrong_tool",
+      score:
+        expected?.notTool && output.tools.includes(expected.notTool) ? 0 : 1,
+    }),
     ({ output }: { output: ChatResult }) => ({
       name: "text_with_tool_call",
       score: output.tools.length === 0 || output.text.length > 0 ? 1 : 0,
