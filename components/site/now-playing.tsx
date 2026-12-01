@@ -6,7 +6,7 @@ import Link from "next/link"
 import type { NowPlayingTrack } from "@/lib/navidrome"
 import { cn } from "@/lib/utils"
 
-const POLL_MS = 60_000
+const POLL_MS = 20_000
 
 function ago(iso: string | null) {
   if (!iso) return ""
@@ -44,7 +44,8 @@ export function NowPlaying() {
         const response = await fetch("/api/music/now-playing")
         if (!response.ok) return
         const next = (await response.json()) as NowPlayingTrack | null
-        if (!cancelled && next) setTrack(next)
+        // Nothing playing means nothing shown, not the last song.
+        if (!cancelled) setTrack(next?.isLive ? next : null)
       } catch {
         // Keep the last known track.
       }

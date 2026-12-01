@@ -111,12 +111,8 @@ interface StatsProps {
 // Impact numbers as cards of equal height. The detail slides up inside the
 // card on hover or focus, so nothing around it moves.
 export function Stats({ items }: StatsProps) {
-  const columns =
-    items.length >= 4
-      ? "sm:grid-cols-4"
-      : items.length === 3
-        ? "sm:grid-cols-3"
-        : "sm:grid-cols-2"
+  // Two per row: labels stay readable in the 640px column.
+  const columns = items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
   return (
     <div className={`not-prose my-8 grid grid-cols-2 gap-2 ${columns}`}>
       {items.map((item) => (
