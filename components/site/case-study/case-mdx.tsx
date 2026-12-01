@@ -52,6 +52,8 @@ interface DecisionProps {
   tradeoff: string
 }
 
+// One decision as a card. Put several inside <Decisions> to get Tooba-style
+// pairs; a lone one spans the column.
 export function Decision({
   n,
   title,
@@ -61,27 +63,27 @@ export function Decision({
   tradeoff,
 }: DecisionProps) {
   return (
-    <div className="not-prose border-glass-border my-6 rounded-2xl border p-5">
-      <div className="flex items-baseline gap-3">
-        <span className="text-signal font-mono text-[0.75rem]">
-          {String(n).padStart(2, "0")}
-        </span>
-        <h3 className="font-medium">{title}</h3>
-      </div>
+    <div className="not-prose border-glass-border hover:border-signal/40 bg-background/40 group flex h-full flex-col rounded-2xl border p-5 transition-colors [:not([data-decisions])>&]:my-6">
+      <span className="text-signal font-mono text-[0.75rem]">
+        {String(n).padStart(2, "0")}
+      </span>
+      <h3 className="mt-3 font-medium leading-snug">{title}</h3>
       {context && (
-        <p className="text-muted-foreground mt-2 text-[0.9375rem] leading-relaxed">
+        <p className="text-muted-foreground mt-1.5 text-[0.875rem] leading-relaxed">
           {context}
         </p>
       )}
-      <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+      <dl className="border-glass-border mt-4 flex flex-col gap-3 border-t pt-4">
         {[
           { label: "Considered", value: considered },
           { label: "Chose", value: chose },
           { label: "Trade-off", value: tradeoff },
         ].map((item) => (
           <div key={item.label}>
-            <dt className="eyebrow">{item.label}</dt>
-            <dd className="text-foreground/85 mt-1.5 text-[0.875rem] leading-relaxed">
+            <dt className="text-faint-foreground text-[0.75rem]">
+              {item.label}
+            </dt>
+            <dd className="text-foreground/90 mt-0.5 text-[0.875rem] leading-relaxed">
               {item.value}
             </dd>
           </div>
@@ -91,27 +93,49 @@ export function Decision({
   )
 }
 
+export function Decisions({ children }: { children: React.ReactNode }) {
+  return (
+    <div data-decisions className="not-prose my-8 grid gap-3 sm:grid-cols-2">
+      {children}
+    </div>
+  )
+}
+
 interface StatsProps {
   items: { value: string; label: string; detail?: string }[]
 }
 
+// Impact numbers as cards of equal height. The detail slides up inside the
+// card on hover or focus, so nothing around it moves.
 export function Stats({ items }: StatsProps) {
+  const columns =
+    items.length >= 4
+      ? "sm:grid-cols-4"
+      : items.length === 3
+        ? "sm:grid-cols-3"
+        : "sm:grid-cols-2"
   return (
-    <div className="not-prose my-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-border)] sm:grid-cols-4">
+    <div className={`not-prose my-8 grid grid-cols-2 gap-2 ${columns}`}>
       {items.map((item) => (
         <div
           key={item.label}
           tabIndex={item.detail ? 0 : undefined}
-          className="bg-background group relative p-4 outline-none transition-colors hover:bg-[var(--signal-soft)] focus-visible:bg-[var(--signal-soft)]"
+          className="border-glass-border hover:border-signal/40 focus-visible:border-signal/60 group relative flex min-h-[8.5rem] flex-col justify-between overflow-hidden rounded-2xl border p-4 outline-none transition-colors"
         >
-          <p className="font-display group-hover:text-signal text-[2rem] leading-none transition-colors">
+          <p className="font-display group-hover:text-signal text-[2.25rem] leading-none transition-colors">
             {item.value}
           </p>
-          <p className="text-muted-foreground mt-2 text-[0.8125rem] leading-snug">
+          <p
+            className={
+              item.detail
+                ? "text-muted-foreground mt-3 text-[0.8125rem] leading-snug transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0"
+                : "text-muted-foreground mt-3 text-[0.8125rem] leading-snug"
+            }
+          >
             {item.label}
           </p>
           {item.detail && (
-            <p className="text-foreground/80 mt-2 max-h-0 overflow-hidden text-[0.75rem] leading-snug opacity-0 transition-all duration-300 group-hover:max-h-24 group-hover:opacity-100 group-focus-visible:max-h-24 group-focus-visible:opacity-100">
+            <p className="bg-background text-foreground/85 absolute inset-x-0 bottom-0 translate-y-full p-4 pt-2 text-[0.75rem] leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
               {item.detail}
             </p>
           )}
@@ -143,6 +167,7 @@ export const CASE_MDX_COMPONENTS = {
   LiveEmbed,
   RoleTable,
   Decision,
+  Decisions,
   Stats,
   Callout,
 }
