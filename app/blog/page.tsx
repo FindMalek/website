@@ -18,7 +18,6 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/blog`,
     title: "Blog | Malek Gara-Hellal",
     description: DESCRIPTION,
-    images: [{ url: siteConfig.images.default, alt: siteConfig.name }],
   },
 }
 
