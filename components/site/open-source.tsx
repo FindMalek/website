@@ -52,6 +52,8 @@ export async function OpenSourceSection() {
                 href={contribution.archive?.post ?? contribution.repo}
                 target={contribution.archive?.post ? undefined : "_blank"}
                 rel="noreferrer"
+                data-umami-event="oss-click"
+                data-umami-event-repo={name}
                 className="hover:border-signal/40 group flex h-full flex-col justify-between gap-3 rounded-2xl border p-4 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">

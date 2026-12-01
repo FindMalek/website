@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import { PlayIcon } from "lucide-react"
 
+import { track } from "@/lib/track"
+
 import { Frame } from "./frame"
 
 const BEFORE_MS = 90_000
@@ -19,6 +21,7 @@ export function LocationRace() {
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   const start = () => {
+    track("demo-location-race")
     cancelAnimationFrame(raf.current)
     setRunning(true)
     const t0 = performance.now()

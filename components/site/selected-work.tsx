@@ -48,6 +48,8 @@ export function SelectedWorkSection() {
             <Link
               href={work.href}
               data-cursor="Open case study"
+              data-umami-event="work-card"
+              data-umami-event-project={work.title}
               className="group block"
             >
               <WorkFrame work={work} priority={index === 0} />

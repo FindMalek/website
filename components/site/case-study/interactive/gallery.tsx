@@ -4,6 +4,8 @@ import { useRef } from "react"
 import Image from "next/image"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
+import { track } from "@/lib/track"
+
 interface Item {
   src: string
   alt: string
@@ -18,6 +20,7 @@ export function Gallery({ items, title }: { items: Item[]; title?: string }) {
   const drag = useRef<{ x: number; left: number } | null>(null)
 
   const page = (direction: 1 | -1) => {
+    track("demo-gallery", { title: title ?? "gallery" })
     const el = ref.current
     if (!el) return
     el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" })

@@ -12,6 +12,8 @@ export function Analytics() {
     <Script
       src={`${env.NEXT_PUBLIC_UMAMI_URL}/script.js`}
       data-website-id={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+      // Previews and local runs never count as visits.
+      data-domains="www.malekgarahellal.com,malekgarahellal.com"
       strategy="afterInteractive"
     />
   )

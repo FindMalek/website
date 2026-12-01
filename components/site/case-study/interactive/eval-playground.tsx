@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { CheckIcon, PlayIcon, XIcon } from "lucide-react"
 import { motion } from "motion/react"
 
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Frame } from "./frame"
@@ -77,6 +78,7 @@ export function EvalPlayground() {
   )
 
   const run = () => {
+    track("demo-eval-run", { version })
     if (timer.current) clearInterval(timer.current)
     setDone(-1)
     setRunning(true)

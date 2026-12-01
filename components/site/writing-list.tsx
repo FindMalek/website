@@ -47,6 +47,8 @@ export function WritingList({
             <Link
               href={post.href}
               data-cursor="Read"
+              data-umami-event="post-click"
+              data-umami-event-post={post.href}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setHovered(post)
               }}
