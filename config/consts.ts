@@ -223,33 +223,33 @@ export const CONTRIBUTIONS: Contribution[] = [
         number: 680,
         title:
           "perf(rpc): batch goals bulkAnalytics ClickHouse queries for unfiltered goals",
-        post: "/blog/batching-clickhouse-queries-in-databuddy",
+        post: "/blog/databuddy-what-i-built#40-queries-for-one-dashboard",
         url: "https://github.com/FindMalek/Databuddy/commit/417c3e33b",
       },
       {
         number: 637,
         title: "feat(notifications): add Discord provider",
-        post: "/blog/a-discord-provider-for-databuddy-notifications",
+        post: "/blog/databuddy-what-i-built#a-discord-provider-and-the-6000-character-rule",
         url: "https://github.com/FindMalek/Databuddy/commit/febc699c6",
       },
       {
         number: 636,
         title:
           "fix(rpc): align funnel cache invalidation key and re-enable caching",
-        post: "/blog/the-funnel-cache-that-never-invalidated",
+        post: "/blog/databuddy-what-i-built#the-funnel-cache-that-never-invalidated",
         url: "https://github.com/FindMalek/Databuddy/commit/39824f929",
       },
       {
         number: 988,
         title: "feat(rpc): type and gate alarm trigger conditions",
-        post: "/blog/databuddy-typed-alarm-triggers",
+        post: "/blog/databuddy-what-i-built#alarms-that-could-never-fire",
         url: "https://github.com/FindMalek/Databuddy/commit/53b9f0179",
       },
       {
         number: 1086,
         title:
           "fix(auth): tolerate unreadable dashboard fingerprints at startup",
-        post: "/blog/tolerating-unreadable-dashboard-fingerprints",
+        post: "/blog/databuddy-what-i-built#dont-crash-the-api-because-a-proxy-sent-html",
         url: "https://github.com/FindMalek/Databuddy/commit/9e7fa8dc3",
       },
     ],

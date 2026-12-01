@@ -475,7 +475,7 @@
             "label": "github.com/FindMalek/Databuddy",
             "inlineLink": true
           },
-          "description": "<ul><li><p>5 merged PRs in the Databuddy analytics platform (1,200+ stars). My commits live in my public fork, e.g. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/FindMalek/Databuddy/commit/417c3e33b\">batching goal analytics queries into ClickHouse</a> (+594 / -103), written up in <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/blog/batching-clickhouse-queries-in-databuddy\">a blog post</a>.</p></li></ul>"
+          "description": "<ul><li><p>5 merged PRs in the Databuddy analytics platform (1,200+ stars). My commits live in my public fork, e.g. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/FindMalek/Databuddy/commit/417c3e33b\">batching goal analytics queries into ClickHouse</a> (+594 / -103), written up in <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/blog/databuddy-what-i-built#40-queries-for-one-dashboard\">a blog post</a>.</p></li></ul>"
         }
       ]
     },
