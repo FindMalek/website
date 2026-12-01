@@ -7,19 +7,13 @@
 # Runs on every push to main and every PR: install once, then lint and build
 # in parallel jobs so a lint failure doesn't hide a build failure.
 #
-# build uses Turborepo's remote cache (Vercel-backed) when TURBO_TOKEN is set,
-# so a build with no relevant source changes skips re-building entirely.
-# Requires:
-#   - repo secret TURBO_TOKEN: a Vercel access token (vercel.com/account/tokens)
-#   - repo variable TURBO_TEAM: findmalek-team
-# Without them, turbo silently falls back to local-only caching.
+# build uses Turborepo's remote cache when TURBO_TOKEN and TURBO_TEAM are set
+# (any Turborepo remote cache works, e.g. a self-hosted one on the-keep);
+# without them turbo silently falls back to local-only caching.
 #
-# SKIP_ENV_VALIDATION only skips this app's zod env schema check — the
-# homepage still makes live calls at build time (Spotify playlists via
-# actions/spotify.ts, GitHub contributions) during static generation, which
-# throw and fail the build if those credentials aren't real. So the build job
-# also needs the actual server secrets below (read-only tokens are enough)
-# for `next build` to successfully prerender "/".
+# The build needs no secrets: Spotify, GitHub, Resend, chat and logo.dev all
+# degrade when their keys are missing (see docs/deploy.md). Secrets passed
+# below only make the prerendered homepage richer.
 
 name: CI
 
