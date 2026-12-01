@@ -4,7 +4,7 @@ logo: "/work/deepmetis.svg"
 logoClassName: "dark:bg-white"
 company: "DeepMetis"
 position: "Technical Advisor"
-overview: "A short contract on a Go and Svelte codebase in summer 2025. It wasn't the right fit, and I moved on."
+overview: "A short engagement in summer 2025. I built Go backend services and Svelte frontends and advised on the technical direction of Project Dori. It was my first production work in either stack."
 type: "part-time"
 startDate: "June, 2025"
 endDate: "August, 2025"
@@ -15,4 +15,18 @@ href: "/work/deepmetis"
 skills: ["Go", "Svelte", "TypeScript", "Prisma", "PostgreSQL"]
 ---
 
-A short contract in summer 2025. I worked on DeepMetis's product in Go and Svelte, two stacks I hadn't shipped in before. It wasn't the right fit for either side, so I moved on.
+### What I did
+
+- Built Go backend services and Svelte frontends on the production codebase.
+- Advised on the technical direction of Project Dori.
+- Learned both stacks on the job. Before this I had only shipped Node and React.
+
+### How I got in
+
+The take-home was a full-stack Pokemon battle arena: teams of exactly six, turn-based battles with type multipliers (2x, 1x, 0.5x), Prisma and Postgres underneath, an oRPC API on top. I finished it in about four hours. The code is public: [jobmetis-pokemon](https://github.com/FindMalek/jobmetis-pokemon).
+
+### What I took from it
+
+Svelte changed how I think about state. A line like `$: doubled = count * 2` just stays in sync, with no dependency array to get wrong, and a whole class of stale-closure bugs I'd been working around in React doesn't exist there. Go's explicit errors made me stricter about error paths in TypeScript too.
+
+After the summer I went back to the TypeScript stack, where I ship fastest.
