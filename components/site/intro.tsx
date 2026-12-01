@@ -7,16 +7,32 @@ import { MessageBox } from "@/components/site/message-box"
 import { Reveal } from "@/components/site/reveal"
 
 const SHIPPED_FOR = [
-  { name: "Jobflow", href: "https://jobflow.de" },
-  { name: "Qorelo", href: "https://www.qorelo.com" },
-  { name: "8Returns", href: "https://www.8returns.com" },
-  { name: "Ceraghit", href: "/projects/ceraghit" },
+  { name: "Jobflow", href: "https://jobflow.de", logo: "/work/jobflow.svg" },
+  { name: "Qorelo", href: "https://www.qorelo.com", logo: "/work/qtech.svg" },
+  {
+    name: "8Returns",
+    href: "https://www.8returns.com",
+    logo: "/work/8returns.webp",
+  },
+  { name: "Ceraghit", href: "/projects/ceraghit", logo: "/work/ceraghit.webp" },
 ]
 
 const OPEN_SOURCE_PRS = [
-  { name: "hevier", href: "https://github.com/hamzaamry/hevier" },
-  { name: "Databuddy", href: "/blog/databuddy-what-i-built" },
-  { name: "Midday", href: "https://github.com/midday-ai/midday" },
+  {
+    name: "hevier",
+    href: "https://github.com/hamzaamry/hevier",
+    logo: "https://avatars.githubusercontent.com/u/101558330?v=4&s=64",
+  },
+  {
+    name: "Databuddy",
+    href: "/blog/databuddy-what-i-built",
+    logo: "https://avatars.githubusercontent.com/u/190393139?v=4&s=64",
+  },
+  {
+    name: "Midday",
+    href: "https://github.com/midday-ai/midday",
+    logo: "https://avatars.githubusercontent.com/u/145366395?v=4&s=64",
+  },
 ]
 
 function Mark({ children }: { children: React.ReactNode }) {
@@ -100,7 +116,7 @@ export function Intro() {
         ].map((group) => (
           <div key={group.label}>
             <p className="eyebrow mb-3">{group.label}</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.8125rem]">
+            <ul className="flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <li key={item.name}>
                   <a
@@ -108,8 +124,17 @@ export function Intro() {
                     {...(item.href.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="border-glass-border text-muted-foreground hover:text-foreground hover:border-signal/40 group/logo flex h-8 items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-[0.8125rem] transition-colors"
                   >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.logo}
+                      alt=""
+                      width={22}
+                      height={22}
+                      loading="lazy"
+                      className="size-[22px] rounded-full bg-white object-contain p-[2px] grayscale transition-[filter] group-hover/logo:grayscale-0"
+                    />
                     {item.name}
                   </a>
                 </li>

@@ -19,9 +19,19 @@ const SOCIALS = [
 ]
 
 const ACTIONS = [
-  { label: "Email", href: `mailto:${siteConfig.author.email}`, Icon: MailIcon },
-  { label: "Book a call", href: BOOK_A_CALL_URL, Icon: CalendarIcon },
-  { label: "CV", href: CV_URL, Icon: FileTextIcon },
+  {
+    label: "Email",
+    short: "Email",
+    href: `mailto:${siteConfig.author.email}`,
+    Icon: MailIcon,
+  },
+  {
+    label: "Book a call",
+    short: "Call",
+    href: BOOK_A_CALL_URL,
+    Icon: CalendarIcon,
+  },
+  { label: "CV", short: "CV", href: CV_URL, Icon: FileTextIcon },
 ]
 
 const INITIAL: SendMessageState = { status: "idle" }
@@ -44,7 +54,7 @@ export function MessageBox() {
 
   return (
     <div className="glass rounded-2xl">
-      <div className="flex items-center justify-between gap-2 px-3 pt-2.5">
+      <div className="flex items-center justify-between gap-1 px-2 pt-2.5 sm:gap-2 sm:px-3">
         <div className="flex items-center gap-0.5">
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
@@ -60,17 +70,19 @@ export function MessageBox() {
           ))}
         </div>
         <div className="flex items-center gap-0.5">
-          {ACTIONS.map(({ label, href, Icon }) => (
+          {ACTIONS.map(({ label, short, href, Icon }) => (
             <a
               key={label}
               href={href}
+              aria-label={label}
               {...(href.startsWith("http")
                 ? { target: "_blank", rel: "noreferrer" }
                 : {})}
-              className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[0.75rem] transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.75rem] transition-colors sm:px-2.5"
             >
-              <Icon className="size-3.5" aria-hidden />
-              {label}
+              <Icon className="size-3.5 shrink-0" aria-hidden />
+              <span className="sm:hidden">{short}</span>
+              <span className="hidden sm:inline">{label}</span>
             </a>
           ))}
         </div>

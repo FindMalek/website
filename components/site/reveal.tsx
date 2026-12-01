@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 
-interface RevealProps {
+interface RevealProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode
   className?: string
   delay?: number
@@ -16,9 +16,11 @@ export function Reveal({
   className,
   delay = 0,
   as: Tag = "div",
+  ...rest
 }: RevealProps) {
   return (
     <Tag
+      {...rest}
       suppressHydrationWarning
       className={cn("reveal", className)}
       style={

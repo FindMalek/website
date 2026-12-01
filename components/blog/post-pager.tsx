@@ -13,16 +13,13 @@ export function PostPager({ previous, next }: PostPagerProps) {
   if (!previous && !next) return null
 
   return (
-    <nav aria-label="More posts" className="grid sm:grid-cols-2">
+    <nav aria-label="More posts" className="grid gap-2 sm:grid-cols-2">
       {previous && <PagerLink post={previous} direction="previous" />}
       {next && (
         <PagerLink
           post={next}
           direction="next"
-          className={cn(
-            "sm:col-start-2",
-            previous && "max-sm:screen-line-top sm:border-line sm:border-l"
-          )}
+          className={cn("sm:col-start-2", !previous && "sm:col-start-2")}
         />
       )}
     </nav>
@@ -46,7 +43,7 @@ function PagerLink({
       href={post.href}
       rel={isNext ? "next" : "prev"}
       className={cn(
-        "hover:bg-muted/40 focus-visible:ring-ring/50 group flex flex-col gap-1.5 p-4 outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset",
+        "border-glass-border hover:border-signal/40 focus-visible:ring-ring/50 group flex flex-col gap-1.5 rounded-2xl border p-4 outline-none transition-colors focus-visible:ring-[3px]",
         isNext && "items-end text-right",
         className
       )}
@@ -66,7 +63,7 @@ function PagerLink({
           />
         )}
       </span>
-      <span className="line-clamp-2 text-pretty text-base font-semibold leading-snug">
+      <span className="line-clamp-2 text-pretty text-[0.9375rem] font-medium leading-snug">
         {post.title}
       </span>
     </Link>

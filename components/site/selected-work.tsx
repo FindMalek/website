@@ -45,7 +45,11 @@ export function SelectedWorkSection() {
       <ul className="flex flex-col gap-14">
         {SELECTED_WORK.map((work, index) => (
           <Reveal as="li" key={work.href}>
-            <Link href={work.href} className="group block">
+            <Link
+              href={work.href}
+              data-cursor="Open case study"
+              className="group block"
+            >
               <WorkFrame work={work} priority={index === 0} />
               <div className="mt-4 px-1">
                 <h3 className="flex items-center gap-1.5 text-[1.0625rem] font-medium">
