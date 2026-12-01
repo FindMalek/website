@@ -1,4 +1,6 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { CheckoutSimulator } from "@/components/site/case-study/interactive/ceraghit/checkout-simulator"
+import { OrderJourney } from "@/components/site/case-study/interactive/ceraghit/order-journey"
 import { Compare } from "@/components/site/case-study/interactive/compare"
 import { EvalPlayground } from "@/components/site/case-study/interactive/eval-playground"
 import { Gallery } from "@/components/site/case-study/interactive/gallery"
@@ -158,6 +160,8 @@ export const CASE_MDX_COMPONENTS = {
   ...LODESONG_BLOCKS,
   ...DUKKANI_BLOCKS,
   Compare,
+  CheckoutSimulator,
+  OrderJourney,
   ShotSwitch,
   Gallery,
   GuessTerminal,
