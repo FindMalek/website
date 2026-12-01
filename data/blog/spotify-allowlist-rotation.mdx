@@ -67,6 +67,10 @@ The v2 design lives in `docs/decisions/0001-spotify-allowlist-rotation.md` in th
 
 That last one is where the capacity comes from. One visit costs 1 add plus 1 remove, so with 4 of each I get 4 visits a day, and not all of them can go to background refreshes because onboarding and exports need some too. The capacity table in #290 works out to about 2 refresh visits a day, so population is roughly 2 × the refresh interval in days. Weekly refreshes cap me at about 14 people. A 21 day interval is about 42, 30 days about 60, on paper. My actual target is 7 or 8 friends, so this is headroom, not a growth plan. It also killed the weekly digest as a default. You can't refresh everyone every week and also have more than 14 users.
 
+Drag the interval to see how many people it can keep fresh.
+
+<RefreshCapacity />
+
 ![Diagram of the rotation budget. Of the 5 allowlist seats, 1 is the permanent admin seat and 4 rotate. One visit is an add to the allowlist, a sync and export of everything pending for that user, then a remove, with each ledger row written before the real action. The rolling 24 hour ledger allows 4 adds and 4 removes, with the fifth of each kept as margin, which gives 4 visits a day, about 2 of them for refreshes.](/blog/spotify-allowlist-rotation/rotation-budget.webp)
 
 ## The ledger
@@ -117,6 +121,10 @@ if (action === "add") {
 ```
 
 Now a crash wastes one unit, which comes back when the window rolls. I'll take wasteful over wrong.
+
+Flip the order and crash the worker at the worst moment.
+
+<LedgerOrder />
 
 ## The dispatcher
 
@@ -192,6 +200,10 @@ export async function reserveRotationSeat(entryId: number): Promise<boolean> {
 ```
 
 It's a transaction-scoped lock, so it releases at commit and never gets held across the slow browser automation. An earlier draft of the design also had a whole admission pool with 48h and 72h reservation timeouts for a growing waitlist. I deleted it. At 7 or 8 signups there's never a queue to ration.
+
+Here's all of it at once: v1 against v2, one event at a time.
+
+<AllowlistRotation />
 
 ## The bugs that were actually interesting
 
