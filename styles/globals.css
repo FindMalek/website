@@ -154,7 +154,7 @@
   --secondary-foreground: oklch(0.2 0 0);
   --muted: oklch(0.955 0 0);
   --muted-foreground: oklch(0.5 0 0);
-  --faint-foreground: oklch(0.64 0 0);
+  --faint-foreground: oklch(0.52 0 0);
   --accent: oklch(0.95 0 0);
   --accent-foreground: oklch(0.2 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -164,7 +164,7 @@
   --ring: oklch(0.58 0.19 256);
   --signal: oklch(0.55 0.2 258);
   --signal-soft: oklch(0.55 0.2 258 / 12%);
-  --glass: oklch(1 0 0 / 72%);
+  --glass: oklch(1 0 0 / 80%);
   --glass-border: oklch(0 0 0 / 8%);
   --chart-1: oklch(0.55 0.2 258);
   --chart-2: oklch(0.45 0 0);
@@ -195,7 +195,7 @@
   --secondary-foreground: oklch(0.93 0 0);
   --muted: oklch(0.21 0 0);
   --muted-foreground: oklch(0.68 0 0);
-  --faint-foreground: oklch(0.52 0 0);
+  --faint-foreground: oklch(0.62 0 0);
   --accent: oklch(0.22 0 0);
   --accent-foreground: oklch(0.93 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -205,7 +205,7 @@
   --ring: oklch(0.68 0.16 256);
   --signal: oklch(0.7 0.15 256);
   --signal-soft: oklch(0.7 0.15 256 / 16%);
-  --glass: oklch(0.19 0 0 / 66%);
+  --glass: oklch(0.19 0 0 / 78%);
   --glass-border: oklch(1 0 0 / 9%);
   --chart-1: oklch(0.7 0.15 256);
   --chart-2: oklch(0.8 0 0);
@@ -417,7 +417,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -447,7 +446,29 @@
   background: var(--glass);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* See components/site/reveal.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      filter 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+  }
+  .js-reveal .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }
 
 @keyframes pipeline-flow {
