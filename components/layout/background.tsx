@@ -56,7 +56,7 @@ export function Background() {
     Array<{ id: number; pos: [number, number] }>
   >([])
   const [isMounted, setIsMounted] = useState(false)
-  const labelRef = useRef<HTMLHeadingElement>(null)
+  const labelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const label = labelRef.current
@@ -171,13 +171,14 @@ export function Background() {
       )}
       {pageLabel && (
         <div className={purplePurse.className}>
-          <h1
+          <div
+            aria-hidden="true"
             ref={labelRef}
             className="fixed -bottom-24 -left-10 -z-40 text-[200px] font-bold text-gray-700/[0.06] dark:text-gray-700/10"
             style={{ userSelect: "none" }}
           >
             {pageLabel}
-          </h1>
+          </div>
         </div>
       )}
 

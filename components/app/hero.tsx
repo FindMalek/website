@@ -8,10 +8,7 @@ import { Avatar } from "@/components/shared/avatar"
 export async function Hero() {
   const resumeData = await getResumeData()
 
-  const SUBTITLE_LINES = [
-    resumeData.basics.headline,
-    "i like listening to music and coding :)",
-  ]
+  const SUBTITLE_LINES = [resumeData.basics.headline]
 
   return (
     <section className="screen-line-bottom px-4 pb-6 pt-12">

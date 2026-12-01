@@ -220,7 +220,6 @@ export async function generateChatbotContext() {
         linkedin: "https://www.linkedin.com/in/findmalek/",
         github: "https://github.com/findmalek",
         twitter: "https://x.com/foundmalek",
-        birthdate: "July 31, 2001",
       },
       experience: getExperienceData(resumeData).map((role) => ({
         position: role.position,

@@ -29,7 +29,6 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   maximumScale: 5,
-  userScalable: false,
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "white" },
@@ -79,6 +78,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
+      lang="en"
       suppressHydrationWarning
       className={cn(geistMono.variable, geistHeading.variable)}
     >

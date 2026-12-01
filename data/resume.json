@@ -32,7 +32,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p>Senior full-stack engineer with 5+ years shipping production software, specialising in LLM systems. At Jobflow I build the interview and task AI pipelines, scored by evals and traced in production. Before that: RAG and multi-agent pipelines as CTO of QTech AI (now Qorelo), and a streaming AI chat flow at 8Returns. Co-founded Undrstnd Labs and built Dukkani and Sonaraem. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://gitista.com/search/?country=TN&handle=FindMalek\">#1 open-source contributor in Tunisia on Gitista</a>.</p>"
+    "content": "<p>Senior full-stack engineer specialising in LLM systems, shipping production software since 2021 and full-time since 2024. At Jobflow I build the interview and task AI pipelines, scored by evals and traced in production. Before that: RAG pipelines as founding engineer at QTech AI (now Qorelo), and a streaming AI chat flow at 8Returns. Co-founded Undrstnd Labs and built Dukkani and Sonaraem.</p>"
   },
   "sections": {
     "profiles": {
@@ -165,7 +165,7 @@
           "id": "8c3f75a7-28e6-448a-9c3f-1246ec9e985d",
           "hidden": false,
           "company": "QTech AI (now Qorelo)",
-          "position": "Chief Technology Officer (Self-employed)",
+          "position": "Founding Engineer (part-time contract)",
           "location": "Germany (Remote)",
           "period": "April 2025 – July 2025",
           "dates": {
@@ -690,7 +690,7 @@
             "label": "",
             "inlineLink": false
           },
-          "description": "<p>Top position in the global programming competition.</p>"
+          "description": "<p>Team ranked 8th in Tunisia, #464 of 4,231 teams worldwide.</p>"
         }
       ]
     },

@@ -143,48 +143,8 @@ export const CLIENTS: Client[] = [
     logo: "/clients/real-reach.png",
   },
   {
-    name: "OpenStatus",
-    logo: "/clients/open-status.png",
-    href: "https://www.openstatus.dev",
-  },
-  {
-    name: "Ultrabeam",
-    logo: "/clients/ultabeam.png",
-    href: "https://www.ultrabeam.app",
-  },
-  {
-    name: "Lead Insight",
-    logo: "/clients/leadinsight.svg",
-    href: "https://lead-insight.vercel.app",
-  },
-  {
-    name: "Waste Not",
-    href: "https://waste-not.findmalek.com/",
-  },
-  {
     name: "Thryve",
     logo: "/clients/thryve.png",
-  },
-  {
-    name: "Magic UI",
-    logo: "/clients/magic-ui.png",
-    href: "https://magicui.design",
-  },
-  {
-    name: "Karhba Go",
-    logo: "/clients/karhba-go.ico",
-  },
-  {
-    name: "StageUp",
-    logo: "/clients/stageup.ico",
-    href: "https://stage-up.vercel.app/",
-  },
-  {
-    name: "Luna",
-  },
-  {
-    name: "MotionEMR",
-    href: "https://motionemr.com",
   },
   {
     name: "Kachouri",
@@ -195,11 +155,6 @@ export const CLIENTS: Client[] = [
     name: "Sa7abox",
     href: "https://www.sa7abox.com",
     logo: "/clients/sa7abox.svg",
-  },
-  {
-    name: "Glance",
-    logo: "/clients/glance.png",
-    href: "https://tryglance.app",
   },
 ]
 

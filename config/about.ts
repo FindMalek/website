@@ -88,6 +88,6 @@ export const ABOUT_STAMPS: AboutStamp[] = [
     value: "2026",
     caption: "Qorelo seed",
     story:
-      "QTech AI, where I was CTO, is now Qorelo, and it raised a $3.5M seed in June 2026.",
+      "I was a founding engineer at QTech AI before it became Qorelo. The team went on to raise a $3.5M seed in June 2026.",
   },
 ]
