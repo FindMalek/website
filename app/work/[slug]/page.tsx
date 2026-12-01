@@ -32,9 +32,24 @@ export async function generateMetadata({ params }: WorkPageByIdProps) {
     notFound()
   }
 
+  const title = `${work.company}: ${work.position}`
+
   return {
-    title: work.company,
+    title,
     description: work.overview,
+    alternates: { canonical: work.href },
+    openGraph: {
+      type: "article",
+      url: work.href,
+      title,
+      description: work.overview,
+      siteName: "Malek Gara-Hellal",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: work.overview,
+    },
   }
 }
 

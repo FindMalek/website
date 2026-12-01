@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [siteConfig.images.default],
-    creator: "@findmalek",
+    creator: "@foundmalek",
   },
   icons: {
     icon: "/favicons/favicon.ico",
