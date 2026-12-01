@@ -15,7 +15,7 @@ const LINKS = [
 export function SiteFooter() {
   return (
     <footer className="relative pb-36 pt-16 print:hidden">
-      <div className="mb-10">
+      <div className="mb-10 min-h-11">
         <NowPlaying />
       </div>
       <p className="font-display text-muted-foreground text-[1.75rem] italic leading-none">

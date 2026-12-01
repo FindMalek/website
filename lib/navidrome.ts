@@ -81,6 +81,26 @@ async function subsonic<T>(
   }
 }
 
+// One in-process answer shared by every visitor for 45s, and the last good
+// one kept when Navidrome is down, so polling never fans out to the lab.
+const CACHE_MS = 45_000
+let cached: { at: number; track: NowPlayingTrack | null } | null = null
+let inflight: Promise<NowPlayingTrack | null> | null = null
+
+export async function getCurrentTrackCached() {
+  if (cached && Date.now() - cached.at < CACHE_MS) return cached.track
+  inflight ??= getCurrentTrack()
+    .then((track) => {
+      if (track || !cached) cached = { at: Date.now(), track }
+      else cached = { at: Date.now(), track: cached.track }
+      return cached.track
+    })
+    .finally(() => {
+      inflight = null
+    })
+  return inflight
+}
+
 export async function getCurrentTrack(): Promise<NowPlayingTrack | null> {
   const live = await subsonic<{ nowPlaying?: { entry?: SubsonicEntry[] } }>(
     "getNowPlaying",

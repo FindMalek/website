@@ -1,9 +1,9 @@
-import { getCurrentTrack } from "@/lib/navidrome"
+import { getCurrentTrackCached } from "@/lib/navidrome"
 
 export const dynamic = "force-dynamic"
 
 export async function GET() {
-  const track = await getCurrentTrack()
+  const track = await getCurrentTrackCached()
 
   return Response.json(track, {
     headers: {
