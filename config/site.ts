@@ -6,11 +6,11 @@ export const siteConfig: SiteConfig = {
   name: "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
   description:
     "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals, search, and full products like Dukkani and Sonaraem. Explore his work, projects and writing.",
-  url: "https://www.findmalek.com",
+  url: "https://www.malekgarahellal.com",
   images: {
-    default: "https://www.findmalek.com/og.png",
-    notFound: "https://www.findmalek.com/not-found.png",
-    logo: "https://www.findmalek.com/about/author.png",
+    default: "https://www.malekgarahellal.com/og.png",
+    notFound: "https://www.malekgarahellal.com/not-found.png",
+    logo: "https://www.malekgarahellal.com/about/author.png",
   },
   links: {
     twitter: "https://go.findmalek.com/x",
@@ -23,7 +23,7 @@ export const siteConfig: SiteConfig = {
   },
   author: {
     name: "Malek Gara-Hellal",
-    url: "https://www.findmalek.com",
+    url: "https://www.malekgarahellal.com",
     email: "hi@findmalek.com",
     github: "https://go.findmalek.com/gh",
   },
