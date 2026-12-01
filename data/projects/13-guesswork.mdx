@@ -43,6 +43,10 @@ This part is `jev-shell-history`'s design, kept as is.
 2. **One request, two questions.** A [`Choice` question](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L121-L135) asks which candidate you are most likely typing. A [`Noul` question](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L136-L142) asks whether anything in the list matches at all.
 3. **Gate.** Prefix matches always show. Anything else shows only when both signals [clear their thresholds](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L50-L62).
 
+Here is that gate, with the real thresholds from the code. Drag the point, or try the presets:
+
+<GateLab />
+
 The second question is there because a Choice always has a winner: its probabilities sum to 1, so without the gate the closest irrelevant command would always win. The exact rules, prefix matching, dedup and score thresholds, [live in code](https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L13-L15). The model only judges which entry fits.
 
 On the zsh side, the plugin [hooks the line editor's redraw](https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L146-L148) and [runs the ranking in the background](https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L72-L89), so the prompt never waits on the network. If you kept typing while a request was out, the [stale answer is dropped](https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L101-L110) instead of flashing the wrong suggestion.
@@ -54,6 +58,10 @@ On the zsh side, the plugin [hooks the line editor's redraw](https://github.com/
 Setup is a wizard built on `@clack/prompts`: pick a provider with the arrow keys, paste a key into a masked field, and it [checks the key live](https://github.com/FindMalek/guesswork/blob/2b79a31/src/setup.ts#L321-L342) before it writes any config.
 
 ## Key decisions
+
+<ProviderSwitch />
+
+<Decisions>
 
 <Decision
   n={1}
@@ -73,6 +81,8 @@ Setup is a wizard built on `@clack/prompts`: pick a provider with the arrow keys
   tradeoff="Those two run a general model, not Jev's purpose-built classifier, and the README says so."
 />
 
+</Decisions>
+
 Providers landed in [`37fdd02`](https://github.com/FindMalek/guesswork/commit/37fdd02) (Cloudflare), [#6](https://github.com/FindMalek/guesswork/pull/6) (Anthropic) and [#14](https://github.com/FindMalek/guesswork/pull/14) (Groq). The [Cloudflare translator](https://github.com/FindMalek/guesswork/blob/2b79a31/src/cloudflare.ts#L26-L63) is the smallest one to read. The price is in the [README](https://github.com/FindMalek/guesswork/blob/2b79a31/README.md#L174), and the self-host research is [issue #1](https://github.com/FindMalek/guesswork/issues/1) and [the README section](https://github.com/FindMalek/guesswork/blob/2b79a31/README.md#L157-L168).
 
 ## What broke
@@ -86,9 +96,10 @@ Providers landed in [`37fdd02`](https://github.com/FindMalek/guesswork/commit/37
 
 <Stats
   items={[
-    { value: "4", label: "model providers behind one interface" },
-    { value: "19", label: "merged pull requests" },
-    { value: "v0.1.0", label: "released" },
+    { value: "4", label: "model providers behind one interface", detail: "TypeSafe, Cloudflare, Anthropic and Groq. Switch between them above." },
+    { value: "2", label: "questions in one request", detail: "A Choice to rank the candidates, a Noul to decide whether anything fits." },
+    { value: "19", label: "merged pull requests", detail: "From the public repo, issue-linked branches and green CI on each." },
+    { value: "v0.1.0", label: "released", detail: "One-command install over HTTPS, listed in awesome-zsh-plugins." },
   ]}
 />
 

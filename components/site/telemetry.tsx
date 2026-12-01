@@ -18,6 +18,18 @@ function lengthBucket(text: string) {
   return "long"
 }
 
+// Module scope so the hook registers its observers once, not per render.
+function reportVital(metric: { name: string; value: number; rating?: string }) {
+  track("web-vital", {
+    name: metric.name,
+    rating: metric.rating ?? "unknown",
+    value: Math.round(
+      metric.name === "CLS" ? metric.value * 1000 : metric.value
+    ),
+    page: window.location.pathname,
+  })
+}
+
 // One place that turns what happens on the page into Umami events: chat
 // turns (with a persona guess, never the text), tools the bot opened,
 // scroll depth per page and Core Web Vitals.
@@ -33,16 +45,7 @@ export function Telemetry() {
     chatRef.current = chat
   })
 
-  useReportWebVitals((metric) => {
-    track("web-vital", {
-      name: metric.name,
-      rating: metric.rating ?? "unknown",
-      value: Math.round(
-        metric.name === "CLS" ? metric.value * 1000 : metric.value
-      ),
-      page: window.location.pathname,
-    })
-  })
+  useReportWebVitals(reportVital)
 
   // The page they landed on and where they came from, once per session.
   useEffect(() => {

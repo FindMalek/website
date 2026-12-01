@@ -17,8 +17,10 @@ declare global {
 const queue: Array<(umami: Umami) => void> = []
 let polling = false
 
+const ENABLED = Boolean(process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID)
+
 function withUmami(fn: (umami: Umami) => void) {
-  if (typeof window === "undefined") return
+  if (!ENABLED || typeof window === "undefined") return
   if (window.umami) {
     try {
       fn(window.umami)

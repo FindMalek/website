@@ -11,7 +11,7 @@ interface Line {
   output?: string
 }
 
-type Status = "idle" | "thinking" | "ready" | "none" | "offline"
+type Status = "idle" | "thinking" | "ready" | "none" | "offline" | "busy"
 
 const SAMPLES = ["gst", "last 5 commits", "pods", "install deps", "make coffee"]
 
@@ -46,11 +46,12 @@ export function GuessTerminal() {
         })
         const data = (await response.json()) as {
           ok: boolean
+          reason?: string
           suggestion?: { command: string; score: number } | null
         }
         if (id !== request.current) return
         if (!data.ok) {
-          setStatus("offline")
+          setStatus(data.reason === "rate_limited" ? "busy" : "offline")
           setSuggestion(null)
           return
         }
@@ -174,6 +175,8 @@ export function GuessTerminal() {
           {status === "none" &&
             "nothing in the history fits, so it stays quiet"}
           {status === "offline" && "the live model isn't answering right now"}
+          {status === "busy" &&
+            "lots of people typing at once, give it a few seconds"}
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {SAMPLES.map((sample) => (

@@ -11,18 +11,20 @@ const RANK: Record<Persona, number> = {
   recruiter: 3,
 }
 
+// Latin words use \b; Arabic has no ASCII word boundaries, so those are
+// plain substrings. A bare "role" isn't enough ("what role did you play").
 const RULES: [Persona, RegExp][] = [
   [
     "recruiter",
-    /\b(hir(e|ing)|recruit\w*|role|position|opening|vacanc\w*|candidate|interview|salary|compensation|notice period|full[- ]?time|relocat\w*|open to (work|new)|job|resume|cv|team lead|head of|cto role|poste|recrut\w*|entretien|salaire|embauche|وظيف\w*|توظيف)\b/i,
+    /\b(hir(e|es|ing)|recruit\w*|(open|this|the|a|senior|new) (role|position)|job (offer|opening)|openings?|vacanc\w*|candidates?|interviews?|salary|compensation|notice period|full[- ]?time|relocat\w*|open to (work|new)|your (cv|resume)|head of|postes?|recrut\w*|entretiens?|salaires?|embauche\w*)\b|وظيف|توظيف|شاغر|مقابلة|راتب/i,
   ],
   [
     "client",
-    /\b(quote|pricing|price|cost|budget|estimate|freelanc\w*|contract work|build (me|us|a|an)|mvp|my (startup|business|company|shop|store)|website for|app for|agency|devis|tarif|prix|projet)\b/i,
+    /\b(quotes?|pricing|prices?|costs?|budget|estimates?|freelanc\w*|contract work|build (me|us|a|an)|mvp|my (startup|business|company|shop|store)|website for|app for|agency|devis|tarifs?|prix|projets?)\b|مشروع|سعر|ميزانية/i,
   ],
   [
     "engineer",
-    /\b(stack|typescript|next\.?js|react|postgres\w*|drizzle|prisma|architecture|evals?|braintrust|rag|embedding|tracing|open ?source|repo|homelab|dokploy|navidrome|how (did|do) you (build|make|ship))\b/i,
+    /\b(stack|typescript|next\.?js|react|postgres\w*|drizzle|prisma|architecture|evals?|braintrust|rag|embeddings?|tracing|open ?source|repos?|homelab|dokploy|navidrome|how (did|do) you (build|make|ship))\b/i,
   ],
 ]
 

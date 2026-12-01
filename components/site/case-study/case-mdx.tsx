@@ -1,8 +1,12 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { CheckoutSimulator } from "@/components/site/case-study/interactive/ceraghit/checkout-simulator"
+import { OrderJourney } from "@/components/site/case-study/interactive/ceraghit/order-journey"
 import { Compare } from "@/components/site/case-study/interactive/compare"
 import { EvalPlayground } from "@/components/site/case-study/interactive/eval-playground"
 import { Gallery } from "@/components/site/case-study/interactive/gallery"
 import { GuessTerminal } from "@/components/site/case-study/interactive/guess-terminal"
+import { GateLab } from "@/components/site/case-study/interactive/guesswork/gate-lab"
+import { ProviderSwitch } from "@/components/site/case-study/interactive/guesswork/provider-switch"
 import { LiveEmbed } from "@/components/site/case-study/interactive/live-embed"
 import { LocationRace } from "@/components/site/case-study/interactive/location-race"
 import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch"
@@ -128,14 +132,14 @@ export function Stats({ items }: StatsProps) {
           <p
             className={
               item.detail
-                ? "text-muted-foreground mt-3 text-[0.8125rem] leading-snug transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0"
+                ? "text-muted-foreground mt-3 text-[0.8125rem] leading-snug transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0"
                 : "text-muted-foreground mt-3 text-[0.8125rem] leading-snug"
             }
           >
             {item.label}
           </p>
           {item.detail && (
-            <p className="bg-background text-foreground/85 absolute inset-x-0 bottom-0 translate-y-full p-4 pt-2 text-[0.75rem] leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
+            <p className="bg-background text-foreground/85 absolute inset-x-0 bottom-0 translate-y-full p-4 pt-2 text-[0.75rem] leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus:translate-y-0">
               {item.detail}
             </p>
           )}
@@ -158,6 +162,10 @@ export const CASE_MDX_COMPONENTS = {
   ...LODESONG_BLOCKS,
   ...DUKKANI_BLOCKS,
   Compare,
+  GateLab,
+  ProviderSwitch,
+  CheckoutSimulator,
+  OrderJourney,
   ShotSwitch,
   Gallery,
   GuessTerminal,
