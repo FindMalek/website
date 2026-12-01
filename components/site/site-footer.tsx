@@ -3,6 +3,8 @@ import Link from "next/link"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 
+import { NowPlaying } from "@/components/site/now-playing"
+
 const LINKS = [
   { label: "Archive", href: "/archive" },
   { label: "Writing", href: "/blog" },
@@ -13,6 +15,9 @@ const LINKS = [
 export function SiteFooter() {
   return (
     <footer className="relative pb-36 pt-16 print:hidden">
+      <div className="mb-10">
+        <NowPlaying />
+      </div>
       <p className="font-display text-muted-foreground text-[1.75rem] italic leading-none">
         Thanks for stopping by.
       </p>
