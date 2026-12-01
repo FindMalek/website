@@ -246,16 +246,17 @@ export function Starfield() {
     window.addEventListener("resize", resize)
     window.addEventListener("pointerdown", onPointerDown)
     document.addEventListener("visibilitychange", onVisibility)
-    if (reduceMotion)
-      window.addEventListener("scroll", () => frame(performance.now()), {
-        passive: true,
-      })
+    const redrawStill = () => frame(performance.now())
+    if (reduceMotion) {
+      window.addEventListener("scroll", redrawStill, { passive: true })
+    }
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener("resize", resize)
       window.removeEventListener("pointerdown", onPointerDown)
       document.removeEventListener("visibilitychange", onVisibility)
+      window.removeEventListener("scroll", redrawStill)
     }
   }, [dark, reduceMotion])
 
