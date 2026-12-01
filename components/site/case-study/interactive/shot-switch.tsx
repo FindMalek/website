@@ -1,0 +1,83 @@
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+import { AnimatePresence, motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+
+import { Frame } from "./frame"
+
+interface Option {
+  label: string
+  src: string
+  alt: string
+  note?: string
+}
+
+// A segmented control that swaps between screenshots of the same screen.
+export function ShotSwitch({
+  options,
+  caption,
+  aspect = "16/10",
+}: {
+  options: Option[]
+  caption?: string
+  aspect?: string
+}) {
+  const [index, setIndex] = useState(0)
+  const current = options[index]
+
+  return (
+    <Frame caption={current.note ?? caption} hint="Switch views">
+      <div className="relative w-full" style={{ aspectRatio: aspect }}>
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={current.src}
+            initial={{ opacity: 0, scale: 1.01 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={current.src}
+              alt={current.alt}
+              fill
+              sizes="(min-width: 680px) 640px, 100vw"
+              className="object-cover object-top"
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div
+          role="tablist"
+          className="glass absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full p-1"
+        >
+          {options.map((option, i) => (
+            <button
+              key={option.label}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              onClick={() => setIndex(i)}
+              className={cn(
+                "relative rounded-full px-3 py-1 text-[0.75rem] transition-colors",
+                i === index
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {i === index && (
+                <motion.span
+                  layoutId={`shot-switch-${options[0].src}`}
+                  className="bg-foreground/10 absolute inset-0 rounded-full"
+                />
+              )}
+              <span className="relative">{option.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  )
+}
