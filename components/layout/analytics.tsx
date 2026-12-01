@@ -12,8 +12,9 @@ export function Analytics() {
     <Script
       src={`${env.NEXT_PUBLIC_UMAMI_URL}/script.js`}
       data-website-id={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-      // Previews and local runs never count as visits.
-      data-domains="www.malekgarahellal.com,malekgarahellal.com"
+      // Only the host this build is for counts: www in production, the
+      // pr-N host on a preview (previews report to their own Umami site).
+      data-domains={new URL(env.NEXT_PUBLIC_APP_URL).host}
       strategy="afterInteractive"
     />
   )
