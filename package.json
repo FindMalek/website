@@ -13,7 +13,11 @@
     "preview": "next build && next start",
     "lint": "eslint .",
     "eval:chat": "braintrust eval evals/chatbot.eval.ts --no-send-logs",
-    "format": "prettier . --write && eslint . --fix"
+    "format": "prettier . --write && eslint . --fix",
+    "content": "node scripts/content-collections.mjs",
+    "typecheck": "pnpm content && next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.105",
@@ -106,6 +110,7 @@
     "@content-collections/next": "^0.2.11",
     "@eslint/eslintrc": "^3",
     "@ianvs/prettier-plugin-sort-imports": "^4.2.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^20",
@@ -121,6 +126,7 @@
     "react-email": "4.0.7",
     "tailwindcss": "^4",
     "turbo": "^2.5.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.0"
   }
 }
