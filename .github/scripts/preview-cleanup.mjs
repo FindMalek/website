@@ -5,7 +5,7 @@ import {
   findPreviewEnvironment,
   github,
   summary,
-  upsertComment,
+  updateComment,
 } from "./preview-lib.mjs"
 
 const env = process.env
@@ -13,7 +13,9 @@ const repo = env.GITHUB_REPOSITORY
 const pr = Number(env.PR_NUMBER)
 
 if (!env.DOKPLOY_URL || !env.DOKPLOY_TOKEN) {
-  summary("### Preview cleanup skipped\n\n`DOKPLOY_URL` or `DOKPLOY_TOKEN` is not set.")
+  summary(
+    "### Preview cleanup skipped\n\n`DOKPLOY_URL` or `DOKPLOY_TOKEN` is not set."
+  )
   process.exit(0)
 }
 
@@ -24,7 +26,9 @@ if (app) {
   // afterwards, so wait for it (bounded) before deleting.
   const deadline = Date.now() + 15 * 60_000
   while (Date.now() < deadline) {
-    const deployments = await dokploy(`deployment.all?applicationId=${app.applicationId}`)
+    const deployments = await dokploy(
+      `deployment.all?applicationId=${app.applicationId}`
+    )
     if (!deployments.some((d) => d.status === "running")) break
     await new Promise((r) => setTimeout(r, 15_000))
   }
@@ -36,8 +40,12 @@ const deployments = await github(
   `repos/${repo}/deployments?environment=preview-pr-${pr}&per_page=100`
 )
 for (const d of deployments) {
-  await github("POST", `repos/${repo}/deployments/${d.id}/statuses`, { state: "inactive" })
+  await github("POST", `repos/${repo}/deployments/${d.id}/statuses`, {
+    state: "inactive",
+  })
 }
 
-if (app) await upsertComment(repo, pr, "**Preview** removed, the PR is closed.")
-summary(`### Preview cleanup\n\n${app ? `deleted ${appName(pr)}` : "nothing to delete"}`)
+if (app) await updateComment(repo, pr, { status: "removed", error: null })
+summary(
+  `### Preview cleanup\n\n${app ? `deleted ${appName(pr)}` : "nothing to delete"}`
+)

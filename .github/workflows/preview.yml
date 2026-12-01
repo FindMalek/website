@@ -1,10 +1,16 @@
 name: preview
 
-# One Dokploy app per pull request on the homelab, built from the PR branch
-# with the repo Dockerfile, at https://pr-<N>-website.preview.findmalek.engineer.
+# Vercel-style previews on the homelab: one Dokploy app per pull request, built
+# from the PR branch with the repo Dockerfile, at
+# https://pr-<N>-website.<PREVIEW_DOMAIN>, and one sticky PR comment updated in
+# place on every push (building, ready or failed with the reason, Lighthouse
+# scores, the routes the PR touches). See docs/deploy.md.
+#
 # Needs repo variable DOKPLOY_URL and secret DOKPLOY_TOKEN; without them the
 # job exits green with a note. Optional: variable PREVIEW_DOMAIN, secret
-# PREVIEW_ENV (extra KEY=value lines). See docs/deploy.md.
+# PREVIEW_ENV (extra KEY=value lines), secrets TS_OAUTH_CLIENT_ID and
+# TS_OAUTH_CLIENT_SECRET (Lighthouse joins the tailnet to reach a tailnet-only
+# preview).
 
 on:
   pull_request:
@@ -27,12 +33,17 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      url: ${{ steps.preview.outputs.url }}
+      ready: ${{ steps.preview.outputs.ready }}
+      paths: ${{ steps.preview.outputs.paths }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node .github/scripts/preview.mjs
+      - id: preview
+        run: node .github/scripts/preview.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOKPLOY_URL: ${{ vars.DOKPLOY_URL }}
@@ -43,3 +54,68 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  # Scores the live preview (mobile, one run per page): the home page and the
+  # first page the PR touches. Accessibility and SEO under budget fail the job,
+  # performance only warns (the homelab is not a CDN).
+  lighthouse:
+    name: lighthouse
+    needs: deploy
+    if: needs.deploy.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      URL: ${{ needs.deploy.outputs.url }}
+      LIGHTHOUSE_PATHS: ${{ needs.deploy.outputs.paths }}
+      HAS_TAILSCALE: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Join the tailnet
+        if: env.HAS_TAILSCALE == 'true'
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_CLIENT_SECRET }}
+          tags: tag:ci
+      - name: Reach the preview
+        id: reach
+        run: |
+          if curl -fsS --max-time 20 -o /dev/null "$URL/api/health"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            node .github/scripts/preview-lighthouse.mjs running
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            node .github/scripts/preview-lighthouse.mjs skipped \
+              "a GitHub runner can't reach the preview (tailnet only until the public preview domain is set up, see docs/deploy.md)"
+          fi
+      - name: Lighthouse
+        id: lhci
+        if: steps.reach.outputs.ok == 'true'
+        continue-on-error: true
+        run: |
+          urls=()
+          for path in $LIGHTHOUSE_PATHS; do urls+=("--url=$URL$path"); done
+          npx --yes @lhci/cli@0.16.1 collect --config=.github/lighthouserc.json "${urls[@]}"
+          npx --yes @lhci/cli@0.16.1 upload --config=.github/lighthouserc.json || echo "::warning::report upload failed"
+          npx --yes @lhci/cli@0.16.1 assert --config=.github/lighthouserc.json
+      - name: Scores to the PR comment
+        if: steps.reach.outputs.ok == 'true' && !cancelled()
+        run: node .github/scripts/preview-lighthouse.mjs report
+      - uses: actions/upload-artifact@v7
+        if: steps.reach.outputs.ok == 'true' && !cancelled()
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Budgets
+        if: steps.lhci.outcome == 'failure'
+        run: |
+          echo "::error::Lighthouse missed a budget or did not finish, see the PR comment"
+          exit 1
