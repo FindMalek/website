@@ -35,17 +35,28 @@ if (app) {
   await dokploy("application.delete", { applicationId: app.applicationId })
 }
 
-const deployments = await github(
-  "GET",
-  `repos/${repo}/deployments?environment=preview-pr-${pr}&per_page=100`
-)
-for (const d of deployments) {
-  await github("POST", `repos/${repo}/deployments/${d.id}/statuses`, {
-    state: "inactive",
-  })
+// The comment says "removed" even when the app was never created (closed
+// mid-build), and the deployments are retired best effort.
+try {
+  const deployments = await github(
+    "GET",
+    `repos/${repo}/deployments?environment=preview-pr-${pr}&per_page=100`
+  )
+  for (const d of deployments) {
+    await github("POST", `repos/${repo}/deployments/${d.id}/statuses`, {
+      state: "inactive",
+    })
+  }
+} catch (error) {
+  console.error(error)
 }
 
-if (app) await updateComment(repo, pr, { status: "removed", error: null })
+await updateComment(
+  repo,
+  pr,
+  { status: "removed", error: null },
+  { existing: true }
+)
 summary(
   `### Preview cleanup\n\n${app ? `deleted ${appName(pr)}` : "nothing to delete"}`
 )

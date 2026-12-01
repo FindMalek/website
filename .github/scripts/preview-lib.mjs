@@ -27,22 +27,33 @@ export function output(values) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // The home line drops a connection now and then (PR 314 failed on a 10s
-// connect timeout to Dokploy), so network and gateway errors are retried.
+// connect timeout to Dokploy). Reads retry any network or gateway error.
+// Writes only retry when the request never left (connect errors): a POST that
+// timed out may have landed, and a second application.deploy queues a build.
+const NOT_SENT = new Set([
+  "UND_ERR_CONNECT_TIMEOUT",
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+])
+
 async function call(url, init, label, tries = 4) {
+  const read = !init.method || init.method === "GET"
   for (let attempt = 1; ; attempt++) {
     let res
     try {
       res = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) })
     } catch (error) {
-      if (attempt >= tries)
-        throw new Error(
-          `${label} failed: ${error.cause?.code ?? error.message}`
-        )
+      const code = error.cause?.code ?? error.name
+      if (attempt >= tries || !(read || NOT_SENT.has(code)))
+        throw new Error(`${label} failed: ${code ?? error.message}`)
       await sleep(attempt * 5_000)
       continue
     }
     const text = await res.text()
-    if ([502, 503, 504].includes(res.status) && attempt < tries) {
+    if (read && [502, 503, 504].includes(res.status) && attempt < tries) {
       await sleep(attempt * 5_000)
       continue
     }
@@ -132,13 +143,18 @@ export function parseState(body) {
 }
 
 // Comments made before the state existed start with `<!-- website-preview -->`.
+// Only the workflow's own comment counts: anyone can post that marker.
 async function findSticky(repo, pr) {
   for (let page = 1; page < 10; page++) {
     const comments = await github(
       "GET",
       `repos/${repo}/issues/${pr}/comments?per_page=100&page=${page}`
     )
-    const hit = comments.find((c) => c.body?.startsWith(`<!-- ${MARKER}`))
+    const hit = comments.find(
+      (c) =>
+        c.user?.login === "github-actions[bot]" &&
+        c.body?.startsWith(`<!-- ${MARKER}`)
+    )
     if (hit) return { id: hit.id, state: parseState(hit.body) }
     if (comments.length < 100) break
   }
@@ -146,8 +162,15 @@ async function findSticky(repo, pr) {
 }
 
 // Merges `patch` into the state kept in the sticky comment and re-renders it.
-export async function updateComment(repo, pr, patch) {
+// `existing: true` leaves a PR without a comment alone.
+export async function updateComment(
+  repo,
+  pr,
+  patch,
+  { existing = false } = {}
+) {
   const sticky = await findSticky(repo, pr)
+  if (!sticky && existing) return null
   const state = {
     ...sticky?.state,
     ...patch,

@@ -53,7 +53,12 @@ if (mode === "running") {
       byPath.set(path, {
         path,
         scores,
-        report: links[lhr.requestedUrl] ?? null,
+        // links.json is keyed by the final URL (after redirects).
+        report:
+          links[lhr.finalDisplayedUrl] ??
+          links[lhr.finalUrl] ??
+          links[lhr.requestedUrl] ??
+          null,
       })
   }
   const order = (env.LIGHTHOUSE_PATHS ?? "").split(" ").filter(Boolean)

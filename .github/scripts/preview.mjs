@@ -217,15 +217,22 @@ try {
 }
 
 const ok = result === "ready"
-await setStatus(ok ? "success" : "failure")
-await updateComment(repo, pr, {
-  status: result,
-  error: ok ? null : mask(error, secrets),
-  lighthouse: ok
-    ? { status: "pending" }
-    : { status: "skipped", note: "the preview did not deploy" },
-})
+// Lighthouse only needs `ready`; a GitHub hiccup below must not hide it.
 output({ ready: String(ok) })
+await Promise.allSettled([
+  setStatus(ok ? "success" : "failure"),
+  updateComment(repo, pr, {
+    status: result,
+    error: ok ? null : mask(error, secrets),
+    lighthouse: ok
+      ? { status: "pending" }
+      : { status: "skipped", note: "the preview did not deploy" },
+  }),
+]).then((settled) =>
+  settled
+    .filter((s) => s.status === "rejected")
+    .forEach((s) => console.error(s.reason))
+)
 summary(
   `### Preview ${result}\n\n${url}${ok ? "" : `\n\n${mask(error, secrets)}`}`
 )
