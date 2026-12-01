@@ -13,10 +13,17 @@ export interface WritingRow {
   excerpt: string
   image?: string
   imageAlt?: string
+  meta?: string
 }
 
 // Hovering a title floats the post's cover and first line beside the list.
-export function WritingList({ posts }: { posts: WritingRow[] }) {
+export function WritingList({
+  posts,
+  showExcerpt = false,
+}: {
+  posts: WritingRow[]
+  showExcerpt?: boolean
+}) {
   const [hovered, setHovered] = useState<WritingRow | null>(null)
   const [top, setTop] = useState(0)
   const [left, setLeft] = useState(0)
@@ -45,14 +52,24 @@ export function WritingList({ posts }: { posts: WritingRow[] }) {
               }}
               className="hover:bg-foreground/[0.04] group flex items-baseline justify-between gap-6 rounded-xl px-3 py-3 transition-colors"
             >
-              <span className="text-foreground/90 group-hover:text-foreground text-[0.9375rem] leading-snug">
-                {post.title}
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="text-foreground/90 group-hover:text-foreground text-[0.9375rem] leading-snug">
+                  {post.title}
+                </span>
+                {showExcerpt && (
+                  <span className="text-muted-foreground line-clamp-1 text-[0.8125rem]">
+                    {post.excerpt}
+                  </span>
+                )}
               </span>
               <time
                 dateTime={post.date}
                 className="text-faint-foreground shrink-0 font-mono text-[0.75rem]"
               >
                 {post.dateLabel}
+                {post.meta && (
+                  <span className="mt-1 block text-right">{post.meta}</span>
+                )}
               </time>
             </Link>
           </li>
