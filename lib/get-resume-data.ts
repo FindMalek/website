@@ -5,6 +5,8 @@ import { RESUME_SLUG, RESUME_USERNAME } from "@/config/consts"
 
 export type ResumeData = typeof resumeFallback
 
+export const RESUME_REVALIDATE_SECONDS = 300
+
 /**
  * Just enough of a shape check to catch a malformed/truncated response
  * before it reaches call sites that assume these fields exist (e.g.
@@ -51,7 +53,8 @@ async function fetchLiveResumeData(): Promise<ResumeData | null> {
  * Live Reactive Resume data, cached and falling back to the source-controlled
  * data/resume.json snapshot if the RxResume API is unreachable -- the site's
  * CV content and AI chat context shouldn't go down over a third-party outage.
- * Revalidates every 6h; resume content changes far less often than that.
+ * Revalidates every 5 min so edits in Reactive Resume reach the site, the
+ * chatbot and /cv.pdf without a redeploy; the json fetch is cheap.
  */
 export const getResumeData = unstable_cache(
   async (): Promise<ResumeData> => {
@@ -59,5 +62,5 @@ export const getResumeData = unstable_cache(
     return live ?? resumeFallback
   },
   ["resume-data"],
-  { revalidate: 21600 }
+  { revalidate: RESUME_REVALIDATE_SECONDS }
 )

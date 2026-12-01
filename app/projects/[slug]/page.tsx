@@ -41,6 +41,19 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   return {
     title: project.name,
     description: project.overview,
+    alternates: { canonical: project.href },
+    openGraph: {
+      type: "article",
+      url: project.href,
+      title: project.name,
+      description: project.overview,
+      siteName: "Malek Gara-Hellal",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.name,
+      description: project.overview,
+    },
   }
 }
 
