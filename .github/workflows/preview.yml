@@ -1,0 +1,47 @@
+name: preview
+
+# One Dokploy app per pull request on the homelab, built from the PR branch
+# with the repo Dockerfile, at https://pr-<N>-website.preview.findmalek.engineer.
+# Needs repo variable DOKPLOY_URL and secret DOKPLOY_TOKEN; without them the
+# job exits green with a note. Optional: variable PREVIEW_DOMAIN, secret
+# PREVIEW_ENV (extra KEY=value lines). See docs/deploy.md.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  deploy:
+    name: dokploy preview
+    # Fork PRs get no secrets, and their branch isn't on this repo's remote.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node .github/scripts/preview.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOKPLOY_URL: ${{ vars.DOKPLOY_URL }}
+          DOKPLOY_TOKEN: ${{ secrets.DOKPLOY_TOKEN }}
+          PREVIEW_DOMAIN: ${{ vars.PREVIEW_DOMAIN }}
+          PREVIEW_ENV: ${{ secrets.PREVIEW_ENV }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
