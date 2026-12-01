@@ -2,6 +2,7 @@ import { isValidElement } from "react"
 import Image from "next/image"
 
 import { CodeBlock } from "@/components/blog/code-block"
+import { BLOG_BLOCKS } from "@/components/blog/interactive"
 
 function getText(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node)
@@ -85,6 +86,7 @@ function Table(props: React.ComponentProps<"table">) {
 }
 
 export const POST_MDX_COMPONENTS = {
+  ...BLOG_BLOCKS,
   h2: createHeading("h2"),
   h3: createHeading("h3"),
   pre: CodeBlock,
