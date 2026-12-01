@@ -21,7 +21,9 @@ Shell history search only works if you remember how a command started. You know 
 
 guesswork keeps the ghost text and changes the matching. An AI model ranks your recent history by what you probably mean. Type `gst` and it suggests `git status`. Type "last 5 commits", with nothing in history starting that way, and it still finds `git log --oneline -5`.
 
-![guesswork suggesting git status from "gst" and git log from "last 5 commits" in a real terminal session](/project/guesswork-demo.gif)
+Try it. This prompt is wired to the live ranking the landing page uses, against a fixed sample history:
+
+<GuessTerminal />
 
 It started as a rebrand and rebuild of [`jev-shell-history`](https://github.com/mrnugget/jev-shell-history), a plugin that already ranked history with a model and did it well. The ranking is its work, and I kept it. My work was making it something a stranger can install in one command: a choice of provider, real cost numbers, an arrow-key setup wizard, a hosted install URL and a landing page.
 
@@ -91,9 +93,3 @@ Providers landed in [`37fdd02`](https://github.com/FindMalek/guesswork/commit/37
 />
 
 CI runs [typecheck, unit tests and shell syntax checks](https://github.com/FindMalek/guesswork/blob/2b79a31/.github/workflows/ci.yml#L19-L28) on every PR, plus a [gated e2e job](https://github.com/FindMalek/guesswork/blob/2b79a31/.github/workflows/ci.yml#L30-L56) that drives a real interactive zsh in a pty. It's listed in [`unixorn/awesome-zsh-plugins`](https://github.com/unixorn/awesome-zsh-plugins). I don't have install or usage numbers worth quoting yet.
-
-## Links
-
-- Site: [guesswork.findmalek.com](https://guesswork.findmalek.com)
-- Repo: [github.com/findmalek/guesswork](https://github.com/findmalek/guesswork)
-- Install: `curl -fsSL https://guesswork.findmalek.com/install.sh | bash`

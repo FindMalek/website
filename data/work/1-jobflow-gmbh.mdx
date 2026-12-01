@@ -54,11 +54,21 @@ Both pipelines were rolled out behind a feature flag. After the rollout I delete
 
 The AI services have fixture datasets and run in Braintrust. I set up the project layout, the shared sampling, nested trace spans so one conversation reads as one tree, and an end-to-end chain eval scored by an LLM judge. The same evals were used to decide a model change: non-sensitive prompts moved to a cheaper model after the evals.
 
+Here is the idea in miniature. Pick the candidate prompt and run it: it reads most messages right, but the gate still blocks it.
+
+<EvalPlayground />
+
+And this is what one run looks like as a trace, one span per step:
+
+<TraceExplorer />
+
 I also wrote the prompts and eval datasets for scraping and importing job data, using realistic page noise, and extended the extraction for scraped companies.
 
 ## Search that stopped being slow
 
 The admin tool that estimates how many users and teams are within a distance of a job location was slow. I measured it with a benchmark script on a near-production clone, then replaced the per-row distance calculation with a PostGIS geography column and a partial GIST index. On that data the estimate went from about 90 seconds to about 100 milliseconds. The change also added input validation for coordinates, smaller responses and integration tests.
+
+<LocationRace />
 
 ## CV and cover letter rendering
 
@@ -68,10 +78,10 @@ CV and cover letter PDFs had a stretch of about ten rendering fixes in three mon
 
 <Stats
   items={[
-    { value: "332", label: "merged pull requests" },
-    { value: "315", label: "pull requests reviewed" },
-    { value: "~16k", label: "lines of retired pipeline code deleted" },
-    { value: "~100 ms", label: "location estimate, down from about 90 s" },
+    { value: "332", label: "merged pull requests", detail: "From the monorepo's GitHub history." },
+    { value: "315", label: "pull requests reviewed", detail: "Reviews matter as much as my own PRs on a 47-person repo." },
+    { value: "~16k", label: "lines of retired pipeline code deleted", detail: "The v1 to v3 pipelines, removed after the flagged rollout." },
+    { value: "~100 ms", label: "location estimate, down from about 90 s", detail: "PostGIS geography column plus a partial GIST index." },
   ]}
 />
 

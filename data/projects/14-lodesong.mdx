@@ -20,9 +20,26 @@ I got tired of Spotify. The UI kept changing under me and every update moved som
 
 It's a web app that talks to [Navidrome](https://www.navidrome.org), the self-hosted music server on my home lab. My library has 3,000+ tracks and it feels fast. It runs at [player.findmalek.engineer](https://player.findmalek.engineer) behind my own Navidrome login, so every screenshot here comes from a generated demo library, not my music.
 
-![Album page of the demo library with the queue panel open on the right, the player bar at the bottom and three upcoming songs marked as saved for offline.](/project/lodesong/queue.webp)
+There's also a public demo with a generated library, the same build with demo mode on. Play something:
 
-_The album page with the queue open. The small arrows next to the time are songs already saved on this device._
+<LiveEmbed
+  src="https://demo.lodesong.findmalek.engineer"
+  poster="/project/lodesong/queue.webp"
+  title="lodesong demo"
+  caption="The real player on my home lab, with a generated demo library."
+/>
+
+<Gallery
+  title="Around the player"
+  items={[
+    { src: "/project/lodesong/queue.webp", alt: "Album page of the demo library with the queue panel open on the right, the player bar at the bottom and three upcoming songs marked as saved for offline.", caption: "The queue. The small arrows are songs already saved on this device.", wide: true },
+    { src: "/project/lodesong/lyrics.webp", alt: "The lyrics view.", caption: "Lyrics.", wide: true },
+    { src: "/project/lodesong/search-typo.webp", alt: "Search finding results despite a typo.", caption: "Search that forgives typos.", wide: true },
+    { src: "/project/lodesong/equalizer.webp", alt: "The equalizer panel.", caption: "The equalizer.", wide: true },
+    { src: "/project/lodesong/shortcuts.webp", alt: "The keyboard shortcuts sheet.", caption: "A shortcut for everything.", wide: true },
+    { src: "/project/lodesong/stats.webp", alt: "Listening stats.", caption: "Listening stats.", wide: true },
+  ]}
+/>
 
 ## My role
 
@@ -118,9 +135,3 @@ The code behind these: [`api.ts`](https://github.com/FindMalek/lodesong/blob/db4
 The repo also has 129 unit test files and 17 Swift test files. Every PR gets its own preview with the demo library, and release-please turns PR titles into the changelog. Errors, logs, traces and metrics go to my own GlitchTip and OpenObserve, opt-in, with no song titles or tokens ([#668](https://github.com/FindMalek/lodesong/pull/668), [#742](https://github.com/FindMalek/lodesong/pull/742), [#747](https://github.com/FindMalek/lodesong/pull/747)).
 
 It's my own player, so there are no usage numbers beyond me: I use the web player at my desk and the iPhone app on the go, every day. What's still rough: my home internet is slow, and streaming from the lab over it is the weakest part. The phone hand-off with Arpeggi, the iPhone Subsonic app I used before lodesong had its own, has a manual test plan ([`docs/sync.md`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/docs/sync.md)) with every row still pending, so I won't claim it works. I'm calling the project done. What's left is a [roadmap](https://github.com/FindMalek/lodesong/blob/main/docs/ROADMAP.md) of nice-to-haves, not gaps.
-
-## Links
-
-- Repo: [github.com/FindMalek/lodesong](https://github.com/FindMalek/lodesong)
-- Releases: [github.com/FindMalek/lodesong/releases](https://github.com/FindMalek/lodesong/releases)
-- iPhone install steps: [`docs/ios.md`](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/docs/ios.md)
