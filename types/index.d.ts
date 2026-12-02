@@ -15,6 +15,7 @@ export type SiteConfig = {
     spotify: string
     resume: string
   }
+  sameAs: string[]
   images: {
     default: string
     notFound: string
