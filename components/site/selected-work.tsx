@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 
 import { SELECTED_WORK, type SelectedWork } from "@/config/selected-work"
 
+import { JobflowCover } from "@/components/site/jobflow-cover"
 import { PipelineVisual } from "@/components/site/pipeline-visual"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
@@ -28,6 +29,8 @@ function WorkFrame({
             sizes="(min-width: 680px) 640px, 100vw"
             className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
           />
+        ) : work.visual === "jobflow" ? (
+          <JobflowCover />
         ) : work.visual === "pipeline" ? (
           <PipelineVisual />
         ) : null}

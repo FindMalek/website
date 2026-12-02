@@ -12,6 +12,7 @@ import {
 import { CASE_MDX_COMPONENTS } from "@/components/site/case-study/case-mdx"
 import { CaseNext } from "@/components/site/case-study/case-next"
 import { CaseToc } from "@/components/site/case-study/case-toc"
+import { JobflowCover } from "@/components/site/jobflow-cover"
 
 interface WorkPageByIdProps {
   params: Promise<{ slug: string }>
@@ -90,6 +91,7 @@ export default async function WorkPageById({ params }: WorkPageByIdProps) {
         meta={meta}
         chips={work.chips ?? work.skills}
         link={work.link}
+        coverNode={work.href === "/work/jobflow" ? <JobflowCover /> : undefined}
       />
 
       <ArticleContent className="blog-prose prose prose-gray mt-14 max-w-none">
