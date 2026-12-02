@@ -1,6 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 
 const INTERACTIVE = "a,button,[role=button],summary,label,select,[data-cursor]"
 const TEXT_INPUT = "input,textarea,[contenteditable=true]"
@@ -22,31 +28,43 @@ function subscribePointer(onChange: () => void) {
     lists.forEach((list) => list.removeEventListener("change", onChange))
 }
 
-// A collaborator-style cursor: a blue arrow with a name tag, like being in
-// someone's design file. The tag says "you" until you point at something,
-// then says what clicking does (data-cursor, or a sensible default). Over
-// draggable demos it becomes a hand. Mouse and trackpad only; touch, reduced
-// motion and forced colours keep the system pointer.
-type Mode = "arrow" | "hand" | "text"
+// A collaborator-style cursor: a blue arrow like being in someone's design
+// file. It only grows a name tag where the tag says something the page
+// doesn't (data-cursor, e.g. "Open case study" or "Drag"), and that tag stays
+// inside the labelled area so it never sits on text. Other controls just get
+// a bigger arrow. Mouse and trackpad only; touch, reduced motion and forced
+// colours keep the system pointer.
+type Mode = "arrow" | "point" | "hand" | "text"
 
-function labelFor(el: Element | null): { label: string; mode: Mode } {
-  if (!el) return { label: "you", mode: "arrow" }
-  if (el.closest(TEXT_INPUT)) return { label: "", mode: "text" }
+interface Hit {
+  label: string
+  mode: Mode
+  box: Element | null
+}
+
+const IDLE: Hit = { label: "", mode: "arrow", box: null }
+
+function hitFor(el: Element | null): Hit {
+  if (!el) return IDLE
+  if (el.closest(TEXT_INPUT)) return { label: "", mode: "text", box: null }
   const target = el.closest(INTERACTIVE)
-  if (!target) return { label: "you", mode: "arrow" }
+  if (!target) return IDLE
   const custom = target.getAttribute("data-cursor")
   if (custom)
-    return { label: custom, mode: custom === "Drag" ? "hand" : "arrow" }
-  const href = target.getAttribute("href")
-  if (href?.startsWith("http")) return { label: "Open", mode: "arrow" }
-  if (href) return { label: "Go", mode: "arrow" }
-  return { label: "Click", mode: "arrow" }
+    return {
+      label: custom,
+      mode: custom === "Drag" ? "hand" : "arrow",
+      box: target,
+    }
+  return { label: "", mode: "point", box: null }
 }
 
 export function Cursor() {
   const pointerRef = useRef<HTMLDivElement>(null)
   const tagRef = useRef<HTMLDivElement>(null)
-  const [label, setLabel] = useState("you")
+  const pillRef = useRef<HTMLSpanElement>(null)
+  const placeRef = useRef<() => void>(null)
+  const [label, setLabel] = useState("")
   const [mode, setMode] = useState<Mode>("arrow")
   const [down, setDown] = useState(false)
   const enabled = useSyncExternalStore(
@@ -55,31 +73,34 @@ export function Cursor() {
     () => false
   )
 
+  useLayoutEffect(() => {
+    placeRef.current?.()
+  }, [label])
+
   useEffect(() => {
     if (!enabled) return
     const root = document.documentElement
     root.classList.add("has-cursor")
 
     const target = { x: -100, y: -100 }
+    const goal = { x: -100, y: -100 }
     const tag = { x: -100, y: -100 }
+    let box: Element | null = null
     let visible = false
     let raf = 0
 
     // The arrow is exact; the tag trails a little, like a live cursor.
     const loop = () => {
       raf = 0
-      tag.x += (target.x - tag.x) * 0.28
-      tag.y += (target.y - tag.y) * 0.28
+      tag.x += (goal.x - tag.x) * 0.28
+      tag.y += (goal.y - tag.y) * 0.28
       if (pointerRef.current) {
         pointerRef.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`
       }
       if (tagRef.current) {
         tagRef.current.style.transform = `translate3d(${tag.x}px, ${tag.y}px, 0)`
       }
-      if (
-        Math.abs(target.x - tag.x) > 0.2 ||
-        Math.abs(target.y - tag.y) > 0.2
-      ) {
+      if (Math.abs(goal.x - tag.x) > 0.2 || Math.abs(goal.y - tag.y) > 0.2) {
         raf = requestAnimationFrame(loop)
       }
     }
@@ -87,20 +108,38 @@ export function Cursor() {
       if (!raf) raf = requestAnimationFrame(loop)
     }
 
+    // Below and right of the tip, flipped to the other side when that would
+    // spill out of the labelled area onto whatever is around it.
+    const place = () => {
+      goal.x = target.x + 14
+      goal.y = target.y + 16
+      const pill = pillRef.current
+      if (box && pill) {
+        const area = box.getBoundingClientRect()
+        const width = pill.offsetWidth
+        const height = pill.offsetHeight
+        if (goal.x + width > area.right - 6) goal.x = target.x - width - 6
+        if (goal.y + height > area.bottom - 6) goal.y = target.y - height - 6
+      }
+      schedule()
+    }
+    placeRef.current = place
+
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return
       target.x = event.clientX
       target.y = event.clientY
+      const hit = hitFor(event.target as Element | null)
+      box = hit.box
+      setLabel(hit.label)
+      setMode(hit.mode)
+      place()
       if (!visible) {
         visible = true
-        tag.x = target.x
-        tag.y = target.y
+        tag.x = goal.x
+        tag.y = goal.y
         root.classList.add("cursor-visible")
       }
-      const next = labelFor(event.target as Element | null)
-      setLabel(next.label)
-      setMode(next.mode)
-      schedule()
     }
     const onDown = () => setDown(true)
     const onUp = () => setDown(false)
@@ -118,6 +157,7 @@ export function Cursor() {
 
     return () => {
       cancelAnimationFrame(raf)
+      placeRef.current = null
       root.classList.remove("has-cursor", "cursor-visible")
       window.removeEventListener("pointermove", onMove)
       window.removeEventListener("pointerdown", onDown)
@@ -162,7 +202,7 @@ export function Cursor() {
             width="18"
             height="18"
             viewBox="0 0 18 18"
-            className={`-ml-0.5 -mt-0.5 drop-shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-150 ${down ? "scale-90" : ""}`}
+            className={`-ml-0.5 -mt-0.5 origin-top-left drop-shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-150 ${down ? "scale-90" : mode === "point" ? "scale-[1.2]" : ""}`}
           >
             <path
               d="M2.2 1.6 15.4 7.4c.6.3.6 1.1-.1 1.3l-5.4 1.6-2.3 5.1c-.3.6-1.1.6-1.3-.1L1.3 2.5c-.2-.6.4-1.1.9-.9Z"
@@ -173,18 +213,16 @@ export function Cursor() {
           </svg>
         )}
       </div>
-      {mode !== "text" && label && (
-        <div
-          ref={tagRef}
-          className="absolute left-0 top-0 will-change-transform"
-        >
+      <div ref={tagRef} className="absolute left-0 top-0 will-change-transform">
+        {mode !== "text" && label && (
           <span
-            className={`bg-signal absolute left-[14px] top-[16px] whitespace-nowrap rounded-full px-2 py-[3px] text-[11.5px] font-medium leading-[1.3] text-white shadow-sm transition-transform duration-200 ${label === "you" ? "" : "scale-105"}`}
+            ref={pillRef}
+            className="bg-signal block whitespace-nowrap rounded-full px-2 py-[3px] text-[11.5px] font-medium leading-[1.3] text-white shadow-sm"
           >
             {label}
           </span>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }
