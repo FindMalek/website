@@ -31,28 +31,31 @@ export function ShotSwitch({
 
   return (
     <Frame caption={current.note ?? caption} hint="Switch views">
-      <div className="relative w-full" style={{ aspectRatio: aspect }}>
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={current.src}
-            initial={{ opacity: 0, scale: 1.01 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              sizes="(min-width: 680px) 640px, 100vw"
-              className="object-cover object-top"
-            />
-          </motion.div>
-        </AnimatePresence>
+      <div className="relative">
+        <div className="relative w-full" style={{ aspectRatio: aspect }}>
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={current.src}
+              initial={{ opacity: 0, scale: 1.01 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35 }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={current.src}
+                alt={current.alt}
+                fill
+                sizes="(min-width: 680px) 640px, 100vw"
+                className="object-cover object-top"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {/* Below the image on phones, where the labels would cover it. */}
         <div
           role="tablist"
-          className="glass absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full p-1"
+          className="border-glass-border sm:glass flex flex-wrap justify-center gap-0.5 border-t p-1.5 sm:absolute sm:bottom-3 sm:left-1/2 sm:max-w-[calc(100%-1.5rem)] sm:-translate-x-1/2 sm:flex-nowrap sm:overflow-x-auto sm:rounded-full sm:p-1"
         >
           {options.map((option, i) => (
             <button
@@ -65,7 +68,7 @@ export function ShotSwitch({
                 setIndex(i)
               }}
               className={cn(
-                "relative rounded-full px-3 py-1 text-[0.75rem] transition-colors",
+                "relative shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[0.75rem] transition-colors",
                 i === index
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
