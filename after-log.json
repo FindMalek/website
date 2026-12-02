@@ -1,0 +1,510 @@
+[
+ {
+  "name": "350-jobflow-desktop-dark",
+  "status": 200,
+  "h1": [
+   "LLM pipelines for a recruiting platform"
+  ],
+  "title": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems) | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-jobflow-mobile-dark",
+  "status": 200,
+  "h1": [
+   "LLM pipelines for a recruiting platform"
+  ],
+  "title": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems) | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-ceraghit-desktop-dark",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-ceraghit-mobile-dark",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-lodesong-desktop-dark",
+  "status": 200,
+  "h1": [
+   "A music player for my own server"
+  ],
+  "title": "lodesong | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-lodesong-mobile-dark",
+  "status": 200,
+  "h1": [
+   "A music player for my own server"
+  ],
+  "title": "lodesong | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-ritorno-desktop-dark",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-ritorno-mobile-dark",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-guesswork-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Type gst, get git status"
+  ],
+  "title": "guesswork | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-guesswork-mobile-dark",
+  "status": 200,
+  "h1": [
+   "Type gst, get git status"
+  ],
+  "title": "guesswork | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-dukkani-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Storefronts for Instagram and Facebook sellers"
+  ],
+  "title": "Dukkani | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-dukkani-mobile-dark",
+  "status": 200,
+  "h1": [
+   "Storefronts for Instagram and Facebook sellers"
+  ],
+  "title": "Dukkani | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-jobflow-desktop-light",
+  "status": 200,
+  "h1": [
+   "LLM pipelines for a recruiting platform"
+  ],
+  "title": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems) | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-ceraghit-mobile-light",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-qtech-desktop-dark",
+  "status": 200,
+  "h1": [
+   "The marketing site and first retrieval pipeline"
+  ],
+  "title": "QTech AI (now Qorelo): Founding Engineer | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "350-zero-locker-mobile-light",
+  "status": 200,
+  "h1": [
+   "Zero Locker"
+  ],
+  "title": "Zero Locker | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "350-archive-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Everything else"
+  ],
+  "title": "Archive | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "349-404-desktop-dark",
+  "status": 404,
+  "h1": [
+   "Nothing here"
+  ],
+  "title": "Not found | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "349-404-mobile-light",
+  "status": 404,
+  "h1": [
+   "Nothing here"
+  ],
+  "title": "Not found | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "349-404-work-desktop-light",
+  "status": 404,
+  "h1": [
+   "Nothing here"
+  ],
+  "title": "Not found | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "349-404-blog-mobile-dark",
+  "status": 404,
+  "h1": [
+   "Nothing here"
+  ],
+  "title": "Not found | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "354-ceraghit-mobile-light",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "354-ceraghit-mobile-dark",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "354-ceraghit-desktop-light",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "354-ceraghit-desktop-dark",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "354-ritorno-mobile-light",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "354-ritorno-mobile-dark",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "354-ritorno-desktop-light",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "354-ritorno-desktop-dark",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "354-ceraghit-320-light",
+  "status": 200,
+  "h1": [
+   "A ceramics studio's shop in three languages"
+  ],
+  "title": "Ceraghit | Malek Gara-Hellal",
+  "scrollW": 320,
+  "errors": []
+ },
+ {
+  "name": "354-ritorno-320-dark",
+  "status": 200,
+  "h1": [
+   "WhatsApp and email follow-ups for hotel guests"
+  ],
+  "title": "Ritorno | Malek Gara-Hellal",
+  "scrollW": 320,
+  "errors": []
+ },
+ {
+  "name": "356-blog-search-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Notes from building"
+  ],
+  "title": "Blog | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "356-blog-search-mobile-dark",
+  "status": 200,
+  "h1": [
+   "Notes from building"
+  ],
+  "title": "Blog | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "356-blog-search-desktop-light",
+  "status": 200,
+  "h1": [
+   "Notes from building"
+  ],
+  "title": "Blog | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "356-blog-search-mobile-light",
+  "status": 200,
+  "h1": [
+   "Notes from building"
+  ],
+  "title": "Blog | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "362-zero-locker-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Zero Locker"
+  ],
+  "title": "Zero Locker | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "362-sonaraem-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Sonaraem"
+  ],
+  "title": "Sonaraem | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "362-findmalek-desktop-dark",
+  "status": 200,
+  "h1": [
+   "FindMalek"
+  ],
+  "title": "FindMalek | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "362-keep-dashboard-desktop-dark",
+  "status": 200,
+  "h1": [
+   "keep-dashboard"
+  ],
+  "title": "keep-dashboard | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "362-findplate-desktop-dark",
+  "status": 200,
+  "h1": [
+   "FindPlate"
+  ],
+  "title": "FindPlate | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "366-gitcafe-mobile-light-2screens",
+  "status": 200,
+  "h1": [
+   "What GitCafe is missing for coding agents, with working code"
+  ],
+  "title": "What GitCafe is missing for coding agents, with working code | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "366-gitcafe-desktop-dark",
+  "status": 200,
+  "h1": [
+   "What GitCafe is missing for coding agents, with working code"
+  ],
+  "title": "What GitCafe is missing for coding agents, with working code | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "366-region-mobile-light-2screens",
+  "status": 200,
+  "h1": [
+   "My app was in Virginia, my database was in Frankfurt"
+  ],
+  "title": "My app was in Virginia, my database was in Frankfurt | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "366-region-desktop-dark",
+  "status": 200,
+  "h1": [
+   "My app was in Virginia, my database was in Frankfurt"
+  ],
+  "title": "My app was in Virginia, my database was in Frankfurt | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "366-registry-mobile-light-2screens",
+  "status": 200,
+  "h1": [
+   "Four copies of the same list: an alarm destination registry for Databuddy"
+  ],
+  "title": "Four copies of the same list: an alarm destination registry for Databuddy | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "366-registry-desktop-dark",
+  "status": 200,
+  "h1": [
+   "Four copies of the same list: an alarm destination registry for Databuddy"
+  ],
+  "title": "Four copies of the same list: an alarm destination registry for Databuddy | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "367-findplate-diagram-mobile-dark",
+  "status": 200,
+  "h1": [
+   "FindPlate"
+  ],
+  "title": "FindPlate | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "367-findplate-diagram-desktop-light",
+  "status": 200,
+  "h1": [
+   "FindPlate"
+  ],
+  "title": "FindPlate | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ },
+ {
+  "name": "367-sonaraem-diagram-mobile-dark",
+  "status": 200,
+  "h1": [
+   "Sonaraem"
+  ],
+  "title": "Sonaraem | Malek Gara-Hellal",
+  "scrollW": 375,
+  "errors": []
+ },
+ {
+  "name": "367-sonaraem-diagram-desktop-light",
+  "status": 200,
+  "h1": [
+   "Sonaraem"
+  ],
+  "title": "Sonaraem | Malek Gara-Hellal",
+  "scrollW": 1440,
+  "errors": []
+ }
+]

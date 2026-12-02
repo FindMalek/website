@@ -1,0 +1,1015 @@
+{
+ "results": [
+  {
+   "w": 1440,
+   "r": "/",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/archive",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/jobflow",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/function03",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/ceraghit",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/hortensia",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/function03-ux",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/endless-byte",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/digital-army",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/qtech",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/deepmetis",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/8returns",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/undrstnd-labs",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/zero-locker",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/dukkani",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/sonaraem",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/guesswork",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/lodesong",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/keep-dashboard",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/ceraghit",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/ritorno",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/findmalek",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/lead-insight",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/undrstnd-education",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/findplate",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/stageup",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/photomater",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/syncify",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/undrstnd-developers",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/gitcafe-agent-kit",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/why-i-built-findplate",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/a-discord-provider-for-databuddy-notifications",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/databuddy-alarm-destination-registry",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/databuddy-jev-grounding-evals",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/databuddy-typed-alarm-triggers",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/databuddy-what-i-built",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/the-funnel-cache-that-never-invalidated",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/tolerating-unreadable-dashboard-fingerprints",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/a-database-per-pull-request",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/batching-clickhouse-queries-in-databuddy",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/rate-limiting-orpc",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/spotify-allowlist-rotation",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/why-your-region-matters",
+   "status": 200,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/work/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/projects/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 1440,
+   "r": "/blog/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 1440,
+   "cw": 1440,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/archive",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/jobflow",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/function03",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/ceraghit",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/hortensia",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/function03-ux",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/endless-byte",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/digital-army",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/qtech",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/deepmetis",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/8returns",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/undrstnd-labs",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/zero-locker",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/dukkani",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/sonaraem",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/guesswork",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/lodesong",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/keep-dashboard",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/ceraghit",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/ritorno",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/findmalek",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/lead-insight",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/undrstnd-education",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/findplate",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/stageup",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/photomater",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/syncify",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/undrstnd-developers",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/gitcafe-agent-kit",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/why-i-built-findplate",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/a-discord-provider-for-databuddy-notifications",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/databuddy-alarm-destination-registry",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/databuddy-jev-grounding-evals",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/databuddy-typed-alarm-triggers",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/databuddy-what-i-built",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/the-funnel-cache-that-never-invalidated",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/tolerating-unreadable-dashboard-fingerprints",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/a-database-per-pull-request",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/batching-clickhouse-queries-in-databuddy",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/rate-limiting-orpc",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/spotify-allowlist-rotation",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/why-your-region-matters",
+   "status": 200,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/work/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/projects/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  },
+  {
+   "w": 375,
+   "r": "/blog/nope",
+   "status": 404,
+   "h1": 1,
+   "sw": 375,
+   "cw": 375,
+   "errors": []
+  }
+ ],
+ "kb": [
+  {
+   "i": 0,
+   "focused": true,
+   "scrollLeft": 120,
+   "sw": 640,
+   "cw": 335
+  },
+  {
+   "i": 1,
+   "focused": true,
+   "scrollLeft": 120,
+   "sw": 640,
+   "cw": 335
+  },
+  {
+   "i": 2,
+   "focused": true,
+   "scrollLeft": 120,
+   "sw": 640,
+   "cw": 335
+  }
+ ],
+ "imgNames": {
+  "findplate": [
+   {
+    "id": "findplate-pipeline-title",
+    "resolves": true,
+    "name": "The findplate create pipeline: generate, agents, s"
+   },
+   {
+    "id": "findplate-arch-title",
+    "resolves": true,
+    "name": "Generated repo architecture: web, dashboard and do"
+   },
+   {
+    "id": "findplate-marker-title",
+    "resolves": true,
+    "name": "Marker flow: a template file with @findplate:ai ma"
+   }
+  ],
+  "sonaraem": [
+   {
+    "id": "sonaraem-pipeline-inline-title",
+    "resolves": true,
+    "name": "Sonaraem eight-stage pipeline: sync, lyrics, class"
+   },
+   {
+    "id": "sonaraem-allowlist-model-title",
+    "resolves": true,
+    "name": "Before and after: a rotating five-slot allowlist q"
+   }
+  ]
+ },
+ "rail": {
+  "zero-locker": [
+   "Intro",
+   "🌟 The Problem",
+   "✨ Core Features",
+   "🏗️ Technical Architecture",
+   "🚀 Self-Hosting",
+   "📌 Where It Stands"
+  ],
+  "sonaraem": [
+   "Intro",
+   "Overview",
+   "🌟 The Problem",
+   "🧠 The Pipeline",
+   "🛠️ Stack",
+   "🔁 CI & Background Jobs",
+   "⚙️ Engineering Challenges (the honest part)",
+   "🔒 Hitting Spotify's Platform Ceiling",
+   "📊 Status",
+   "🔗 Links"
+  ],
+  "findmalek": [
+   "Intro",
+   "🌱 Version 1.0 — Humble Beginnings",
+   "🚀 Version 2.0 — Rethinking Everything",
+   "⚙️ Tech Stack",
+   "📚 Lessons & Reflections",
+   "📌 Conclusion"
+  ],
+  "keep-dashboard": [
+   "Intro",
+   "How it grew",
+   "The pages",
+   "One snapshot every second",
+   "The container cannot run anything on the host",
+   "What was wrong, and what I did",
+   "Power cuts",
+   "What is still rough",
+   "What is next",
+   "Run it"
+  ],
+  "findplate": [
+   "Intro",
+   "The problem",
+   "What one command does",
+   "What you get",
+   "Architecture",
+   "The module system",
+   "Agents and workflow",
+   "CI and previews",
+   "Design presets",
+   "Engineering challenges",
+   "What isn't proven",
+   "Status",
+   "Links"
+  ]
+ }
+}
