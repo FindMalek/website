@@ -83,6 +83,7 @@ export function GalaxyBanner() {
       pixel: gl.getUniformLocation(program, "uPixel"),
       center: gl.getUniformLocation(program, "uCenter"),
       scale: gl.getUniformLocation(program, "uScale"),
+      shield: gl.getUniformLocation(program, "uShield"),
     }
 
     // One fragment per dither cell: the canvas is drawn at cell resolution
@@ -94,6 +95,14 @@ export function GalaxyBanner() {
       canvas.width = Math.max(1, Math.round(width / CELL_CSS_PX))
       canvas.height = Math.max(1, Math.round(height / CELL_CSS_PX))
       gl.viewport(0, 0, canvas.width, canvas.height)
+      // The text column (680px less 20px padding) from the avatar down.
+      gl.uniform4f(
+        u.shield,
+        328 / height,
+        400 / height,
+        0.5 - 200 / height,
+        0.5 - 280 / height
+      )
     }
     resize()
 
