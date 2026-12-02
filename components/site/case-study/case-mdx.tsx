@@ -14,6 +14,7 @@ import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch
 import { TraceExplorer } from "@/components/site/case-study/interactive/trace-explorer"
 import { CERAGHIT_BLOCKS } from "@/components/site/case-study/registry/ceraghit"
 import { DUKKANI_BLOCKS } from "@/components/site/case-study/registry/dukkani"
+import { HOMELAB_BLOCKS } from "@/components/site/case-study/registry/homelab"
 import { LODESONG_BLOCKS } from "@/components/site/case-study/registry/lodesong"
 
 // Building blocks the case-study MDX can use. They render inside
@@ -160,6 +161,7 @@ export const CASE_MDX_COMPONENTS = {
   ...LODESONG_BLOCKS,
   ...CERAGHIT_BLOCKS,
   ...DUKKANI_BLOCKS,
+  ...HOMELAB_BLOCKS,
   Compare,
   CaseVideo,
   GateLab,
