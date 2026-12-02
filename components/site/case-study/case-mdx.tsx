@@ -1,4 +1,5 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { CaseVideo } from "@/components/site/case-study/interactive/case-video"
 import { CheckoutSimulator } from "@/components/site/case-study/interactive/ceraghit/checkout-simulator"
 import { OrderJourney } from "@/components/site/case-study/interactive/ceraghit/order-journey"
 import { Compare } from "@/components/site/case-study/interactive/compare"
@@ -11,6 +12,7 @@ import { LiveEmbed } from "@/components/site/case-study/interactive/live-embed"
 import { LocationRace } from "@/components/site/case-study/interactive/location-race"
 import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch"
 import { TraceExplorer } from "@/components/site/case-study/interactive/trace-explorer"
+import { CERAGHIT_BLOCKS } from "@/components/site/case-study/registry/ceraghit"
 import { DUKKANI_BLOCKS } from "@/components/site/case-study/registry/dukkani"
 import { LODESONG_BLOCKS } from "@/components/site/case-study/registry/lodesong"
 
@@ -112,12 +114,8 @@ interface StatsProps {
 // Impact numbers as cards of equal height. The detail slides up inside the
 // card on hover or focus, so nothing around it moves.
 export function Stats({ items }: StatsProps) {
-  const columns =
-    items.length >= 4
-      ? "sm:grid-cols-4"
-      : items.length === 3
-        ? "sm:grid-cols-3"
-        : "sm:grid-cols-2"
+  // Two per row: labels stay readable in the 640px column.
+  const columns = items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
   return (
     <div className={`not-prose my-8 grid grid-cols-2 gap-2 ${columns}`}>
       {items.map((item) => (
@@ -160,8 +158,10 @@ export function Callout({ children }: { children: React.ReactNode }) {
 export const CASE_MDX_COMPONENTS = {
   ...POST_MDX_COMPONENTS,
   ...LODESONG_BLOCKS,
+  ...CERAGHIT_BLOCKS,
   ...DUKKANI_BLOCKS,
   Compare,
+  CaseVideo,
   GateLab,
   ProviderSwitch,
   CheckoutSimulator,

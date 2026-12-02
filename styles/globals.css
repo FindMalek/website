@@ -439,7 +439,7 @@
 }
 
 @utility eyebrow {
-  @apply text-faint-foreground font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em];
+  @apply text-muted-foreground text-[0.75rem] font-medium uppercase tracking-[0.06em];
 }
 
 @utility glass {
@@ -516,8 +516,8 @@ html:not(.cursor-visible) .site-cursor {
 
 /* Display type is Geist too: heavier and tighter instead of a second face. */
 .font-display {
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -0.022em;
 }
 
 /* Scrollbars in the brand: a thin pill in the signal blue on a clear track. */

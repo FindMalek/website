@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 
 import { SELECTED_WORK, type SelectedWork } from "@/config/selected-work"
 
+import { JobflowCover } from "@/components/site/jobflow-cover"
 import { PipelineVisual } from "@/components/site/pipeline-visual"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
@@ -17,10 +18,7 @@ function WorkFrame({
 }) {
   return (
     <div className="relative overflow-hidden rounded-[22px] p-2.5 sm:p-3">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,var(--signal-soft),transparent_60%),linear-gradient(to_bottom,color-mix(in_oklch,var(--foreground)_6%,transparent),color-mix(in_oklch,var(--foreground)_2%,transparent))]"
-      />
+      <div aria-hidden className="bg-foreground/[0.035] absolute inset-0" />
       <div className="ring-glass-border bg-background relative aspect-[16/10] overflow-hidden rounded-[14px] ring-1">
         {work.image ? (
           <Image
@@ -31,6 +29,8 @@ function WorkFrame({
             sizes="(min-width: 680px) 640px, 100vw"
             className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
           />
+        ) : work.visual === "jobflow" ? (
+          <JobflowCover />
         ) : work.visual === "pipeline" ? (
           <PipelineVisual />
         ) : null}
@@ -54,7 +54,7 @@ export function SelectedWorkSection() {
             >
               <WorkFrame work={work} priority={index === 0} />
               <div className="mt-4 px-1">
-                <h3 className="flex items-center gap-1.5 text-[1.0625rem] font-medium">
+                <h3 className="flex items-center gap-1.5 text-[0.9375rem] font-medium">
                   {work.title}
                   <span className="text-faint-foreground font-normal">
                     · {work.tagline}

@@ -4,7 +4,7 @@ image: "/project/lodesong.png"
 name: "lodesong"
 overview: "A monochrome, square-cornered web music player for Navidrome and any Subsonic server. It streams from my own home lab, with gapless playback, a service worker precache, typo-tolerant search and a keyboard shortcut for everything."
 status: "published"
-link: "https://github.com/FindMalek/lodesong"
+link: "https://lodesong.findmalek.engineer"
 href: "/projects/lodesong"
 tags: ["TypeScript", "React", "Bun", "Navidrome", "Self-hosted", "Open Source"]
 eyebrow: "Personal project · Open source"
@@ -18,9 +18,9 @@ chips: ["Self-hosted", "Gapless playback", "Offline precache", "Native iPhone ap
 
 I got tired of Spotify. The UI kept changing under me and every update moved something I used. So I built a player that never changes unless I change it. Monochrome, boxy, sharp corners, hairline borders.
 
-It's a web app that talks to [Navidrome](https://www.navidrome.org), the self-hosted music server on my home lab. My library has 3,000+ tracks and it feels fast. It runs at [player.findmalek.engineer](https://player.findmalek.engineer) behind my own Navidrome login, so every screenshot here comes from a generated demo library, not my music.
+It's a web app that talks to [Navidrome](https://www.navidrome.org), the self-hosted music server on my home lab. My library has 3,000+ tracks and it feels fast. It runs at [player.findmalek.engineer](https://player.findmalek.engineer) behind my own Navidrome login, so every screenshot here comes from a generated demo library, not my music. The code is open source on [GitHub](https://github.com/FindMalek/lodesong).
 
-There's also a public demo with a generated library, the same build with demo mode on. Play something:
+There's also a public demo with a generated library, the same build with demo mode on. Open it and play something:
 
 <LiveEmbed
   src="https://demo.lodesong.findmalek.engineer"
@@ -55,15 +55,21 @@ I can't measure my own library for you, so the numbers here come from the fake N
 
 **Virtualized lists.** Any list over 100 rows is virtualized ([`virtual.tsx`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/lib/virtual.tsx)). After jumping around the 10,000 songs, the page held 41 or 42 rows, and an [e2e test](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/e2e/virtual.e2e.ts) fails above 60. The playback position is its own ticker outside the player store ([`1fd02d4`](https://github.com/FindMalek/lodesong/commit/1fd02d43c08ed2bcf6d07ff6cf3f6b16eb6b6809)), so a list doesn't re-render every second while a song plays.
 
-![The songs page of the demo library scrolled to row 1,500, with the sidebar, the page header saying 10,000 songs and a table of rows.](/project/lodesong/songs-10k-window.webp)
+Here's the same trick on the same 10,000 songs. Scroll as fast as you like and watch how many rows actually exist:
 
-_Scrolled to row 1,512. About 42 of the 10,000 rows exist in the page._
+<LodesongScroll />
+
+**Search.** lodesong doesn't use Navidrome's search. The server keeps its own SQLite FTS5 index, one table for words and one for trigrams ([`search-index.ts`](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/apps/api/src/search-index.ts)). It tries the exact name first, then names that start with what I typed, then every word as a prefix, and last a typo match: anything that shares at least half of the query's trigrams. Songs I play more win ties. Below is a small copy of that idea in plain JavaScript over the same 10,000 generated songs, so you can feel it. The time is measured in your browser, so it's your number, not mine. The real search answers over HTTP, so its number below, 13.2 ms on loopback, includes the request.
+
+<LodesongSearch />
 
 **Data before the network.** Library data is cached in IndexedDB per account ([`queries.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/lib/queries.ts)). The songs page showed its first row in a median of 102 ms, and 64 ms on reload, in headless Chromium against a local server with no throttling. I haven't tested a slow connection.
 
 **Precache.** The service worker ([`sw.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/sw.ts)) saves the next 3 songs in the queue. It waits until the playing song has 30 seconds buffered, downloads one song at a time at low priority, and aborts if the playing song stalls. A cached song answers `Range` requests by slicing the stored file, so seeking is instant and it plays with the network off.
 
-![Diagram of the precache. The next 3 songs go from the queue to the page, which waits until 30 seconds are buffered, to the service worker, which downloads one at a time at low priority into the audio-v1 cache. A Range request on a cached song is answered with 206 by slicing the stored blob.](/project/lodesong/precache.png)
+Play with it here. Let it run once, then tap a song, stall the stream or pull the network. The rules come from [`player.ts`](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/apps/player/src/lib/player.ts) and [`sw.ts`](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/apps/player/src/sw.ts); only the speeds are made up.
+
+<LodesongPrecache />
 
 **Gapless.** Two `<audio>` decks: the idle one starts 30 ms before the end of the playing song, and the gains ramp over 5 ms so the handover doesn't click ([`decks.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/lib/decks.ts)). I didn't measure the swap. Headless Chromium has no audio output, so a number would be made up.
 
@@ -85,6 +91,8 @@ CI runs `swift test` and builds the app. Anything a simulator can't show goes in
 
 ## Key decisions
 
+<Decisions>
+
 <Decision
   n={1}
   title="The browser never talks to Navidrome"
@@ -105,12 +113,23 @@ CI runs `swift test` and builds the app. Anything a simulator can't show goes in
 
 <Decision
   n={3}
+  title="Precache only once the song is safe"
+  context="Saving the next songs for offline competes with the song that's playing for the same connection."
+  considered="Downloading the next songs as soon as they're queued."
+  chose="The page waits until the playing song has 30 seconds buffered, then the service worker saves the next 3, one at a time, at low priority. If the playing song starts buffering, the download in progress is cancelled and goes back to the front of the line."
+  tradeoff="On a bad connection the next songs might not be saved yet when the network drops. Within 45 seconds of the end, the next song loads straight from the network instead of waiting on the cache."
+/>
+
+<Decision
+  n={4}
   title="Sideload the iPhone app"
   context="I don't pay Apple 99 USD a year, so the app is not in the App Store."
   considered="The App Store, at 99 USD a year."
   chose="Every release attaches an IPA and an AltStore feed, installed with SideStore and a free Apple ID. A beta source publishes a build for every iOS change merged to main."
   tradeoff="A free Apple ID signature lasts 7 days and the app can't tell when SideStore refreshed it. So settings show the days left and the phone warns me 2 days and 1 day before."
 />
+
+</Decisions>
 
 The code behind these: [`api.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/api.ts) and [`sessions.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/sessions.ts) for the proxy, [`search-index.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/search-index.ts) and [`search.ts`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/search.ts) for search, [`docs/ios.md`](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/docs/ios.md), [#446](https://github.com/FindMalek/lodesong/pull/446), [#720](https://github.com/FindMalek/lodesong/pull/720) and [#700](https://github.com/FindMalek/lodesong/pull/700) for the iPhone install.
 
@@ -125,13 +144,13 @@ The code behind these: [`api.ts`](https://github.com/FindMalek/lodesong/blob/db4
 
 <Stats
   items={[
-    { value: "397", label: "commits on main, Oct 11 to Nov 27" },
-    { value: "386", label: "merged pull requests" },
-    { value: "30", label: "releases, v1.0.0 to v2.1.0" },
-    { value: "80", label: "Playwright e2e specs" },
+    { value: "397", label: "commits on main, Oct 11 to Nov 27", detail: "About 8 a day. 350 mine, 47 from release-please and Dependabot." },
+    { value: "386", label: "merged pull requests", detail: "339 mine, 38 release PRs and 9 Dependabot bumps." },
+    { value: "30", label: "releases, v1.0.0 to v2.1.0", detail: "v1.0.0 on Oct 24. v2.0.0, the native iPhone app, on Nov 26." },
+    { value: "80", label: "Playwright e2e specs", detail: "Plus 129 unit test files and 17 Swift test files." },
   ]}
 />
 
-The repo also has 129 unit test files and 17 Swift test files. Every PR gets its own preview with the demo library, and release-please turns PR titles into the changelog. Errors, logs, traces and metrics go to my own GlitchTip and OpenObserve, opt-in, with no song titles or tokens ([#668](https://github.com/FindMalek/lodesong/pull/668), [#742](https://github.com/FindMalek/lodesong/pull/742), [#747](https://github.com/FindMalek/lodesong/pull/747)).
+Every PR gets its own preview with the demo library, and release-please turns PR titles into the changelog. Errors, logs, traces and metrics go to my own GlitchTip and OpenObserve, opt-in, with no song titles or tokens ([#668](https://github.com/FindMalek/lodesong/pull/668), [#742](https://github.com/FindMalek/lodesong/pull/742), [#747](https://github.com/FindMalek/lodesong/pull/747)).
 
 It's my own player, so there are no usage numbers beyond me: I use the web player at my desk and the iPhone app on the go, every day. What's still rough: my home internet is slow, and streaming from the lab over it is the weakest part. The phone hand-off with Arpeggi, the iPhone Subsonic app I used before lodesong had its own, has a manual test plan ([`docs/sync.md`](https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/docs/sync.md)) with every row still pending, so I won't claim it works. I'm calling the project done. What's left is a [roadmap](https://github.com/FindMalek/lodesong/blob/main/docs/ROADMAP.md) of nice-to-haves, not gaps.

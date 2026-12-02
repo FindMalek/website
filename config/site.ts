@@ -8,7 +8,8 @@ export const siteConfig: SiteConfig = {
     "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
   url: "https://www.malekgarahellal.com",
   images: {
-    default: "https://www.malekgarahellal.com/og.png",
+    // Rendered by app/opengraph-image.tsx.
+    default: "https://www.malekgarahellal.com/opengraph-image",
     notFound: "https://www.malekgarahellal.com/not-found.png",
     logo: "https://www.malekgarahellal.com/about/author.png",
   },

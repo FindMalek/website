@@ -73,10 +73,12 @@ export function getPostMarkdownUrl(post: Pick<Post, "href">) {
   return `${getPostUrl(post)}.md`
 }
 
-export function getPostImageUrl(post: Pick<Post, "image">) {
+// Posts without a hand-made cover get the generated card from
+// app/blog/[slug]/og/route.tsx.
+export function getPostImageUrl(post: Pick<Post, "image" | "href">) {
   return post.image
     ? `${siteConfig.url}${post.image}`
-    : siteConfig.images.default
+    : `${getPostUrl(post)}/og`
 }
 
 // Root-relative links and images are made absolute so the markdown still
@@ -87,6 +89,8 @@ export function getPostImageUrl(post: Pick<Post, "image">) {
 export function getPostMarkdown(post: Post) {
   const body = post.content
     .replace(/\{\/\*[\s\S]*?\*\/\}\n*/g, "")
+    // A sentence ending in ":" right before a block only introduces it.
+    .replace(/^[^\n]*:[ \t]*\n\n(?=<[A-Z])/gm, "")
     .replace(/^<([A-Z][A-Za-z0-9]*)\b[^]*?<\/\1>\n*/gm, "")
     .replace(/^<[A-Z][A-Za-z0-9]*\b[^]*?\/>\n*/gm, "")
     .trim()

@@ -43,7 +43,7 @@ export function LiveEmbed({
           </a>
         </>
       }
-      hint={live ? "Live" : "Click to load"}
+      hint={live ? "Live" : embeddable ? "Click to load" : "Opens in a new tab"}
     >
       <div className="relative w-full" style={{ aspectRatio: aspect }}>
         {live ? (

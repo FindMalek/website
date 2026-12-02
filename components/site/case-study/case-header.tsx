@@ -14,6 +14,8 @@ interface CaseHeaderProps {
   meta: CaseMeta[]
   chips?: string[]
   cover?: { src: string; alt: string }
+  // A drawn cover in place of a screenshot (Jobflow has no public screens).
+  coverNode?: React.ReactNode
   link?: string
 }
 
@@ -24,6 +26,7 @@ export function CaseHeader({
   meta,
   chips,
   cover,
+  coverNode,
   link,
 }: CaseHeaderProps) {
   return (
@@ -74,6 +77,14 @@ export function CaseHeader({
               {chip}
             </span>
           ))}
+        </Reveal>
+      )}
+
+      {coverNode && (
+        <Reveal delay={0.16} className="mt-10">
+          <div className="ring-glass-border relative aspect-[16/10] overflow-hidden rounded-[18px] ring-1">
+            {coverNode}
+          </div>
         </Reveal>
       )}
 

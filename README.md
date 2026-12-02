@@ -1,4 +1,4 @@
-![](/public/og.png)
+![](https://www.malekgarahellal.com/opengraph-image)
 
 # 💫 [Malek Gara-Hellal](https://www.findmalek.com)
 
