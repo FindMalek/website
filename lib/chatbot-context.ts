@@ -1,7 +1,7 @@
 import { llml } from "@zenbase/llml"
 import { allProjects, allWorks } from "content-collections"
 
-import { PageContext } from "@/types"
+import { ContributionPullRequest, PageContext } from "@/types"
 
 import { ABOUT_BIO, aboutSegmentsToText } from "@/config/about"
 import { BOOKS, CLIENTS, CONTRIBUTIONS, OVERVIEW_CARDS } from "@/config/consts"
@@ -107,17 +107,27 @@ function getProjectsData() {
 }
 
 function getOpenSourceContributionsData() {
-  return CONTRIBUTIONS.filter(
-    (contribution) => contribution.pullRequests.length > 0
-  ).map((contribution) => ({
-    repository: contribution.repo,
-    mergedPullRequests: contribution.pullRequests.map((pullRequest) => ({
+  return CONTRIBUTIONS.map((contribution) => {
+    const describe = (pullRequest: ContributionPullRequest) => ({
       title: pullRequest.title,
       url: pullRequest.url ?? `${contribution.repo}/pull/${pullRequest.number}`,
       writeUp: pullRequest.post,
-    })),
-    note: contribution.archive?.note,
-  }))
+    })
+    return {
+      repository: contribution.repo,
+      mergedPullRequests: contribution.pullRequests
+        .filter((pullRequest) => !pullRequest.open)
+        .map(describe),
+      openPullRequests: contribution.pullRequests
+        .filter((pullRequest) => pullRequest.open)
+        .map(describe),
+      note: contribution.archive?.note,
+    }
+  }).filter(
+    (contribution) =>
+      contribution.mergedPullRequests.length > 0 ||
+      contribution.openPullRequests.length > 0
+  )
 }
 
 function getPersonalData() {

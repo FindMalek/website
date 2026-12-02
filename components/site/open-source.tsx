@@ -1,9 +1,13 @@
-import { CONTRIBUTIONS } from "@/config/consts"
+import { ChevronDownIcon } from "lucide-react"
+
+import type { Contribution, PullRequestCounts } from "@/types"
+
+import { CONTRIBUTIONS, GITHUB_HANDLE } from "@/config/consts"
 
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
 
-import { getMultipleRepoInfo } from "@/actions/github"
+import { getMultipleRepoInfo, getPullRequestCounts } from "@/actions/github"
 
 function repoName(url: string) {
   const [owner, name] = url.replace("https://github.com/", "").split("/")
@@ -33,24 +37,57 @@ function Star() {
   )
 }
 
+const PR_SEARCH = new URLSearchParams({ q: `is:pr involves:${GITHUB_HANDLE}` })
+
+function linkFor(contribution: Contribution) {
+  return (
+    contribution.href ??
+    contribution.archive?.post ??
+    `${contribution.repo}/pulls?${PR_SEARCH}`
+  )
+}
+
+function mergedLabel(count: number) {
+  return `${count} merged ${count === 1 ? "pull request" : "pull requests"}`
+}
+
 export async function OpenSourceSection() {
-  const contributions = CONTRIBUTIONS.filter((c) => c.pullRequests.length > 0)
-  const infos = await getMultipleRepoInfo(contributions.map((c) => c.repo))
+  const featured = CONTRIBUTIONS.filter((c) => c.featured)
+  const more = CONTRIBUTIONS.filter((c) => !c.featured)
+  const [infos, fetchedCounts] = await Promise.all([
+    getMultipleRepoInfo(featured.map((c) => c.repo)),
+    getPullRequestCounts(
+      GITHUB_HANDLE,
+      CONTRIBUTIONS.filter((c) => !c.href && !c.archive).map((c) => c.repo)
+    ),
+  ])
   const starsFor = (repo: string) =>
     infos.find((info) => info.url.toLowerCase() === repo.toLowerCase())?.stars
+  const countsFor = (contribution: Contribution): PullRequestCounts => {
+    const { owner, name } = repoName(contribution.repo)
+    const fetched = fetchedCounts[`${owner}/${name}`.toLowerCase()]
+    if (fetched) return fetched
+    const open = contribution.pullRequests.filter((pr) => pr.open).length
+    return { merged: contribution.pullRequests.length - open, open }
+  }
+  const moreCounts = more.map(countsFor)
+  const moreMerged = moreCounts.reduce((sum, c) => sum + c.merged, 0)
+  const moreOpen = moreCounts.reduce((sum, c) => sum + c.open, 0)
 
   return (
     <Section id="open-source" eyebrow="Open source">
       <ul className="grid gap-2 sm:grid-cols-2">
-        {contributions.map((contribution) => {
+        {featured.map((contribution) => {
           const { owner, name } = repoName(contribution.repo)
-          const count = contribution.pullRequests.length
+          const { merged, open } = countsFor(contribution)
           const stars = starsFor(contribution.repo)
+          const href = linkFor(contribution)
+          const external = !href.startsWith("/")
           return (
             <Reveal as="li" key={contribution.repo}>
               <a
-                href={contribution.archive?.post ?? contribution.repo}
-                target={contribution.archive?.post ? undefined : "_blank"}
+                href={href}
+                target={external ? "_blank" : undefined}
                 rel="noreferrer"
                 data-umami-event="oss-click"
                 data-umami-event-repo={name}
@@ -76,7 +113,13 @@ export async function OpenSourceSection() {
                   )}
                 </div>
                 <p className="text-muted-foreground text-[0.8125rem]">
-                  {count} {count === 1 ? "pull request" : "pull requests"}
+                  {mergedLabel(merged)}
+                  {open > 0 && (
+                    <span className="text-faint-foreground">
+                      {" "}
+                      · {open} open
+                    </span>
+                  )}
                   {contribution.archive && (
                     <span className="text-faint-foreground">
                       {" "}
@@ -89,6 +132,59 @@ export async function OpenSourceSection() {
           )
         })}
       </ul>
+      {more.length > 0 && (
+        <Reveal className="mt-2">
+          <details className="group/more rounded-2xl border">
+            <summary className="hover:text-signal flex cursor-pointer list-none items-center justify-between gap-3 p-4 transition-colors [&::-webkit-details-marker]:hidden">
+              <span className="font-medium">And {more.length} more</span>
+              <span className="text-muted-foreground flex items-center gap-2 text-[0.8125rem]">
+                {moreMerged} merged · {moreOpen} open
+                <ChevronDownIcon
+                  aria-hidden
+                  className="size-4 transition-transform group-open/more:rotate-180"
+                />
+              </span>
+            </summary>
+            <ul className="border-t px-2 py-2">
+              {more.map((contribution) => {
+                const { owner, name } = repoName(contribution.repo)
+                const { merged, open } = countsFor(contribution)
+                return (
+                  <li key={contribution.repo}>
+                    <a
+                      href={linkFor(contribution)}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-umami-event="oss-click"
+                      data-umami-event-repo={name}
+                      className="hover:bg-foreground/[0.04] group flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors"
+                    >
+                      <span className="min-w-0 truncate text-[0.875rem]">
+                        <span className="text-faint-foreground font-mono text-[0.6875rem]">
+                          {owner}/
+                        </span>
+                        <span className="group-hover:text-signal transition-colors">
+                          {name}
+                        </span>
+                      </span>
+                      {merged > 0 ? (
+                        <span className="text-muted-foreground shrink-0 font-mono text-[0.75rem]">
+                          {merged} merged
+                          {open > 0 && ` · ${open} open`}
+                        </span>
+                      ) : (
+                        <span className="border-glass-border text-muted-foreground rounded-full border px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider">
+                          Open
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </details>
+        </Reveal>
+      )}
     </Section>
   )
 }

@@ -64,6 +64,12 @@ export interface ContributionPullRequest {
   post?: string
   // Overrides `${repo}/pull/${number}` when the PR page no longer exists
   url?: string
+  open?: boolean
+}
+
+export interface PullRequestCounts {
+  merged: number
+  open: number
 }
 
 export interface ContributionArchive {
@@ -73,6 +79,9 @@ export interface ContributionArchive {
 
 export interface Contribution {
   repo: string
+  // Replaces the PR search link when GitHub search can't find the work
+  href?: string
+  featured?: boolean
   // Set when `repo` is a fork that keeps the work of a repo that went private
   archive?: ContributionArchive
   pullRequests: ContributionPullRequest[]
