@@ -1,10 +1,12 @@
 import { ChangeEvent, useState } from "react"
 import { useChat as useAIChat } from "@ai-sdk/react"
 import { DefaultChatTransport, type UIMessage } from "ai"
+import { nanoid } from "nanoid"
 
 import { PageContext } from "@/types"
 
 import { trimChatHistory } from "@/lib/chatbot-history"
+import { currentPersona } from "@/lib/persona"
 
 const WELCOME_MESSAGE: UIMessage = {
   id: "welcome-message",
@@ -15,6 +17,23 @@ const WELCOME_MESSAGE: UIMessage = {
       text: "Hey, I'm Malek. Ask me about my work, my projects, or what it'd take to build yours. I can also grab a time on my calendar or send you my CV.",
     },
   ],
+}
+
+let fallbackConversationId: string | undefined
+
+// Random per chat, so its turns can be grouped in the log. A reload clears
+// the chat, so its first message starts a new conversation.
+function conversationId(turn: number) {
+  try {
+    const saved = sessionStorage.getItem("chat-conversation")
+    if (saved && turn > 1) return saved
+    const id = nanoid()
+    sessionStorage.setItem("chat-conversation", id)
+    return id
+  } catch {
+    if (!fallbackConversationId || turn === 1) fallbackConversationId = nanoid()
+    return fallbackConversationId
+  }
 }
 
 function textMessage(
@@ -41,9 +60,20 @@ export function useChatWithTools(pageContext?: PageContext) {
     messages: [WELCOME_MESSAGE],
     transport: new DefaultChatTransport({
       api: "/api/chat",
-      prepareSendMessagesRequest: ({ messages, body }) => ({
-        body: { ...body, messages: trimChatHistory(messages) },
-      }),
+      prepareSendMessagesRequest: ({ messages, body }) => {
+        const turn = messages.filter(
+          (message) => message.role === "user"
+        ).length
+        return {
+          body: {
+            ...body,
+            messages: trimChatHistory(messages),
+            conversationId: conversationId(turn),
+            turn,
+            persona: currentPersona(),
+          },
+        }
+      },
     }),
   })
 

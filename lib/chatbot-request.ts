@@ -15,6 +15,17 @@ const requestSchema = z.object({
         .default(null),
     })
     .optional(),
+  // Logging fields only: a bad value is dropped, never a failed chat.
+  conversationId: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{8,64}$/)
+    .optional()
+    .catch(undefined),
+  turn: z.number().int().min(1).max(1000).optional().catch(undefined),
+  persona: z
+    .enum(["recruiter", "client", "engineer", "visitor"])
+    .optional()
+    .catch(undefined),
 })
 
 export async function parseChatRequest(req: Request) {
@@ -58,5 +69,11 @@ export async function parseChatRequest(req: Request) {
   }
 
   const firstUser = recent.findIndex((message) => message.role === "user")
-  return { messages: recent.slice(firstUser), pageContext: parsed.pageContext }
+  return {
+    messages: recent.slice(firstUser),
+    pageContext: parsed.pageContext,
+    conversationId: parsed.conversationId,
+    turn: parsed.turn,
+    persona: parsed.persona,
+  }
 }

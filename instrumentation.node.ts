@@ -33,7 +33,8 @@ async function startTracing() {
   }).start()
 
   // AI SDK 7 only emits spans through a registered integration.
-  registerTelemetry(new OpenTelemetry())
+  // runtimeContext puts the chat's conversation id and persona on its spans.
+  registerTelemetry(new OpenTelemetry({ runtimeContext: true }))
 }
 
 let sentry: typeof import("@sentry/node") | null = null
