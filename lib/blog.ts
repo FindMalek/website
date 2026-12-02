@@ -89,6 +89,8 @@ export function getPostImageUrl(post: Pick<Post, "image" | "href">) {
 export function getPostMarkdown(post: Post) {
   const body = post.content
     .replace(/\{\/\*[\s\S]*?\*\/\}\n*/g, "")
+    // A sentence ending in ":" right before a block only introduces it.
+    .replace(/^[^\n]*:[ \t]*\n\n(?=<[A-Z])/gm, "")
     .replace(/^<([A-Z][A-Za-z0-9]*)\b[^]*?<\/\1>\n*/gm, "")
     .replace(/^<[A-Z][A-Za-z0-9]*\b[^]*?\/>\n*/gm, "")
     .trim()
