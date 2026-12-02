@@ -26,7 +26,7 @@ function WorkFrame({
             alt={work.image.alt}
             fill
             priority={priority}
-            sizes="(min-width: 680px) 640px, 100vw"
+            sizes="(min-width: 680px) 616px, calc(100vw - 60px)"
             className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
           />
         ) : work.visual === "jobflow" ? (

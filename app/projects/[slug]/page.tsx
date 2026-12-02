@@ -2,7 +2,10 @@ import { notFound } from "next/navigation"
 import { MDXContent } from "@content-collections/mdx/react"
 import { allProjects } from "content-collections"
 
+import { getArticleJsonLd } from "@/lib/structured-data"
+
 import { ArticleContent } from "@/components/app/article-content"
+import { JsonLd } from "@/components/app/json-ld"
 import {
   CaseHeader,
   type CaseMeta,
@@ -75,6 +78,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <article>
+      <JsonLd
+        data={getArticleJsonLd({
+          href: project.href,
+          headline: project.name,
+          description: project.overview,
+          publishedAt: project.publishedAt,
+          updatedAt: project.updatedAt,
+        })}
+      />
       <CaseToc />
       <CaseHeader
         eyebrow={
