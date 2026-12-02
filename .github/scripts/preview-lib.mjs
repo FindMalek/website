@@ -235,16 +235,22 @@ export function changedRoutes(files, read, max = 6) {
   }
 }
 
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")
+
+// Vercel's "Dec 2, 2026 8:14am UTC".
 export function utc(date) {
-  return `${new Date(date).toISOString().slice(0, 16).replace("T", " ")} UTC`
+  const d = new Date(date)
+  const h = d.getUTCHours()
+  const min = String(d.getUTCMinutes()).padStart(2, "0")
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()} ${h % 12 || 12}:${min}${h < 12 ? "am" : "pm"} UTC`
 }
 
 const STATUS = {
-  building: "🟡 Building",
-  ready: "✅ Ready",
-  failed: "❌ Failed",
-  cancelled: "⚪ Cancelled",
-  removed: "⚪ Removed",
+  building: ["🔄", "Building"],
+  ready: ["✅", "Ready"],
+  failed: ["❌", "Failed"],
+  cancelled: ["🚫", "Canceled"],
+  removed: ["⚪", "Deleted"],
 }
 
 const CATEGORIES = [
@@ -301,27 +307,28 @@ function lighthouseSection(lh, url) {
   return lines
 }
 
+// Same layout as the vercel[bot] comment, so a PR reads the same as before.
 export function renderComment(s) {
   const json = JSON.stringify(s).replace(/-->/g, "--\\u003e")
-  const sha = String(s.sha ?? "").slice(0, 7)
-  const commit = s.sha
-    ? `[\`${sha}\`](https://github.com/${s.repo}/commit/${s.sha})`
-    : "-"
-  const preview =
-    s.url && s.status !== "removed" ? `[Visit preview](${s.url})` : "-"
-  const links = [
-    s.inspectUrl && `[Dokploy deployment](${s.inspectUrl})`,
-    s.runUrl && `[Workflow run](${s.runUrl})`,
-  ].filter(Boolean)
+  const owner = String(s.repo).split("/")[0]
+  const docs = `https://github.com/${s.repo}/blob/${s.sha ?? "HEAD"}/docs/deploy.md#pr-previews`
+  const [icon, label] = STATUS[s.status] ?? ["", s.status]
+  const status = s.runUrl
+    ? `${icon} [${label}](${s.runUrl})`
+    : `${icon} ${label}`
+  const preview = s.url && s.status !== "removed" ? `[Preview](${s.url})` : ""
+  const avatar = `<sup><img src="https://avatars.githubusercontent.com/${owner}?s=32" width="16" height="16" align="middle" alt="" /></sup>`
+  const project = s.inspectUrl
+    ? `<a href="${s.inspectUrl}">${avatar}</a> [website](${s.inspectUrl})`
+    : `${avatar} website`
   const lines = [
     `<!-- ${MARKER} ${json} -->`,
-    "### Preview",
+    `The latest updates on your projects. Learn more about [home lab previews](${docs}).`,
     "",
-    "| App | Status | Preview | Commit | Updated |",
-    "| :-- | :-- | :-- | :-- | :-- |",
-    `| **website** | ${STATUS[s.status] ?? s.status} | ${preview} | ${commit} | ${utc(s.updatedAt)} |`,
+    "| Project | Deployment | Actions | Updated |",
+    "| :--- | :----- | :------ | :------ |",
+    `| ${project} | ${status} | ${preview} | <relative-time datetime="${s.updatedAt}">${utc(s.updatedAt)}</relative-time> |`,
   ]
-  if (links.length) lines.push("", links.join(" · "))
   if (s.status === "failed" && s.error)
     lines.push(
       "",
@@ -333,18 +340,19 @@ export function renderComment(s) {
       "",
       "</details>"
     )
-  if (s.status === "removed") {
-    lines.push("", "The PR is closed and the preview app is deleted.")
-    return lines.join("\n")
-  }
+  if (s.status === "removed") return lines.join("\n")
+  const changed = s.changed ?? { routes: [], other: 0 }
   lines.push(
     "",
-    "#### Lighthouse",
+    "<details><summary>Lighthouse and changed pages</summary>",
     "",
-    ...lighthouseSection(s.lighthouse, s.url)
+    "**Lighthouse**",
+    "",
+    ...lighthouseSection(s.lighthouse, s.url),
+    "",
+    "**Changed**",
+    ""
   )
-  const changed = s.changed ?? { routes: [], other: 0 }
-  lines.push("", "#### What changed", "")
   for (const r of changed.routes) {
     const og = r.og ? ` · [OG image](${s.url}${r.og})` : ""
     lines.push(`- [\`${r.path}\`](${s.url}${r.path})${og}`)
@@ -354,6 +362,8 @@ export function renderComment(s) {
     lines.push(`- ${changed.other} other file${changed.other === 1 ? "" : "s"}`)
   lines.push(
     `- home OG image: [\`/opengraph-image\`](${s.url}/opengraph-image)`,
+    "",
+    "</details>",
     "",
     "<sub>noindex, deleted when the PR closes.</sub>"
   )

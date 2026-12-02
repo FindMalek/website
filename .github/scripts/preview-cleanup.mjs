@@ -54,7 +54,7 @@ try {
 await updateComment(
   repo,
   pr,
-  { status: "removed", error: null },
+  { status: "removed", error: null, runUrl: env.RUN_URL },
   { existing: true }
 )
 summary(

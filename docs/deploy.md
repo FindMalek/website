@@ -64,26 +64,22 @@ synchronize, ready_for_review):
    Lighthouse's temporary public storage (linked from the comment, kept 7
    days) and the `lighthouse` artifact.
 
-The comment is one per PR, edited in place on every push, like Vercel's:
+The comment is one per PR, edited in place on every push, with the same
+layout as the `vercel[bot]` comment it replaces:
 
 ```md
-### Preview
+The latest updates on your projects. Learn more about [home lab previews](.../docs/deploy.md#pr-previews).
 
-| App | Status | Preview | Commit | Updated |
-| :-- | :-- | :-- | :-- | :-- |
-| **website** | ✅ Ready | [Visit preview](https://pr-318-website.preview-website.findmalek.engineer) | [`3f2c1aa`](https://github.com/FindMalek/website/commit/3f2c1aa) | 2026-12-01 21:40 UTC |
+| Project | Deployment | Actions | Updated |
+| :--- | :----- | :------ | :------ |
+| [website](https://dokploy.../services/application/...) | ✅ [Ready](https://github.com/FindMalek/website/actions/runs/...) | [Preview](https://pr-318-website.preview.findmalek.engineer) | Dec 2, 2026 9:41am UTC |
 
-[Dokploy deployment](https://dokploy.findmalek.engineer/dashboard/project/...) · [Workflow run](https://github.com/FindMalek/website/actions/runs/...)
-
-#### Lighthouse
-| Page | Perf | A11y | Best practices | SEO | Report |
-...
-
-#### What changed
-- [`/projects/lodesong`](...) · [OG image](.../projects/lodesong/opengraph-image)
-- 4 other files
-- home OG image: [`/opengraph-image`](.../opengraph-image)
+<details><summary>Lighthouse and changed pages</summary> ... </details>
 ```
+
+The status is 🔄 Building, ✅ Ready, ❌ Failed (with Dokploy's error below the
+table), 🚫 Canceled (a newer push took over) or ⚪ Deleted (the PR closed), and
+links to the workflow run; the project name links to the app in Dokploy.
 
 Its state (status, commit, links, scores) is JSON in the leading HTML comment
 `<!-- website-preview {...} -->` of the comment posted by `github-actions[bot]`
@@ -96,7 +92,7 @@ writes only retry when the connection never opened, so a retry can't queue a
 second build.
 
 `preview-cleanup.yml` deletes the app when the PR closes and sets the comment
-to **Removed**.
+to **Deleted**.
 
 ### Public previews
 

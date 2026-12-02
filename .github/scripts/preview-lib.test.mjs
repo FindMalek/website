@@ -60,6 +60,19 @@ test("a failed preview shows the reason and no stale lighthouse table", () => {
   assert.match(body, /Skipped: the preview did not deploy/)
 })
 
+test("the row reads like vercel's, midnight as 12am", () => {
+  const body = renderComment({
+    ...base,
+    status: "ready",
+    runUrl: "https://github.com/FindMalek/website/actions/runs/1",
+    updatedAt: "2026-12-02T00:05:00.000Z",
+  })
+  assert.match(
+    body,
+    /\| ✅ \[Ready\]\(https:\/\/github\.com\/FindMalek\/website\/actions\/runs\/1\) \| \[Preview\]\(https:\/\/pr-7-website\.preview\.findmalek\.engineer\) \| <relative-time datetime="2026-12-02T00:05:00\.000Z">Dec 2, 2026 12:05am UTC<\/relative-time> \|$/m
+  )
+})
+
 test("secrets from the preview env are masked", () => {
   assert.equal(
     mask("key=sk-live-123456 ok", ["sk-live-123456", "short"]),
