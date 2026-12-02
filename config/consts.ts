@@ -61,7 +61,6 @@ export const NAV_ITEMS = {
   ABOUT: { ...PAGES.ABOUT, path: "/#about" },
   WORK: { ...PAGES.WORK, path: "/#work" },
   PROJECTS: { ...PAGES.PROJECTS, path: "/#projects" },
-  STACK: { ...PAGES.STACK, path: "/#stack" },
   // CONTACT intentionally omitted: contact is no longer a nav destination,
   // it becomes the floating chat trigger once that ships.
 } as const
@@ -95,45 +94,45 @@ export const CERTIFICATES = [
 export const BOOKS = [
   {
     id: "1",
-    link: "https://www.goodreads.com/book/show/40121378-atomic-habits",
     image: "/books/atomic-habit.jpg",
     title: "Atomic Habits",
     author: "James Clear",
+    note: "",
   },
   {
     id: "2",
-    link: "https://www.goodreads.com/book/show/1303.The_48_Laws_of_Power",
     image: "/books/the-48-laws-of-power.jpg",
     title: "The 48 Laws of Power",
     author: "Robert Greene",
+    note: "",
   },
   {
     id: "3",
-    link: "https://www.goodreads.com/book/show/118700.The_Brothers_Karamazov",
     image: "/books/the-brothers-karamazov.jpg",
     title: "The Brothers Karamazov",
     author: "Fyodor Dostoevsky",
+    note: "",
   },
   {
     id: "4",
-    link: "https://www.goodreads.com/book/show/4069.Man_s_Search_for_Meaning",
     image: "/books/mans-search-for-meaning.jpg",
     title: "Man's Search for Meaning",
     author: "Viktor Frankl",
+    note: "",
   },
   {
     id: "5",
-    link: "https://www.goodreads.com/book/show/7144.Crime_and_Punishment",
     image: "/books/crime-and-punishment.jpg",
     title: "Crime and Punishment",
     author: "Fyodor Dostoevsky",
+    note: "",
   },
   {
     id: "6",
-    link: "https://www.goodreads.com/book/show/28862.The_Prince",
     image: "/books/the-prince.jpg",
     title: "The Prince",
     author: "Niccolò Machiavelli",
+    note: "",
   },
 ]
 
