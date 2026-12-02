@@ -1,0 +1,23 @@
+{
+  "_timestamp": 1796214499521000,
+  "environment": "preview",
+  "conversation_id": "testConvTOOLS1",
+  "turn": 1,
+  "page": "/",
+  "persona": "engineer",
+  "message": "<visitor message, emails and phones masked>",
+  "answer": "<bot answer, emails and phones masked>",
+  "tool_names": "searchPortfolio",
+  "tool_calls": "[{\"name\":\"searchPortfolio\",\"query\":\"Jobflow sourcing agent\",\"topics\":\"work\"}]",
+  "model": "anthropic:claude-haiku-5-5",
+  "input_tokens": 24000,
+  "output_tokens": 340,
+  "cache_read_tokens": 18000,
+  "cache_write_tokens": 2000,
+  "cost_usd": 0.001,
+  "ttft_ms": 837,
+  "latency_ms": 16423,
+  "finish_reason": "stop",
+  "failed": false,
+  "trace_id": "69de786b4876921240e1ff232d79b06a"
+}
