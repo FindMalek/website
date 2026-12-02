@@ -1,0 +1,111 @@
+{
+  "/": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.malekgarahellal.com/#website",
+        "name": "Malek Gara-Hellal",
+        "url": "https://www.malekgarahellal.com"
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://www.malekgarahellal.com",
+        "name": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+        "isPartOf": {
+          "@id": "https://www.malekgarahellal.com/#website"
+        },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://www.malekgarahellal.com/#person",
+          "name": "Malek Gara-Hellal",
+          "url": "https://www.malekgarahellal.com",
+          "image": "https://www.malekgarahellal.com/author.jpg",
+          "description": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+          "jobTitle": "Senior Full-Stack Engineer",
+          "worksFor": [
+            {
+              "@type": "Organization",
+              "name": "Jobflow GmbH",
+              "url": "https://www.jobflow.de"
+            }
+          ],
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Higher Institute of Informatics and Mathematics of Monastir (ISIMM)",
+              "url": "https://isimm.rnu.tn/public/"
+            }
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Monastir",
+            "addressCountry": "Tunisia"
+          },
+          "sameAs": [
+            "https://github.com/FindMalek",
+            "https://www.linkedin.com/in/findmalek/",
+            "https://x.com/foundmalek"
+          ]
+        }
+      }
+    ]
+  },
+  "/work/jobflow": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems)",
+    "description": "Building and shipping the AI pipelines that turn recruiter conversations into interview confirmations and structured tasks, with evals and tracing, plus search and rendering work across the platform.",
+    "url": "https://www.malekgarahellal.com/work/jobflow",
+    "mainEntityOfPage": "https://www.malekgarahellal.com/work/jobflow",
+    "image": "https://www.malekgarahellal.com/work/jobflow/opengraph-image",
+    "datePublished": "2025-04-19",
+    "dateModified": "2026-12-02",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+    }
+  },
+  "/projects/lodesong": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "lodesong",
+    "description": "A monochrome, square-cornered web music player for Navidrome and any Subsonic server. It streams from my own home lab, with gapless playback, a service worker precache, typo-tolerant search and a keyboard shortcut for everything.",
+    "url": "https://www.malekgarahellal.com/projects/lodesong",
+    "mainEntityOfPage": "https://www.malekgarahellal.com/projects/lodesong",
+    "image": "https://www.malekgarahellal.com/projects/lodesong/opengraph-image",
+    "datePublished": "2026-10-28",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+    }
+  },
+  "/blog/a-database-per-pull-request": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Every pull request gets its own database",
+    "description": "How Dukkani spins up a full preview stack per PR on Vercel, with its own Neon branch, its own R2 folder and seeded demo data, and how it all gets thrown away when the PR closes.",
+    "datePublished": "2026-09-30",
+    "dateModified": "2026-10-01",
+    "url": "https://www.malekgarahellal.com/blog/a-database-per-pull-request",
+    "image": "https://www.malekgarahellal.com/blog/a-database-per-pull-request/cover.png",
+    "keywords": [
+      "dukkani",
+      "vercel",
+      "neon",
+      "postgres",
+      "ci"
+    ],
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+    }
+  }
+}
