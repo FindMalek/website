@@ -1,0 +1,348 @@
+import { trace } from "@opentelemetry/api"
+import type { LanguageModelUsage } from "ai"
+
+import type { Persona } from "@/lib/persona"
+
+// One OpenObserve record per chat turn, plus GlitchTip reports for failures.
+// Sent from after() so the visitor never waits on it, and only when the
+// OpenObserve env is set. See docs/observability.md.
+
+type Price = {
+  input: number
+  cacheRead: number
+  cacheWrite: number
+  output: number
+}
+
+// USD per million tokens, checked 2026-12-02 on:
+// anthropic https://platform.claude.com/docs/en/about-claude/pricing
+//   (Haiku 5.5, prompts up to 100k tokens; 5-minute cache writes)
+// groq https://console.groq.com/docs/model/openai/gpt-oss-120b
+// openai https://developers.openai.com/api/docs/pricing (Standard tier)
+// Groq and OpenAI don't bill cache writes separately.
+export const MODEL_PRICES: Record<string, Price> = {
+  "anthropic:claude-haiku-5-5": {
+    input: 0.1,
+    cacheRead: 0.01,
+    cacheWrite: 0.125,
+    output: 0.5,
+  },
+  "groq:openai/gpt-oss-120b": {
+    input: 0.33,
+    cacheRead: 0.17,
+    cacheWrite: 0.33,
+    output: 0.71,
+  },
+  "openai:gpt-4.1-mini": {
+    input: 0.4,
+    cacheRead: 0.1,
+    cacheWrite: 0.4,
+    output: 1.6,
+  },
+}
+
+export function turnCost(modelId: string, usage: LanguageModelUsage) {
+  const price = MODEL_PRICES[modelId]
+  if (!price || (usage.inputTokens ?? usage.outputTokens) === undefined) {
+    return null
+  }
+  const read = usage.inputTokenDetails.cacheReadTokens ?? 0
+  const write = usage.inputTokenDetails.cacheWriteTokens ?? 0
+  const fresh =
+    usage.inputTokenDetails.noCacheTokens ??
+    Math.max(0, (usage.inputTokens ?? 0) - read - write)
+  const usd =
+    (fresh * price.input +
+      read * price.cacheRead +
+      write * price.cacheWrite +
+      (usage.outputTokens ?? 0) * price.output) /
+    1_000_000
+  return Math.round(usd * 1e9) / 1e9
+}
+
+const EMAIL =
+  /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu
+const PHONE_CANDIDATE = /\+?\(?\p{Nd}[\p{Nd}\s().-]{6,}\p{Nd}/gu
+// Year ranges and dates have 8 digits too; Tunisian mobiles have just 8.
+const DATE_LIKE =
+  /^((19|20)\d{2}\s*[-–/]\s*(19|20)\d{2}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})$/
+
+export function maskContact(text: string) {
+  return text
+    .replace(EMAIL, (email) =>
+      email.toLowerCase().endsWith("@findmalek.com") ? email : "[email]"
+    )
+    .replace(PHONE_CANDIDATE, (match) => {
+      const digits = match.match(/\p{Nd}/gu)?.length ?? 0
+      if (digits < 8 || digits > 19 || DATE_LIKE.test(match.trim())) {
+        return match
+      }
+      return "[phone]"
+    })
+}
+
+const environment = process.env.OBS_ENVIRONMENT ?? process.env.NODE_ENV
+
+function parseHeaders(value: string | undefined) {
+  const headers: Record<string, string> = {}
+  for (const pair of value?.split(",") ?? []) {
+    const separator = pair.indexOf("=")
+    if (separator < 1) continue
+    const raw = pair.slice(separator + 1).trim()
+    let decoded = raw
+    try {
+      decoded = decodeURIComponent(raw)
+    } catch {}
+    headers[pair.slice(0, separator).trim().toLowerCase()] = decoded
+  }
+  return headers
+}
+
+// Reuses the OTLP endpoint (OpenObserve's /api/<org> base) and its
+// Authorization header, so the chat log needs no credentials of its own.
+function ingestTarget() {
+  const base = process.env.OTEL_EXPORTER_OTLP_ENDPOINT
+  const auth = parseHeaders(
+    process.env.OTEL_EXPORTER_OTLP_HEADERS
+  ).authorization
+  if (!base || !auth) return null
+  const stream =
+    process.env.OPENOBSERVE_CHAT_STREAM ??
+    (environment === "production" ? "website_chat" : "website_chat_preview")
+  return { url: `${base.replace(/\/+$/, "")}/${stream}/_json`, auth }
+}
+
+function describe(error: unknown) {
+  if (error instanceof Error) return `${error.name}: ${error.message}`
+  return String(error)
+}
+
+function sumUsage(usages: LanguageModelUsage[]) {
+  const add = (pick: (usage: LanguageModelUsage) => number | undefined) =>
+    usages.reduce((total, usage) => total + (pick(usage) ?? 0), 0)
+  return {
+    inputTokens: add((u) => u.inputTokens),
+    inputTokenDetails: {
+      noCacheTokens: add((u) => u.inputTokenDetails.noCacheTokens),
+      cacheReadTokens: add((u) => u.inputTokenDetails.cacheReadTokens),
+      cacheWriteTokens: add((u) => u.inputTokenDetails.cacheWriteTokens),
+    },
+    outputTokens: add((u) => u.outputTokens),
+    outputTokenDetails: {
+      textTokens: add((u) => u.outputTokenDetails.textTokens),
+      reasoningTokens: add((u) => u.outputTokenDetails.reasoningTokens),
+    },
+    totalTokens: add((u) => u.totalTokens),
+  } satisfies LanguageModelUsage
+}
+
+type Failure = {
+  error: unknown
+  kind: "provider" | "tool" | "route" | "abort"
+}
+
+export type ChatTurnInfo = {
+  conversationId: string
+  turn: number | undefined
+  page: string | undefined
+  persona: Persona | undefined
+  locale: string | undefined
+  message: string
+}
+
+export function startChatTurn(info: ChatTurnInfo) {
+  const startedAt = performance.now()
+  const timestamp = Date.now()
+  const span = trace.getActiveSpan()
+  span?.setAttributes({
+    "chat.conversation_id": info.conversationId,
+    "chat.persona": info.persona ?? "visitor",
+    ...(info.turn ? { "chat.turn": info.turn } : {}),
+  })
+  const traceId = span?.spanContext().traceId
+
+  let model: string | undefined
+  let firstTextAt: number | undefined
+  let endedAt: number | undefined
+  let finishReason: string | undefined
+  let usage: LanguageModelUsage | undefined
+  let answer = ""
+  const tools: { name: string; query?: string; topics?: string }[] = []
+  const failures: Failure[] = []
+
+  let settle = () => {}
+  const settled = new Promise<void>((resolve) => (settle = resolve))
+  const end = () => {
+    endedAt ??= performance.now()
+    settle()
+  }
+
+  async function report(failure: Failure) {
+    if (!process.env.GLITCHTIP_DSN) return
+    try {
+      const sentry = await import("@sentry/node")
+      if (!sentry.getClient()) return
+      sentry.withScope((scope) => {
+        scope.setLevel(failure.kind === "abort" ? "info" : "error")
+        scope.setTags({
+          conversation_id: info.conversationId,
+          chat_failure: failure.kind,
+          ...(model ? { model } : {}),
+          ...(info.persona ? { persona: info.persona } : {}),
+          ...(traceId ? { trace_id: traceId } : {}),
+        })
+        if (failure.kind === "abort") sentry.captureMessage("chat.aborted")
+        else sentry.captureException(failure.error)
+      })
+      await sentry.flush(2000)
+    } catch {}
+  }
+
+  return {
+    setModel(id: string) {
+      model = id
+    },
+    onChunk(chunk: { type: string; [key: string]: unknown }) {
+      if (chunk.type === "text-start" && answer && !answer.endsWith("\n")) {
+        answer += "\n\n"
+      } else if (
+        chunk.type === "text-delta" &&
+        typeof chunk.text === "string"
+      ) {
+        firstTextAt ??= performance.now()
+        answer += chunk.text
+      } else if (chunk.type === "tool-call") {
+        const input = chunk.input
+        tools.push({
+          name: String(chunk.toolName),
+          ...(typeof input === "object" &&
+          input &&
+          "query" in input &&
+          typeof input.query === "string"
+            ? { query: maskContact(input.query) }
+            : {}),
+          ...(typeof input === "object" &&
+          input &&
+          "topics" in input &&
+          Array.isArray(input.topics)
+            ? { topics: input.topics.join(",") }
+            : {}),
+        })
+      } else if (chunk.type === "tool-error") {
+        failures.push({
+          kind: "tool",
+          error: new Error(
+            `${String(chunk.toolName)}: ${describe(chunk.error)}`
+          ),
+        })
+      }
+    },
+    // onStepError and onError can both see the same provider error.
+    onError(error: unknown) {
+      if (!failures.some((failure) => failure.error === error)) {
+        failures.push({ kind: "provider", error })
+      }
+      end()
+    },
+    onEnd(event: { finishReason: string; totalUsage: LanguageModelUsage }) {
+      finishReason = event.finishReason
+      usage = event.totalUsage
+      // A dropped provider stream ends as "interrupted" without any error.
+      const broken = ["error", "interrupted"].includes(event.finishReason)
+      if (broken && !failures.some((failure) => failure.kind === "provider")) {
+        failures.push({
+          kind: "provider",
+          error: new Error(`stream ended: ${event.finishReason}`),
+        })
+      }
+      end()
+    },
+    onAbort(event: { steps: { usage: LanguageModelUsage }[] }) {
+      finishReason = "aborted"
+      // A step cut off mid-stream reports no usage, so with no finished
+      // step the cost is unknown rather than zero.
+      if (event.steps.length) {
+        usage = sumUsage(event.steps.map((step) => step.usage))
+      }
+      failures.push({ kind: "abort", error: null })
+      end()
+    },
+    fail(error: unknown) {
+      failures.push({ kind: "route", error })
+      end()
+    },
+    // Runs from after(): the response is done, so the stream callbacks have
+    // fired. The timeout only guards against a path that never settles.
+    async flush() {
+      await Promise.race([
+        settled,
+        new Promise((resolve) => setTimeout(resolve, 5000)),
+      ])
+      const errors = failures.filter((failure) => failure.kind !== "abort")
+      const cost = model && usage ? turnCost(model, usage) : null
+      const record = {
+        _timestamp: timestamp * 1000,
+        environment,
+        conversation_id: info.conversationId,
+        turn: info.turn,
+        page: info.page,
+        persona: info.persona ?? "visitor",
+        locale: info.locale,
+        message: maskContact(info.message),
+        answer: maskContact(answer),
+        tool_names: tools.map((tool) => tool.name).join(","),
+        tool_calls: tools.length ? JSON.stringify(tools) : undefined,
+        model,
+        input_tokens: usage?.inputTokens,
+        output_tokens: usage?.outputTokens,
+        cache_read_tokens: usage?.inputTokenDetails.cacheReadTokens,
+        cache_write_tokens: usage?.inputTokenDetails.cacheWriteTokens,
+        reasoning_tokens: usage?.outputTokenDetails.reasoningTokens,
+        cost_usd: cost,
+        ttft_ms: firstTextAt ? Math.round(firstTextAt - startedAt) : undefined,
+        latency_ms: Math.round((endedAt ?? performance.now()) - startedAt),
+        finish_reason: finishReason ?? (errors.length ? "error" : "unknown"),
+        failed: errors.length > 0,
+        error: errors.length
+          ? maskContact(
+              errors.map((failure) => describe(failure.error)).join(" | ")
+            )
+          : undefined,
+        error_kind: errors.length
+          ? [...new Set(errors.map((failure) => failure.kind))].join(",")
+          : undefined,
+        trace_id: traceId,
+      }
+
+      console.info("chat.usage", {
+        model,
+        inputTokens: record.input_tokens,
+        outputTokens: record.output_tokens,
+        cacheReadTokens: record.cache_read_tokens,
+        cacheWriteTokens: record.cache_write_tokens,
+        costUsd: cost,
+      })
+
+      await Promise.all([send(record), ...failures.map(report)])
+    },
+  }
+}
+
+async function send(record: Record<string, unknown>) {
+  const target = ingestTarget()
+  if (!target) return
+  try {
+    const response = await fetch(target.url, {
+      method: "POST",
+      headers: {
+        Authorization: target.auth,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([record]),
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  } catch (error) {
+    console.warn("chat.log failed:", describe(error))
+  }
+}

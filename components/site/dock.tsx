@@ -343,6 +343,11 @@ export function Dock() {
                   onSuggestionClick={handleSuggestionClick}
                 />
               )}
+
+              <p className="text-faint-foreground border-glass-border border-t px-4 py-2 text-center text-[0.6875rem]">
+                Chats are saved so I can improve answers. Don&apos;t share
+                private details.
+              </p>
             </motion.section>
           )}
         </AnimatePresence>

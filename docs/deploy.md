@@ -68,6 +68,7 @@ behind it degrades instead of failing the build or the container.
 | `AI_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 |
 | `RXRESUME_API_KEY` | runtime | `/cv.pdf` redirects to the public Reactive Resume page |
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OBS_ENVIRONMENT`, `OPENOBSERVE_CHAT_STREAM` | runtime | no traces and no chat log (see docs/observability.md) |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
