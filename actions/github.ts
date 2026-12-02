@@ -1,9 +1,15 @@
 "use server"
 
 import { env } from "@/env"
-import { OpenSourceProject } from "@/types"
+import { OpenSourceProject, PullRequestCounts } from "@/types"
 
 import { LANGUAGES_COLORS } from "@/config/consts"
+
+interface PullRequestSearchItem {
+  repository_url: string
+  state: "open" | "closed"
+  pull_request?: { merged_at: string | null }
+}
 
 interface GraphQLError {
   type: string
@@ -208,5 +214,61 @@ export async function getMultipleRepoInfo(
           result.status === "fulfilled" && result.value !== null
       )
       .map((result) => result.value)
+  }
+}
+
+// One search for every repo keeps unauthenticated builds under the search
+// rate limit. Keys are lowercase `owner/name`.
+export async function getPullRequestCounts(
+  author: string,
+  repoUrls: string[]
+): Promise<Record<string, PullRequestCounts>> {
+  if (repoUrls.length === 0) return {}
+
+  const query = [
+    "is:pr",
+    `author:${author}`,
+    ...repoUrls.map((url) => `repo:${url.replace("https://github.com/", "")}`),
+  ].join(" ")
+  const apiUrl = `https://api.github.com/search/issues?${new URLSearchParams({ q: query, per_page: "100" })}`
+
+  try {
+    const response = await fetch(apiUrl, {
+      headers: env.GITHUB_TOKEN
+        ? { Authorization: `token ${env.GITHUB_TOKEN}` }
+        : undefined,
+      next: { revalidate: 3600 },
+    })
+    if (!response.ok) {
+      throw new Error(`${response.status} Network response was not ok`)
+    }
+
+    const data: {
+      total_count: number
+      incomplete_results: boolean
+      items: PullRequestSearchItem[]
+    } = await response.json()
+    if (data.incomplete_results || data.total_count > data.items.length) {
+      throw new Error("Partial search results")
+    }
+
+    const counts: Record<string, PullRequestCounts> = {}
+    for (const item of data.items) {
+      const merged = Boolean(item.pull_request?.merged_at)
+      if (!merged && item.state !== "open") continue
+      const repo = item.repository_url
+        .replace("https://api.github.com/repos/", "")
+        .toLowerCase()
+      counts[repo] ??= { merged: 0, open: 0 }
+      counts[repo][merged ? "merged" : "open"]++
+    }
+    return counts
+  } catch (error) {
+    // Handled: the section falls back to the hand-written PR lists.
+    console.warn(
+      "Error fetching pull request counts:",
+      error instanceof Error ? error.message : error
+    )
+    return {}
   }
 }
