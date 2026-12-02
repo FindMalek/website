@@ -78,9 +78,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <CaseToc />
       <CaseHeader
         eyebrow={
-          project.eyebrow ?? project.tags?.slice(0, 3).join(" · ") ?? "Project"
+          [
+            project.headline && project.name,
+            project.eyebrow ?? project.tags?.slice(0, 3).join(" · "),
+          ]
+            .filter(Boolean)
+            .join(" · ") || "Project"
         }
-        title={project.name}
+        title={project.headline ?? project.name}
         lead={project.overview}
         meta={meta}
         chips={project.chips}

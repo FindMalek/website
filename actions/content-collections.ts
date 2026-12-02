@@ -26,6 +26,7 @@ const workFrontmatterSchema = z.object({
   link: z.url().optional(),
   href: z.string(),
   skills: z.array(z.string()).optional(),
+  headline: z.string().optional(),
   eyebrow: z.string().optional(),
   role: z.string().optional(),
   timeline: z.string().optional(),
@@ -45,6 +46,7 @@ const projectFrontmatterSchema = z.object({
   tags: z.array(z.string()).optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
+  headline: z.string().optional(),
   eyebrow: z.string().optional(),
   role: z.string().optional(),
   timeline: z.string().optional(),
@@ -84,6 +86,44 @@ const MDX_OPTIONS = {
   ],
 } satisfies Parameters<typeof compileMDX>[2]
 
+interface MarkdownPoint {
+  line: number
+  column: number
+}
+
+interface MarkdownNode {
+  type: string
+  depth?: number
+  children?: MarkdownNode[]
+  position?: { start: MarkdownPoint; end: MarkdownPoint }
+}
+
+// The case study header already renders the page's h1, so a `# ` line in the
+// body would be a second one. Fails the build instead of shipping it.
+function remarkNoH1() {
+  return (
+    tree: MarkdownNode,
+    file: {
+      fail(reason: string, options: { place?: MarkdownNode["position"] }): never
+    }
+  ) => {
+    const walk = (node: MarkdownNode) => {
+      if (node.type === "heading" && node.depth === 1) {
+        file.fail("Use ## in case studies, the page header is the h1", {
+          place: node.position,
+        })
+      }
+      node.children?.forEach(walk)
+    }
+    walk(tree)
+  }
+}
+
+const CASE_MDX_OPTIONS = {
+  ...MDX_OPTIONS,
+  remarkPlugins: [...MDX_OPTIONS.remarkPlugins, remarkNoH1],
+} satisfies Parameters<typeof compileMDX>[2]
+
 // TODO(#66): New work entries (Sonaraem, The Fund) are intentionally not
 // added here yet. Every field in workFrontmatterSchema below is required
 // (company, position, overview, type, startDate, endDate, place, href), and
@@ -99,7 +139,7 @@ const work = defineCollection({
   include: "**/*.mdx",
   schema: workFrontmatterSchema,
   transform: async (document, context) => {
-    const html = await compileMDX(context, document, MDX_OPTIONS)
+    const html = await compileMDX(context, document, CASE_MDX_OPTIONS)
     return {
       ...document,
       html,
@@ -113,7 +153,7 @@ const projects = defineCollection({
   include: "**/*.mdx",
   schema: projectFrontmatterSchema,
   transform: async (document, context) => {
-    const html = await compileMDX(context, document, MDX_OPTIONS)
+    const html = await compileMDX(context, document, CASE_MDX_OPTIONS)
     return {
       ...document,
       html,
