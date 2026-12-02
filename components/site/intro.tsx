@@ -1,8 +1,14 @@
 import Image from "next/image"
+import Link from "next/link"
+import { allProjects } from "content-collections"
+import { ArrowUpRightIcon, TrophyIcon } from "lucide-react"
 
-import { siteConfig } from "@/config/site"
+import { siteConfig, TIMEZONE } from "@/config/site"
+import { getResumeData } from "@/lib/get-resume-data"
 
 import { PronounceNameButton } from "@/components/app/pronounce-name-button"
+import { HoverNote } from "@/components/site/hover-note"
+import { LocalTime } from "@/components/site/local-time"
 import { MessageBox } from "@/components/site/message-box"
 import { Reveal } from "@/components/site/reveal"
 import { Marquee } from "@/components/ui/marquee"
@@ -28,7 +34,25 @@ const SHIPPED_FOR = [
   { name: "Midday", href: "https://midday.ai", logo: "/logos/midday.png" },
 ]
 
-export function Intro() {
+const OSS_RANK_URL = "https://gitista.com/search/?country=TN&handle=FindMalek"
+
+// "Monastir, Tunisia (Remote, open to relocation)" -> place + note
+function splitLocation(location: string) {
+  const match = location.match(/^(.*?)\s*\((.+)\)\s*$/)
+  return match ? { place: match[1], note: match[2] } : { place: location }
+}
+
+export async function Intro() {
+  const resume = await getResumeData()
+  const { place, note } = splitLocation(resume.basics.location)
+  const school = resume.sections.education.items.find((item) =>
+    item.school.includes("ISIMM")
+  )
+  const homeLab = allProjects.find(
+    (project) =>
+      project.href === "/projects/homelab" && project.status !== "draft"
+  )
+
   return (
     <section
       id="intro"
@@ -59,7 +83,39 @@ export function Intro() {
           </span>
         </div>
         <p className="text-muted-foreground mt-2 text-[0.9375rem]">
-          Senior full-stack engineer · Monastir, Tunisia
+          Senior full-stack engineer ·{" "}
+          {note ? (
+            <HoverNote
+              below
+              label={
+                <>
+                  {place}
+                  <span className="sr-only">, {note}</span>
+                </>
+              }
+            >
+              <span aria-hidden>{note}</span>
+            </HoverNote>
+          ) : (
+            place
+          )}
+        </p>
+        <p className="text-faint-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem]">
+          <LocalTime timeZone={TIMEZONE} />
+          <a
+            href={OSS_RANK_URL}
+            target="_blank"
+            rel="noreferrer"
+            data-umami-event="oss-rank-click"
+            className="hover:text-foreground group/rank inline-flex items-center gap-1.5 transition-colors"
+          >
+            <TrophyIcon aria-hidden className="size-3.5" />
+            #1 open source contributor in Tunisia
+            <ArrowUpRightIcon
+              aria-hidden
+              className="size-3 transition-transform group-hover/rank:-translate-y-px group-hover/rank:translate-x-px motion-reduce:transition-none"
+            />
+          </a>
         </p>
       </Reveal>
 
@@ -83,10 +139,69 @@ export function Intro() {
           interviews.
         </p>
         <p>
-          I&apos;ve shipped production software since 2021, first while
-          studying, full-time since 2024. I care about the parts nobody
-          screenshots: typed boundaries, previews for every pull request, and a
-          home lab that runs my music and my side projects.
+          I&apos;ve shipped production software since 2021, first{" "}
+          {school ? (
+            <HoverNote
+              label="while studying"
+              data-umami-event="bio-click"
+              data-umami-event-target="studying"
+            >
+              <a
+                href={school.website.url}
+                target="_blank"
+                rel="noreferrer"
+                data-umami-event="bio-click"
+                data-umami-event-target="isimm"
+                className="group/school flex items-start gap-3"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logos/isimm.webp"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="size-8 shrink-0 rounded-full bg-white"
+                />
+                <span className="block">
+                  <span className="group-hover/school:decoration-current/60 underline-offset-3 block font-medium underline decoration-transparent transition-colors">
+                    {school.school}
+                  </span>
+                  <span className="text-muted-foreground mt-0.5 block">
+                    {school.degree}, {school.period.match(/\d{4}/g)?.join("–")}
+                  </span>
+                  <span className="text-muted-foreground block">
+                    {school.grade}
+                  </span>
+                </span>
+              </a>
+            </HoverNote>
+          ) : (
+            "while studying"
+          )}
+          , full-time since 2024. I care about the parts nobody screenshots:
+          typed boundaries, previews for every pull request, and a{" "}
+          {homeLab ? (
+            <Link
+              href={homeLab.href}
+              data-umami-event="bio-click"
+              data-umami-event-target="home-lab"
+              className="link-underline text-foreground"
+            >
+              home lab
+            </Link>
+          ) : (
+            "home lab"
+          )}{" "}
+          that runs{" "}
+          <Link
+            href="/projects/lodesong"
+            data-umami-event="bio-click"
+            data-umami-event-target="music"
+            className="link-underline text-foreground"
+          >
+            my music
+          </Link>{" "}
+          and my side projects.
         </p>
       </Reveal>
 
