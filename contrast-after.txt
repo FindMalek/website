@@ -1,0 +1,10 @@
+dark 1440x900 text=lab(62.88 -0.0000298023 0) minContrast=5.65
+dark 1920x1080 text=lab(62.88 -0.0000298023 0) minContrast=5.65
+dark 1024x768 text=lab(62.88 -0.0000298023 0) minContrast=5.72
+dark 768x1024 text=lab(62.88 -0.0000298023 0) minContrast=6.52
+dark 375x812 text=lab(62.88 -0.0000298023 0) minContrast=6.56
+light 1440x900 text=lab(42 0 0) minContrast=5.26
+light 1920x1080 text=lab(42 0 0) minContrast=5.25
+light 1024x768 text=lab(42 0 0) minContrast=5.30
+light 768x1024 text=lab(42 0 0) minContrast=5.51
+light 375x812 text=lab(42 0 0) minContrast=5.55
