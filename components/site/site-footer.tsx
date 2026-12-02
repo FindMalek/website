@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 
+import { NightScene } from "@/components/site/night-scene/night-scene"
 import { NowPlaying } from "@/components/site/now-playing"
 
 // CV and llms.txt are route handlers, not pages: a plain anchor keeps
@@ -16,12 +17,12 @@ const LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative pb-36 pt-16 print:hidden">
-      <div className="mb-10 empty:hidden">
+    <footer className="relative pt-16 print:hidden">
+      <div data-now-playing className="mb-10 empty:hidden">
         <NowPlaying />
       </div>
       <p className="font-display text-muted-foreground text-[1.75rem] leading-none">
-        Thanks for stopping by.
+        You made it to the ground. Look up for a minute.
       </p>
       <div className="text-faint-foreground mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem]">
         {LINKS.map((link) => {
@@ -42,10 +43,10 @@ export function SiteFooter() {
           )
         })}
         <span className="ml-auto">
-          © {new Date().getFullYear()} {siteConfig.author.name} · Built in
-          Monastir
+          © {new Date().getFullYear()} {siteConfig.author.name}
         </span>
       </div>
+      <NightScene />
     </footer>
   )
 }
