@@ -7,7 +7,7 @@ export interface SelectedWork {
   // Screenshots sit on a soft frame; Jobflow is client work with no public
   // screens, so it gets a drawn diagram instead.
   image?: { src: string; alt: string }
-  visual?: "pipeline"
+  visual?: "pipeline" | "jobflow"
 }
 
 export const SELECTED_WORK: SelectedWork[] = [
@@ -18,7 +18,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Jobflow GmbH, Berlin · 2024 to now",
     description:
       "The pipelines that turn recruiter conversations into confirmed interviews and tasks, with evals and tracing gating every model change.",
-    visual: "pipeline",
+    visual: "jobflow",
   },
   {
     href: "/projects/ceraghit",

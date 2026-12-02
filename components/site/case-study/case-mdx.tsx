@@ -1,4 +1,5 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { CaseVideo } from "@/components/site/case-study/interactive/case-video"
 import { Compare } from "@/components/site/case-study/interactive/compare"
 import { EvalPlayground } from "@/components/site/case-study/interactive/eval-playground"
 import { Gallery } from "@/components/site/case-study/interactive/gallery"
@@ -158,6 +159,7 @@ export const CASE_MDX_COMPONENTS = {
   ...CERAGHIT_BLOCKS,
   ...DUKKANI_BLOCKS,
   Compare,
+  CaseVideo,
   GateLab,
   ProviderSwitch,
   ShotSwitch,
