@@ -1,0 +1,151 @@
+---
+id: 18
+image: "/project/homelab.webp"
+name: "homelab"
+overview: "One box at home that runs this site, a preview for every pull request, my error tracking, analytics and traces, and my music. Dokploy deploys it on Docker Swarm, Traefik routes it, and Tailscale keeps the private parts private."
+status: "published"
+href: "/projects/homelab"
+tags: ["Docker", "Dokploy", "Traefik", "Tailscale", "Self-hosted", "Homelab"]
+startDate: "October, 2026"
+eyebrow: "Personal project · Infrastructure"
+role: "Solo: hardware, network, deploys, monitoring"
+timeline: "October 2026 to now"
+platform: "One box at home, Docker Swarm"
+chips: ["Dokploy", "Traefik v3", "Tailscale", "Preview per PR", "Self-hosted observability"]
+---
+
+## Why one box at home
+
+I moved most of what I run from the cloud to one box at home. I call it the keep. Dokploy got its first projects on it on Oct 11, 2026. This website's production build and its previews moved over on Dec 1.
+
+The box is an Intel i7-9700K with 8 cores and 32 GB of RAM. Ubuntu runs from a 240 GB SSD, app data lives on a 1 TB SSD, and a 2 TB hard drive holds the local backups. Docker Swarm runs as a single node, Dokploy deploys onto it, Traefik v3 routes every request, AdGuard Home does DNS, and Tailscale is how I get in from anywhere.
+
+Free plans have limits. Ceraghit's shop had used 3h36 of the 4 hours of CPU a month that Vercel's Hobby plan gives ([more in the Ceraghit case study](/projects/ceraghit)). On the box, a preview of this site sits at about 70 MB of memory while nobody opens it, and the memory is already paid for.
+
+Here's what runs for this site and around it. Pick where a request comes from, then a service:
+
+<ServiceMap />
+
+Next to those, the box runs my photos, files, feeds and bookmarks, staging and previews for client work, and [keep-dashboard](/projects/keep-dashboard), the screen I check it on.
+
+## My role
+
+<RoleTable
+  owned="Everything on the box: the hardware, DNS and certificates, Dokploy and Traefik config, the host jobs and backups, and the deploy and preview workflows for this site."
+  decided="What is public and what only answers on my tailnet, one wildcard certificate instead of one per host, and one GlitchTip, Umami and OpenObserve shared by every project."
+  workedWith="Solo. Dokploy, Traefik, Tailscale and AdGuard Home do the heavy lifting."
+/>
+
+## From push to live
+
+A push to `main` fires a GitHub webhook at Dokploy. Dokploy pulls the repo, builds the [`Dockerfile`](https://github.com/FindMalek/website/blob/main/Dockerfile), and replaces the Swarm service. Traefik routes the host to the new container.
+
+The image is a three-stage build on Node 24 Alpine: dependencies with a pnpm store cache, the Next.js build, then only the standalone output, run as a non-root user. Docker checks it every 30 seconds:
+
+```dockerfile
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
+```
+
+Public `NEXT_PUBLIC_*` values are build args, because Next.js inlines them into the client bundle. Secrets are not needed to build at all. Every feature behind a key degrades without it instead of failing the build or the container: no Spotify key means an empty music section, no model key means the chat answers 503 ([`docs/deploy.md`](https://github.com/FindMalek/website/blob/main/docs/deploy.md)).
+
+Certificates come over DNS-01 from the DNS provider, not from an HTTP challenge. So a certificate exists before a domain points at the box, and moving a domain over is a DNS change, not a scramble.
+
+## A preview for every pull request
+
+Every pull request on this repo gets its own copy of the site at `pr-<N>-website.preview.findmalek.engineer`. A GitHub workflow ([`preview.yml`](https://github.com/FindMalek/website/blob/main/.github/workflows/preview.yml), [`preview.mjs`](https://github.com/FindMalek/website/blob/main/.github/scripts/preview.mjs)) talks to the Dokploy API:
+
+1. Find or create the `website-previews` project, and an app named `pr-<N>-website` in it.
+2. Add the preview domain if it's missing. It's checked on every run, so a failed attempt gets retried.
+3. Point the app at the PR branch, set `NEXT_PUBLIC_APP_URL` to the preview URL and `SITE_NOINDEX=1`, which makes `robots.txt` disallow everything and adds `X-Robots-Tag: noindex`.
+4. Deploy, then poll every 10 seconds for up to 25 minutes.
+5. Update one sticky comment on the PR and a GitHub deployment, so the preview link shows up on the PR.
+
+A newer push cancels the run still in progress. Pull requests from forks are skipped, because they get no secrets. When a PR closes, a cleanup workflow deletes its app. A timer on the box also runs every hour and deletes previews whose pull request is closed, in case that workflow didn't run.
+
+Previews resolve to a Tailscale address, so they only open on my tailnet. Making them public is one DNS record and one repo variable, written down in the deploy notes. Ceraghit goes further and gets a whole stack per PR, with its own seeded Postgres and Mailpit, on the same box ([Ceraghit](/projects/ceraghit)).
+
+## Watching it
+
+Three self-hosted tools, all on the box, all off until their env vars are set ([`docs/observability.md`](https://github.com/FindMalek/website/blob/main/docs/observability.md)):
+
+- **GlitchTip** gets browser errors and server errors, tagged `production`, `preview` or `development`. It speaks Sentry's protocol, so the site uses the Sentry SDK and only the DSN points home.
+- **Umami** counts page views and custom events, only on the host the build is for. Query strings are dropped, and previews report to their own Umami site. The demo above sends an event when you click it.
+- **OpenObserve** gets OpenTelemetry traces from the server: Next.js request spans and a span for every model call and tool step in the chat. Prompts and outputs are not recorded.
+
+No typed text leaves the browser: not chat messages, not the message box, not blog searches.
+
+The box watches itself too. Uptime Kuma checks every site and pings my phone through ntfy. A heartbeat goes to healthchecks.io, so I hear about it when the whole box is gone, not only one site. Disks and backups are checked every 15 minutes. And since the outage below, a check runs every 5 minutes that reaches each public site the way a stranger would.
+
+## Music
+
+The box is also where my music lives. Navidrome serves the library, and lodesong, the player I built for it, runs next to it. The browser only ever talks to lodesong's server, never to Navidrome directly. The whole story is in the [lodesong case study](/projects/lodesong).
+
+## Key decisions
+
+<Decisions>
+
+<Decision
+  n={1}
+  title="Wildcard certificates"
+  context="Every preview is a new hostname, and a busy week means a lot of them."
+  considered="One Let's Encrypt certificate per host, Traefik's default and how it started."
+  chose="One wildcard for *.findmalek.engineer and one for *.preview.findmalek.engineer, issued over DNS-01. Routers keep their resolver, and Traefik skips issuing for a host an existing certificate covers."
+  tradeoff="The box holds an API token for my DNS provider. In return a new preview costs no certificate order at all."
+/>
+
+<Decision
+  n={2}
+  title="Private tools answer only on the tailnet"
+  context="A domain in Dokploy is public by default."
+  considered="Dokploy's default: every domain public, each tool behind its own login."
+  chose="A shared Traefik middleware that only lets Tailscale addresses through, even when someone sends the right Host header to my public IP. Preview names resolve to a Tailscale address to begin with."
+  tradeoff="Anyone reviewing a preview has to be on my tailnet. Opening previews up later is a DNS record, not a rewrite."
+/>
+
+<Decision
+  n={3}
+  title="Fix DNS, not the router"
+  context="My router is the ISP's fibre gateway, and it doesn't loop traffic for my own public IP back inside."
+  considered="Hairpin NAT on the router. Its firmware isn't mine to change."
+  chose="AdGuard Home rewrites every findmalek.engineer name. First to the box's LAN address, now to its Tailscale address, so my own devices go straight to the box."
+  tradeoff="Only devices that use AdGuard get the fix, and they no longer see what a stranger sees. So the outside check resolves names through public DNS on purpose."
+/>
+
+<Decision
+  n={4}
+  title="One set of tools for every project"
+  context="Every project I run needs errors, analytics and traces."
+  considered="An instance of each tool per project."
+  chose="One GlitchTip, one Umami and one OpenObserve on the box. A new project gets a DSN, a site and a stream, not a new deployment."
+  tradeoff="If GlitchTip is down, no project reports errors. Previews get their own Umami site so their visits don't mix with production."
+/>
+
+</Decisions>
+
+## What broke
+
+- **Out of certificates.** On Oct 26 previews alone used up Let's Encrypt's limit of 50 certificates a week for `findmalek.engineer`, because each preview host got its own. Analytics and errors came up with Traefik's default certificate. The fix is the two wildcards above.
+- **Docker skipped my firewall.** Docker writes its own firewall rules when it publishes a port, so my rules never saw that traffic. An audit found it on Oct 13 ([the keep-dashboard story](/projects/keep-dashboard)), and on Oct 26 a rule went in that drops those ports from outside. It's put back every time Docker starts.
+- **Down, but only on my wifi.** On Nov 18 every site looked down at once. Uptime Kuma had them all around 87% for the day, and my laptop couldn't load anything. The box was fine, and the sites loaded instantly on my phone over cellular. My laptop got my public IP from DNS, and the router doesn't turn that traffic back inside. Kuma runs on the same box and checks the public URLs, so it was stuck in the same loop. The fix was the DNS rewrite in decision 3. The lesson was the new check: every 5 minutes it resolves each public site through Cloudflare's DNS, never AdGuard, fetches it over HTTPS, and alerts after two failures in a row. A GitHub workflow covers the case where the box itself is down.
+- **A header anyone could write.** Traefik appends to `x-forwarded-for` instead of overwriting it, so on Ceraghit's previews a client could pick its own rate limit bucket ([Ceraghit](/projects/ceraghit)).
+
+## What I'd change
+
+- **It's one box.** If it's off, so is everything on it, previews and staging included. Nothing takes over while it's down.
+- **Backups don't leave the house.** Databases are dumped every night, and Backrest keeps restic snapshots on the hard drive in the same box. An offsite copy is written up in the repo but not running yet.
+- **Home upload is slow.** Streaming music from the box over it is the weakest part of lodesong.
+- **Previews are private.** Nobody off my tailnet can open a PR's preview.
+
+## Impact
+
+<Stats
+  items={[
+    { value: "122", label: "containers running on one box", detail: "50 of them Swarm services, across 18 Dokploy projects. Counted on Dec 2." },
+    { value: "19", label: "pull requests with a preview of this site", detail: "43 preview runs on Dec 1 and 2: 38 ready, 3 cancelled by a newer push, 1 failed, 1 still running when I counted." },
+    { value: "3m 21s", label: "median preview run, push to ready", detail: "Fastest 42 s, slowest 6 min 12 s, over the 38 runs that finished." },
+    { value: "Oct 11", label: "first Dokploy projects on the box", detail: "Infrastructure, Personal and Tools came first. This site moved over on Dec 1." },
+  ]}
+/>
+
+There are no uptime numbers here. Kuma's history from the night of Nov 18 mixes real downtime with its own trouble reaching the front door, so I won't quote a percentage I can't separate.
