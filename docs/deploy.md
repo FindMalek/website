@@ -53,8 +53,9 @@ Without `DOKPLOY_URL`/`DOKPLOY_TOKEN` the job exits green with a note.
 
 ## Environment
 
-`env.ts` validates everything below; every secret is optional and the feature
-behind it degrades instead of failing the build or the container.
+`env.ts` validates the app's own variables; the music and observability ones
+below are read from `process.env` directly. Every secret is optional and the
+feature behind it degrades instead of failing the build or the container.
 
 | Variable | When | Without it |
 | --- | --- | --- |
@@ -68,10 +69,15 @@ behind it degrades instead of failing the build or the container.
 | `AI_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 |
 | `RXRESUME_API_KEY` | runtime | `/cv.pdf` redirects to the public Reactive Resume page |
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
+| `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`, `NAVIDROME_LISTENER` | runtime | no "listening now" pill or covers |
+| `NEXT_PUBLIC_GLITCHTIP_DSN` | build | no browser error reports |
+| `GLITCHTIP_DSN`, `APP_RELEASE` | runtime | no server error reports / no release tag on them |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces |
+| `OBS_ENVIRONMENT` | runtime | errors and traces are tagged with `NODE_ENV` |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
-revalidates every 5 minutes, so runtime secrets added later show up without a
+revalidates every hour, so runtime secrets added later show up without a
 rebuild.
 
 ## Cutting malekgarahellal.com over from Vercel
