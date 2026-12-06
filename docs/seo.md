@@ -33,12 +33,11 @@ and what to do after the domain moves to the homelab.
 ## Keeping dates honest
 
 Work and project MDX files carry `publishedAt` and `updatedAt` as quoted
-`"YYYY-MM-DD"` strings (optional in the schema; an unquoted date fails the
-build). The first values came from git: the commit that added each file and
+`"YYYY-MM-DD"` strings (required by the schema; a missing or unquoted date
+fails the build). The first values came from git: the commit that added each file and
 the last commit that touched it, so some are bulk commits (2025-04-19 is a
 site rebuild, 2026-10-19 added code links). When you change a case study,
-bump its `updatedAt`. A new case study without dates
-still builds; it just has no `lastModified` and no article dates.
+bump its `updatedAt`.
 
 ## Checking structured data
 
