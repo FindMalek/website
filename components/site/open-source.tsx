@@ -89,7 +89,7 @@ export async function OpenSourceSection() {
                 target={external ? "_blank" : undefined}
                 rel="noreferrer"
                 data-umami-event="oss-click"
-                data-umami-event-repo={name}
+                data-umami-event-repo={`${owner}/${name}`}
                 className="hover:border-signal/40 group flex h-full flex-col justify-between gap-3 rounded-2xl border p-4 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -155,7 +155,7 @@ export async function OpenSourceSection() {
                       target="_blank"
                       rel="noreferrer"
                       data-umami-event="oss-click"
-                      data-umami-event-repo={name}
+                      data-umami-event-repo={`${owner}/${name}`}
                       className="hover:bg-foreground/[0.04] group flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors"
                     >
                       <span className="min-w-0 truncate text-[0.875rem]">
