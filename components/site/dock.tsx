@@ -290,7 +290,7 @@ export function Dock() {
       } else if (!inputValue.current.trim()) setComposing(false)
     }
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key !== "Escape") return
+      if (e.key !== "Escape" || e.isComposing) return
       closeChat()
       setComposing(false)
     }
