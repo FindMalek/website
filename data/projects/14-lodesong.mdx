@@ -86,9 +86,14 @@ Now I use lodesong's own iPhone app every day. It started on Oct 31 as a [web vi
 
 _Home, now playing and lyrics, in the simulator against the repo's fake Navidrome. The mock serves grey squares, so a debug flag paints these made-up covers._
 
-![Screen recording from the simulator in an iPhone frame on a light grey background: an album page, a tap on play, the now playing screen opens, then the lyrics, then the next song with no lyrics.](/project/lodesong/ios-play-lyrics.gif)
-
-_Real taps from a UI test on the demo library._
+<CaseVideo
+  src="/project/lodesong/ios-play-lyrics.mp4"
+  webm="/project/lodesong/ios-play-lyrics.webm"
+  poster="/project/lodesong/ios-play-lyrics-poster.webp"
+  aspect="22/25"
+  label="Screen recording from the simulator in an iPhone frame on a light grey background: an album page, a tap on play, the now playing screen opens, then the lyrics, then the next song with no lyrics."
+  caption="Real taps from a UI test on the demo library."
+/>
 
 CI runs `swift test` and builds the app. Anything a simulator can't show goes in a [device checklist](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/docs/ios-device-checklist.md) of what to do on a real phone and what should happen ([#465](https://github.com/FindMalek/lodesong/pull/465)).
 
