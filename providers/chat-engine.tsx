@@ -5,6 +5,7 @@ import { memo, useEffect, useRef } from "react"
 import { PageContext } from "@/types"
 
 import { emitChatActivity } from "@/lib/chat-activity"
+import type { Store } from "@/lib/store"
 import {
   setGlobalChatContext,
   useChatWithTools,
@@ -16,7 +17,8 @@ type ChatMessage = ChatEngineValue["messages"][number]
 
 export interface ChatEngineProps {
   pageContext: PageContext
-  onChange: (chat: ChatEngineValue) => void
+  session: Store<ChatEngineValue | null>
+  onReady: () => void
   onMessageAdded: () => void
   takeQueued: () => string | null
 }
@@ -32,11 +34,13 @@ function replyTextLength(message: ChatMessage | undefined): number {
 }
 
 // Loaded on first intent by ChatProvider, so the AI SDK stays out of every
-// page's first load. Memo keeps the provider's own renders from re-running
-// it: it renders only when the chat state or the page context changes.
+// page's first load. It renders nothing: it publishes the chat to the
+// session store, where each component reads only the slice it shows, so a
+// streamed token re-renders the transcript and nothing else.
 export const ChatEngine = memo(function ChatEngine({
   pageContext,
-  onChange,
+  session,
+  onReady,
   onMessageAdded,
   takeQueued,
 }: ChatEngineProps) {
@@ -45,8 +49,13 @@ export const ChatEngine = memo(function ChatEngine({
 
   useEffect(() => {
     setGlobalChatContext(chat)
-    onChange(chat)
+    session.set(chat)
   })
+
+  useEffect(() => {
+    onReady()
+    return () => session.set(null)
+  }, [onReady, session])
 
   // A message sent before this module arrived goes out once it's here.
   useEffect(() => {

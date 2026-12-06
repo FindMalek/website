@@ -16,39 +16,57 @@ import { PageContext } from "@/types"
 
 import { HOME_SECTION_IDS } from "@/config/consts"
 import { reportError } from "@/lib/report-error"
+import { createStore, useStore, type Store } from "@/lib/store"
 import { useActiveSection } from "@/hooks/use-active-section"
 
 type DockState = "idle" | "docked"
 
 export type ChatEngineStatus = "idle" | "loading" | "ready" | "failed"
 
-interface ChatDockContextValue {
-  /** Null until the chat engine has loaded. */
-  chat: ChatEngineValue | null
-  engine: ChatEngineStatus
+// Stable for the life of the page, so reading it never re-renders.
+interface ChatActions {
   /** Starts loading the chat engine; safe to call on every hover. */
   loadEngine: () => void
-  dockState: DockState
   openChat: () => void
   closeChat: () => void
   /** Pre-fills the input as a draft without sending it. */
   seedInput: (text: string) => void
-  input: string
-  setInput: (text: string) => void
   /** Sends now, or once the engine has loaded. */
   send: (text: string) => void
+  /** The draft in the input. Only the input subscribes to it. */
+  draft: Store<string>
+  /** The live chat, null until the engine has loaded. */
+  session: Store<ChatEngineValue | null>
+}
+
+// Changes a few times per visit, never per token or keystroke.
+interface ChatDockState {
+  engine: ChatEngineStatus
+  dockState: DockState
   /** A send is waiting for the engine. */
   queued: boolean
 }
 
-const ChatDockContext = createContext<ChatDockContextValue | null>(null)
+const ChatActionsContext = createContext<ChatActions | null>(null)
+const ChatDockStateContext = createContext<ChatDockState | null>(null)
 
-export function useChatDock() {
-  const ctx = useContext(ChatDockContext)
+export function useChatActions() {
+  const ctx = useContext(ChatActionsContext)
+  if (!ctx) throw new Error("useChatActions must be used within a ChatProvider")
+  return ctx
+}
+
+export function useChatDockState() {
+  const ctx = useContext(ChatDockStateContext)
   if (!ctx) {
-    throw new Error("useChatDock must be used within a ChatProvider")
+    throw new Error("useChatDockState must be used within a ChatProvider")
   }
   return ctx
+}
+
+/** Reads one slice of the live chat; re-renders only when that slice changes. */
+export function useChatSession<S>(select: (chat: ChatEngineValue | null) => S) {
+  return useStore(useChatActions().session, select)
 }
 
 let enginePromise: Promise<ComponentType<ChatEngineProps>> | null = null
@@ -77,19 +95,20 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     }
   }, [pathname, activeSection])
 
+  const [draft] = useState(() => createStore(""))
+  const [session] = useState(() => createStore<ChatEngineValue | null>(null))
   const [Engine, setEngine] = useState<ComponentType<ChatEngineProps> | null>(
     null
   )
-  const [chat, setChat] = useState<ChatEngineValue | null>(null)
+  const [ready, setReady] = useState(false)
   const [requested, setRequested] = useState(false)
   const [loadFailed, setLoadFailed] = useState(false)
   const [dockState, setDockState] = useState<DockState>("idle")
-  const [input, setInput] = useState("")
   const [queued, setQueued] = useState(false)
   const queuedText = useRef<string | null>(null)
   const loading = useRef(false)
 
-  const engine: ChatEngineStatus = chat
+  const engine: ChatEngineStatus = ready
     ? "ready"
     : loadFailed
       ? "failed"
@@ -117,27 +136,30 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
   const send = useCallback(
     (text: string) => {
+      const chat = session.get()
       if (chat) {
         chat.send(text)
-        setInput("")
+        draft.set("")
         return
       }
       queuedText.current = text
       setQueued(true)
       loadEngine()
     },
-    [chat, loadEngine]
+    [session, draft, loadEngine]
   )
 
   const takeQueued = useCallback(() => {
     const text = queuedText.current
     queuedText.current = null
     if (text !== null) {
-      setInput("")
+      draft.set("")
       setQueued(false)
     }
     return text
-  }, [])
+  }, [draft])
+
+  const onReady = useCallback(() => setReady(true), [])
 
   const openChat = useCallback(() => {
     loadEngine()
@@ -147,51 +169,43 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
   const seedInput = useCallback(
     (text: string) => {
-      setInput(text)
+      draft.set(text)
       openChat()
     },
-    [openChat]
+    [draft, openChat]
   )
 
-  const value = useMemo<ChatDockContextValue>(
+  const actions = useMemo<ChatActions>(
     () => ({
-      chat,
-      engine,
       loadEngine,
-      dockState,
       openChat,
       closeChat,
       seedInput,
-      input,
-      setInput,
       send,
-      queued,
+      draft,
+      session,
     }),
-    [
-      chat,
-      engine,
-      loadEngine,
-      dockState,
-      openChat,
-      closeChat,
-      seedInput,
-      input,
-      send,
-      queued,
-    ]
+    [loadEngine, openChat, closeChat, seedInput, send, draft, session]
+  )
+  const state = useMemo<ChatDockState>(
+    () => ({ engine, dockState, queued }),
+    [engine, dockState, queued]
   )
 
   return (
-    <ChatDockContext.Provider value={value}>
-      {children}
-      {Engine && (
-        <Engine
-          pageContext={pageContext}
-          onChange={setChat}
-          onMessageAdded={openChat}
-          takeQueued={takeQueued}
-        />
-      )}
-    </ChatDockContext.Provider>
+    <ChatActionsContext.Provider value={actions}>
+      <ChatDockStateContext.Provider value={state}>
+        {children}
+        {Engine && (
+          <Engine
+            pageContext={pageContext}
+            session={session}
+            onReady={onReady}
+            onMessageAdded={openChat}
+            takeQueued={takeQueued}
+          />
+        )}
+      </ChatDockStateContext.Provider>
+    </ChatActionsContext.Provider>
   )
 }

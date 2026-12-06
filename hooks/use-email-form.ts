@@ -34,7 +34,7 @@ export function useEmailForm(toolCall: ToolCallLike) {
   })
 
   // Get the global chat context
-  const { addToolResult, messages } = getGlobalChatContext()
+  const { addToolResult } = getGlobalChatContext()
 
   // Helper function to update a single property in state
   const updateState = <K extends keyof EmailFormState>(
@@ -63,10 +63,14 @@ export function useEmailForm(toolCall: ToolCallLike) {
 
     try {
       // Get the conversation history
-      const conversationHistory = messages.map((msg) => ({
-        role: msg.role,
-        message: getMessageText(msg),
-      }))
+      // Read at send time: this form's row stops re-rendering once its
+      // message is finished, so render-time messages would be stale.
+      const conversationHistory = getGlobalChatContext().messages.map(
+        (msg) => ({
+          role: msg.role,
+          message: getMessageText(msg),
+        })
+      )
 
       const result = await sendContactEmailIntroduction(
         values.email,
