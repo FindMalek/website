@@ -48,10 +48,10 @@ under `.next/server/app/` after `pnpm build`.
 
 `worksFor` keeps the roles whose `period` in `data/resume.json` ends in
 `Present`. `lib/structured-data.test.ts` fails if a current role stops
-matching. Run it the same way as the chat tests in `docs/chatbot.md`:
+matching. Run it with:
 
 ```sh
-pnpm exec esbuild lib/structured-data.test.ts --bundle --platform=node --outdir=.next/sd-test
+pnpm dlx esbuild@0.28.1 lib/structured-data.test.ts --bundle --platform=node --outdir=.next/sd-test
 node --test .next/sd-test/*.js
 ```
 
