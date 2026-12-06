@@ -1,7 +1,12 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { maskContact, turnCost } from "../lib/chat-telemetry"
+import {
+  maskContact,
+  scrub,
+  startChatTurn,
+  turnCost,
+} from "../lib/chat-telemetry"
 
 test("masks emails and phone numbers but keeps years, dates and my email", () => {
   assert.equal(
@@ -10,6 +15,73 @@ test("masks emails and phone numbers but keeps years, dates and my email", () =>
     ),
     "mail [email] or hi@findmalek.com, call [phone], [phone] or [phone]. I worked there 2019-2023, started 2024-01-15."
   )
+})
+
+test("keeps numeric ranges, year lists and IPs that are not phones", () => {
+  const text = "budget 5000-10000, 2019 2020 2021, host 192.168.100.200"
+  assert.equal(maskContact(text), text)
+  assert.equal(maskContact("call 06-12345678"), "call [phone]")
+})
+
+test("masks a 2,000 char run without @ in under 5ms", () => {
+  for (const run of [
+    "a".repeat(2000),
+    "a.".repeat(1000),
+    `a@${"a.".repeat(999)}`,
+  ]) {
+    maskContact(run)
+    const start = performance.now()
+    maskContact(run)
+    assert.ok(performance.now() - start < 5, `${run.slice(0, 4)}...`)
+  }
+})
+
+test("sends GlitchTip the error type and frames, never the message", () => {
+  const error = new Error(
+    'Invalid input for tool: Value: {"query":"jane@acme.co"}'
+  )
+  error.name = "InvalidToolInputError"
+  const safe = scrub({ kind: "tool", tool: "searchPortfolio", error })
+  assert.equal(safe.name, "InvalidToolInputError")
+  assert.equal(safe.message, "searchPortfolio tool failed")
+  assert.doesNotMatch(safe.stack ?? "", /jane|query/)
+  assert.match(safe.stack ?? "", /\n\s+at /)
+})
+
+test("drops a page or locale that is not a path or a language tag", async () => {
+  process.env.OTEL_EXPORTER_OTLP_ENDPOINT = "https://o2.test/api/org"
+  process.env.OTEL_EXPORTER_OTLP_HEADERS = "Authorization=Basic%20x"
+  const bodies: string[] = []
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async (_url, init) => {
+    bodies.push(String(init?.body))
+    return new Response(null, { status: 200 })
+  }
+  try {
+    const log = async (page: string, locale: string) => {
+      const turn = startChatTurn({
+        conversationId: "abcdefgh",
+        turn: 1,
+        page,
+        persona: undefined,
+        locale,
+        message: "hi",
+      })
+      turn.fail(new Error("stop"))
+      await turn.flush()
+      return JSON.parse(bodies.at(-1) ?? "[]")[0]
+    }
+    const good = await log("/projects/jobflow", "fr-FR")
+    assert.equal(good.page, "/projects/jobflow")
+    assert.equal(good.locale, "fr-FR")
+    const bad = await log(`/${"x".repeat(300)}`, "x".repeat(200))
+    assert.equal(bad.page, undefined)
+    assert.equal(bad.locale, undefined)
+  } finally {
+    globalThis.fetch = realFetch
+    delete process.env.OTEL_EXPORTER_OTLP_ENDPOINT
+    delete process.env.OTEL_EXPORTER_OTLP_HEADERS
+  }
 })
 
 test("prices fresh, cached and output tokens per model", () => {

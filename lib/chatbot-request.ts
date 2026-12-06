@@ -3,6 +3,18 @@ import { z } from "zod/v3"
 
 import { HOME_SECTION_IDS } from "@/config/consts"
 import { trimChatHistory } from "@/lib/chatbot-history"
+import { clientIp, rateLimit } from "@/lib/rate-limit"
+
+const MINUTE = 60_000
+
+// Caps model spend: a turn costs real money and holds an after() task for up to 12s.
+export function allowChat(headers: Headers) {
+  return rateLimit(
+    { key: `chat:${clientIp(headers)}`, limit: 10, windowMs: MINUTE },
+    { key: "chat:all", limit: 30, windowMs: MINUTE },
+    { key: "chat:day", limit: 500, windowMs: 1440 * MINUTE }
+  ).ok
+}
 
 const requestSchema = z.object({
   messages: z.array(z.unknown()).min(1).max(100),
@@ -18,6 +30,7 @@ const requestSchema = z.object({
   conversationId: z
     .string()
     .regex(/^[A-Za-z0-9_-]{8,64}$/)
+    .refine((id) => id !== "test-setup")
     .optional()
     .catch(undefined),
   turn: z.number().int().min(1).max(1000).optional().catch(undefined),

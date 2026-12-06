@@ -1,7 +1,7 @@
 // Loaded only on the Node.js runtime. Each tool is imported only when its
 // env is set, so a run without them pays for none of it.
 
-const environment = process.env.OBS_ENVIRONMENT ?? process.env.NODE_ENV
+import { obsEnvironment as environment } from "@/lib/obs-environment"
 
 async function startTracing() {
   if (!process.env.OTEL_EXPORTER_OTLP_ENDPOINT) return

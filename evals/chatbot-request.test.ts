@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { parseChatRequest } from "../lib/chatbot-request"
+import { allowChat, parseChatRequest } from "../lib/chatbot-request"
 
 function message(id: number, role = "user", text = "hey") {
   return { id: String(id), role, parts: [{ type: "text", text }] }
@@ -83,4 +83,24 @@ test("rejects malformed messages without trusting the client type assertion", as
     parseChatRequest(request([{ id: "1", role: "user", parts: null }])),
     /Invalid chat messages/
   )
+})
+
+test("drops the reserved dashboard test id", async () => {
+  const result = await parseChatRequest(
+    new Request("http://localhost/api/chat", {
+      method: "POST",
+      body: JSON.stringify({
+        messages: [message(1)],
+        conversationId: "test-setup",
+      }),
+    })
+  )
+  assert.equal(result.conversationId, undefined)
+})
+
+test("rate limits one visitor after 10 messages a minute", () => {
+  const headers = new Headers({ "x-forwarded-for": "203.0.113.7" })
+  for (let sent = 0; sent < 10; sent++) assert.ok(allowChat(headers))
+  assert.equal(allowChat(headers), false)
+  assert.ok(allowChat(new Headers({ "x-forwarded-for": "203.0.113.8" })))
 })
