@@ -16,6 +16,7 @@ export function scrubEvent(event: ErrorEvent) {
 }
 
 export function scrubBreadcrumb(breadcrumb: Breadcrumb) {
+  if (breadcrumb.category === "console") return null
   const data = breadcrumb.data
   for (const key of ["from", "to", "url"]) {
     const value = data?.[key]

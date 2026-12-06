@@ -73,7 +73,11 @@ let sentry: typeof import("@sentry/node") | null = null
 
 async function startErrors() {
   if (!process.env.GLITCHTIP_DSN) return
-  sentry = await import("@sentry/node")
+  const [client, { dropConsoleBreadcrumb }] = await Promise.all([
+    import("@sentry/node"),
+    import("@/lib/chat-telemetry"),
+  ])
+  sentry = client
   sentry.init({
     dsn: process.env.GLITCHTIP_DSN,
     environment,
@@ -82,6 +86,7 @@ async function startErrors() {
     // performance integrations off; traces go to OpenObserve.
     skipOpenTelemetrySetup: true,
     sendDefaultPii: false,
+    beforeBreadcrumb: dropConsoleBreadcrumb,
   })
 }
 

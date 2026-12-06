@@ -120,7 +120,13 @@ function describe(error: unknown) {
   return String(error)
 }
 
-// Messages can quote what the visitor typed, so GlitchTip gets type and frames only.
+// Messages and logged errors can quote what the visitor typed, so GlitchTip gets neither.
+export function dropConsoleBreadcrumb<T extends { category?: string }>(
+  crumb: T
+) {
+  return crumb.category === "console" ? null : crumb
+}
+
 export function scrub(failure: Failure) {
   const original = failure.error
   const name = original instanceof Error ? original.name : typeof original
