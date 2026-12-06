@@ -31,6 +31,7 @@ The guess is a keyword match, not a model call: cheap, private, and wrong someti
 ## Privacy
 
 - No typed text leaves the browser: not chat messages, not the message box, not blog searches.
-- GlitchTip gets the request path without its query string, and the error's `digest`.
+- GlitchTip gets the request path without its query string, and the error's `digest`. Browser events and breadcrumbs drop the query and hash too.
+- Trace spans keep URLs without their query string. Navidrome credentials go in a POST body, never a URL.
 - Server-side Sentry and OpenTelemetry are only imported when their env is set.
 - Logos are served from `/public/logos`, so visitors' IPs don't go to GitHub.

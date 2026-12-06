@@ -12,8 +12,8 @@
 # without them turbo silently falls back to local-only caching.
 #
 # The build needs no secrets: Spotify, GitHub, Resend, chat and logo.dev all
-# degrade when their keys are missing (see docs/deploy.md). Secrets passed
-# below only make the prerendered homepage richer.
+# degrade when their keys are missing (see docs/deploy.md), same as the
+# Docker build.
 
 name: CI
 
@@ -21,6 +21,9 @@ on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -40,7 +43,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install dependencies
@@ -66,12 +69,6 @@ jobs:
       NODE_ENV: production
       NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
       NEXT_PUBLIC_LOGO_DEV_TOKEN: ${{ secrets.NEXT_PUBLIC_LOGO_DEV_TOKEN }}
-      SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-      SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-      SPOTIFY_USER_ID: ${{ secrets.SPOTIFY_USER_ID }}
-      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -82,7 +79,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install dependencies
