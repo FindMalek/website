@@ -46,6 +46,15 @@ Paste a page's HTML into the Rich Results Test
 (https://validator.schema.org). Locally, the JSON-LD is in the built HTML
 under `.next/server/app/` after `pnpm build`.
 
+`worksFor` keeps the roles whose `period` in `data/resume.json` ends in
+`Present`. `lib/structured-data.test.ts` fails if a current role stops
+matching. Run it the same way as the chat tests in `docs/chatbot.md`:
+
+```sh
+pnpm exec esbuild lib/structured-data.test.ts --bundle --platform=node --outdir=.next/sd-test
+node --test .next/sd-test/*.js
+```
+
 ## Scores
 
 Lighthouse 12.8, headless Chrome, production build on localhost, median of
