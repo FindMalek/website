@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ComponentType } from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useChatDock } from "@/providers/chat-provider"
+import type { UIMessage } from "ai"
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -27,7 +28,8 @@ import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { emitChatActivity } from "@/lib/chat-activity"
 import { getChatActivityLabel } from "@/lib/chatbot-activity"
-import { cn } from "@/lib/utils"
+import { reportError } from "@/lib/report-error"
+import { cn, getMessageText } from "@/lib/utils"
 import { useContactChat } from "@/hooks/use-contact-chat"
 
 import { ChatActivityStatus } from "@/components/app/chat-activity-status"
@@ -41,11 +43,31 @@ import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 
 // The transcript renderer pulls in markdown, code highlighting and math, so
-// it only loads once someone shows intent to chat.
+// it only loads once someone shows intent to chat. If its chunk fails, the
+// transcript falls back to plain text instead of taking the page down.
+let chatMessagePromise: Promise<ComponentType<{ message: UIMessage }>> | null =
+  null
 const loadChatMessage = () =>
-  import("@/components/app/contact-chat-message").then(
-    (m) => m.ContactChatMessage
+  (chatMessagePromise ??= import("@/components/app/contact-chat-message").then(
+    (m) => m.ContactChatMessage,
+    (error) => {
+      reportError(error, "chat-message-load")
+      return PlainChatMessage
+    }
+  ))
+
+function PlainChatMessage({ message }: { message: UIMessage }) {
+  return (
+    <p
+      className={cn(
+        "whitespace-pre-wrap text-sm",
+        message.role === "user" && "text-muted-foreground text-right"
+      )}
+    >
+      {getMessageText(message)}
+    </p>
   )
+}
 const ContactChatMessage = dynamic(loadChatMessage, { ssr: false })
 
 const ENGINE_FAILED =
@@ -232,7 +254,7 @@ export function Dock() {
 
   const preload = () => {
     loadEngine()
-    loadChatMessage().catch(() => {})
+    void loadChatMessage()
   }
 
   const backToLinks = () => {
