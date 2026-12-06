@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { FRAGMENT, VERTEX } from "@/components/site/cosmos/galaxy-shader"
 import { useCosmosEnv } from "@/components/site/cosmos/use-cosmos-env"
@@ -43,6 +43,21 @@ function markBorn() {
 export function GalaxyBanner() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { dark, reduceMotion } = useCosmosEnv()
+  const [contexts, setContexts] = useState(0)
+
+  // Default handling would never restore a lost context; preventing it lets the browser give one back.
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const onLost = (event: Event) => event.preventDefault()
+    const onRestored = () => setContexts((count) => count + 1)
+    canvas.addEventListener("webglcontextlost", onLost)
+    canvas.addEventListener("webglcontextrestored", onRestored)
+    return () => {
+      canvas.removeEventListener("webglcontextlost", onLost)
+      canvas.removeEventListener("webglcontextrestored", onRestored)
+    }
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -95,13 +110,15 @@ export function GalaxyBanner() {
       canvas.width = Math.max(1, Math.round(width / CELL_CSS_PX))
       canvas.height = Math.max(1, Math.round(height / CELL_CSS_PX))
       gl.viewport(0, 0, canvas.width, canvas.height)
-      // The text column (680px less 20px padding) from the avatar down.
+      // Half the 640px text column (680px less 20px padding each side) plus 8px, from the avatar down.
+      const half = Math.max(0, Math.min(320, width / 2 - 20)) + 8
+      const tall = Math.max(1, height)
       gl.uniform4f(
         u.shield,
-        328 / height,
-        400 / height,
-        0.5 - 200 / height,
-        0.5 - 280 / height
+        half / tall,
+        (half + 72) / tall,
+        0.5 - 200 / tall,
+        0.5 - 280 / tall
       )
     }
     resize()
@@ -115,6 +132,7 @@ export function GalaxyBanner() {
     let raf = 0
 
     const draw = (now: number) => {
+      if (gl.isContextLost()) return
       // After the Big Bang the galaxy turns slowly; 30fps is plenty.
       if (born && !reduceMotion && now - lastDraw < 33) {
         if (visible && !document.hidden) raf = requestAnimationFrame(draw)
@@ -185,7 +203,7 @@ export function GalaxyBanner() {
       gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
     }
-  }, [dark, reduceMotion])
+  }, [dark, reduceMotion, contexts])
 
   return (
     <div
