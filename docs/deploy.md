@@ -79,7 +79,8 @@ The latest updates on your projects. Learn more about [home lab previews](.../do
 
 The status is 🔄 Building, ✅ Ready, ❌ Failed (with Dokploy's error below the
 table), 🚫 Canceled (a newer push took over) or ⚪ Deleted (the PR closed), and
-links to the workflow run; the project name links to the app in Dokploy.
+links to the workflow run. The Dokploy dashboard is never linked: the comment is
+public.
 
 Its state (status, commit, links, scores) is JSON in the leading HTML comment
 `<!-- website-preview {...} -->` of the comment posted by `github-actions[bot]`

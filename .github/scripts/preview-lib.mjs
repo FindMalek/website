@@ -105,14 +105,6 @@ export async function findPreviewEnvironment({ create }) {
   )
 }
 
-// Same route as the Dokploy dashboard page
-// pages/dashboard/project/[projectId]/environment/[environmentId]/services/application/[applicationId].
-export function inspectUrl(base, environment, applicationId) {
-  const root = String(base).replace(/\/+$/, "")
-  if (!environment?.projectId || !environment?.environmentId) return root
-  return `${root}/dashboard/project/${environment.projectId}/environment/${environment.environmentId}/services/application/${applicationId}`
-}
-
 export function github(method, path, body) {
   return call(
     `${env.GITHUB_API_URL ?? "https://api.github.com"}/${path}`,
@@ -318,11 +310,7 @@ export function renderComment(s) {
     : `${icon} ${label}`
   const preview = s.url && s.status === "ready" ? `[Preview](${s.url})` : ""
   const avatar = `<sup><img src="https://avatars.githubusercontent.com/${owner}?s=32" width="16" height="16" align="middle" alt="" /></sup>`
-  // The Dokploy app is gone once the PR closes.
-  const project =
-    s.inspectUrl && s.status !== "removed"
-      ? `<a href="${s.inspectUrl}">${avatar}</a> [website](${s.inspectUrl})`
-      : `${avatar} website`
+  const project = `${avatar} website`
   const lines = [
     `<!-- ${MARKER} ${json} -->`,
     `The latest updates on your projects. Learn more about [home lab previews](${docs}).`,

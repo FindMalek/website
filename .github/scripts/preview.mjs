@@ -10,7 +10,6 @@ import {
   envSecrets,
   findPreviewEnvironment,
   github,
-  inspectUrl,
   mask,
   output,
   previewHost,
@@ -159,13 +158,12 @@ try {
     error: null,
     changed,
     lighthouse: { status: "pending" },
+    // Older runs stored the Dokploy dashboard link in the public state.
+    inspectUrl: undefined,
   })
 
   const environment = await findPreviewEnvironment({ create: true })
   const applicationId = await ensureApplication(environment)
-  await updateComment(repo, pr, {
-    inspectUrl: inspectUrl(env.DOKPLOY_URL, environment, applicationId),
-  })
 
   await dokploy("application.saveGitProvider", {
     applicationId,
