@@ -1,6 +1,9 @@
+import { allWorks } from "content-collections"
+
 import { env } from "@/env"
 
 import { BLOG_REPO_URL } from "@/lib/blog"
+import { sortWorkExperiences } from "@/lib/utils"
 
 import { NowPlayingRow } from "@/components/site/now-playing-row"
 
@@ -79,6 +82,9 @@ function Label({ children }: { children: React.ReactNode }) {
 
 export async function NowStrip() {
   const pull = await getLatestPull()
+  const current = sortWorkExperiences(allWorks).find(
+    (work) => work.endDate.toLowerCase() === "present"
+  )
 
   return (
     <div className="border-glass-border bg-background/30 rounded-xl border px-3.5 py-2 text-[0.8125rem] backdrop-blur-[2px]">
@@ -93,10 +99,18 @@ export async function NowStrip() {
         <span>35.76° N 10.81° E</span>
       </div>
       <dl className="text-muted-foreground grid grid-cols-[4.5rem_1fr] gap-x-3">
-        <Label>Shipping</Label>
-        <dd className="leading-6">
-          AI recruiting pipelines, with evals and tracing, at Jobflow
-        </dd>
+        {current && (
+          <>
+            <Label>Shipping</Label>
+            <dd className="leading-6">
+              {current.summary.replace(/\.$/, "")}
+              <span className="text-faint-foreground">
+                {" "}
+                · {current.company}
+              </span>
+            </dd>
+          </>
+        )}
         <NowPlayingRow label="Playing" />
         <Label>Preview</Label>
         <dd className="leading-6">
