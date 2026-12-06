@@ -1,5 +1,7 @@
 import { createHash, randomBytes } from "node:crypto"
 
+import { z } from "zod/v3"
+
 const TIMEOUT_MS = 5000
 
 export interface NowPlayingTrack {
@@ -11,12 +13,25 @@ export interface NowPlayingTrack {
   playedAt: string | null
 }
 
-interface SubsonicEntry {
-  title: string
-  artist: string
-  coverArt?: string
-  username: string
-}
+const nowPlayingSchema = z.object({
+  "subsonic-response": z.object({
+    status: z.literal("ok"),
+    nowPlaying: z
+      .object({
+        entry: z
+          .array(
+            z.object({
+              title: z.string(),
+              artist: z.string(),
+              coverArt: z.string().optional(),
+              username: z.string(),
+            })
+          )
+          .optional(),
+      })
+      .optional(),
+  }),
+})
 
 // Read at call time so the image runs without them and picks them up later.
 function getConfig() {
@@ -52,24 +67,16 @@ function navidromeFetch(endpoint: string, params: Record<string, string>) {
   })
 }
 
-async function subsonic<T>(
-  endpoint: string,
-  params: Record<string, string>
-): Promise<T | null> {
-  const request = navidromeFetch(endpoint, params)
+async function getNowPlaying() {
+  const request = navidromeFetch("getNowPlaying", {})
   if (!request) return null
 
   try {
     const response = await request
     if (!response.ok) throw new Error(response.statusText)
-
-    const body = (await response.json()) as {
-      "subsonic-response": { status: string } & T
-    }
-    const data = body["subsonic-response"]
-    return data.status === "ok" ? data : null
+    return nowPlayingSchema.parse(await response.json())["subsonic-response"]
   } catch (error) {
-    console.error(`Navidrome ${endpoint} failed:`, error)
+    console.error("Navidrome getNowPlaying failed:", error)
     return null
   }
 }
@@ -105,13 +112,9 @@ export async function getCurrentTrackCached() {
 export async function getCurrentTrack(): Promise<
   NowPlayingTrack | null | undefined
 > {
-  const live = await subsonic<{ nowPlaying?: { entry?: SubsonicEntry[] } }>(
-    "getNowPlaying",
-    {}
-  )
+  const live = await getNowPlaying()
   if (!live) return undefined
-  // getNowPlaying lists every user's live plays, so a read-only service
-  // account can report Malek's. NAVIDROME_LISTENER is whose plays to show.
+  // getNowPlaying lists every user's plays, so a read-only account can report NAVIDROME_LISTENER's.
   const listener = process.env.NAVIDROME_LISTENER ?? process.env.NAVIDROME_USER
   const playing = live.nowPlaying?.entry?.find(
     (entry) => entry.username === listener
