@@ -8,7 +8,7 @@ import { useNowPlaying } from "@/hooks/use-now-playing"
 // on my Navidrome, never the last song. The row is always there, one line
 // high, so a track showing up doesn't push the page down.
 export function NowPlayingRow({ label }: { label: string }) {
-  const { track, loaded } = useNowPlaying()
+  const { track, answered } = useNowPlaying()
 
   return (
     <>
@@ -17,7 +17,7 @@ export function NowPlayingRow({ label }: { label: string }) {
       </dt>
       <dd className="h-6 min-w-0 leading-6">
         {!track ? (
-          loaded && (
+          answered && (
             <span className="text-faint-foreground">Nothing right now</span>
           )
         ) : (

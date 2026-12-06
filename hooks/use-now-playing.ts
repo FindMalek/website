@@ -5,16 +5,19 @@ import { useSyncExternalStore } from "react"
 import type { NowPlayingTrack } from "@/lib/navidrome"
 
 const POLL_MS = 20_000
+const STALE_MS = 60_000
 
 interface NowPlayingState {
   track: NowPlayingTrack | null
-  // At least one request has finished, so "no track" means nothing is live
-  loaded: boolean
+  // A request answered and nothing has failed for long, so "no track"
+  // means nothing is live
+  answered: boolean
 }
 
-const INITIAL: NowPlayingState = { track: null, loaded: false }
+const INITIAL: NowPlayingState = { track: null, answered: false }
 
 let state = INITIAL
+let failingSince: number | null = null
 const listeners = new Set<() => void>()
 let stopPolling: (() => void) | null = null
 
@@ -30,11 +33,15 @@ async function refresh() {
     const response = await fetch("/api/music/now-playing")
     if (!response.ok) throw new Error(`${response.status}`)
     const next = (await response.json()) as NowPlayingTrack | null
+    failingSince = null
     // Nothing playing means nothing shown, not the last song.
-    setState({ track: next?.isLive ? next : null, loaded: true })
+    setState({ track: next?.isLive ? next : null, answered: true })
   } catch {
-    // Keep the last known track.
-    if (!state.loaded) setState({ ...state, loaded: true })
+    // Keep the last known track through a short outage, then drop it.
+    failingSince ??= Date.now()
+    if (state.answered && Date.now() - failingSince >= STALE_MS) {
+      setState(INITIAL)
+    }
   }
 }
 
