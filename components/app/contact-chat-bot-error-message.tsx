@@ -4,12 +4,13 @@ const EMAIL = /([\w.+-]+@[\w-]+\.[\w.-]*\w)/
 
 interface ErrorMessageProps {
   message: string
-  onRetry: () => void
+  /** No action when there's nothing to do but wait or email. */
+  action?: { label: string; onClick: () => void }
 }
 
 export function ContactChatBotErrorMessage({
   message,
-  onRetry,
+  action,
 }: ErrorMessageProps) {
   return (
     <div
@@ -38,14 +39,16 @@ export function ContactChatBotErrorMessage({
           )
         )}
       </p>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 -my-1 flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-medium transition-colors"
-      >
-        <RotateCwIcon className="size-3.5" aria-hidden />
-        Retry
-      </button>
+      {action && (
+        <button
+          type="button"
+          onClick={action.onClick}
+          className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 -my-1 flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-medium transition-colors"
+        >
+          <RotateCwIcon className="size-3.5" aria-hidden />
+          {action.label}
+        </button>
+      )}
     </div>
   )
 }

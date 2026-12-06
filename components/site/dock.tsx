@@ -18,7 +18,11 @@ import {
 } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CHAT_GREETING, CHAT_GREETING_ID } from "@/config/consts"
+import {
+  CHAT_GREETING,
+  CHAT_GREETING_ID,
+  MAX_MESSAGE_LENGTH,
+} from "@/config/consts"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { emitChatActivity } from "@/lib/chat-activity"
@@ -184,6 +188,8 @@ export function Dock() {
     messages,
     hasError,
     errorMessage,
+    errorKind,
+    startOver,
     isLoading,
     isCancelling,
     handleSuggestionClick,
@@ -438,12 +444,18 @@ export function Dock() {
             {engine === "failed" ? (
               <ContactChatBotErrorMessage
                 message={ENGINE_FAILED}
-                onRetry={loadEngine}
+                action={{ label: "Retry", onClick: loadEngine }}
               />
             ) : (
               <ContactChatBotErrorMessage
                 message={errorMessage}
-                onRetry={() => chat?.retry()}
+                action={
+                  errorKind === "retry"
+                    ? { label: "Retry", onClick: () => chat?.retry() }
+                    : errorKind === "invalid"
+                      ? { label: "Start over", onClick: startOver }
+                      : undefined
+                }
               />
             )}
           </div>
@@ -569,6 +581,7 @@ export function Dock() {
                         e.currentTarget.form?.requestSubmit()
                       }
                     }}
+                    maxLength={MAX_MESSAGE_LENGTH}
                     placeholder="Ask about my work, stack or projects"
                     aria-label="Ask a question"
                     aria-describedby={
@@ -578,6 +591,11 @@ export function Dock() {
                     rows={1}
                     className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
                   />
+                )}
+                {input.length > MAX_MESSAGE_LENGTH - 200 && (
+                  <span className="text-faint-foreground shrink-0 self-center text-[0.6875rem] tabular-nums">
+                    {input.length}/{MAX_MESSAGE_LENGTH}
+                  </span>
                 )}
                 {!isOpen && hasConversation && (
                   <button

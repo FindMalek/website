@@ -30,6 +30,7 @@ export async function POST(req: Request) {
     return Response.json(
       {
         error: "Too many messages. Try later or reach me at hi@findmalek.com.",
+        code: "rate-limited",
       },
       { status: 429 }
     )
@@ -40,7 +41,10 @@ export async function POST(req: Request) {
     request = await parseChatRequest(req)
   } catch {
     return Response.json(
-      { error: "Please send a text message under 2,000 characters." },
+      {
+        error: "Please send a text message under 2,000 characters.",
+        code: "invalid",
+      },
       { status: 400 }
     )
   }

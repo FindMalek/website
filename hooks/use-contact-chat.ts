@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import type { ChatEngineValue } from "@/providers/chat-engine"
 import { useChatDock } from "@/providers/chat-provider"
 
-import { MAX_MESSAGES_ALLOWED } from "@/config/consts"
+import { MAX_MESSAGE_LENGTH, MAX_MESSAGES_ALLOWED } from "@/config/consts"
 import { emitChatActivity } from "@/lib/chat-activity"
-import { chatErrorMessage } from "@/lib/chat-error"
+import { chatErrorKind, chatErrorMessage } from "@/lib/chat-error"
 
 const NO_MESSAGES: ChatEngineValue["messages"] = []
 
@@ -87,6 +87,10 @@ export function useContactChat() {
     messages,
     hasError: !!chat?.error,
     errorMessage: chatErrorMessage(chat?.error),
+    errorKind: chatErrorKind(chat?.error),
+    startOver: () => {
+      if (chat) setInput(chat.startOver().slice(0, MAX_MESSAGE_LENGTH))
+    },
     isLoading,
     isCancelling,
     handleSuggestionClick,

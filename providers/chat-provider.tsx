@@ -14,7 +14,7 @@ import type { ChatEngineProps, ChatEngineValue } from "@/providers/chat-engine"
 
 import { PageContext } from "@/types"
 
-import { HOME_SECTION_IDS } from "@/config/consts"
+import { HOME_SECTION_IDS, MAX_MESSAGE_LENGTH } from "@/config/consts"
 import { reportError } from "@/lib/report-error"
 import { useActiveSection } from "@/hooks/use-active-section"
 
@@ -147,7 +147,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
   const seedInput = useCallback(
     (text: string) => {
-      setInput(text)
+      setInput(text.slice(0, MAX_MESSAGE_LENGTH))
       openChat()
     },
     [openChat]

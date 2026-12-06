@@ -8,6 +8,7 @@ import { CHAT_GREETING, CHAT_GREETING_ID } from "@/config/consts"
 import { trimChatHistory } from "@/lib/chatbot-history"
 import { currentPersona } from "@/lib/persona"
 import { reportError } from "@/lib/report-error"
+import { getMessageText } from "@/lib/utils"
 
 const WELCOME_MESSAGE: UIMessage = {
   id: CHAT_GREETING_ID,
@@ -89,6 +90,17 @@ export function useChatWithTools(pageContext?: PageContext) {
   const retry = () => {
     chatState.clearError()
     chatState.regenerate({ body: { pageContext } })
+  }
+
+  // The server refused this history, so resending it fails every time. Clear
+  // it and hand back the last question so the visitor can send it again.
+  const startOver = () => {
+    const lastQuestion = chatState.messages.findLast(
+      (message) => message.role === "user"
+    )
+    chatState.clearError()
+    chatState.setMessages([WELCOME_MESSAGE])
+    return lastQuestion ? getMessageText(lastQuestion) : ""
   }
 
   /**
@@ -179,6 +191,7 @@ export function useChatWithTools(pageContext?: PageContext) {
     ...chatState,
     send,
     retry,
+    startOver,
     isLoading,
     addToolResult: safeAddToolResult,
     cancelToolCall,
