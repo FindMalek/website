@@ -59,7 +59,8 @@ const PHONE_CANDIDATE = /\+?\(?\p{Nd}[\p{Nd}\s().-]{6,}\p{Nd}/gu
 // Tunisian mobiles have just 8 digits, so years, dates and IPs can look alike.
 const NOT_PHONE =
   /^(?:(?:19|20)\d{2}[\s/-]+)+(?:19|20)\d{2}$|^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$|^\d{1,2}[-/.]\d{1,2}[-/.]\d{4}$|^\d{1,3}(?:\.\d{1,3}){3}$/
-const RANGE = /^([1-9]\d*)\s*-\s*([1-9]\d*)$/
+// Budgets are round on both sides (5000-10000); a dashed phone like 20-123456 isn't.
+const RANGE = /^([1-9]\d*00)\s*-\s*([1-9]\d*00)$/
 
 function isRange(text: string) {
   const range = RANGE.exec(text)

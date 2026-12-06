@@ -23,6 +23,14 @@ test("keeps numeric ranges, year lists and IPs that are not phones", () => {
   assert.equal(maskContact("call 06-12345678"), "call [phone]")
 })
 
+test("masks dashed phones that look like ranges", () => {
+  assert.equal(
+    maskContact("20-123456, 71-123456 or 1234-5678"),
+    "[phone], [phone] or [phone]"
+  )
+  assert.equal(maskContact("10000-20000"), "10000-20000")
+})
+
 test("masks a 2,000 char run without @ in under 5ms", () => {
   for (const run of [
     "a".repeat(2000),
