@@ -8,6 +8,10 @@ import { BOOKS } from "@/config/consts"
 
 type Book = (typeof BOOKS)[number]
 
+// 160px wide card: 8px padding around a 2:3 cover.
+const COVER_HEIGHT = 232
+const EDGE = 8
+
 // Hovering a row floats the full cover beside the list, like WritingList.
 export function ReadingList() {
   const [hovered, setHovered] = useState<Book | null>(null)
@@ -23,7 +27,15 @@ export function ReadingList() {
         className="-mx-3"
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse") return
-          setTop(event.clientY)
+          setTop(
+            Math.max(
+              EDGE,
+              Math.min(
+                event.clientY - 120,
+                window.innerHeight - COVER_HEIGHT - EDGE
+              )
+            )
+          )
           setLeft((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
         }}
         onPointerLeave={() => setHovered(null)}
@@ -72,7 +84,7 @@ export function ReadingList() {
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             className="glass pointer-events-none fixed z-30 hidden w-[160px] overflow-hidden rounded-2xl p-2 shadow-2xl xl:block"
-            style={{ left, top: top - 120 }}
+            style={{ left, top }}
           >
             <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg">
               <Image
