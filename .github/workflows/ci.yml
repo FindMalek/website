@@ -87,3 +87,6 @@ jobs:
 
       - name: Build
         run: pnpm exec turbo run build --filter=@findmalek/website
+
+      - name: First-load JS budget
+        run: pnpm budget
