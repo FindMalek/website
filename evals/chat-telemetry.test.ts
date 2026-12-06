@@ -37,7 +37,9 @@ test("masks a 2,000 char run without @ in under 5ms", () => {
 })
 
 test("sends GlitchTip the error type and frames, never the message", () => {
-  const error = new Error('Invalid input for tool: Value: {"query":"jane@acme.co"}')
+  const error = new Error(
+    'Invalid input for tool: Value: {"query":"jane@acme.co"}'
+  )
   error.name = "InvalidToolInputError"
   const safe = scrub({ kind: "tool", tool: "searchPortfolio", error })
   assert.equal(safe.name, "InvalidToolInputError")

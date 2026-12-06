@@ -28,7 +28,9 @@ export const maxDuration = 30
 export async function POST(req: Request) {
   if (!allowChat(req.headers)) {
     return Response.json(
-      { error: "Too many messages. Try later or reach me at hi@findmalek.com." },
+      {
+        error: "Too many messages. Try later or reach me at hi@findmalek.com.",
+      },
       { status: 429 }
     )
   }
