@@ -3,7 +3,7 @@ import Link from "next/link"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 
-import { NightScene } from "@/components/site/night-scene/night-scene"
+import { NightSky } from "@/components/site/night-sky/night-sky"
 import { NowPlaying } from "@/components/site/now-playing"
 
 // CV and llms.txt are route handlers, not pages: a plain anchor keeps
@@ -46,7 +46,7 @@ export function SiteFooter() {
           © {new Date().getFullYear()} {siteConfig.author.name}
         </span>
       </div>
-      <NightScene />
+      <NightSky />
     </footer>
   )
 }

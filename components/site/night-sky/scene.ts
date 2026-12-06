@@ -1,0 +1,909 @@
+// The footer scene as a tone map, drawn on a 2D canvas at one texel per
+// dither cell. Red is light, green is depth (0 is open sky, nearer things
+// are higher), blue is heat. The shader turns it into dots. Everything is a
+// pure function of time, so any moment can be drawn again exactly.
+
+type Vec = { x: number; y: number }
+type V3 = [number, number, number]
+
+const TAU = Math.PI * 2
+
+const DEPTH = {
+  far: 0.03,
+  earth: 0.04,
+  tower: 0.38,
+  bowl: 0.41,
+  shell: 0.47,
+  feed: 0.52,
+  tree: 0.54,
+  leaf: 0.9,
+}
+
+type Layout = {
+  /** Stage size in scene units; the stage is centred and scaled to fit. */
+  width: number
+  height: number
+  /** Top of the earth's curve, and its radius. */
+  horizon: number
+  radius: number
+  tree: number
+  treeScale: number
+  man: number
+  manScale: number
+  dish: number
+  dishScale: number
+}
+
+const WIDE: Layout = {
+  width: 360,
+  height: 212,
+  horizon: 152,
+  radius: 900,
+  tree: 34,
+  treeScale: 1,
+  man: 140,
+  manScale: 1.5,
+  dish: 282,
+  dishScale: 1.2,
+}
+
+const NARROW: Layout = {
+  width: 214,
+  height: 208,
+  horizon: 136,
+  radius: 520,
+  // No room for the tree on a phone; its leaves still blow through.
+  tree: -60,
+  treeScale: 0.82,
+  man: 84,
+  manScale: 1.3,
+  dish: 176,
+  dishScale: 0.86,
+}
+
+function fract(v: number) {
+  return v - Math.floor(v)
+}
+
+function rand(i: number, seed: number) {
+  return fract(Math.sin(i * 127.1 + seed * 311.7) * 43758.5453)
+}
+
+function smooth(t: number) {
+  const c = Math.min(1, Math.max(0, t))
+  return c * c * (3 - 2 * c)
+}
+
+function tone(light: number, depth: number, heat = 0) {
+  const l = Math.round(Math.min(1, Math.max(0, light)) * 255)
+  const d = Math.round(depth * 255)
+  const h = Math.round(Math.min(1, Math.max(0, heat)) * 255)
+  return `rgb(${l},${d},${h})`
+}
+
+/** Wind strength 0..1 at time t: a slow swell with gusts on top. */
+export function wind(t: number) {
+  const swell = 0.5 + 0.5 * Math.sin(t * 0.21)
+  const gust = Math.max(0, Math.sin(t * 0.53 + 1.3)) ** 3
+  return 0.25 + 0.45 * swell + 0.5 * gust
+}
+
+/** The smoking loop: 0 resting, 1 at the lips. */
+export const LOOP = 15
+function smokeCycle(t: number) {
+  const c = ((t % LOOP) + LOOP) % LOOP
+  const lift = smooth((c - 4.2) / 1.6) * (1 - smooth((c - 8.0) / 1.8))
+  const drag = smooth((c - 5.6) / 0.6) * (1 - smooth((c - 7.6) / 0.5))
+  const exhale = c > 8.2 && c < 12.4 ? (c - 8.2) / 4.2 : -1
+  return { c, lift, drag, exhale }
+}
+
+function twoBone(
+  a: Vec,
+  target: Vec,
+  l1: number,
+  l2: number,
+  bendSign: number
+): Vec {
+  const dx = target.x - a.x
+  const dy = target.y - a.y
+  const d = Math.min(
+    l1 + l2 - 0.01,
+    Math.max(Math.abs(l1 - l2) + 0.01, Math.hypot(dx, dy))
+  )
+  const base = Math.atan2(dy, dx)
+  const cos = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)
+  const ang = base + bendSign * Math.acos(Math.min(1, Math.max(-1, cos)))
+  return { x: a.x + Math.cos(ang) * l1, y: a.y + Math.sin(ang) * l1 }
+}
+
+type Cluster = { x: number; y: number; r: number; phase: number; depth: number }
+type Leaf = {
+  cx: number
+  cy: number
+  r: number
+  light: number
+  phase: number
+  depth: number
+}
+
+export class NightSkyScene {
+  readonly cols: number
+  readonly rows: number
+  private k: number
+  private ox: number
+  private units: number
+  private layout: Layout
+  private clusters: Cluster[] = []
+  private leaves: Leaf[] = []
+  private stars: { x: number; y: number; m: number; phase: number }[] = []
+
+  constructor(cols: number, rows: number) {
+    this.cols = cols
+    this.rows = rows
+    this.layout = cols < 320 ? NARROW : WIDE
+    this.k = Math.min(rows / this.layout.height, cols / this.layout.width)
+    this.units = cols / this.k
+    this.ox = (this.units - this.layout.width) / 2
+    this.seedTree()
+    this.seedStars()
+  }
+
+  private seedTree() {
+    const blobs = [
+      [0, -98, 18],
+      [-17, -86, 15],
+      [17, -88, 16],
+      [-28, -68, 12],
+      [29, -70, 13],
+      [-9, -72, 14],
+      [11, -112, 11],
+      [-12, -110, 10],
+      [6, -62, 10],
+    ]
+    blobs.forEach(([x, y, r], i) => {
+      this.clusters.push({
+        x,
+        y,
+        r,
+        phase: i * 1.7,
+        depth: DEPTH.tree + (i % 3) * 0.03,
+      })
+    })
+    let n = 0
+    for (const c of this.clusters) {
+      const count = Math.round(c.r * 2.4)
+      for (let j = 0; j < count; j++, n++) {
+        const a = rand(n, 1) * TAU
+        const rr = Math.sqrt(rand(n, 2)) * c.r
+        const lx = Math.cos(a) * rr
+        const ly = Math.sin(a) * rr
+        // Leaves facing up and right catch the light; the rest stay dark.
+        const facing = (lx * 0.55 - ly * 0.85) / c.r
+        this.leaves.push({
+          cx: c.x + lx,
+          cy: c.y + ly,
+          r: 1.5 + rand(n, 3) * 1.3,
+          light: Math.max(0, facing) ** 1.5 * 0.5,
+          phase: rand(n, 5) * TAU,
+          depth: c.depth,
+        })
+      }
+    }
+  }
+
+  private seedStars() {
+    const count = Math.round(this.units * 0.1)
+    for (let i = 0; i < count; i++) {
+      this.stars.push({
+        x: rand(i, 21) * this.units - this.ox,
+        y: rand(i, 22) * (this.layout.horizon - 20),
+        m: 0.4 + rand(i, 23) * 0.6,
+        phase: rand(i, 24) * TAU,
+      })
+    }
+  }
+
+  /** Height of the earth's surface at x, in stage units. */
+  private groundY(x: number) {
+    const { width, horizon, radius } = this.layout
+    const d = Math.min(radius - 1, Math.abs(x - width / 2))
+    return horizon + radius - Math.sqrt(radius * radius - d * d)
+  }
+
+  /**
+   * Draw one frame. `rise` is 0 when the footer first peeks in and 1 at the
+   * bottom of the page; the earth comes up with it, the sky stays put.
+   */
+  draw(
+    ctx: CanvasRenderingContext2D,
+    t: number,
+    rise: number,
+    opts: { note: boolean }
+  ) {
+    const { k } = this
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.globalCompositeOperation = "source-over"
+    ctx.fillStyle = "#000"
+    ctx.fillRect(0, 0, this.cols, this.rows)
+
+    ctx.setTransform(k, 0, 0, k, this.ox * k, 0)
+    this.drawStars(ctx, t)
+
+    // Whole cells only, so the dither pattern on the ground doesn't swim.
+    const sink = Math.round((1 - smooth(rise)) * 64 * k) / k
+    ctx.setTransform(k, 0, 0, k, this.ox * k, sink * k)
+    this.drawAirglow(ctx)
+    this.drawEarth(ctx, t)
+    this.drawDish(ctx, t)
+    this.drawTree(ctx, t)
+    this.drawGrass(ctx, t)
+    this.drawMan(ctx, t, opts.note)
+    this.drawLooseLeaves(ctx, t)
+  }
+
+  private drawStars(ctx: CanvasRenderingContext2D, t: number) {
+    const px = 1 / this.k
+    for (const s of this.stars) {
+      const tw = 0.55 + 0.45 * Math.sin(t * (0.7 + s.m) + s.phase)
+      ctx.fillStyle = tone(s.m * tw, 0)
+      ctx.fillRect(s.x, s.y, px, px)
+    }
+  }
+
+  private drawAirglow(ctx: CanvasRenderingContext2D) {
+    const { width, horizon, radius } = this.layout
+    const cx = width / 2
+    const cy = horizon + radius
+    // The thin bright layer of air along the limb, fading up into the sky.
+    const glow = ctx.createRadialGradient(cx, cy, radius, cx, cy, radius + 34)
+    glow.addColorStop(0, tone(0.62, 0))
+    glow.addColorStop(0.06, tone(0.44, 0))
+    glow.addColorStop(0.3, tone(0.2, 0))
+    glow.addColorStop(0.65, tone(0.06, 0))
+    glow.addColorStop(1, tone(0, 0))
+    ctx.fillStyle = glow
+    ctx.beginPath()
+    ctx.arc(cx, cy, radius + 34, 0, TAU)
+    ctx.fill()
+  }
+
+  private drawEarth(ctx: CanvasRenderingContext2D, t: number) {
+    const { width, horizon, radius } = this.layout
+    const cx = width / 2
+    const cy = horizon + radius
+    // Starlit ground: brightest at the crest, falling away into the dark.
+    const ground = ctx.createRadialGradient(cx, cy, radius - 30, cx, cy, radius)
+    ground.addColorStop(0, tone(0, DEPTH.earth))
+    ground.addColorStop(0.7, tone(0.04, DEPTH.earth))
+    ground.addColorStop(1, tone(0.14, DEPTH.earth))
+    ctx.fillStyle = ground
+    ctx.beginPath()
+    ctx.arc(cx, cy, radius, 0, TAU)
+    ctx.fill()
+
+    // A far array of small dishes along the limb, all pointing the same way.
+    const left = -this.ox
+    const right = this.units - this.ox
+    const spots = [0.05, 0.1, 0.16, 0.84, 0.9, 0.95].map(
+      (f) => left + f * (right - left)
+    )
+    spots.forEach((x, i) => {
+      if (
+        Math.abs(x - this.layout.man) < 60 ||
+        Math.abs(x - this.layout.dish) < 50
+      )
+        return
+      this.smallDish(ctx, x, this.groundY(x) + 0.4, 2.4 + (i % 3) * 0.4, t)
+    })
+  }
+
+  private smallDish(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    s: number,
+    t: number
+  ) {
+    ctx.fillStyle = tone(0.05, DEPTH.far)
+    ctx.beginPath()
+    ctx.moveTo(x - s * 0.5, y)
+    ctx.lineTo(x - s * 0.15, y - s * 1.7)
+    ctx.lineTo(x + s * 0.15, y - s * 1.7)
+    ctx.lineTo(x + s * 0.5, y)
+    ctx.fill()
+    ctx.save()
+    ctx.translate(x, y - s * 2.2)
+    ctx.rotate(-0.55 + 0.04 * Math.sin(t * 0.06 + 1))
+    ctx.beginPath()
+    ctx.ellipse(0, 0, s * 1.5, s * 0.6, 0, 0, TAU)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  private drawDish(ctx: CanvasRenderingContext2D, t: number) {
+    const s = this.layout.dishScale
+    const bx = this.layout.dish
+    const ground = this.groundY(bx) + 1
+    const top = ground - 60 * s
+    const by = top - 4 * s
+
+    // Pedestal: a concrete plinth and a tapering lattice tower.
+    ctx.fillStyle = tone(0.05, DEPTH.tower)
+    ctx.beginPath()
+    ctx.moveTo(bx - 21 * s, ground + 2)
+    ctx.lineTo(bx - 17 * s, ground - 7 * s)
+    ctx.lineTo(bx + 17 * s, ground - 7 * s)
+    ctx.lineTo(bx + 21 * s, ground + 2)
+    ctx.fill()
+    // An open lattice tower, so the sky shows through it.
+    const foot = ground - 7 * s
+    const legs = (y: number) => 14 * s - 9 * s * ((foot - y) / (foot - top))
+    ctx.strokeStyle = tone(0.08, DEPTH.tower)
+    ctx.lineCap = "round"
+    // Never thinner than a cell, or the line breaks up into dots.
+    const cell = 1 / this.k
+    ctx.lineWidth = Math.max(2.2 * s, 1.6 * cell)
+    ctx.beginPath()
+    ctx.moveTo(bx - legs(foot), foot)
+    ctx.lineTo(bx - legs(top), top)
+    ctx.lineTo(bx + legs(top), top)
+    ctx.lineTo(bx + legs(foot), foot)
+    ctx.stroke()
+    ctx.lineWidth = Math.max(0.9, 1.1 * cell)
+    ctx.beginPath()
+    const bays = 5
+    for (let i = 0; i < bays; i++) {
+      const y0 = foot - ((foot - top) * i) / bays
+      const y1 = foot - ((foot - top) * (i + 1)) / bays
+      ctx.moveTo(bx - legs(y0), y0)
+      ctx.lineTo(bx + legs(y1), y1)
+      ctx.moveTo(bx + legs(y0), y0)
+      ctx.lineTo(bx - legs(y1), y1)
+      ctx.moveTo(bx - legs(y1), y1)
+      ctx.lineTo(bx + legs(y1), y1)
+    }
+    ctx.stroke()
+
+    // The bowl, a real paraboloid in 3D, tracking slowly.
+    const el = (42 + 2.5 * Math.sin(t * 0.09)) * (Math.PI / 180)
+    const az = (-60 + 5 * Math.sin(t * 0.06 + 1)) * (Math.PI / 180)
+    const a: V3 = [
+      Math.cos(el) * Math.sin(az),
+      Math.sin(el),
+      Math.cos(el) * Math.cos(az),
+    ]
+    const u = norm(cross(a, [0, 0, 1]))
+    const w = cross(a, u)
+    const R = 56 * s
+    const f = 44 * s
+    const V: V3 = [a[0] * 7 * s, a[1] * 7 * s, a[2] * 7 * s]
+    const point = (rho: number, phi: number): V3 => {
+      const d = (rho * rho) / (4 * f)
+      const c = Math.cos(phi)
+      const sn = Math.sin(phi)
+      return [
+        V[0] + a[0] * d + rho * (c * u[0] + sn * w[0]),
+        V[1] + a[1] * d + rho * (c * u[1] + sn * w[1]),
+        V[2] + a[2] * d + rho * (c * u[2] + sn * w[2]),
+      ]
+    }
+    const sx = (p: V3) => bx + p[0]
+    const sy = (p: V3) => by - p[1]
+
+    // Yoke arms from the tower head up to the back of the bowl.
+    ctx.strokeStyle = tone(0.06, DEPTH.tower)
+    ctx.lineWidth = 3.2 * s
+    ctx.lineCap = "round"
+    ctx.beginPath()
+    ctx.moveTo(bx - 5 * s, top)
+    ctx.lineTo(sx(V) - 2 * s, sy(V) + 3 * s)
+    ctx.moveTo(bx + 5 * s, top)
+    ctx.lineTo(sx(V) + 2 * s, sy(V) + 3 * s)
+    ctx.stroke()
+
+    const sky: V3 = norm([0.3, 1, 0.25])
+    const RINGS = 9
+    const SEGS = 44
+    const quads: { z: number; pts: V3[]; light: number; depth: number }[] = []
+    for (let i = 0; i < RINGS; i++) {
+      const r0 = (R * i) / RINGS
+      const r1 = (R * (i + 1)) / RINGS
+      for (let j = 0; j < SEGS; j++) {
+        const p0 = (TAU * j) / SEGS
+        const p1 = (TAU * (j + 1)) / SEGS
+        const pts = [point(r0, p0), point(r1, p0), point(r1, p1), point(r0, p1)]
+        const pm = (p0 + p1) / 2
+        const radial: V3 = [
+          Math.cos(pm) * u[0] + Math.sin(pm) * w[0],
+          Math.cos(pm) * u[1] + Math.sin(pm) * w[1],
+          Math.cos(pm) * u[2] + Math.sin(pm) * w[2],
+        ]
+        const slope = (r0 + r1) / 2 / (2 * f)
+        const inner = norm([
+          a[0] - radial[0] * slope,
+          a[1] - radial[1] * slope,
+          a[2] - radial[2] * slope,
+        ])
+        const z = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4
+        if (inner[2] > 0) {
+          // Lit from the sky above: the lower inside of the bowl faces up
+          // and catches it, the wall under the far rim stays in shadow.
+          const ring = (i + 0.5) / RINGS
+          const rib = j % 11 === 0 ? 0.75 : 1
+          const lambert = Math.max(0, dot(inner, sky))
+          const light = (0.06 + 0.7 * lambert ** 2 * (0.4 + 0.6 * ring)) * rib
+          quads.push({ z, pts, light, depth: DEPTH.bowl })
+        } else {
+          quads.push({
+            z,
+            pts,
+            light: 0.04 + 0.12 * Math.max(0, -dot(inner, sky)),
+            depth: DEPTH.shell,
+          })
+        }
+      }
+    }
+    quads.sort((p, q) => p.z - q.z)
+    // A wide stroke in each quad's own tone closes the anti-aliased seams,
+    // which would otherwise read as edges and light up as a mesh.
+    ctx.lineWidth = 1.2
+    ctx.lineJoin = "round"
+    for (const q of quads) {
+      ctx.fillStyle = tone(q.light, q.depth)
+      ctx.strokeStyle = ctx.fillStyle
+      ctx.beginPath()
+      ctx.moveTo(sx(q.pts[0]), sy(q.pts[0]))
+      for (let n = 1; n < 4; n++) ctx.lineTo(sx(q.pts[n]), sy(q.pts[n]))
+      ctx.closePath()
+      ctx.fill()
+      ctx.stroke()
+    }
+
+    // The rim catches the sky all the way round.
+    ctx.strokeStyle = tone(0.7, DEPTH.bowl)
+    ctx.lineWidth = 1.2
+    ctx.beginPath()
+    for (let j = 0; j <= 72; j++) {
+      const p = point(R, (TAU * j) / 72)
+      if (j === 0) ctx.moveTo(sx(p), sy(p))
+      else ctx.lineTo(sx(p), sy(p))
+    }
+    ctx.stroke()
+
+    // Feed horn on three struts at the focus.
+    const F: V3 = [V[0] + a[0] * f, V[1] + a[1] * f, V[2] + a[2] * f]
+    ctx.strokeStyle = tone(0.18, DEPTH.feed)
+    ctx.lineWidth = Math.max(1.4 * s, 1.2 * cell)
+    ctx.beginPath()
+    for (let j = 0; j < 3; j++) {
+      const p = point(R * 0.96, TAU * (j / 3) + 0.5)
+      ctx.moveTo(sx(p), sy(p))
+      ctx.lineTo(sx(F), sy(F))
+    }
+    ctx.stroke()
+    ctx.fillStyle = tone(0.3, DEPTH.feed)
+    ctx.save()
+    ctx.translate(sx(F), sy(F))
+    ctx.rotate(Math.atan2(-a[1], a[0]))
+    ctx.fillRect(-3 * s, -3.2 * s, 8 * s, 6.4 * s)
+    ctx.restore()
+  }
+
+  private drawTree(ctx: CanvasRenderingContext2D, t: number) {
+    const ts = this.layout.treeScale
+    ctx.save()
+    ctx.translate(this.layout.tree, this.groundY(this.layout.tree) + 2)
+    ctx.scale(ts, ts)
+    const gust = wind(t)
+    const sway = (h: number) =>
+      (gust * 2.4 + Math.sin(t * 1.3) * 0.5) * (h / 100) ** 1.5
+
+    ctx.fillStyle = tone(0.03, DEPTH.tree)
+    ctx.strokeStyle = tone(0.03, DEPTH.tree)
+    ctx.lineCap = "round"
+    // Trunk with a flared root, then limbs into the crown.
+    ctx.beginPath()
+    ctx.moveTo(-8, 1)
+    ctx.quadraticCurveTo(-3, -4, -3, -20)
+    ctx.quadraticCurveTo(-3, -40, -2 + sway(58), -58)
+    ctx.lineTo(3 + sway(58), -58)
+    ctx.quadraticCurveTo(4, -40, 4, -20)
+    ctx.quadraticCurveTo(4, -4, 9, 1)
+    ctx.fill()
+    const branches: [number, number, number, number, number][] = [
+      [0, -50, -20, -80, 3],
+      [1, -48, 19, -82, 3],
+      [0, -56, 3, -102, 2.6],
+      [-8, -66, -28, -64, 2],
+      [9, -66, 30, -66, 2],
+      [-12, -70, -12, -104, 1.8],
+    ]
+    for (const [x0, y0, x1, y1, wdt] of branches) {
+      ctx.lineWidth = wdt
+      ctx.beginPath()
+      ctx.moveTo(x0 + sway(-y0), y0)
+      ctx.lineTo(x1 + sway(-y1), y1)
+      ctx.stroke()
+    }
+
+    // Canopy clumps, each with its own flutter on top of the sway.
+    for (const c of this.clusters) {
+      const dx = sway(-c.y) + Math.sin(t * 2.1 + c.phase) * 0.7 * gust
+      const dy = Math.cos(t * 1.7 + c.phase) * 0.4 * gust
+      ctx.fillStyle = tone(0.04, c.depth)
+      ctx.beginPath()
+      for (let a = 0; a < 16; a++) {
+        const ang = (a / 16) * TAU
+        const rr = c.r * (0.84 + 0.16 * Math.sin(ang * 5 + c.phase))
+        const x = c.x + dx + Math.cos(ang) * rr
+        const y = c.y + dy + Math.sin(ang) * rr
+        if (a === 0) ctx.moveTo(x, y)
+        else ctx.lineTo(x, y)
+      }
+      ctx.closePath()
+      ctx.fill()
+    }
+    for (const l of this.leaves) {
+      const flutter = Math.sin(t * 3.1 + l.phase) * gust
+      const dx = sway(-l.cy) + flutter * 0.9
+      const dy = Math.cos(t * 2.3 + l.phase) * 0.4 * gust
+      ctx.fillStyle = tone(l.light * (0.8 + 0.2 * flutter), l.depth)
+      ctx.beginPath()
+      ctx.ellipse(
+        l.cx + dx,
+        l.cy + dy,
+        l.r,
+        l.r * 0.6,
+        l.phase + flutter * 0.7,
+        0,
+        TAU
+      )
+      ctx.fill()
+    }
+    ctx.restore()
+  }
+
+  private drawGrass(ctx: CanvasRenderingContext2D, t: number) {
+    // Blades along the crest, bent by the same wind as the tree, a beat later
+    // the further right they grow.
+    const x0 = -this.ox - 4
+    const x1 = this.units - this.ox + 4
+    ctx.strokeStyle = tone(0.06, DEPTH.earth)
+    ctx.lineWidth = 0.75
+    ctx.lineCap = "round"
+    ctx.beginPath()
+    for (let x = x0, i = 0; x <= x1; x += 1.25, i++) {
+      const h = 1.4 + rand(i, 31) * 3.6
+      const g = wind(t - (x - x0) * 0.006)
+      const bend = (g * 1.9 + Math.sin(t * 2.4 + i) * 0.35) * (h / 4)
+      const y = this.groundY(x) + 0.6
+      ctx.moveTo(x, y)
+      ctx.quadraticCurveTo(x + bend * 0.3, y - h * 0.6, x + bend, y - h)
+    }
+    ctx.stroke()
+  }
+
+  private drawMan(ctx: CanvasRenderingContext2D, t: number, note: boolean) {
+    const m = this.layout.man
+    const g = this.groundY(m) + 0.5
+    const sc = this.layout.manScale
+    const slope = Math.atan2(this.groundY(m + 20) - this.groundY(m - 20), 40)
+    ctx.save()
+    ctx.translate(m, g)
+    ctx.rotate(slope)
+    ctx.scale(sc, sc)
+
+    const { lift, drag, exhale } = smokeCycle(t)
+    const breathe = Math.sin(t * 1.1) * 0.35
+    // A small nod to the music while the hand is down.
+    const nod = Math.max(0, Math.sin(t * 2.6)) ** 6 * (1 - lift) * 0.5
+    const D = {
+      farArm: 0.62,
+      farLeg: 0.65,
+      torso: 0.69,
+      head: 0.73,
+      nearLeg: 0.77,
+      nearArm: 0.82,
+      lit: 0.86,
+    }
+    const part = (d: number, light = 0.06) => tone(light, d)
+    ctx.lineCap = "round"
+    ctx.lineJoin = "round"
+    const limb = (pts: Vec[], width: number, style: string) => {
+      ctx.strokeStyle = style
+      ctx.lineWidth = width
+      ctx.beginPath()
+      ctx.moveTo(pts[0].x, pts[0].y)
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y)
+      ctx.stroke()
+    }
+    const blob = (
+      x: number,
+      y: number,
+      rx: number,
+      ry: number,
+      rot: number,
+      style: string
+    ) => {
+      ctx.fillStyle = style
+      ctx.beginPath()
+      ctx.ellipse(x, y, rx, ry, rot, 0, TAU)
+      ctx.fill()
+    }
+    const poly = (pts: [number, number][], style: string) => {
+      ctx.fillStyle = style
+      ctx.beginPath()
+      ctx.moveTo(pts[0][0], pts[0][1])
+      for (const [x, y] of pts.slice(1)) ctx.lineTo(x, y)
+      ctx.closePath()
+      ctx.fill()
+    }
+
+    const head = { x: -38, y: -10.5 - nod * 0.6 }
+    const f = (dx: number, dy: number) => ({ x: head.x + dx, y: head.y + dy })
+
+    // Far side: the leg stretched out with its toes up, the arm folded
+    // under the head so the elbow points out past it.
+    limb(
+      [
+        { x: 0, y: -4.5 },
+        { x: 22, y: -4 },
+        { x: 43, y: -3.2 },
+      ],
+      6.6,
+      part(D.farLeg)
+    )
+    poly(
+      [
+        [42.5, -0.6],
+        [42.6, -6],
+        [44.5, -11.4],
+        [47.4, -10.6],
+        [48.2, -5],
+        [47.6, -0.6],
+      ],
+      part(D.farLeg)
+    )
+    limb(
+      [
+        { x: -27, y: -9 },
+        { x: -46.5, y: -21 },
+        { x: -43.5, y: -9.5 },
+      ],
+      4.2,
+      part(D.farArm)
+    )
+
+    // Torso flat on the grass, chest rising with each breath; a hoodie.
+    poly(
+      [
+        [4, 0.5],
+        [3, -8.5],
+        [-6, -10.5 - breathe * 0.5],
+        [-16, -12.5 - breathe],
+        [-25, -12 - breathe],
+        [-30, -9.5],
+        [-31, -3],
+        [-26, 0.5],
+      ],
+      part(D.torso)
+    )
+    blob(-28, -6.5, 5.5, 5.6, 0, part(D.torso))
+
+    // Head resting on the hand, face to the sky: hair at the back, then
+    // brow, nose, lips and a short beard along the top edge.
+    limb([{ x: -29, y: -8 }, f(4, 1)], 4.4, part(D.head))
+    blob(head.x, head.y, 6, 5.6, 0, part(D.head))
+    blob(head.x - 1.6, head.y + 0.6, 5.2, 4.8, 0.3, part(D.head, 0.02))
+    poly(
+      [
+        [f(-5.2, -1.2).x, f(-5.2, -1.2).y],
+        [f(-3.2, -4.6).x, f(-3.2, -4.6).y],
+        [f(-0.8, -5.6).x, f(-0.8, -5.6).y],
+        [f(0.4, -5.4).x, f(0.4, -5.4).y],
+        [f(1.2, -7.6).x, f(1.2, -7.6).y],
+        [f(2.4, -5.6).x, f(2.4, -5.6).y],
+        [f(3.4, -5.4).x, f(3.4, -5.4).y],
+        [f(4.4, -5.2).x, f(4.4, -5.2).y],
+        [f(6.6, -3.6).x, f(6.6, -3.6).y],
+        [f(7.4, -1).x, f(7.4, -1).y],
+        [f(5, 2.5).x, f(5, 2.5).y],
+        [f(0, 2.5).x, f(0, 2.5).y],
+      ],
+      part(D.head)
+    )
+
+    // Near leg: knee up, foot flat on the grass.
+    limb(
+      [
+        { x: 0, y: -5 },
+        { x: 14, y: -21 },
+      ],
+      8,
+      part(D.nearLeg)
+    )
+    limb(
+      [
+        { x: 14, y: -21 },
+        { x: 25, y: -2.5 },
+      ],
+      6.2,
+      part(D.nearLeg)
+    )
+    poly(
+      [
+        [22, 0.6],
+        [22.4, -3.8],
+        [27, -5],
+        [32.4, -2],
+        [32.4, 0.6],
+      ],
+      part(D.nearLeg)
+    )
+
+    // Smoking arm: elbow on the ground and the cigarette held up, then to the
+    // lips for a drag, then back down.
+    const mouth = f(3.6, -5.2)
+    const rest = { x: -12, y: -20 }
+    const e = smooth(lift)
+    const hand = {
+      x: rest.x + (mouth.x + 1.6 - rest.x) * e,
+      y: rest.y + (mouth.y - 1.4 - rest.y) * e - Math.sin(e * Math.PI) * 4,
+    }
+    const shoulder = { x: -24, y: -10.5 - breathe }
+    const elbow = twoBone(shoulder, hand, 12.5, 13.5, 1)
+    limb([shoulder, elbow, hand], 4.8, part(D.nearArm))
+    blob(hand.x, hand.y, 2.3, 2, 0, part(D.nearArm))
+
+    const ang = -1.2 - e * 0.5
+    const tip = {
+      x: hand.x + Math.cos(ang) * 5.6,
+      y: hand.y + Math.sin(ang) * 5.6,
+    }
+    limb(
+      [
+        { x: hand.x + Math.cos(ang) * 1.6, y: hand.y + Math.sin(ang) * 1.6 },
+        tip,
+      ],
+      1.1,
+      tone(0.85, D.lit)
+    )
+
+    // Wired earphones: a bud in the ear, the cable down the chest to a pocket.
+    const ear = f(-0.6, 0.6)
+    ctx.strokeStyle = tone(0.72, D.lit)
+    ctx.lineWidth = 0.8
+    ctx.beginPath()
+    ctx.moveTo(ear.x, ear.y)
+    ctx.quadraticCurveTo(f(5, 6).x, f(5, 6).y, -22, -8)
+    ctx.quadraticCurveTo(-10, -6, -2, -4)
+    ctx.stroke()
+    blob(ear.x, ear.y, 1.3, 1.3, 0, tone(1, D.lit))
+
+    ctx.globalCompositeOperation = "lighter"
+    const ember = 0.5 + 0.5 * drag + 0.06 * Math.sin(t * 9)
+    const glowR = 3.5 + 5 * drag
+    const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, glowR)
+    glow.addColorStop(
+      0,
+      `rgb(${Math.round(150 * ember)},0,${Math.round(170 * ember)})`
+    )
+    glow.addColorStop(1, "rgb(0,0,0)")
+    ctx.fillStyle = glow
+    ctx.beginPath()
+    ctx.arc(tip.x, tip.y, glowR, 0, TAU)
+    ctx.fill()
+    ctx.fillStyle = `rgb(255,0,${Math.round(255 * ember)})`
+    ctx.beginPath()
+    ctx.arc(tip.x, tip.y, 0.9, 0, TAU)
+    ctx.fill()
+
+    this.drawSmoke(ctx, t, tip, mouth, exhale)
+    if (note) this.drawNote(ctx, t, ear)
+    ctx.globalCompositeOperation = "source-over"
+    ctx.restore()
+  }
+
+  private drawSmoke(
+    ctx: CanvasRenderingContext2D,
+    t: number,
+    tip: Vec,
+    mouth: Vec,
+    exhale: number
+  ) {
+    // A thin ribbon off the ember, always, curling as it rises.
+    const WISP = 34
+    for (let i = 0; i < WISP; i++) {
+      const age = (((t * 0.32 + i / WISP) % 1) + 1) % 1
+      const life = age * 4
+      const g = wind(t - life)
+      const curl = Math.sin(life * 1.9 - t * 0.8) * life * 1.4
+      const x = tip.x + life * (1.5 + 3.5 * g) * life * 0.6 + curl
+      const y = tip.y - life * 7
+      const r = 0.9 + life * 1.1
+      const a = (1 - age) ** 1.4 * Math.min(1, age * 10) * 0.42
+      puff(ctx, x, y, r, a)
+    }
+    // The exhale: a slower, fuller cloud from the mouth that leans with the wind.
+    if (exhale >= 0) {
+      const PUFFS = 26
+      for (let i = 0; i < PUFFS; i++) {
+        const born = (i / PUFFS) * 0.35
+        if (exhale < born) continue
+        const life = (exhale - born) * 6
+        const g = wind(t - life)
+        const curl = Math.sin(i * 1.7 + life * 1.3) * life * 0.9
+        const x = mouth.x + 2 + life * (2.5 + 4 * g) + curl
+        const y = mouth.y - 2 - life * 4.2 + Math.sin(i * 2.3) * life * 0.6
+        const r = 1.4 + life * 1.8
+        const a = (1 - exhale) ** 1.2 * Math.min(1, (exhale - born) * 12) * 0.38
+        puff(ctx, x, y, r, a)
+      }
+    }
+  }
+
+  private drawNote(ctx: CanvasRenderingContext2D, t: number, ear: Vec) {
+    const c = (t % 4) / 4
+    const x = ear.x - 6 - c * 6 + Math.sin(c * 6) * 1.5
+    const y = ear.y - 10 - c * 14
+    const a = Math.sin(c * Math.PI)
+    ctx.fillStyle = `rgb(${Math.round(255 * a)},0,0)`
+    ctx.beginPath()
+    ctx.ellipse(x, y, 1.8, 1.3, -0.4, 0, TAU)
+    ctx.fill()
+    ctx.fillRect(x + 1.1, y - 6, 0.9, 6)
+    ctx.fillRect(x + 1.1, y - 6, 3, 1)
+  }
+
+  private drawLooseLeaves(ctx: CanvasRenderingContext2D, t: number) {
+    const tx = this.layout.tree
+    const ty = this.groundY(tx) - 90 * this.layout.treeScale
+    const span = this.units - this.ox - tx
+    for (let i = 0; i < 4; i++) {
+      const period = 12 + i * 2.7
+      const c = ((((t + i * 4.1) % period) + period) % period) / period
+      const x = tx + 8 + c * span
+      const y = ty + i * 7 + c * 46 + Math.sin(c * 9 + i) * 6
+      const spin = c * 16 + i
+      ctx.fillStyle = tone(0.45, DEPTH.leaf)
+      ctx.beginPath()
+      ctx.ellipse(x, y, 1.7, 0.5 + 0.6 * Math.abs(Math.sin(spin)), spin, 0, TAU)
+      ctx.fill()
+    }
+  }
+}
+
+function puff(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  a: number
+) {
+  if (a <= 0.005) return
+  const grad = ctx.createRadialGradient(x, y, 0, x, y, r)
+  grad.addColorStop(0, `rgb(${Math.round(255 * a)},0,0)`)
+  grad.addColorStop(1, "rgb(0,0,0)")
+  ctx.fillStyle = grad
+  ctx.beginPath()
+  ctx.arc(x, y, r, 0, TAU)
+  ctx.fill()
+}
+
+function dot(a: V3, b: V3) {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
+function cross(a: V3, b: V3): V3 {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ]
+}
+
+function norm(a: V3): V3 {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1
+  return [a[0] / l, a[1] / l, a[2] / l]
+}
