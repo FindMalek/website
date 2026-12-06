@@ -66,9 +66,9 @@ export function MessageBox() {
               {expanded && (
                 <motion.div
                   key="email"
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: "100%" }}
-                  exit={{ opacity: 0, width: 0 }}
+                  initial={{ opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 8 }}
                   className="min-w-0 flex-1 overflow-hidden"
                 >
                   <label className="sr-only" htmlFor="message-box-email">

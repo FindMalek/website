@@ -31,8 +31,11 @@ export function NowPlayingRow({ label }: { label: string }) {
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
-                  className="bg-signal w-[2px] rounded-full motion-safe:animate-[eq_1s_ease-in-out_infinite]"
-                  style={{ animationDelay: `${i * 0.18}s`, height: "60%" }}
+                  className="bg-signal h-full w-[2px] origin-bottom rounded-full motion-safe:animate-[eq_1s_ease-in-out_infinite]"
+                  style={{
+                    animationDelay: `${i * 0.18}s`,
+                    transform: "scaleY(0.6)",
+                  }}
                 />
               ))}
             </span>

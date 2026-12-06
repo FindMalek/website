@@ -2,17 +2,7 @@
 
 import Link from "next/link"
 
-import { cn } from "@/lib/utils"
 import { useNowPlaying } from "@/hooks/use-now-playing"
-
-function ago(iso: string | null) {
-  if (!iso) return ""
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
-  if (minutes < 60) return `${Math.max(1, minutes)}m ago`
-  const hours = Math.round(minutes / 60)
-  if (hours < 48) return `${hours}h ago`
-  return `${Math.round(hours / 24)}d ago`
-}
 
 function Bars() {
   return (
@@ -20,8 +10,8 @@ function Bars() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="bg-signal w-[2px] rounded-full motion-safe:animate-[eq_1s_ease-in-out_infinite]"
-          style={{ animationDelay: `${i * 0.18}s`, height: "60%" }}
+          className="bg-signal h-full w-[2px] origin-bottom rounded-full motion-safe:animate-[eq_1s_ease-in-out_infinite]"
+          style={{ animationDelay: `${i * 0.18}s`, transform: "scaleY(0.6)" }}
         />
       ))}
     </span>
@@ -40,12 +30,7 @@ export function NowPlaying() {
       href="/projects/lodesong"
       className="glass group inline-flex max-w-full items-center gap-3 rounded-full py-1.5 pl-1.5 pr-4"
     >
-      <span
-        className={cn(
-          "bg-muted relative size-8 shrink-0 overflow-hidden rounded-full",
-          track.isLive && "motion-safe:animate-[spin_8s_linear_infinite]"
-        )}
-      >
+      <span className="bg-muted relative size-8 shrink-0 overflow-hidden rounded-full motion-safe:animate-[spin_8s_linear_infinite]">
         {track.coverArt && (
           // Proxied through our own route so credentials stay server side.
           // eslint-disable-next-line @next/next/no-img-element
@@ -61,10 +46,8 @@ export function NowPlaying() {
       </span>
       <span className="min-w-0 text-[0.8125rem] leading-tight">
         <span className="text-faint-foreground flex items-center gap-1.5 text-[0.6875rem]">
-          {track.isLive ? <Bars /> : null}
-          {track.isLive
-            ? "Listening now, on my own server"
-            : `Last played ${ago(track.playedAt)}, on my own server`}
+          <Bars />
+          Listening now, on my own server
         </span>
         <span className="block truncate">
           {track.title}
