@@ -23,19 +23,30 @@ skills:
     "TurboRepo",
     "pnpm",
   ]
+eyebrow: "Jobflow GmbH · Full-time"
+role: "Senior full-stack engineer, AI systems"
+timeline: "September 2024 to now"
+chips: ["AI pipelines", "Braintrust evals", "Feature-flag rollout", "PostGIS", "332 merged PRs"]
 ---
 
-### Jobflow: AI pipelines for recruiting
+## Overview
 
 Jobflow is a recruiting platform. I work on the AI side: the pipelines that read recruiter and candidate conversations and turn them into actions on the platform. Most of this is in one large monorepo, so I describe the work at the level of what it does, not how the company's systems are named.
 
+## My role
+
+<RoleTable
+  owned="The interview analyzer refactor, the task extractor, the no-show detector, the Braintrust eval and tracing setup, the location search fix and the CV and cover letter smoke tests."
+  workedWith="Other contributors to the same monorepo, 47 by commit count, me included."
+/>
+
 ## Interview confirmation and task extraction
+
+![High-level flow of the message analysis: a recruiter and candidate conversation goes into an interview analyzer and a task extractor. The interview analyzer drives interviews, calendar entries and notifications. The task extractor drives tasks with reminders. Evals and traces cover both analyzers.](/work/jobflow/message-analysis-flow.svg)
 
 The interview analyzer reads a conversation and decides whether an interview was confirmed, moved or missed. When it is confirmed, the platform creates the interview, updates the calendar and sends the notifications. I refactored the analyzer into a pure workflow step and built OCR evals for interview PDFs. I also built the no-show detector and later hardened it with scheduling validation.
 
 The task extractor turns recruiter messages into structured tasks with reminders, and marks a task finished when a later message resolves it. It was built eval first: the PR that introduced the full task shape also introduced the scoring for it.
-
-![High-level flow of the message analysis: a recruiter and candidate conversation goes into an interview analyzer and a task extractor. The interview analyzer drives interviews, calendar entries and notifications. The task extractor drives tasks with reminders. Evals and traces cover both analyzers.](/work/jobflow/message-analysis-flow.svg)
 
 Both pipelines were rolled out behind a feature flag. After the rollout I deleted the retired v1 to v3 code, about 16,000 lines, so there is one pipeline to maintain.
 
@@ -55,6 +66,15 @@ CV and cover letter PDFs had a stretch of about ten rendering fixes in three mon
 
 ## By the numbers
 
-- 332 merged pull requests, 315 pull requests reviewed.
-- Top 10 of 47 contributors by commit count.
-- Numbers are from the git and GitHub history of the monorepo.
+<Stats
+  items={[
+    { value: "332", label: "merged pull requests" },
+    { value: "315", label: "pull requests reviewed" },
+    { value: "~16k", label: "lines of retired pipeline code deleted" },
+    { value: "~100 ms", label: "location estimate, down from about 90 s" },
+  ]}
+/>
+
+Top 10 of 47 contributors by commit count. Numbers are from the git and GitHub history of the monorepo.
+
+Details beyond this are private.
