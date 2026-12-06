@@ -34,6 +34,7 @@ export async function getRepoInfo(
         ? { Authorization: `token ${env.GITHUB_TOKEN}` }
         : undefined,
       next: { revalidate: 3600 }, // Cache responses for 1 hour (3600 seconds)
+      signal: AbortSignal.timeout(8000),
     })
 
     if (!response.ok) {
@@ -122,6 +123,7 @@ export async function getMultipleRepoInfo(
       },
       body: JSON.stringify({ query }),
       next: { revalidate: 3600 }, // Cache responses for 1 hour
+      signal: AbortSignal.timeout(8000),
     })
 
     if (!response.ok) {
@@ -238,6 +240,7 @@ export async function getPullRequestCounts(
         ? { Authorization: `token ${env.GITHUB_TOKEN}` }
         : undefined,
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
     })
     if (!response.ok) {
       throw new Error(`${response.status} Network response was not ok`)
