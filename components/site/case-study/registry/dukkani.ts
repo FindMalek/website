@@ -1,6 +1,8 @@
 // MDX blocks used only by the Dukkani case study. Keep them in
 // components/site/case-study/interactive/dukkani/ and register them here.
-import { OrderToTelegram } from "@/components/site/case-study/interactive/dukkani/order-to-telegram"
-import { PreviewStack } from "@/components/site/case-study/interactive/dukkani/preview-stack"
+import {
+  OrderToTelegram,
+  PreviewStack,
+} from "@/components/site/case-study/lazy-blocks"
 
 export const DUKKANI_BLOCKS = { OrderToTelegram, PreviewStack }

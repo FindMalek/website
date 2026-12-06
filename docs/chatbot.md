@@ -112,9 +112,12 @@ controls are configured by these code changes. Check the grant's expiry date too
 The local request/retrieval/activity tests run without paid model calls:
 
 ```sh
-pnpm exec esbuild evals/chatbot-request.test.ts evals/chatbot-behavior.test.ts evals/chatbot-prompt.test.ts --bundle --platform=node --outdir=.next/chat-tests
-node --test .next/chat-tests/*.js
+pnpm exec esbuild evals/*.test.ts --bundle --platform=node --jsx=automatic --alias:next/headers=./evals/fakes/next-headers.ts --alias:server-only=next/dist/compiled/server-only/empty.js --outdir=.next/tests
+SKIP_ENV_VALIDATION=1 node --test .next/tests/*.js
 ```
+
+That also runs the server tests: rate limits, the contact email, now playing,
+GlitchTip scrubbing and the site URL.
 
 After configuring a real key, start the site and run `pnpm eval:chat` to check
 factual answers and contact tools. This uses the selected provider and spends

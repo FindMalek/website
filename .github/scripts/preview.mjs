@@ -26,7 +26,7 @@ if (!env.DOKPLOY_URL || !env.DOKPLOY_TOKEN) {
 
 // SITE_NOINDEX makes robots.txt disallow everything and adds X-Robots-Tag.
 // PREVIEW_ENV (optional secret) appends extra KEY=value lines, e.g. API keys.
-const vars = [`NEXT_PUBLIC_APP_URL=${url}`, "SITE_NOINDEX=1", env.PREVIEW_ENV ?? ""]
+const vars = [`NEXT_PUBLIC_APP_URL=${url}`, "SITE_NOINDEX=1", "OBS_ENVIRONMENT=preview", env.PREVIEW_ENV ?? ""]
   .join("\n")
   .trim()
 
