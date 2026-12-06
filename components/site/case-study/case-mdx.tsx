@@ -157,6 +157,8 @@ export function Callout({ children }: { children: React.ReactNode }) {
 
 export const CASE_MDX_COMPONENTS = {
   ...POST_MDX_COMPONENTS,
+  // The case header owns the page's h1.
+  h1: POST_MDX_COMPONENTS.h2,
   ...LODESONG_BLOCKS,
   ...CERAGHIT_BLOCKS,
   ...DUKKANI_BLOCKS,

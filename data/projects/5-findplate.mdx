@@ -9,8 +9,6 @@ href: "/projects/findplate"
 tags: ["TypeScript", "Turborepo", "CLI", "Next.js", "oRPC", "Open Source"]
 ---
 
-# FindPlate
-
 FindPlate is a generator. `bunx findplate create` copies a turborepo template, renames it to your project, removes the modules you didn't ask for, and then does the setup work that usually takes a day: agent rules, a first commit, a GitHub repo with a project board and a ruleset, CI, and pull request previews.
 
 The code is on [GitHub](https://github.com/FindMalek/findplate) and the docs and landing page were deployed at [plate.findmalek.engineer](https://plate.findmalek.engineer). It's MIT licensed. The reason it exists is written up in [Why I built FindPlate](/blog/why-i-built-findplate).
@@ -35,8 +33,8 @@ v1 didn't fix that. It was one Next.js app with Prisma, Supabase, next-intl and 
 
 `create` is a list of steps. Each one is written to `.findplate/state.json` when it finishes, so an interrupted run resumes where it stopped instead of starting over. The steps, in the order [`create.ts`](https://github.com/FindMalek/findplate/blob/4624929/packages/cli/src/commands/create.ts) runs them:
 
-<div style={{ overflowX: "auto" }}>
-<svg width="100%" height="auto" style={{ minWidth: 640 }} viewBox="0 0 860 330" role="img" ariaLabelledby="findplate-pipeline-title">
+<div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="The findplate create pipeline diagram">
+<svg viewBox="0 0 860 330" style={{ width: "100%", height: "auto", minWidth: 640 }} role="img" aria-labelledby="findplate-pipeline-title">
 <title id="findplate-pipeline-title">The findplate create pipeline: generate, agents, skills, install, format, git and github. Each finished step is recorded in .findplate/state.json so a rerun skips it.</title>
 <defs>
 <marker id="fpPipeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -114,8 +112,8 @@ The output is a plain turborepo. Nothing at runtime imports findplate.
 
 The one structural rule I took from my own repos: `apps/api` is the only app that touches the database, auth, storage and providers. The web app and the dashboard only talk to it through the typed oRPC client. The one thing a frontend imports from `auth` is `@acme/auth/client`, which talks back to the api.
 
-<div style={{ overflowX: "auto" }}>
-<svg width="100%" height="auto" style={{ minWidth: 640 }} viewBox="0 0 860 430" role="img" ariaLabelledby="findplate-arch-title">
+<div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Generated repo architecture diagram">
+<svg viewBox="0 0 860 430" style={{ width: "100%", height: "auto", minWidth: 640 }} role="img" aria-labelledby="findplate-arch-title">
 <title id="findplate-arch-title">Generated repo architecture: web, dashboard and docs apps call apps/api through the typed oRPC client; only apps/api imports the db, auth, storage and provider packages.</title>
 <defs>
 <marker id="fpArchArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -189,8 +187,8 @@ import { createAi } from "@acme/ai"
 
 A trailing `// @findplate:ai` marks a single line. Markers come in four comment styles (`//`, `#`, `{/* */}` and `<!-- -->`) and can't nest. I picked markers over a templating language because the template is real code. It's type-checked and tested in the repo, so a broken template fails my own CI and not someone's first run.
 
-<div style={{ overflowX: "auto" }}>
-<svg width="100%" height="auto" style={{ minWidth: 640 }} viewBox="0 0 860 380" role="img" ariaLabelledby="findplate-marker-title">
+<div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Marker flow diagram">
+<svg viewBox="0 0 860 380" style={{ width: "100%", height: "auto", minWidth: 640 }} role="img" aria-labelledby="findplate-marker-title">
 <title id="findplate-marker-title">Marker flow: a template file with @findplate:ai markers goes through stripModules. With ai enabled the lines stay and the markers go; with ai off both the lines and the markers are removed, and blank lines are tidied.</title>
 <defs>
 <marker id="fpMarkArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
