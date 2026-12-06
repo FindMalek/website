@@ -287,6 +287,7 @@ export function PreviewStack() {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [held, setHeld] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const reduceMotion = useReducedMotion()
@@ -303,13 +304,13 @@ export function PreviewStack() {
   }, [])
 
   useEffect(() => {
-    if (paused || !visible || reduceMotion) return
+    if (paused || held || !visible || reduceMotion) return
     const timer = window.setTimeout(
       () => setActive((i) => (i + 1) % STEPS.length),
       STEP_MS
     )
     return () => window.clearTimeout(timer)
-  }, [active, paused, visible, reduceMotion])
+  }, [active, paused, held, visible, reduceMotion])
 
   const pick = (i: number, focus = false) => {
     setActive(i)
@@ -322,14 +323,21 @@ export function PreviewStack() {
   const on = (p: Part) => step.parts.includes(p)
   const flowing = (l: Link) => step.links.includes(l)
   const closed = active === LAST
-  const animate = !reduceMotion
+  const animate = !reduceMotion && visible
 
   return (
     <Frame
-      caption="Tap a step to stop on it. It moves on by itself otherwise. PR #290 is where per-PR previews started; the numbers here are that PR."
+      caption="Tap a step to stop on it. It moves on by itself otherwise, and holds while you hover or focus it. PR #290 is where per-PR previews started; the numbers here are that PR."
       hint="Per-PR preview stack"
     >
-      <div ref={ref} className="relative">
+      <div
+        ref={ref}
+        className="relative"
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
         <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5">
           <p className="eyebrow pt-1">One PR, one world</p>
           <AnimatePresence mode="wait" initial={false}>

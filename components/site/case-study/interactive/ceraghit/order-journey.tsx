@@ -63,6 +63,7 @@ export function OrderJourney() {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [held, setHeld] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
 
@@ -80,22 +81,29 @@ export function OrderJourney() {
   }, [])
 
   useEffect(() => {
-    if (paused || !visible || reduceMotion) return
+    if (paused || held || !visible || reduceMotion) return
     const timer = setTimeout(
       () => setActive((i) => (i + 1) % STEPS.length),
       STEP_MS
     )
     return () => clearTimeout(timer)
-  }, [active, paused, visible, reduceMotion])
+  }, [active, paused, held, visible, reduceMotion])
 
   const step = STEPS[active]
 
   return (
     <Frame
-      caption="Tap a step to see it. It moves on by itself otherwise."
+      caption="Tap a step to see it. It moves on by itself otherwise, and holds while you hover or focus it."
       hint="From visitor to parcel"
     >
-      <div ref={ref} className="p-4 sm:p-6">
+      <div
+        ref={ref}
+        className="p-4 sm:p-6"
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
         <ol className="relative grid grid-cols-6 gap-1">
           <span
             aria-hidden
