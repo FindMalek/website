@@ -54,15 +54,15 @@ export function ShotSwitch({
         </div>
         {/* Below the image on phones, where the labels would cover it. */}
         <div
-          role="tablist"
+          role="group"
+          aria-label="Views"
           className="border-glass-border sm:glass flex flex-wrap justify-center gap-0.5 border-t p-1.5 sm:absolute sm:bottom-3 sm:left-1/2 sm:max-w-[calc(100%-1.5rem)] sm:-translate-x-1/2 sm:flex-nowrap sm:overflow-x-auto sm:rounded-full sm:p-1"
         >
           {options.map((option, i) => (
             <button
               key={option.label}
               type="button"
-              role="tab"
-              aria-selected={i === index}
+              aria-pressed={i === index}
               onClick={() => {
                 track("demo-shot-switch", { view: option.label })
                 setIndex(i)
