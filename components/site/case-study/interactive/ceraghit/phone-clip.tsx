@@ -28,11 +28,13 @@ export function PhoneClip({
 
   useEffect(() => {
     const video = ref.current
-    if (!video || reduceMotion || paused) return
+    if (!video || paused) return
+    // With reduced motion it never starts on its own, but a clip the visitor
+    // started still stops once it leaves the screen.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.4) video.play().catch(() => undefined)
-        else video.pause()
+        if (entry.intersectionRatio < 0.4) video.pause()
+        else if (!reduceMotion) video.play().catch(() => undefined)
       },
       { threshold: 0.4 }
     )
