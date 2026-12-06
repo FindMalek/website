@@ -19,6 +19,10 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform float uDark;
 uniform vec3 uGround;
+// Where the far galaxy sits, in the same units as the banner's uv, and its size.
+uniform vec3 uGalaxy;
+// The Milky Way: a point on its spine and its slope.
+uniform vec3 uBand;
 
 out vec4 outColor;
 
@@ -71,46 +75,59 @@ void main() {
   float depth = s.g;
   float heat = s.b;
 
-  // Rim light: an edge of something that has open sky, or something
-  // further back, above it or toward the galaxy on the upper right.
+  // Light comes from the sky above. A thin rim on edges that face it, and
+  // a wider falloff below them, give things volume instead of outlines.
   float rim = 0.0;
-  if (depth > 0.02) {
-    float up = texel(p + ivec2(0, -1)).g;
-    float up2 = texel(p + ivec2(0, -2)).g;
-    float diag = texel(p + ivec2(1, -1)).g;
-    float side = texel(p + ivec2(1, 0)).g;
-    rim = max(
-      max(step(up, depth - 0.04), step(diag, depth - 0.04) * 0.85),
-      max(step(side, depth - 0.04) * 0.55, step(up2, depth - 0.04) * 0.4)
-    );
-  }
-
-  // Soft light on the tops of things: how far below the nearest edge that
-  // faces the sky this cell sits.
   float bevel = 0.0;
   if (depth > 0.02) {
-    float d = 10.0;
-    for (int i = 1; i <= 10; i++) {
+    float up = texel(p + ivec2(0, -1)).g;
+    float diag = texel(p + ivec2(1, -1)).g;
+    rim = max(step(up, depth - 0.04), step(diag, depth - 0.04) * 0.7);
+    float d = 16.0;
+    for (int i = 1; i <= 16; i++) {
       if (texel(p + ivec2(i / 3, -i)).g < depth - 0.04) { d = float(i); break; }
     }
-    bevel = pow(1.0 - d / 10.0, 2.0) * 0.22;
+    bevel = pow(1.0 - d / 16.0, 2.2) * 0.42;
   }
-  float lit = light + rim * 0.62 + bevel;
+  float lit = light + rim * 0.45 + bevel;
   float density = lit;
+  // The brightest lit edges go white, like the banner's core.
+  heat = max(heat, smoothstep(0.7, 1.05, lit) * uDark);
 
   // Light mode prints: the figure, the dish and the tree are solid ink and
   // their light is paper showing through; the ground stays sparse.
   float solidInk = depth > 0.06 ? 1.0 - uDark : 0.0;
   if (solidInk > 0.0) density = 0.96 - lit * 1.1;
 
-  // Open sky keeps the galaxy banner's faint haze, so the two ends of the
-  // page are the same sky.
+  // Open sky: the Milky Way and a far galaxy, the banner's own galaxy seen
+  // from the ground, with the same arms, haze and core.
   if (depth <= 0.02) {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-    vec2 hp = uv + vec2(uTime * 0.006, 0.0);
-    float haze = fbm(hp * 1.5 + 3.0) * fbm(hp * 3.1 - 7.0);
-    float fromTop = gl_FragCoord.y / uRes.y;
-    density += haze * mix(0.2, 0.42, uDark) * 0.6 * smoothstep(0.95, 0.35, fromTop);
+    float top = gl_FragCoord.y / uRes.y;
+    float fade = smoothstep(1.0, 0.7, top);
+
+    float across = (uv.y - uBand.y) - (uv.x - uBand.x) * uBand.z;
+    vec2 hp = uv + vec2(uTime * 0.004, 0.0);
+    float cloud = fbm(hp * 2.2 + 3.0);
+    float lanes = fbm(hp * 5.0 - 7.0);
+    float band = exp(-across * across / 0.012) * (0.35 + 0.9 * cloud) - exp(-across * across / 0.002) * lanes * 0.35;
+    density += max(0.0, band) * mix(0.14, 0.42, uDark) * fade;
+
+    vec2 g = (uv - uGalaxy.xy) / uGalaxy.z;
+    float tilt = 0.42;
+    g = mat2(cos(tilt), -sin(tilt), sin(tilt), cos(tilt)) * g;
+    g.y /= 0.42;
+    float r = length(g);
+    float ang = atan(g.y, g.x);
+    float swirl = log(r + 0.02) * 4.2;
+    float arms = pow(0.5 + 0.5 * sin(2.0 * ang - swirl * 1.15 + uTime * 0.06), 3.0);
+    vec2 q = vec2(cos(ang + uTime * 0.02), sin(ang + uTime * 0.02)) * r;
+    float n = fbm(q * 3.2 + vec2(swirl * 0.35));
+    float disc = exp(-r * 1.9) * smoothstep(0.0, 0.12, r);
+    float core = exp(-r * r * 260.0) * 1.3 + exp(-r * 13.0) * 0.4;
+    float galaxy = (core + disc * arms * (0.25 + 1.25 * n)) * smoothstep(2.4, 1.2, r);
+    density += galaxy * fade;
+    heat = max(heat, clamp(core * 1.4, 0.0, 1.0));
   }
   if (density < 0.06) density = 0.0;
 

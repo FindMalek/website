@@ -32,6 +32,8 @@ type Layout = {
   manScale: number
   dish: number
   dishScale: number
+  /** The far galaxy the dish points at: centre and radius, in stage units. */
+  galaxy: [number, number, number]
 }
 
 const WIDE: Layout = {
@@ -45,6 +47,7 @@ const WIDE: Layout = {
   manScale: 1.5,
   dish: 282,
   dishScale: 1.2,
+  galaxy: [338, 40, 26],
 }
 
 const NARROW: Layout = {
@@ -57,8 +60,9 @@ const NARROW: Layout = {
   treeScale: 0.82,
   man: 84,
   manScale: 1.3,
-  dish: 176,
+  dish: 168,
   dishScale: 0.86,
+  galaxy: [64, 26, 18],
 }
 
 function fract(v: number) {
@@ -202,6 +206,12 @@ export class NightSkyScene {
         phase: rand(i, 24) * TAU,
       })
     }
+  }
+
+  /** The far galaxy in canvas cells: centre x, centre y (top down), radius. */
+  galaxyCells(): [number, number, number] {
+    const [x, y, r] = this.layout.galaxy
+    return [(x + this.ox) * this.k, y * this.k, r * this.k]
   }
 
   /** Height of the earth's surface at x, in stage units. */
@@ -366,13 +376,13 @@ export class NightSkyScene {
     ctx.stroke()
 
     // The bowl, a real paraboloid in 3D, tracking slowly.
-    const el = (42 + 2.5 * Math.sin(t * 0.09)) * (Math.PI / 180)
-    const az = (-60 + 5 * Math.sin(t * 0.06 + 1)) * (Math.PI / 180)
-    const a: V3 = [
-      Math.cos(el) * Math.sin(az),
-      Math.sin(el),
-      Math.cos(el) * Math.cos(az),
-    ]
+    // Aimed at the far galaxy, with the small slow corrections of tracking.
+    const [gx, gy] = this.layout.galaxy
+    const aim =
+      Math.atan2(-(gy - (by - 20 * s)), gx - bx) + 0.05 * Math.sin(t * 0.21)
+    const toward = 0.42 + 0.03 * Math.sin(t * 0.13)
+    const flat = Math.sqrt(1 - toward * toward)
+    const a: V3 = [Math.cos(aim) * flat, Math.sin(aim) * flat, toward]
     const u = norm(cross(a, [0, 0, 1]))
     const w = cross(a, u)
     const R = 56 * s
@@ -640,11 +650,11 @@ export class NightSkyScene {
       ctx.fill()
     }
 
-    const head = { x: -38, y: -10.5 - nod * 0.6 }
+    const head = { x: -38.5, y: -11.5 - nod * 0.6 }
     const f = (dx: number, dy: number) => ({ x: head.x + dx, y: head.y + dy })
 
-    // Far side: the leg stretched out with its toes up, the arm folded
-    // under the head so the elbow points out past it.
+    // Far side: the leg stretched out with its toes up, and a rolled-up
+    // jacket under his head.
     limb(
       [
         { x: 0, y: -4.5 },
@@ -665,15 +675,7 @@ export class NightSkyScene {
       ],
       part(D.farLeg)
     )
-    limb(
-      [
-        { x: -27, y: -9 },
-        { x: -46.5, y: -21 },
-        { x: -43.5, y: -9.5 },
-      ],
-      4.2,
-      part(D.farArm)
-    )
+    blob(-40, -3.2, 8.5, 3.6, 0.05, part(D.farArm, 0.08))
 
     // Torso flat on the grass, chest rising with each breath; a hoodie.
     poly(
@@ -694,22 +696,24 @@ export class NightSkyScene {
     // Head resting on the hand, face to the sky: hair at the back, then
     // brow, nose, lips and a short beard along the top edge.
     limb([{ x: -29, y: -8 }, f(4, 1)], 4.4, part(D.head))
-    blob(head.x, head.y, 6, 5.6, 0, part(D.head))
+    blob(head.x, head.y, 6.3, 5.8, 0, part(D.head))
     blob(head.x - 1.6, head.y + 0.6, 5.2, 4.8, 0.3, part(D.head, 0.02))
     poly(
       [
-        [f(-5.2, -1.2).x, f(-5.2, -1.2).y],
-        [f(-3.2, -4.6).x, f(-3.2, -4.6).y],
-        [f(-0.8, -5.6).x, f(-0.8, -5.6).y],
-        [f(0.4, -5.4).x, f(0.4, -5.4).y],
-        [f(1.2, -7.6).x, f(1.2, -7.6).y],
-        [f(2.4, -5.6).x, f(2.4, -5.6).y],
-        [f(3.4, -5.4).x, f(3.4, -5.4).y],
-        [f(4.4, -5.2).x, f(4.4, -5.2).y],
-        [f(6.6, -3.6).x, f(6.6, -3.6).y],
-        [f(7.4, -1).x, f(7.4, -1).y],
-        [f(5, 2.5).x, f(5, 2.5).y],
-        [f(0, 2.5).x, f(0, 2.5).y],
+        [f(-5.4, -1.6).x, f(-5.4, -1.6).y],
+        [f(-3.4, -5.2).x, f(-3.4, -5.2).y],
+        [f(-0.4, -6.6).x, f(-0.4, -6.6).y],
+        [f(1.4, -6.8).x, f(1.4, -6.8).y],
+        [f(3.2, -9.6).x, f(3.2, -9.6).y],
+        [f(4, -7.2).x, f(4, -7.2).y],
+        [f(4.8, -6.8).x, f(4.8, -6.8).y],
+        [f(5.4, -6).x, f(5.4, -6).y],
+        [f(5.2, -5.4).x, f(5.2, -5.4).y],
+        [f(7.4, -4.8).x, f(7.4, -4.8).y],
+        [f(8.4, -2.6).x, f(8.4, -2.6).y],
+        [f(7.2, 0.4).x, f(7.2, 0.4).y],
+        [f(5, 3).x, f(5, 3).y],
+        [f(0, 3).x, f(0, 3).y],
       ],
       part(D.head)
     )
@@ -744,7 +748,7 @@ export class NightSkyScene {
 
     // Smoking arm: elbow on the ground and the cigarette held up, then to the
     // lips for a drag, then back down.
-    const mouth = f(3.6, -5.2)
+    const mouth = f(5, -6)
     const rest = { x: -12, y: -20 }
     const e = smooth(lift)
     const hand = {

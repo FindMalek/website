@@ -84,6 +84,8 @@ export function createRenderer(
     time: gl.getUniformLocation(program, "uTime"),
     dark: gl.getUniformLocation(program, "uDark"),
     ground: gl.getUniformLocation(program, "uGround"),
+    galaxy: gl.getUniformLocation(program, "uGalaxy"),
+    band: gl.getUniformLocation(program, "uBand"),
   }
   gl.uniform1i(u.scene, 0)
 
@@ -113,6 +115,11 @@ export function createRenderer(
       gl.uniform2f(u.res, scene.cols, scene.rows)
       gl.uniform1f(u.time, 40 + frame.t)
       gl.uniform1f(u.dark, frame.dark ? 1 : 0)
+      const [gx, gy, gr] = scene.galaxyCells()
+      const ux = (gx - scene.cols / 2) / scene.rows
+      const uy = (scene.rows / 2 - gy) / scene.rows
+      gl.uniform3f(u.galaxy, ux, uy, gr / scene.rows)
+      gl.uniform3f(u.band, ux, uy, 0.32)
       gl.uniform3f(u.ground, frame.ground[0], frame.ground[1], frame.ground[2])
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
