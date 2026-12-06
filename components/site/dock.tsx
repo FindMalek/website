@@ -1,12 +1,15 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import dynamic from "next/dynamic"
+import { memo, useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useChatDock } from "@/providers/chat-provider"
+import type { ChatEngineValue } from "@/providers/chat-engine"
 import {
-  ArrowDownIcon,
+  useChatActions,
+  useChatDockState,
+  useChatSession,
+} from "@/providers/chat-provider"
+import {
   ArrowUpIcon,
   XIcon as CloseIcon,
   CornerDownLeftIcon,
@@ -18,36 +21,27 @@ import {
 } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CHAT_GREETING, CHAT_GREETING_ID } from "@/config/consts"
+import { MAX_MESSAGES_ALLOWED } from "@/config/consts"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { emitChatActivity } from "@/lib/chat-activity"
-import { getChatActivityLabel } from "@/lib/chatbot-activity"
+import { chatErrorMessage } from "@/lib/chat-error"
+import { useStore, type Store } from "@/lib/store"
 import { cn } from "@/lib/utils"
-import { useContactChat } from "@/hooks/use-contact-chat"
 
-import { ChatActivityStatus } from "@/components/app/chat-activity-status"
 import { ContactChatBotErrorMessage } from "@/components/app/contact-chat-bot-error-message"
-import { ContactSuggestedPrompts } from "@/components/app/contact-suggeted-prompts"
-import { Icons } from "@/components/shared/icons"
 import { AskOrb } from "@/components/site/ask-orb"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/site/brand-icons"
+import {
+  ChatTranscript,
+  loadChatMessage,
+} from "@/components/site/chat-transcript"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
-import { Textarea } from "@/components/ui/textarea"
-
-// The transcript renderer pulls in markdown, code highlighting and math, so
-// it only loads once someone shows intent to chat.
-const loadChatMessage = () =>
-  import("@/components/app/contact-chat-message").then(
-    (m) => m.ContactChatMessage
-  )
-const ContactChatMessage = dynamic(loadChatMessage, { ssr: false })
 
 const ENGINE_FAILED =
   "Couldn't load the chat. Check your connection and try again."
 
-const AT_BOTTOM_THRESHOLD = 24
 const SPRING = { type: "spring", bounce: 0.16, duration: 0.5 } as const
 
 const LINKS = [
@@ -176,28 +170,72 @@ function useFormUnderDock(dockRef: React.RefObject<HTMLElement | null>) {
   return covered
 }
 
+const selectIsLoading = (chat: ChatEngineValue | null) =>
+  chat?.isLoading ?? false
+const selectError = (chat: ChatEngineValue | null) => chat?.error
+const selectHasConversation = (chat: ChatEngineValue | null) =>
+  !!chat?.messages.some((message) => message.role === "user")
+const selectLimitReached = (chat: ChatEngineValue | null) =>
+  (chat?.messages.length ?? 0) >= MAX_MESSAGES_ALLOWED
+const selectHasText = (draft: string) => draft.trim() !== ""
+
+// The only subscriber to the draft, so a keystroke re-renders this input
+// and nothing else.
+const DraftInput = memo(function DraftInput({
+  draft,
+  inputRef,
+  readOnly,
+  describedBy,
+}: {
+  draft: Store<string>
+  inputRef: React.RefObject<HTMLTextAreaElement | null>
+  readOnly: boolean
+  describedBy: string
+}) {
+  const value = useStore(draft, (text) => text)
+  return (
+    <textarea
+      ref={inputRef}
+      value={value}
+      onChange={(e) => {
+        if (e.target.value.length !== value.length) {
+          emitChatActivity({ type: "keystroke" })
+        }
+        draft.set(e.target.value)
+      }}
+      onFocus={() => emitChatActivity({ type: "focus" })}
+      onBlur={() => emitChatActivity({ type: "blur" })}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+          e.preventDefault()
+          e.currentTarget.form?.requestSubmit()
+        }
+      }}
+      placeholder="Ask about my work, stack or projects"
+      aria-label="Ask a question"
+      aria-describedby={describedBy}
+      readOnly={readOnly}
+      rows={1}
+      className="placeholder:text-muted-foreground field-sizing-content max-h-40 min-h-10 w-full flex-1 resize-none bg-transparent px-1 py-2.5 text-base outline-none sm:text-[0.9375rem]"
+    />
+  )
+})
+
 export function Dock() {
-  const { dockState, closeChat, openChat, loadEngine, queued } = useChatDock()
-  const {
-    chat,
-    engine,
-    messages,
-    hasError,
-    errorMessage,
-    isLoading,
-    isCancelling,
-    handleSuggestionClick,
-    input,
-    handleInputChange,
-    inputRef,
-    handleFormSubmit,
-    isMessageLimitReached,
-  } = useContactChat()
+  const { closeChat, openChat, loadEngine, send, draft, session } =
+    useChatActions()
+  const { dockState, engine, queued } = useChatDockState()
+  const isLoading = useChatSession(selectIsLoading) || queued
+  const error = useChatSession(selectError)
+  const hasConversation = useChatSession(selectHasConversation)
+  const isMessageLimitReached = useChatSession(selectLimitReached)
+  const hasText = useStore(draft, selectHasText)
   const reduceMotion = useReducedMotion()
   const showTop = useScrolledPast(700)
 
   const isOpen = dockState === "docked"
   const [composing, setComposing] = useState(false)
+  const [isCancelling, setIsCancelling] = useState(false)
   const mode: "links" | "compose" | "open" = isOpen
     ? "open"
     : composing
@@ -208,21 +246,8 @@ export function Dock() {
   const formUnderDock = useFormUnderDock(containerRef)
   const tucked = mode === "links" && formUnderDock
   const askRef = useRef<HTMLButtonElement>(null)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
   const previousMode = useRef(mode)
-  const scrollAreaRef = useRef<HTMLDivElement>(null)
-  const messageRefs = useRef(new Map<string, HTMLDivElement>())
-  const lastScrolledMessageId = useRef<string | null>(null)
-  const [isAtBottom, setIsAtBottom] = useState(true)
-
-  const activityLabel = getChatActivityLabel(
-    messages,
-    chat?.status ?? (queued ? "submitted" : "ready"),
-    isCancelling
-  )
-  const transcript = messages.filter(
-    (message) => message.id !== CHAT_GREETING_ID
-  )
-  const hasConversation = transcript.some((message) => message.role === "user")
 
   const preload = () => {
     loadEngine()
@@ -232,6 +257,35 @@ export function Dock() {
   const backToLinks = () => {
     closeChat()
     setComposing(false)
+  }
+
+  const handleSuggestionClick = useCallback(
+    (suggestion: string) => {
+      draft.set(suggestion)
+      inputRef.current?.focus()
+    },
+    [draft]
+  )
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (isMessageLimitReached || isCancelling || queued) return
+
+    // Sending while a reply streams stops it and cancels pending tool calls.
+    const chat = session.get()
+    if (chat?.isLoading) {
+      setIsCancelling(true)
+      chat.stop()
+      chat.cancelToolCall()
+      setTimeout(() => setIsCancelling(false), 500)
+      return
+    }
+
+    const text = draft.get()
+    if (text.trim()) {
+      emitChatActivity({ type: "submit" })
+      send(text)
+    }
   }
 
   // Outside click or Escape steps back one level: open chat to the input,
@@ -244,7 +298,7 @@ export function Dock() {
       if (mode === "open") {
         closeChat()
         setComposing(true)
-      } else if (!input.trim()) setComposing(false)
+      } else if (!draft.get().trim()) setComposing(false)
     }
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return
@@ -258,7 +312,7 @@ export function Dock() {
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
     }
-  }, [mode, closeChat, input])
+  }, [mode, closeChat, draft])
 
   // Back to the links: give focus back to "Ask me" instead of the body.
   useEffect(() => {
@@ -278,41 +332,12 @@ export function Dock() {
     return () => behind.forEach((el) => (el.inert = false))
   }, [isOpen])
 
+  // Opening the chat or the input puts the cursor in the input.
   useEffect(() => {
-    if (mode === "compose") {
-      const id = setTimeout(() => inputRef.current?.focus(), 60)
-      return () => clearTimeout(id)
-    }
-  }, [mode, inputRef])
-
-  useEffect(() => {
-    const lastMessage = messages[messages.length - 1]
-    if (!lastMessage || lastMessage.id === lastScrolledMessageId.current) {
-      return
-    }
-    lastScrolledMessageId.current = lastMessage.id
-    messageRefs.current
-      .get(lastMessage.id)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }, [messages])
-
-  // Reopening shows where the conversation left off, not its first message.
-  useEffect(() => {
-    const el = scrollAreaRef.current
-    if (isOpen && el) el.scrollTop = el.scrollHeight
-  }, [isOpen])
-
-  const checkIsAtBottom = () => {
-    const el = scrollAreaRef.current
-    if (!el) return
-    setIsAtBottom(
-      el.scrollHeight - el.scrollTop - el.clientHeight < AT_BOTTOM_THRESHOLD
-    )
-  }
-
-  useEffect(() => {
-    checkIsAtBottom()
-  }, [messages, isLoading, isCancelling])
+    if (mode === "links") return
+    const id = setTimeout(() => inputRef.current?.focus(), 60)
+    return () => clearTimeout(id)
+  }, [mode])
 
   const transition = reduceMotion ? { duration: 0 } : SPRING
 
@@ -373,57 +398,11 @@ export function Dock() {
                 </button>
               </div>
 
-              <div
-                ref={scrollAreaRef}
-                onScroll={checkIsAtBottom}
-                aria-live="polite"
-                aria-busy={isLoading}
-                className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto p-4"
-              >
-                <div className="mb-4 flex flex-col gap-4">
-                  <div className="flex items-start gap-3">
-                    <div className="bg-primary text-primary-foreground hidden h-8 w-8 shrink-0 select-none items-center justify-center rounded-md border shadow md:flex">
-                      <Icons.logo className="aspect-square size-8 rounded-md object-cover" />
-                    </div>
-                    <p className="max-w-[85%] text-sm">{CHAT_GREETING}</p>
-                  </div>
-                  {!hasConversation && !queued && (
-                    <div className="md:pl-11">
-                      <ContactSuggestedPrompts
-                        onSuggestionClick={handleSuggestionClick}
-                      />
-                    </div>
-                  )}
-                </div>
-                {transcript.map((message) => (
-                  <div
-                    key={message.id}
-                    ref={(el) => {
-                      if (el) messageRefs.current.set(message.id, el)
-                      else messageRefs.current.delete(message.id)
-                    }}
-                  >
-                    <ContactChatMessage message={message} />
-                  </div>
-                ))}
-                <ChatActivityStatus label={activityLabel} />
-              </div>
-
-              {!isAtBottom && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    scrollAreaRef.current?.scrollTo({
-                      top: scrollAreaRef.current.scrollHeight,
-                      behavior: "smooth",
-                    })
-                  }
-                  aria-label="Scroll to bottom"
-                  className="bg-background absolute bottom-3 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full border shadow-md"
-                >
-                  <ArrowDownIcon className="size-4" />
-                </button>
-              )}
+              <ChatTranscript
+                queued={queued}
+                isCancelling={isCancelling}
+                onSuggestionClick={handleSuggestionClick}
+              />
 
               <ChatNotice
                 id="chat-notice-panel"
@@ -433,7 +412,7 @@ export function Dock() {
           )}
         </AnimatePresence>
 
-        {mode !== "links" && (engine === "failed" || hasError) && (
+        {mode !== "links" && (engine === "failed" || error) && (
           <div className="mb-2 flex w-full justify-center [&>*]:pointer-events-auto">
             {engine === "failed" ? (
               <ContactChatBotErrorMessage
@@ -442,8 +421,8 @@ export function Dock() {
               />
             ) : (
               <ContactChatBotErrorMessage
-                message={errorMessage}
-                onRetry={() => chat?.retry()}
+                message={chatErrorMessage(error)}
+                onRetry={() => session.get()?.retry()}
               />
             )}
           </div>
@@ -553,30 +532,11 @@ export function Dock() {
                     That&apos;s the limit for this chat. Email me instead.
                   </p>
                 ) : (
-                  <Textarea
-                    ref={inputRef}
-                    value={input}
-                    onChange={handleInputChange}
-                    onFocus={() => emitChatActivity({ type: "focus" })}
-                    onBlur={() => emitChatActivity({ type: "blur" })}
-                    onKeyDown={(e) => {
-                      if (
-                        e.key === "Enter" &&
-                        !e.shiftKey &&
-                        !e.nativeEvent.isComposing
-                      ) {
-                        e.preventDefault()
-                        e.currentTarget.form?.requestSubmit()
-                      }
-                    }}
-                    placeholder="Ask about my work, stack or projects"
-                    aria-label="Ask a question"
-                    aria-describedby={
-                      isOpen ? "chat-notice-panel" : "chat-notice"
-                    }
-                    disabled={isLoading || isCancelling}
-                    rows={1}
-                    className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
+                  <DraftInput
+                    draft={draft}
+                    inputRef={inputRef}
+                    readOnly={isLoading || isCancelling}
+                    describedBy={isOpen ? "chat-notice-panel" : "chat-notice"}
                   />
                 )}
                 {!isOpen && hasConversation && (
@@ -599,7 +559,7 @@ export function Dock() {
                     isMessageLimitReached ||
                     isCancelling ||
                     queued ||
-                    (!isLoading && !input.trim())
+                    (!isLoading && !hasText)
                   }
                   className="size-10 shrink-0 rounded-full shadow-none"
                 >
