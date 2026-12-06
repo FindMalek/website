@@ -63,10 +63,10 @@ export const SELECTED_WORK: SelectedWork[] = [
     cover: {
       kind: "phone",
       tone: { base: "#3a3a42", light: "#64646f", dark: "#1c1c21", ink: "white" },
-      src: "/project/lodesong/phone-album.webp",
+      src: "/project/lodesong/demo-phone-album.webp",
       alt: "lodesong on a phone: an album playing",
-      width: 560,
-      height: 1212,
+      width: 780,
+      height: 1688,
     },
   },
   {
