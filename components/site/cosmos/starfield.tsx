@@ -232,6 +232,9 @@ export function Starfield() {
         return
       const target = event.target as Element | null
       if (target?.closest(INTERACTIVE)) return
+      // The dock and dialogs sit in the bottom band and over the sky.
+      if (target?.closest("#dock,[role=dialog]")) return
+      if (event.clientY > window.innerHeight - 80) return
       if (window.getSelection()?.toString()) return
       // Only empty sky: skip clicks that land on text or cards.
       if (

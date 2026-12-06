@@ -78,8 +78,7 @@ export function EvalPlayground() {
     []
   )
 
-  const run = (target: Version = version) => {
-    track("demo-eval-run", { version: target })
+  const run = () => {
     if (timer.current) clearInterval(timer.current)
     setDone(-1)
     setRunning(true)
@@ -116,7 +115,8 @@ export function EvalPlayground() {
                 onClick={() => {
                   if (v === version && running) return
                   setVersion(v)
-                  run(v)
+                  track("demo-eval-run", { version: v })
+                  run()
                 }}
                 className={cn(
                   "rounded-full px-3 py-1 text-[0.75rem] transition-colors",
@@ -133,7 +133,10 @@ export function EvalPlayground() {
           </div>
           <button
             type="button"
-            onClick={() => run()}
+            onClick={() => {
+              track("demo-eval-run", { version })
+              run()
+            }}
             disabled={running}
             className="bg-foreground text-background flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[0.75rem] font-medium disabled:opacity-60"
           >

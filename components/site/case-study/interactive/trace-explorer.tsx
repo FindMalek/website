@@ -172,7 +172,6 @@ export function TraceExplorer() {
       setClock(TOTAL)
       return
     }
-    track("demo-trace-replay")
     const t0 = performance.now()
     const tick = (now: number) => {
       const t = Math.min(TOTAL, (now - t0) * 0.9)
@@ -233,7 +232,10 @@ export function TraceExplorer() {
             </span>
             <button
               type="button"
-              onClick={replay}
+              onClick={() => {
+                track("demo-trace-replay")
+                replay()
+              }}
               className="border-glass-border text-muted-foreground hover:text-foreground hover:border-signal/40 flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[0.6875rem] transition-colors"
             >
               <RotateCcwIcon className="size-3" /> Replay
