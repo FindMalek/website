@@ -38,7 +38,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     tagline: "A music player for my own server",
     meta: "Personal · Web, iOS, desktop",
     description:
-      "Streams my library from my home lab: gapless playback, offline albums, typo-tolerant search and a shortcut for everything.",
+      "Streams my library from my home lab: gapless playback, the next songs saved for offline, typo-tolerant search and a shortcut for everything.",
     image: {
       src: "/project/lodesong/home.png",
       alt: "lodesong home screen with albums and the player",
