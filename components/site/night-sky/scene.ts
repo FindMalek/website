@@ -9,7 +9,7 @@ type V3 = [number, number, number]
 const TAU = Math.PI * 2
 
 const DEPTH = {
-  far: 0.03,
+  far: 0.045,
   earth: 0.04,
   tower: 0.38,
   bowl: 0.41,
@@ -38,31 +38,30 @@ type Layout = {
 
 const WIDE: Layout = {
   width: 360,
-  height: 212,
-  horizon: 152,
+  height: 226,
+  horizon: 166,
   radius: 900,
-  tree: 34,
+  tree: -14,
   treeScale: 1,
-  man: 140,
-  manScale: 1.5,
-  dish: 282,
-  dishScale: 1.2,
-  galaxy: [338, 40, 26],
+  man: 104,
+  manScale: 1.9,
+  dish: 286,
+  dishScale: 1.3,
+  galaxy: [344, 22, 24],
 }
 
 const NARROW: Layout = {
   width: 214,
-  height: 208,
-  horizon: 136,
-  radius: 520,
-  // No room for the tree on a phone; its leaves still blow through.
-  tree: -60,
-  treeScale: 0.82,
-  man: 84,
-  manScale: 1.3,
-  dish: 168,
-  dishScale: 0.86,
-  galaxy: [64, 26, 18],
+  height: 192,
+  horizon: 148,
+  radius: 320,
+  tree: 26,
+  treeScale: 0.55,
+  man: 82,
+  manScale: 1.35,
+  dish: 148,
+  dishScale: 0.84,
+  galaxy: [184, 10, 14],
 }
 
 function fract(v: number) {
@@ -92,13 +91,16 @@ export function wind(t: number) {
   return 0.25 + 0.45 * swell + 0.5 * gust
 }
 
-/** The smoking loop: 0 resting, 1 at the lips. */
-export const LOOP = 15
+/**
+ * The smoking loop. He lies looking up with the cigarette down in the grass,
+ * brings it up for a drag, puts it back down, then breathes the smoke out.
+ */
+export const LOOP = 20
 function smokeCycle(t: number) {
   const c = ((t % LOOP) + LOOP) % LOOP
-  const lift = smooth((c - 4.2) / 1.6) * (1 - smooth((c - 8.0) / 1.8))
-  const drag = smooth((c - 5.6) / 0.6) * (1 - smooth((c - 7.6) / 0.5))
-  const exhale = c > 8.2 && c < 12.4 ? (c - 8.2) / 4.2 : -1
+  const lift = smooth((c - 5) / 1.5) * (1 - smooth((c - 9.4) / 1.6))
+  const drag = smooth((c - 6.7) / 0.5) * (1 - smooth((c - 8.6) / 0.5))
+  const exhale = c > 9.4 && c < 15.4 ? (c - 9.4) / 6 : -1
   return { c, lift, drag, exhale }
 }
 
@@ -507,19 +509,19 @@ export class NightSkyScene {
     ctx.scale(ts, ts)
     const gust = wind(t)
     const sway = (h: number) =>
-      (gust * 2.4 + Math.sin(t * 1.3) * 0.5) * (h / 100) ** 1.5
+      (gust * 5 + Math.sin(t * 1.3) * 0.9) * (h / 100) ** 1.6
 
     ctx.fillStyle = tone(0.03, DEPTH.tree)
     ctx.strokeStyle = tone(0.03, DEPTH.tree)
     ctx.lineCap = "round"
     // Trunk with a flared root, then limbs into the crown.
     ctx.beginPath()
-    ctx.moveTo(-8, 1)
-    ctx.quadraticCurveTo(-3, -4, -3, -20)
-    ctx.quadraticCurveTo(-3, -40, -2 + sway(58), -58)
-    ctx.lineTo(3 + sway(58), -58)
-    ctx.quadraticCurveTo(4, -40, 4, -20)
-    ctx.quadraticCurveTo(4, -4, 9, 1)
+    ctx.moveTo(-10, 1)
+    ctx.quadraticCurveTo(-4.5, -3, -4, -18)
+    ctx.quadraticCurveTo(-3, -40, -1.4 + sway(58), -58)
+    ctx.lineTo(2 + sway(58), -58)
+    ctx.quadraticCurveTo(4, -40, 5, -18)
+    ctx.quadraticCurveTo(5.5, -3, 11, 1)
     ctx.fill()
     const branches: [number, number, number, number, number][] = [
       [0, -50, -20, -80, 3],
@@ -539,7 +541,7 @@ export class NightSkyScene {
 
     // Canopy clumps, each with its own flutter on top of the sway.
     for (const c of this.clusters) {
-      const dx = sway(-c.y) + Math.sin(t * 2.1 + c.phase) * 0.7 * gust
+      const dx = sway(-c.y) + Math.sin(t * 2.1 + c.phase) * 1.4 * gust
       const dy = Math.cos(t * 1.7 + c.phase) * 0.4 * gust
       ctx.fillStyle = tone(0.04, c.depth)
       ctx.beginPath()
@@ -556,7 +558,7 @@ export class NightSkyScene {
     }
     for (const l of this.leaves) {
       const flutter = Math.sin(t * 3.1 + l.phase) * gust
-      const dx = sway(-l.cy) + flutter * 0.9
+      const dx = sway(-l.cy) + flutter * 1.6
       const dy = Math.cos(t * 2.3 + l.phase) * 0.4 * gust
       ctx.fillStyle = tone(l.light * (0.8 + 0.2 * flutter), l.depth)
       ctx.beginPath()
@@ -609,18 +611,31 @@ export class NightSkyScene {
     // A small nod to the music while the hand is down.
     const nod = Math.max(0, Math.sin(t * 2.6)) ** 6 * (1 - lift) * 0.5
     const D = {
-      farArm: 0.62,
-      farLeg: 0.65,
+      farArm: 0.6,
+      farLeg: 0.64,
       torso: 0.69,
-      head: 0.73,
-      nearLeg: 0.77,
-      nearArm: 0.82,
-      lit: 0.86,
+      head: 0.74,
+      nearLeg: 0.78,
+      nearArm: 0.83,
+      lit: 0.87,
     }
-    const part = (d: number, light = 0.06) => tone(light, d)
+    // Moonlight from the upper right: every part is a gradient from lit top
+    // planes to a dark underside, which the dither turns into shading.
+    const part = (d: number, top = 0.5, bottom = 0.03) => {
+      top *= 0.4
+      const grad = ctx.createLinearGradient(6, -30, -4, 1)
+      grad.addColorStop(0, tone(top, d))
+      grad.addColorStop(0.55, tone(top * 0.45, d))
+      grad.addColorStop(1, tone(bottom, d))
+      return grad
+    }
     ctx.lineCap = "round"
     ctx.lineJoin = "round"
-    const limb = (pts: Vec[], width: number, style: string) => {
+    const limb = (
+      pts: Vec[],
+      width: number,
+      style: string | CanvasGradient
+    ) => {
       ctx.strokeStyle = style
       ctx.lineWidth = width
       ctx.beginPath()
@@ -634,27 +649,40 @@ export class NightSkyScene {
       rx: number,
       ry: number,
       rot: number,
-      style: string
+      style: string | CanvasGradient
     ) => {
       ctx.fillStyle = style
       ctx.beginPath()
       ctx.ellipse(x, y, rx, ry, rot, 0, TAU)
       ctx.fill()
     }
-    const poly = (pts: [number, number][], style: string) => {
+    const poly = (pts: Vec[], style: string | CanvasGradient) => {
       ctx.fillStyle = style
       ctx.beginPath()
-      ctx.moveTo(pts[0][0], pts[0][1])
-      for (const [x, y] of pts.slice(1)) ctx.lineTo(x, y)
+      ctx.moveTo(pts[0].x, pts[0].y)
+      for (const p of pts.slice(1)) ctx.lineTo(p.x, p.y)
       ctx.closePath()
       ctx.fill()
     }
 
-    const head = { x: -38.5, y: -11.5 - nod * 0.6 }
+    // Contact shadow: no light at all on the grass under him.
+    blob(-2, 1.8, 50, 2.6, 0, tone(0, DEPTH.earth))
+
+    const head = { x: -38.5, y: -10.5 - nod * 0.6 }
     const f = (dx: number, dy: number) => ({ x: head.x + dx, y: head.y + dy })
 
-    // Far side: the leg stretched out with its toes up, and a rolled-up
-    // jacket under his head.
+    // Far arm folded behind his head, the elbow just showing past it.
+    limb(
+      [
+        { x: -27, y: -11 },
+        { x: -47.5, y: -12.5 },
+        { x: -41, y: -5 },
+      ],
+      4.2,
+      part(D.farArm, 0.34)
+    )
+
+    // Far leg stretched out, toes up.
     limb(
       [
         { x: 0, y: -4.5 },
@@ -662,61 +690,58 @@ export class NightSkyScene {
         { x: 43, y: -3.2 },
       ],
       6.6,
-      part(D.farLeg)
+      part(D.farLeg, 0.3)
     )
     poly(
       [
-        [42.5, -0.6],
-        [42.6, -6],
-        [44.5, -11.4],
-        [47.4, -10.6],
-        [48.2, -5],
-        [47.6, -0.6],
+        { x: 42.5, y: -0.6 },
+        { x: 42.6, y: -6 },
+        { x: 44.5, y: -11.4 },
+        { x: 47.4, y: -10.6 },
+        { x: 48.2, y: -5 },
+        { x: 47.6, y: -0.6 },
       ],
-      part(D.farLeg)
+      part(D.farLeg, 0.36)
     )
-    blob(-40, -3.2, 8.5, 3.6, 0.05, part(D.farArm, 0.08))
 
     // Torso flat on the grass, chest rising with each breath; a hoodie.
     poly(
       [
-        [4, 0.5],
-        [3, -8.5],
-        [-6, -10.5 - breathe * 0.5],
-        [-16, -12.5 - breathe],
-        [-25, -12 - breathe],
-        [-30, -9.5],
-        [-31, -3],
-        [-26, 0.5],
+        { x: 4, y: 0.5 },
+        { x: 3, y: -8.5 },
+        { x: -6, y: -10.5 - breathe * 0.5 },
+        { x: -16, y: -12.5 - breathe },
+        { x: -25, y: -12 - breathe },
+        { x: -31, y: -9.5 },
+        { x: -32, y: -3 },
+        { x: -27, y: 0.5 },
       ],
       part(D.torso)
     )
-    blob(-28, -6.5, 5.5, 5.6, 0, part(D.torso))
 
-    // Head resting on the hand, face to the sky: hair at the back, then
-    // brow, nose, lips and a short beard along the top edge.
-    limb([{ x: -29, y: -8 }, f(4, 1)], 4.4, part(D.head))
-    blob(head.x, head.y, 6.3, 5.8, 0, part(D.head))
-    blob(head.x - 1.6, head.y + 0.6, 5.2, 4.8, 0.3, part(D.head, 0.02))
+    // Head on his hands, face to the sky: back of the head, then forehead,
+    // one nose, lips, and a short beard down to the neck.
+    blob(head.x - 0.8, head.y + 0.4, 6, 5.6, 0, part(D.head, 0.34))
     poly(
       [
-        [f(-5.4, -1.6).x, f(-5.4, -1.6).y],
-        [f(-3.4, -5.2).x, f(-3.4, -5.2).y],
-        [f(-0.4, -6.6).x, f(-0.4, -6.6).y],
-        [f(1.4, -6.8).x, f(1.4, -6.8).y],
-        [f(3.2, -9.6).x, f(3.2, -9.6).y],
-        [f(4, -7.2).x, f(4, -7.2).y],
-        [f(4.8, -6.8).x, f(4.8, -6.8).y],
-        [f(5.4, -6).x, f(5.4, -6).y],
-        [f(5.2, -5.4).x, f(5.2, -5.4).y],
-        [f(7.4, -4.8).x, f(7.4, -4.8).y],
-        [f(8.4, -2.6).x, f(8.4, -2.6).y],
-        [f(7.2, 0.4).x, f(7.2, 0.4).y],
-        [f(5, 3).x, f(5, 3).y],
-        [f(0, 3).x, f(0, 3).y],
+        f(-5.2, -2.2),
+        f(-2.6, -5.4),
+        f(0.6, -6.4),
+        f(2.0, -6.6),
+        f(3.6, -8.4),
+        f(4.6, -6.9),
+        f(5.4, -6.5),
+        f(6.0, -6.0),
+        f(7.4, -4.6),
+        f(7.8, -2.2),
+        f(6.6, 1.2),
+        f(3.0, 4.2),
+        f(-1.0, 3.4),
       ],
-      part(D.head)
+      part(D.head, 0.62)
     )
+    // Hair at the back of the head, darker than the face.
+    blob(head.x - 3.2, head.y + 0.8, 3.6, 4.6, 0.2, part(D.head, 0.12, 0.02))
 
     // Near leg: knee up, foot flat on the grass.
     limb(
@@ -725,7 +750,7 @@ export class NightSkyScene {
         { x: 14, y: -21 },
       ],
       8,
-      part(D.nearLeg)
+      part(D.nearLeg, 0.6)
     )
     limb(
       [
@@ -733,75 +758,79 @@ export class NightSkyScene {
         { x: 25, y: -2.5 },
       ],
       6.2,
-      part(D.nearLeg)
+      part(D.nearLeg, 0.5)
     )
     poly(
       [
-        [22, 0.6],
-        [22.4, -3.8],
-        [27, -5],
-        [32.4, -2],
-        [32.4, 0.6],
+        { x: 22, y: 0.6 },
+        { x: 22.4, y: -3.8 },
+        { x: 27, y: -5 },
+        { x: 32.4, y: -2 },
+        { x: 32.4, y: 0.6 },
       ],
-      part(D.nearLeg)
+      part(D.nearLeg, 0.42)
     )
 
-    // Smoking arm: elbow on the ground and the cigarette held up, then to the
-    // lips for a drag, then back down.
-    const mouth = f(5, -6)
-    const rest = { x: -12, y: -20 }
+    // Smoking arm: down by his side with the cigarette in the grass, up to
+    // the lips for a drag, and back down.
+    const mouth = f(5.4, -6.2)
     const e = smooth(lift)
+    const dirAt = (a: number) => ({ x: Math.cos(a), y: Math.sin(a) })
+    const angle = -0.42 - 0.2 * e
+    const dir = dirAt(angle)
+    const restHand = { x: -5, y: -1.6 }
+    const mouthHand = { x: mouth.x + dir.x * 2, y: mouth.y + dir.y * 2 }
     const hand = {
-      x: rest.x + (mouth.x + 1.6 - rest.x) * e,
-      y: rest.y + (mouth.y - 1.4 - rest.y) * e - Math.sin(e * Math.PI) * 4,
+      x: restHand.x + (mouthHand.x - restHand.x) * e,
+      y:
+        restHand.y + (mouthHand.y - restHand.y) * e - Math.sin(e * Math.PI) * 7,
     }
-    const shoulder = { x: -24, y: -10.5 - breathe }
+    const shoulder = { x: -25, y: -9.5 - breathe }
     const elbow = twoBone(shoulder, hand, 12.5, 13.5, 1)
-    limb([shoulder, elbow, hand], 4.8, part(D.nearArm))
-    blob(hand.x, hand.y, 2.3, 2, 0, part(D.nearArm))
+    elbow.y = Math.min(elbow.y, -1.4)
+    limb([shoulder, elbow, hand], 4.6, part(D.nearArm, 0.64))
+    blob(hand.x, hand.y, 2.2, 1.9, 0, part(D.nearArm, 0.6))
 
-    const ang = -1.2 - e * 0.5
-    const tip = {
-      x: hand.x + Math.cos(ang) * 5.6,
-      y: hand.y + Math.sin(ang) * 5.6,
+    const filter = {
+      x: hand.x - dir.x * 1.6 * e + dir.x * 0.4 * (1 - e),
+      y: hand.y - dir.y * 1.6 * e + dir.y * 0.4 * (1 - e),
     }
-    limb(
-      [
-        { x: hand.x + Math.cos(ang) * 1.6, y: hand.y + Math.sin(ang) * 1.6 },
-        tip,
-      ],
-      1.1,
-      tone(0.85, D.lit)
-    )
+    const tip = { x: filter.x + dir.x * 5.4, y: filter.y + dir.y * 5.4 }
+    limb([filter, tip], 1.4, tone(1, D.lit))
 
-    // Wired earphones: a bud in the ear, the cable down the chest to a pocket.
-    const ear = f(-0.6, 0.6)
-    ctx.strokeStyle = tone(0.9, D.lit)
-    ctx.lineWidth = Math.max(0.8, 1.05 / (this.k * sc))
+    // Wired earphones: a bud in the ear, the cable down his neck to the
+    // hoodie pocket.
+    const ear = f(-0.8, 0.4)
+    ctx.strokeStyle = tone(0.8, D.lit)
+    ctx.lineWidth = Math.max(0.6, 1 / (this.k * sc))
     ctx.beginPath()
     ctx.moveTo(ear.x, ear.y)
-    ctx.quadraticCurveTo(f(5, 6).x, f(5, 6).y, -22, -8)
-    ctx.quadraticCurveTo(-10, -6, -2, -4)
+    ctx.quadraticCurveTo(f(2, 5).x, f(2, 5).y, -29, -7)
+    ctx.quadraticCurveTo(-21, -9.5, -11, -7)
     ctx.stroke()
-    blob(ear.x, ear.y, 1.3, 1.3, 0, tone(1, D.lit))
+    blob(ear.x, ear.y, 1.4, 1.4, 0, tone(1, D.lit))
 
+    // The ember: the only warm thing in the picture. It glows a little all
+    // the time and flares on the drag. Green 255 marks it for the shader.
+    const ember = 0.55 + 0.45 * drag + 0.12 * Math.sin(t * 1.7)
+    const cell = 1 / (this.k * sc)
     ctx.globalCompositeOperation = "lighter"
-    const ember = 0.5 + 0.5 * drag + 0.06 * Math.sin(t * 9)
-    const glowR = 2 + 3 * drag
+    const glowR = 2.2 + 2.2 * drag
     const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, glowR)
     glow.addColorStop(
       0,
-      `rgb(${Math.round(150 * ember)},0,${Math.round(170 * ember)})`
+      `rgb(${Math.round(110 * ember)},0,${Math.round(90 * ember)})`
     )
     glow.addColorStop(1, "rgb(0,0,0)")
     ctx.fillStyle = glow
     ctx.beginPath()
     ctx.arc(tip.x, tip.y, glowR, 0, TAU)
     ctx.fill()
-    ctx.fillStyle = `rgb(255,0,${Math.round(255 * ember)})`
-    ctx.beginPath()
-    ctx.arc(tip.x, tip.y, Math.max(0.9, 1.1 / (this.k * sc)), 0, TAU)
-    ctx.fill()
+    ctx.globalCompositeOperation = "source-over"
+    ctx.fillStyle = `rgb(${Math.round(255 * Math.min(1, ember))},255,0)`
+    const r = cell * (1 + drag * 0.6)
+    ctx.fillRect(tip.x - r, tip.y - r, 2 * r, 2 * r)
+    ctx.globalCompositeOperation = "lighter"
 
     this.drawSmoke(ctx, t, tip, mouth, exhale)
     if (note) this.drawNote(ctx, t, ear)
@@ -826,7 +855,7 @@ export class NightSkyScene {
       const x = tip.x + life * (1.5 + 3.5 * g) * life * 0.6 + curl
       const y = tip.y - life * 7
       const r = 0.9 + life * 1.1
-      const a = (1 - age) ** 1.4 * Math.min(1, age * 10) * 0.42
+      const a = (1 - age) ** 1.4 * Math.min(1, age * 10) * 0.6
       puff(ctx, x, y, r, a)
     }
     // The exhale: a slower, fuller cloud from the mouth that leans with the wind.
@@ -838,10 +867,10 @@ export class NightSkyScene {
         const life = (exhale - born) * 6
         const g = wind(t - life)
         const curl = Math.sin(i * 1.7 + life * 1.3) * life * 0.9
-        const x = mouth.x + 2 + life * (2.5 + 4 * g) + curl
-        const y = mouth.y - 2 - life * 4.2 + Math.sin(i * 2.3) * life * 0.6
-        const r = 1.4 + life * 1.8
-        const a = (1 - exhale) ** 1.2 * Math.min(1, (exhale - born) * 12) * 0.38
+        const x = mouth.x + 2 + life * (3 + 4 * g) + curl * 1.6
+        const y = mouth.y - 2 - life * 5.5 + Math.sin(i * 2.3) * life * 1.4
+        const r = 1 + life * 1.2
+        const a = (1 - exhale) ** 1.5 * Math.min(1, (exhale - born) * 12) * 0.2
         puff(ctx, x, y, r, a)
       }
     }
@@ -861,18 +890,21 @@ export class NightSkyScene {
   }
 
   private drawLooseLeaves(ctx: CanvasRenderingContext2D, t: number) {
+    const ts = this.layout.treeScale
     const tx = this.layout.tree
-    const ty = this.groundY(tx) - 90 * this.layout.treeScale
-    const span = this.units - this.ox - tx
-    for (let i = 0; i < 4; i++) {
-      const period = 12 + i * 2.7
-      const c = ((((t + i * 4.1) % period) + period) % period) / period
-      const x = tx + 8 + c * span
-      const y = ty + i * 7 + c * 46 + Math.sin(c * 9 + i) * 6
-      const spin = c * 16 + i
-      ctx.fillStyle = tone(0.45, DEPTH.leaf)
+    const ty = this.groundY(tx) - 80 * ts
+    // A few leaves torn off in the gusts, tumbling down a short way downwind.
+    for (let i = 0; i < 5; i++) {
+      const period = 7 + i * 1.9
+      const c = ((((t + i * 3.3) % period) + period) % period) / period
+      const g = wind(t - c * 3)
+      const x = tx + (10 + i * 5) * ts + c * (40 + 50 * g) * ts
+      const y = ty + i * 6 * ts + c * 70 * ts + Math.sin(c * 8 + i) * 4 * ts
+      const spin = c * 14 + i
+      const fade = Math.sin(c * Math.PI)
+      ctx.fillStyle = tone(0.2 + 0.25 * fade, DEPTH.leaf)
       ctx.beginPath()
-      ctx.ellipse(x, y, 2.6, 0.9 + 0.9 * Math.abs(Math.sin(spin)), spin, 0, TAU)
+      ctx.ellipse(x, y, 1.6, 0.6 + 0.7 * Math.abs(Math.sin(spin)), spin, 0, TAU)
       ctx.fill()
     }
   }

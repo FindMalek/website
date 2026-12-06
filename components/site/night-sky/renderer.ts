@@ -119,7 +119,7 @@ export function createRenderer(
       const ux = (gx - scene.cols / 2) / scene.rows
       const uy = (scene.rows / 2 - gy) / scene.rows
       gl.uniform3f(u.galaxy, ux, uy, gr / scene.rows)
-      gl.uniform3f(u.band, ux, uy, 0.32)
+      gl.uniform3f(u.band, ux, uy, -0.18)
       gl.uniform3f(u.ground, frame.ground[0], frame.ground[1], frame.ground[2])
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)

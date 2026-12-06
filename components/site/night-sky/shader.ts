@@ -75,6 +75,14 @@ void main() {
   float depth = s.g;
   float heat = s.b;
 
+  // The cigarette's ember: the one warm cell in the picture.
+  if (depth > 0.99) {
+    vec3 warm = mix(vec3(0.85, 0.32, 0.12), vec3(1.0, 0.78, 0.45), light);
+    float a = step(0.3, light);
+    outColor = vec4(warm * a, a);
+    return;
+  }
+
   // Light comes from the sky above. A thin rim on edges that face it, and
   // a wider falloff below them, give things volume instead of outlines.
   float rim = 0.0;
@@ -87,9 +95,19 @@ void main() {
     for (int i = 1; i <= 16; i++) {
       if (texel(p + ivec2(i / 3, -i)).g < depth - 0.04) { d = float(i); break; }
     }
-    bevel = pow(1.0 - d / 16.0, 2.2) * 0.42;
+    // The figure gets a broad lit top plane, the way 1-bit shading bands a
+    // form; everything else just a soft falloff under its edge.
+    bevel = depth > 0.58
+      ? pow(1.0 - d / 16.0, 1.3) * 0.5
+      : pow(1.0 - d / 16.0, 2.2) * 0.42;
+    // Cells drawn with no light at all are in shadow: nothing reaches them.
+    float shade = step(0.004, light);
+    rim *= shade;
+    bevel *= shade;
   }
-  float lit = light + rim * 0.45 + bevel;
+  // No outline: edges facing the sky get only a little more light than the
+  // falloff under them, so form comes from dot density, as in the banner.
+  float lit = light + rim * 0.12 + bevel;
   float density = lit;
   // The brightest lit edges go white, like the banner's core.
   heat = max(heat, smoothstep(0.7, 1.05, lit) * uDark);
@@ -97,7 +115,9 @@ void main() {
   // Light mode prints: the figure, the dish and the tree are solid ink and
   // their light is paper showing through; the ground stays sparse.
   float solidInk = depth > 0.06 ? 1.0 - uDark : 0.0;
-  if (solidInk > 0.0) density = 0.96 - lit * 1.1;
+  // Printed, a rim would eat thin lines; only the drawn light and a little
+  // of the top falloff open the ink up.
+  if (solidInk > 0.0) density = 0.95 - (light * 1.3 + bevel * 0.3);
 
   // Open sky: the Milky Way and a far galaxy, the banner's own galaxy seen
   // from the ground, with the same arms, haze and core.
@@ -129,7 +149,8 @@ void main() {
     density += galaxy * fade;
     heat = max(heat, clamp(core * 1.4, 0.0, 1.0));
   }
-  if (density < 0.06) density = 0.0;
+  // Fade the faintest tones out instead of cutting them off.
+  density *= smoothstep(0.03, 0.1, density);
 
   float threshold = bayer8(gl_FragCoord.xy);
   float levels = mix(1.0, 4.0, uDark);
