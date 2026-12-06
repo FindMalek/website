@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from "motion/react"
 
 import { BOOK_A_CALL_URL, CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
+import { classify, mergePersona } from "@/lib/persona"
+import { identify, track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/site/brand-icons"
@@ -42,9 +44,16 @@ export function MessageBox() {
   const [state, action, pending] = useActionState(
     async (prev: SendMessageState, formData: FormData) => {
       const result = await sendMessage(prev, formData)
+      const text = String(formData.get("message") ?? "")
       if (result.status === "sent") {
+        const guess = classify(text)
+        const { persona, changed } = mergePersona(guess)
+        track("message-sent", { persona, guess })
+        if (changed) identify({ persona, persona_source: "message-box" })
         setMessage("")
         setEmail("")
+      } else if (result.status === "error") {
+        track("message-error")
       }
       return result
     },
@@ -63,6 +72,9 @@ export function MessageBox() {
               target="_blank"
               rel="noreferrer"
               aria-label={label}
+              data-umami-event="contact-click"
+              data-umami-event-target={label}
+              data-umami-event-from="message-box"
               className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-7 place-items-center rounded-full transition-colors"
             >
               <Icon className="size-3.5" />
@@ -75,6 +87,9 @@ export function MessageBox() {
               key={label}
               href={href}
               aria-label={label}
+              data-umami-event="contact-click"
+              data-umami-event-target={label}
+              data-umami-event-from="message-box"
               {...(href.startsWith("http")
                 ? { target: "_blank", rel: "noreferrer" }
                 : {})}

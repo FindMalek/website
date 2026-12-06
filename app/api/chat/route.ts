@@ -113,6 +113,15 @@ export async function POST(req: Request) {
         messages
       ),
       maxOutputTokens: 600,
+      // Spans for every model call and tool step, exported to OpenObserve
+      // when OTEL_EXPORTER_OTLP_ENDPOINT is set. Prompts and outputs stay
+      // out of the traces.
+      experimental_telemetry: {
+        isEnabled: true,
+        functionId: "portfolio-chat",
+        recordInputs: false,
+        recordOutputs: false,
+      },
       maxRetries: 0,
       abortSignal: req.signal,
       ...(selected.id === "anthropic:claude-haiku-5-5"

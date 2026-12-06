@@ -4,6 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import { AnimatePresence, motion } from "motion/react"
 
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Frame } from "./frame"
@@ -59,7 +60,10 @@ export function ShotSwitch({
               type="button"
               role="tab"
               aria-selected={i === index}
-              onClick={() => setIndex(i)}
+              onClick={() => {
+                track("demo-shot-switch", { view: option.label })
+                setIndex(i)
+              }}
               className={cn(
                 "relative rounded-full px-3 py-1 text-[0.75rem] transition-colors",
                 i === index

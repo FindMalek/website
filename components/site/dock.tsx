@@ -83,7 +83,13 @@ function DockLink({ link }: { link: (typeof LINKS)[number] }) {
   )
   if ("internal" in link) {
     return (
-      <Link href={link.href} aria-label={link.label} className={className}>
+      <Link
+        href={link.href}
+        aria-label={link.label}
+        className={className}
+        data-umami-event="dock-click"
+        data-umami-event-target={link.label}
+      >
         {content}
       </Link>
     )
@@ -93,6 +99,9 @@ function DockLink({ link }: { link: (typeof LINKS)[number] }) {
       href={link.href}
       aria-label={link.label}
       className={className}
+      data-umami-event="contact-click"
+      data-umami-event-target={link.label}
+      data-umami-event-from="dock"
       {...(link.href.startsWith("http")
         ? { target: "_blank", rel: "noreferrer" }
         : {})}
