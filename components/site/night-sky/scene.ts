@@ -52,8 +52,8 @@ const WIDE: Layout = {
 
 const NARROW: Layout = {
   width: 214,
-  height: 192,
-  horizon: 148,
+  height: 172,
+  horizon: 138,
   radius: 320,
   tree: 26,
   treeScale: 0.55,
@@ -268,6 +268,16 @@ export class NightSkyScene {
     const cx = width / 2
     const cy = horizon + radius
     // The thin bright layer of air along the limb, fading up into the sky.
+    // Above it, the night sky itself brightens toward the horizon.
+    const sky = ctx.createRadialGradient(cx, cy, radius, cx, cy, radius + 120)
+    sky.addColorStop(0, tone(0.16, 0))
+    sky.addColorStop(0.5, tone(0.06, 0))
+    sky.addColorStop(1, tone(0, 0))
+    ctx.fillStyle = sky
+    ctx.beginPath()
+    ctx.arc(cx, cy, radius + 120, 0, TAU)
+    ctx.fill()
+    ctx.globalCompositeOperation = "lighter"
     const glow = ctx.createRadialGradient(cx, cy, radius, cx, cy, radius + 34)
     glow.addColorStop(0, tone(0.62, 0))
     glow.addColorStop(0.06, tone(0.44, 0))
@@ -278,6 +288,7 @@ export class NightSkyScene {
     ctx.beginPath()
     ctx.arc(cx, cy, radius + 34, 0, TAU)
     ctx.fill()
+    ctx.globalCompositeOperation = "source-over"
   }
 
   private drawEarth(ctx: CanvasRenderingContext2D, t: number) {
@@ -286,9 +297,9 @@ export class NightSkyScene {
     const cy = horizon + radius
     // Starlit ground: brightest at the crest, falling away into the dark.
     const ground = ctx.createRadialGradient(cx, cy, radius - 30, cx, cy, radius)
-    ground.addColorStop(0, tone(0, DEPTH.earth))
-    ground.addColorStop(0.7, tone(0.04, DEPTH.earth))
-    ground.addColorStop(1, tone(0.14, DEPTH.earth))
+    ground.addColorStop(0, tone(0.07, DEPTH.earth))
+    ground.addColorStop(0.7, tone(0.1, DEPTH.earth))
+    ground.addColorStop(1, tone(0.18, DEPTH.earth))
     ctx.fillStyle = ground
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, TAU)

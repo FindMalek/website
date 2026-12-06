@@ -87,7 +87,13 @@ void main() {
   // a wider falloff below them, give things volume instead of outlines.
   float rim = 0.0;
   float bevel = 0.0;
+  float edge = 0.0;
   if (depth > 0.02) {
+    float lo = depth - 0.04;
+    edge = max(
+      max(step(texel(p + ivec2(0, -1)).g, lo), step(texel(p + ivec2(0, 1)).g, lo)),
+      max(step(texel(p + ivec2(-1, 0)).g, lo), step(texel(p + ivec2(1, 0)).g, lo))
+    );
     float up = texel(p + ivec2(0, -1)).g;
     float diag = texel(p + ivec2(1, -1)).g;
     rim = max(step(up, depth - 0.04), step(diag, depth - 0.04) * 0.7);
@@ -115,9 +121,9 @@ void main() {
   // Light mode prints: the figure, the dish and the tree are solid ink and
   // their light is paper showing through; the ground stays sparse.
   float solidInk = depth > 0.06 ? 1.0 - uDark : 0.0;
-  // Printed, a rim would eat thin lines; only the drawn light and a little
-  // of the top falloff open the ink up.
-  if (solidInk > 0.0) density = 0.95 - (light * 1.3 + bevel * 0.3);
+  // Printed: a one-cell ink contour around every shape, and a halftone
+  // inside that opens up where the light falls, like a two-colour print.
+  if (solidInk > 0.0) density = edge > 0.0 ? 1.0 : 0.62 - light * 1.1 - bevel * 0.35;
 
   // Open sky: the Milky Way and a far galaxy, the banner's own galaxy seen
   // from the ground, with the same arms, haze and core.
@@ -161,7 +167,7 @@ void main() {
   vec3 white = vec3(0.96, 0.97, 1.0);
   vec3 ink = vec3(0.05, 0.08, 0.3);
   vec3 inkBlue = vec3(0.16, 0.4, 0.95);
-  float h = max(clamp(heat, 0.0, 1.0), solidInk * 0.8);
+  float h = max(clamp(heat, 0.0, 1.0), solidInk * mix(0.3, 1.0, edge));
   vec3 color = mix(mix(blue, white, h), mix(inkBlue, ink, h), 1.0 - uDark);
   float alpha = tone * mix(mix(0.62, 0.92, h), 0.9, uDark);
 
