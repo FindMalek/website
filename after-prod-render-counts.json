@@ -1,0 +1,148 @@
+{
+ "typing": {
+  "commits": 30,
+  "renders": 21,
+  "roots": {},
+  "top": [
+   [
+    "P",
+    4
+   ],
+   [
+    "d",
+    3
+   ],
+   [
+    "motion.div",
+    2
+   ],
+   [
+    "X",
+    2
+   ],
+   [
+    "ForwardRef",
+    2
+   ],
+   [
+    "x",
+    2
+   ],
+   [
+    "motion.section",
+    1
+   ],
+   [
+    "ec",
+    1
+   ],
+   [
+    "u",
+    1
+   ],
+   [
+    "h",
+    1
+   ],
+   [
+    "motion.form",
+    1
+   ],
+   [
+    "CornerDownLeft",
+    1
+   ]
+  ],
+  "perKey": 0.7
+ },
+ "streaming": {
+  "commits": 272,
+  "renders": 1413,
+  "roots": {
+   "X": 68
+  },
+  "top": [
+   [
+    "ForwardRef",
+    210
+   ],
+   [
+    "n2",
+    198
+   ],
+   [
+    "X",
+    74
+   ],
+   [
+    "ArrowDown",
+    69
+   ],
+   [
+    "Block",
+    68
+   ],
+   [
+    "il",
+    68
+   ],
+   [
+    "LoadableComponent",
+    67
+   ],
+   [
+    "o",
+    67
+   ],
+   [
+    "hl",
+    67
+   ],
+   [
+    "hu",
+    67
+   ],
+   [
+    "logo",
+    66
+   ],
+   [
+    "MessageResponse",
+    66
+   ],
+   [
+    "Streamdown",
+    66
+   ],
+   [
+    "MarkdownParagraph",
+    66
+   ],
+   [
+    "MarkdownLi",
+    65
+   ],
+   [
+    "MarkdownUl",
+    58
+   ],
+   [
+    "d",
+    13
+   ],
+   [
+    "P",
+    12
+   ],
+   [
+    "motion.div",
+    10
+   ],
+   [
+    "MarkdownStrong",
+    9
+   ]
+  ],
+  "longTasks": []
+ }
+}

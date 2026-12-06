@@ -1,0 +1,180 @@
+{
+ "typing": {
+  "commits": 30,
+  "renders": 57,
+  "roots": {
+   "Dock": 1,
+   "AnimatePresence": 1,
+   "DraftInput": 29
+  },
+  "top": [
+   [
+    "DraftInput",
+    30
+   ],
+   [
+    "AnimatePresence",
+    4
+   ],
+   [
+    "PresenceChild",
+    3
+   ],
+   [
+    "motion.div",
+    2
+   ],
+   [
+    "AskOrb",
+    2
+   ],
+   [
+    "ForwardRef",
+    2
+   ],
+   [
+    "MeasureLayout",
+    2
+   ],
+   [
+    "MeasureLayoutWithContext",
+    2
+   ],
+   [
+    "Dock",
+    1
+   ],
+   [
+    "motion.section",
+    1
+   ],
+   [
+    "X",
+    1
+   ],
+   [
+    "ChatTranscript",
+    1
+   ],
+   [
+    "ChatNotice",
+    1
+   ],
+   [
+    "PopChild",
+    1
+   ],
+   [
+    "PopChildMeasure",
+    1
+   ],
+   [
+    "motion.form",
+    1
+   ],
+   [
+    "Button",
+    1
+   ],
+   [
+    "CornerDownLeft",
+    1
+   ]
+  ],
+  "perKey": 1.9
+ },
+ "streaming": {
+  "commits": 268,
+  "renders": 2135,
+  "roots": {
+   "Dock": 3,
+   "AnimatePresence": 3,
+   "ChatEngine": 67,
+   "ChatTranscript": 67,
+   "Streamdown": 130
+  },
+  "top": [
+   [
+    "Streamdown",
+    260
+   ],
+   [
+    "ForwardRef",
+    204
+   ],
+   [
+    "at",
+    195
+   ],
+   [
+    "Block",
+    134
+   ],
+   [
+    "MarkdownParagraph",
+    130
+   ],
+   [
+    "MarkdownLi",
+    128
+   ],
+   [
+    "MarkdownUl",
+    114
+   ],
+   [
+    "ChatTranscript",
+    70
+   ],
+   [
+    "ChatEngine",
+    67
+   ],
+   [
+    "Ct",
+    67
+   ],
+   [
+    "TranscriptRow",
+    66
+   ],
+   [
+    "LoadableComponent",
+    66
+   ],
+   [
+    "BailoutToCSRForNextDynamic",
+    66
+   ],
+   [
+    "ChatMessage",
+    66
+   ],
+   [
+    "Message",
+    66
+   ],
+   [
+    "MessageContent",
+    66
+   ],
+   [
+    "ArrowDown",
+    65
+   ],
+   [
+    "LogoIcon",
+    65
+   ],
+   [
+    "MessageResponse",
+    65
+   ],
+   [
+    "_c10",
+    65
+   ]
+  ],
+  "longTasks": []
+ }
+}

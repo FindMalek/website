@@ -1,0 +1,191 @@
+{
+ "typing": {
+  "commits": 30,
+  "renders": 1050,
+  "roots": {
+   "ChatProvider": 30
+  },
+  "top": [
+   [
+    "AnimatePresence",
+    120
+   ],
+   [
+    "ForwardRef",
+    120
+   ],
+   [
+    "PresenceChild",
+    90
+   ],
+   [
+    "motion.div",
+    60
+   ],
+   [
+    "AskOrb",
+    60
+   ],
+   [
+    "MeasureLayout",
+    60
+   ],
+   [
+    "MeasureLayoutWithContext",
+    60
+   ],
+   [
+    "ChatProvider",
+    30
+   ],
+   [
+    "Dock",
+    30
+   ],
+   [
+    "motion.section",
+    30
+   ],
+   [
+    "X",
+    30
+   ],
+   [
+    "LogoIcon",
+    30
+   ],
+   [
+    "ContactSuggestedPrompts",
+    30
+   ],
+   [
+    "ChatActivityStatus",
+    30
+   ],
+   [
+    "ChatNotice",
+    30
+   ],
+   [
+    "PopChild",
+    30
+   ],
+   [
+    "PopChildMeasure",
+    30
+   ],
+   [
+    "motion.form",
+    30
+   ],
+   [
+    "Textarea",
+    30
+   ],
+   [
+    "Button",
+    30
+   ]
+  ],
+  "perKey": 35
+ },
+ "streaming": {
+  "commits": 478,
+  "renders": 10880,
+  "roots": {
+   "ChatProvider": 123,
+   "ChatEngine": 119,
+   "Streamdown": 223,
+   "AnimatePresence": 2,
+   "Dock": 2,
+   "b": 2,
+   "to": 2
+  },
+  "top": [
+   [
+    "ForwardRef",
+    1482
+   ],
+   [
+    "AnimatePresence",
+    502
+   ],
+   [
+    "PresenceChild",
+    500
+   ],
+   [
+    "LoadableComponent",
+    497
+   ],
+   [
+    "BailoutToCSRForNextDynamic",
+    497
+   ],
+   [
+    "ContactChatMessage",
+    497
+   ],
+   [
+    "Message",
+    497
+   ],
+   [
+    "MessageContent",
+    496
+   ],
+   [
+    "Streamdown",
+    463
+   ],
+   [
+    "motion.div",
+    375
+   ],
+   [
+    "LogoIcon",
+    373
+   ],
+   [
+    "at",
+    343
+   ],
+   [
+    "AskOrb",
+    250
+   ],
+   [
+    "MeasureLayout",
+    250
+   ],
+   [
+    "MeasureLayoutWithContext",
+    250
+   ],
+   [
+    "CircleUser",
+    249
+   ],
+   [
+    "Block",
+    228
+   ],
+   [
+    "MarkdownParagraph",
+    214
+   ],
+   [
+    "MarkdownLi",
+    214
+   ],
+   [
+    "MarkdownUl",
+    200
+   ]
+  ],
+  "longTasks": [
+   63,
+   55
+  ]
+ }
+}

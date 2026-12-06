@@ -1,0 +1,34 @@
+{
+ "/": {
+  "scripts": 16,
+  "gzipKB": 281.4,
+  "libs": []
+ },
+ "/work/jobflow": {
+  "scripts": 18,
+  "gzipKB": 311.9,
+  "libs": []
+ },
+ "/projects/lodesong": {
+  "scripts": 18,
+  "gzipKB": 311.9,
+  "libs": []
+ },
+ "/blog": {
+  "scripts": 16,
+  "gzipKB": 278.2,
+  "libs": []
+ },
+ "/blog/why-i-built-findplate": {
+  "scripts": 19,
+  "gzipKB": 320.2,
+  "libs": [
+   "radix"
+  ]
+ },
+ "/archive": {
+  "scripts": 16,
+  "gzipKB": 276.6,
+  "libs": []
+ }
+}

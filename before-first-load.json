@@ -1,0 +1,50 @@
+{
+ "/": {
+  "scripts": 16,
+  "gzipKB": 303.3,
+  "libs": [
+   "radix",
+   "react-query"
+  ]
+ },
+ "/work/jobflow": {
+  "scripts": 18,
+  "gzipKB": 333.9,
+  "libs": [
+   "radix",
+   "react-query"
+  ]
+ },
+ "/projects/lodesong": {
+  "scripts": 18,
+  "gzipKB": 333.9,
+  "libs": [
+   "radix",
+   "react-query"
+  ]
+ },
+ "/blog": {
+  "scripts": 16,
+  "gzipKB": 300.1,
+  "libs": [
+   "radix",
+   "react-query"
+  ]
+ },
+ "/blog/why-i-built-findplate": {
+  "scripts": 18,
+  "gzipKB": 326.4,
+  "libs": [
+   "radix",
+   "react-query"
+  ]
+ },
+ "/archive": {
+  "scripts": 16,
+  "gzipKB": 298.6,
+  "libs": [
+   "radix",
+   "react-query"
+  ]
+ }
+}
