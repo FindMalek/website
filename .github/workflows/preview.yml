@@ -84,14 +84,24 @@ jobs:
           tags: tag:ci
       - name: Reach the preview
         id: reach
+        # Dokploy reports done before the container's healthcheck passes
+        # (start period 20s), so the probe retries for about 90s.
         run: |
-          if curl -fsS --max-time 20 -o /dev/null "$URL/api/health"; then
+          code=0
+          curl -fsS --max-time 20 --retry 15 --retry-delay 6 --retry-all-errors \
+            -o /dev/null "$URL/api/health" || code=$?
+          if [ "$code" = 0 ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
             node .github/scripts/preview-lighthouse.mjs running
           else
             echo "ok=false" >> "$GITHUB_OUTPUT"
-            node .github/scripts/preview-lighthouse.mjs skipped \
-              "a GitHub runner can't reach the preview (tailnet only until the public preview domain is set up, see docs/deploy.md)"
+            # 22: the preview answered with an error status.
+            if [ "$code" = 22 ]; then
+              reason="the preview answered but /api/health still failed 90s after the deploy"
+            else
+              reason="a GitHub runner can't reach the preview (tailnet only until the public preview domain is set up, see docs/deploy.md)"
+            fi
+            node .github/scripts/preview-lighthouse.mjs skipped "$reason"
           fi
       - name: Lighthouse
         id: lhci
