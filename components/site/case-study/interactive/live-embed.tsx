@@ -51,6 +51,7 @@ export function LiveEmbed({
             src={src}
             title={title}
             loading="lazy"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             allow="autoplay; clipboard-write; fullscreen"
             className="absolute inset-0 h-full w-full"
           />
