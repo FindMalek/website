@@ -1,10 +1,14 @@
 // node --test .github/scripts/*.test.mjs
 import assert from "node:assert/strict"
+import { mkdtempSync, readFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { test } from "node:test"
 
 import {
   changedRoutes,
   mask,
+  output,
   parseState,
   renderComment,
 } from "./preview-lib.mjs"
@@ -78,4 +82,25 @@ test("secrets from the preview env are masked", () => {
     mask("key=sk-live-123456 ok", ["sk-live-123456", "short"]),
     "key=*** ok"
   )
+})
+
+test("a newline in an output value can't set another output", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "out-")), "output")
+  process.env.GITHUB_OUTPUT = file
+  output({ paths: "/ /x\nready=true" })
+  delete process.env.GITHUB_OUTPUT
+
+  const [first, ...rest] = readFileSync(file, "utf8").trimEnd().split("\n")
+  const [, name, eof] = first.match(/^(\w+)<<(\S+)$/)
+  assert.equal(name, "paths")
+  assert.deepEqual(rest, ["/ /x", "ready=true", eof])
+})
+
+test("the comment never links the Dokploy dashboard, even from old state", () => {
+  const body = renderComment({
+    ...base,
+    status: "ready",
+    inspectUrl: "https://dokploy.example/dashboard/project/p1",
+  })
+  assert.doesNotMatch(body, /dashboard/)
 })

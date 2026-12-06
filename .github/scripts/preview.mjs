@@ -158,8 +158,6 @@ try {
     error: null,
     changed,
     lighthouse: { status: "pending" },
-    // Older runs stored the Dokploy dashboard link in the public state.
-    inspectUrl: undefined,
   })
 
   const environment = await findPreviewEnvironment({ create: true })

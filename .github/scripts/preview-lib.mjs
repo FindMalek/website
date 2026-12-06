@@ -307,7 +307,11 @@ function lighthouseSection(lh, url) {
 
 // Same layout as the vercel[bot] comment, so a PR reads the same as before.
 export function renderComment(s) {
-  const json = JSON.stringify(s).replace(/-->/g, "--\\u003e")
+  // Older runs stored a Dokploy dashboard link; the comment is public.
+  const json = JSON.stringify({ ...s, inspectUrl: undefined }).replace(
+    /-->/g,
+    "--\\u003e"
+  )
   const owner = String(s.repo).split("/")[0]
   const docs = `https://github.com/${s.repo}/blob/${s.sha ?? "HEAD"}/docs/deploy.md#pr-previews`
   const [icon, label] = STATUS[s.status] ?? ["", s.status]
