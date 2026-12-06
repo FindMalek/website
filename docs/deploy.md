@@ -2,7 +2,7 @@
 
 The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 `Dockerfile` (Next.js `output: "standalone"`, Node 24 alpine, non-root, port
-3000, `HEALTHCHECK` on `/api/health`). Vercel is no longer the host.
+3000, `HEALTHCHECK` on `/api/health`). Vercel stops being the host after the DNS cutover.
 
 ## Production
 
