@@ -54,7 +54,7 @@ jobs:
       - name: React Doctor
         if: github.event_name == 'pull_request'
         run: >-
-          pnpm doctor --no-score --no-supply-chain --blocking error
+          pnpm run doctor --no-score --no-supply-chain --blocking error
           --scope changed --base "origin/${{ github.base_ref }}"
 
   build:
