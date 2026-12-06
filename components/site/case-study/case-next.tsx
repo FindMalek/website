@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { SELECTED_WORK } from "@/config/selected-work"
+import { cn } from "@/lib/utils"
 
 type SelectedWork = (typeof SELECTED_WORK)[number]
 
@@ -40,7 +41,12 @@ function CaseLink({
       rel={isNext ? "next" : "prev"}
       data-umami-event={isNext ? "case-next" : "case-previous"}
       data-umami-event-to={work.title}
-      className={`border-glass-border hover:border-signal/40 group flex min-h-11 items-center gap-4 rounded-2xl border p-5 transition-colors ${isNext ? "order-first justify-between sm:order-none" : "flex-row-reverse justify-end"}`}
+      className={cn(
+        "border-glass-border hover:border-signal/40 group flex min-h-11 items-center gap-4 rounded-2xl border p-5 transition-colors",
+        isNext
+          ? "order-first justify-between sm:order-none"
+          : "flex-row-reverse justify-end"
+      )}
     >
       <div className="min-w-0">
         <p className="eyebrow">{isNext ? "Next case study" : "Previous"}</p>
@@ -56,7 +62,10 @@ function CaseLink({
       </div>
       <Arrow
         aria-hidden
-        className={`text-faint-foreground group-hover:text-signal size-5 shrink-0 transition-all ${isNext ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"}`}
+        className={cn(
+          "text-faint-foreground group-hover:text-signal size-5 shrink-0 transition-all",
+          isNext ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"
+        )}
       />
     </Link>
   )
