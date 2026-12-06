@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 import { FoldableEasterEgg } from "@/components/app/foldable-easter-egg"
 import { HighlightAskAction } from "@/components/app/highlight-ask-action"
 import { Analytics } from "@/components/layout/analytics"
+import { CHUNK_RECOVERY_SCRIPT } from "@/components/layout/chunk-recovery"
 import { LayoutWrapper } from "@/components/layout/layout-wrapper"
 import { ServiceWorker } from "@/components/layout/service-worker"
 import { TailwindIndicator } from "@/components/layout/tailwind-indicator"
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={cn(fontSans.variable, fontMono.variable)}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
       </head>
       <body
