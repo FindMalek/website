@@ -29,7 +29,12 @@ self.addEventListener("install", (event) => {
           .map((client) => new URL(client.url))
           .filter((url) => url.origin === self.location.origin)
           .map((url) => url.pathname + url.search)
-        await cache.addAll([...new Set([OFFLINE, "/", ...here])])
+        await cache.add(OFFLINE)
+        await Promise.all(
+          [...new Set(["/", ...here])].map((url) =>
+            cache.add(url).catch(() => {})
+          )
+        )
       })
       .then(() => self.skipWaiting())
   )
@@ -52,7 +57,9 @@ self.addEventListener("activate", (event) => {
 
 async function trim(name, max) {
   const cache = await caches.open(name)
-  const keys = await cache.keys()
+  const keys = (await cache.keys()).filter(
+    (key) => new URL(key.url).pathname !== OFFLINE
+  )
   for (const key of keys.slice(0, Math.max(0, keys.length - max))) {
     await cache.delete(key)
   }
@@ -107,7 +114,12 @@ async function page(event) {
     const timeout = new Promise((resolve) =>
       setTimeout(() => resolve(cached), NETWORK_TIMEOUT_MS)
     )
-    return Promise.race([network.catch(() => cached), timeout])
+    // A 5xx mid-deploy shouldn't replace the copy they already have.
+    const fresh = network.then(
+      (response) => (response.status >= 500 ? cached : response),
+      () => cached
+    )
+    return Promise.race([fresh, timeout])
   }
   try {
     return await network
