@@ -1,39 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import Link from "next/link"
 
-import type { NowPlayingTrack } from "@/lib/navidrome"
-
-const POLL_MS = 30_000
+import { useNowPlaying } from "@/hooks/use-now-playing"
 
 // The "Playing" row of the now strip: only while something is live on my
 // Navidrome, never the last song.
 export function NowPlayingRow({ label }: { label: string }) {
-  const [track, setTrack] = useState<NowPlayingTrack | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    const refresh = async () => {
-      if (document.visibilityState !== "visible") return
-      try {
-        const response = await fetch("/api/music/now-playing")
-        if (!response.ok) return
-        const next = (await response.json()) as NowPlayingTrack | null
-        if (!cancelled) setTrack(next?.isLive ? next : null)
-      } catch {
-        // Keep whatever is shown.
-      }
-    }
-    refresh()
-    const interval = setInterval(refresh, POLL_MS)
-    document.addEventListener("visibilitychange", refresh)
-    return () => {
-      cancelled = true
-      clearInterval(interval)
-      document.removeEventListener("visibilitychange", refresh)
-    }
-  }, [])
+  const { track } = useNowPlaying()
 
   if (!track) return null
 
