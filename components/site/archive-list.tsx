@@ -4,7 +4,12 @@ import { useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react"
 
 import type { ArchiveEntry, ArchiveState } from "@/config/archive"
 import { cn } from "@/lib/utils"
@@ -25,7 +30,8 @@ const STATE_STYLE: Record<ArchiveState, string> = {
 // A preview of the project's image follows the cursor over each row.
 export function ArchiveList({ groups }: { groups: [string, ArchiveRow[]][] }) {
   const [hovered, setHovered] = useState<ArchiveRow | null>(null)
-  const [point, setPoint] = useState({ x: 0, y: 0 })
+  const left = useMotionValue(0)
+  const top = useMotionValue(0)
   const reduceMotion = useReducedMotion()
   const listRef = useRef<HTMLDivElement>(null)
 
@@ -36,7 +42,8 @@ export function ArchiveList({ groups }: { groups: [string, ArchiveRow[]][] }) {
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return
         const right = listRef.current?.getBoundingClientRect().right ?? 0
-        setPoint({ x: right + 32, y: event.clientY })
+        left.set(right + 32)
+        top.set(event.clientY - 75)
       }}
       onPointerLeave={() => setHovered(null)}
     >
@@ -93,7 +100,7 @@ export function ArchiveList({ groups }: { groups: [string, ArchiveRow[]][] }) {
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             className="ring-glass-border pointer-events-none fixed z-30 hidden h-[150px] w-[240px] overflow-hidden rounded-xl shadow-2xl ring-1 xl:block"
-            style={{ left: point.x, top: point.y - 75 }}
+            style={{ left, top }}
           >
             <Image
               src={hovered.image}

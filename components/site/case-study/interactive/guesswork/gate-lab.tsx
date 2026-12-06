@@ -112,7 +112,7 @@ export function GateLab() {
               if (event.key === "ArrowDown")
                 setNoul((v) => Math.max(0, v - step))
             }}
-            className="border-glass-border focus-visible:ring-signal/40 relative aspect-square w-full touch-none select-none overflow-hidden rounded-xl border outline-none focus-visible:ring-2 sm:aspect-[4/3]"
+            className="border-glass-border focus-visible:ring-signal/40 relative aspect-square w-full touch-pan-y select-none overflow-hidden rounded-xl border outline-none focus-visible:ring-2 sm:aspect-[4/3]"
           >
             {/* Shown region: score >= 0.3 and (noul >= 0.5 or score >= 0.9). */}
             <div
@@ -197,7 +197,7 @@ export function GateLab() {
             className={cn(
               "rounded-xl px-3 py-2.5 text-[0.8125rem] leading-snug",
               visible
-                ? "bg-signal-soft text-signal"
+                ? "bg-signal-soft text-signal-text"
                 : "bg-foreground/[0.04] text-muted-foreground"
             )}
           >
