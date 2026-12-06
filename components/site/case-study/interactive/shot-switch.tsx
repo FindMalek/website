@@ -51,15 +51,15 @@ export function ShotSwitch({
           </motion.div>
         </AnimatePresence>
         <div
-          role="tablist"
+          role="group"
+          aria-label="Screenshot"
           className="glass absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full p-1"
         >
           {options.map((option, i) => (
             <button
               key={option.label}
               type="button"
-              role="tab"
-              aria-selected={i === index}
+              aria-pressed={i === index}
               onClick={() => {
                 track("demo-shot-switch", { view: option.label })
                 setIndex(i)
