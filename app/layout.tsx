@@ -13,6 +13,7 @@ import { Analytics } from "@/components/layout/analytics"
 import { LayoutWrapper } from "@/components/layout/layout-wrapper"
 import { TailwindIndicator } from "@/components/layout/tailwind-indicator"
 import { Starfield } from "@/components/site/cosmos/starfield"
+import { Cursor } from "@/components/site/cursor"
 import { Dock } from "@/components/site/dock"
 import { REVEAL_SCRIPT } from "@/components/site/reveal"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             </div>
             <div className="print:hidden">
               <Dock />
+              <Cursor />
               <Analytics />
               <Toaster />
               <TailwindIndicator />
