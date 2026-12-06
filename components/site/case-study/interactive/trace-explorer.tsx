@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { ChevronRightIcon, RotateCcwIcon } from "lucide-react"
 
 import { track } from "@/lib/track"
@@ -158,6 +158,7 @@ function flatten(span: Span, collapsed: Set<string>, depth = 0): Row[] {
 export function TraceExplorer() {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
   const [selected, setSelected] = useState("model")
+  const treeId = useId()
   const [clock, setClock] = useState(TOTAL)
   const raf = useRef(0)
   const rows = useMemo(() => flatten(ROOT, collapsed), [collapsed])
@@ -241,6 +242,7 @@ export function TraceExplorer() {
           <div
             role="tree"
             aria-label="Trace spans"
+            aria-activedescendant={`${treeId}-${selected}`}
             tabIndex={0}
             onKeyDown={onKeyDown}
             className="focus-visible:ring-signal/40 relative rounded-lg outline-none focus-visible:ring-2"
@@ -262,6 +264,7 @@ export function TraceExplorer() {
               return (
                 <div
                   key={span.id}
+                  id={`${treeId}-${span.id}`}
                   role="treeitem"
                   aria-selected={isSelected}
                   aria-expanded={
