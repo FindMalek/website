@@ -118,6 +118,7 @@ export function HoverNote({
       }}
     >
       <button
+        {...props}
         ref={triggerRef}
         type="button"
         aria-expanded={open}
@@ -144,7 +145,6 @@ export function HoverNote({
           pointerType.current = ""
           onClick?.(event)
         }}
-        {...props}
       >
         {label}
       </button>
