@@ -52,13 +52,13 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # Fails only on new error-level issues. --no-score and --no-supply-chain
-      # keep the run offline, so a third-party API outage can't fail CI.
+      # Fails only on new error-level issues. The doctor script passes
+      # --no-score and --no-supply-chain, so the run stays offline.
       - name: React Doctor
-        if: github.event_name == 'pull_request'
-        run: >-
-          pnpm run doctor --no-score --no-supply-chain --blocking error
-          --scope changed --base "origin/${{ github.base_ref }}"
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: pnpm run doctor --blocking error --scope changed --base "origin/$BASE_REF"
 
   build:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}

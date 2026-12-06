@@ -15,7 +15,7 @@ const LINKS = [
 ]
 
 export function SiteFooter() {
-  // oxlint-disable-next-line react/purity -- server component, renders once per request
+  // oxlint-disable-next-line react/purity -- prerendered, so the year is fixed at build time
   const year = new Date().getFullYear()
   return (
     <footer className="relative pb-36 pt-16 print:hidden">

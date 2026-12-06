@@ -11,8 +11,8 @@
     "build": "next build",
     "start": "next start",
     "preview": "next build && next start",
-    "lint": "oxlint",
-    "doctor": "react-doctor . --yes",
+    "lint": "oxlint --report-unused-disable-directives",
+    "doctor": "react-doctor . --yes --no-score --no-supply-chain",
     "eval:chat": "braintrust eval evals/chatbot.eval.ts --no-send-logs",
     "format": "prettier . --write && oxlint --fix"
   },

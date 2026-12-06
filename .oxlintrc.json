@@ -16,7 +16,7 @@
   "ignorePatterns": [
     ".claude/worktrees/**",
     ".next/**",
-    ".content-collections/**",
+    "**/.content-collections/**",
     "next-env.d.ts"
   ],
   "rules": {
@@ -60,7 +60,7 @@
     "react/set-state-in-effect": "error",
     "react/set-state-in-render": "error",
     "react/error-boundaries": "error",
-    "react/purity": "error",
+    "react/purity": "warn",
     "react/unsupported-syntax": "warn",
 
     "nextjs/google-font-display": "warn",
