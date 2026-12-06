@@ -45,7 +45,7 @@ export function GalaxyBanner() {
   const { dark, reduceMotion } = useCosmosEnv()
   const [contexts, setContexts] = useState(0)
 
-  // Default handling would never restore a lost context; preventing it lets the browser give one back.
+  // Without preventDefault the browser never restores a lost context.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -110,7 +110,7 @@ export function GalaxyBanner() {
       canvas.width = Math.max(1, Math.round(width / CELL_CSS_PX))
       canvas.height = Math.max(1, Math.round(height / CELL_CSS_PX))
       gl.viewport(0, 0, canvas.width, canvas.height)
-      // Half the 640px text column (680px less 20px padding each side) plus 8px, from the avatar down.
+      // Dims the galaxy behind the 640px bio column so the text stays readable.
       const half = Math.max(0, Math.min(320, width / 2 - 20)) + 8
       const tall = Math.max(1, height)
       gl.uniform4f(
@@ -187,7 +187,14 @@ export function GalaxyBanner() {
       if (reduceMotion) restart()
     }
 
+    // Objects from before a loss are dead after restore; deleting them only logs GL errors.
+    let stale = false
+    const onLost = () => {
+      stale = true
+    }
+
     raf = requestAnimationFrame(draw)
+    canvas.addEventListener("webglcontextlost", onLost)
     window.addEventListener("resize", onResize)
     window.addEventListener("pointermove", onPointerMove, { passive: true })
     document.addEventListener("visibilitychange", restart)
@@ -198,6 +205,8 @@ export function GalaxyBanner() {
       window.removeEventListener("resize", onResize)
       window.removeEventListener("pointermove", onPointerMove)
       document.removeEventListener("visibilitychange", restart)
+      canvas.removeEventListener("webglcontextlost", onLost)
+      if (stale) return
       gl.deleteProgram(program)
       gl.deleteShader(vs)
       gl.deleteShader(fs)
