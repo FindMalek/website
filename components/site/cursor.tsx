@@ -28,12 +28,7 @@ function subscribePointer(onChange: () => void) {
     lists.forEach((list) => list.removeEventListener("change", onChange))
 }
 
-// A collaborator-style cursor: a blue arrow like being in someone's design
-// file. It only grows a name tag where the tag says something the page
-// doesn't (data-cursor, e.g. "Open case study" or "Drag"), and that tag stays
-// inside the labelled area so it never sits on text. Other controls just get
-// a bigger arrow. Mouse and trackpad only; touch, reduced motion and forced
-// colours keep the system pointer.
+// The tag shows only for data-cursor labels and stays inside their area, so it never covers text.
 type Mode = "arrow" | "point" | "hand" | "text"
 
 interface Hit {
@@ -64,6 +59,7 @@ export function Cursor() {
   const tagRef = useRef<HTMLDivElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
   const placeRef = useRef<() => void>(null)
+  const pillSize = useRef({ width: 0, height: 0 })
   const [label, setLabel] = useState("")
   const [mode, setMode] = useState<Mode>("arrow")
   const [down, setDown] = useState(false)
@@ -74,8 +70,13 @@ export function Cursor() {
   )
 
   useLayoutEffect(() => {
+    const pill = pillRef.current
+    pillSize.current = {
+      width: pill?.offsetWidth ?? 0,
+      height: pill?.offsetHeight ?? 0,
+    }
     placeRef.current?.()
-  }, [label])
+  }, [label, mode])
 
   useEffect(() => {
     if (!enabled) return
@@ -113,13 +114,13 @@ export function Cursor() {
     const place = () => {
       goal.x = target.x + 14
       goal.y = target.y + 16
-      const pill = pillRef.current
-      if (box && pill) {
+      const { width, height } = pillSize.current
+      if (box && width) {
         const area = box.getBoundingClientRect()
-        const width = pill.offsetWidth
-        const height = pill.offsetHeight
         if (goal.x + width > area.right - 6) goal.x = target.x - width - 6
         if (goal.y + height > area.bottom - 6) goal.y = target.y - height - 6
+        goal.x = Math.max(6, Math.min(goal.x, window.innerWidth - width - 6))
+        goal.y = Math.max(6, Math.min(goal.y, window.innerHeight - height - 6))
       }
       schedule()
     }
