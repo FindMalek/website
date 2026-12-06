@@ -2,7 +2,12 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react"
 
 import { BOOKS } from "@/config/consts"
 
@@ -15,8 +20,8 @@ const EDGE = 8
 // Hovering a row floats the full cover beside the list, like WritingList.
 export function ReadingList() {
   const [hovered, setHovered] = useState<Book | null>(null)
-  const [top, setTop] = useState(0)
-  const [left, setLeft] = useState(0)
+  const top = useMotionValue(0)
+  const left = useMotionValue(0)
   const listRef = useRef<HTMLUListElement>(null)
   const reduceMotion = useReducedMotion()
 
@@ -27,7 +32,7 @@ export function ReadingList() {
         className="-mx-3"
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse") return
-          setTop(
+          top.set(
             Math.max(
               EDGE,
               Math.min(
@@ -36,7 +41,7 @@ export function ReadingList() {
               )
             )
           )
-          setLeft((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
+          left.set((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
         }}
         onPointerLeave={() => setHovered(null)}
       >
