@@ -74,18 +74,25 @@ async function subsonic<T>(
   }
 }
 
-// One in-process answer shared by every visitor for 45s, and the last good
-// one kept when Navidrome is down, so polling never fans out to the lab.
+// One answer shared by every visitor for CACHE_MS so polling never fans out to the lab.
 const CACHE_MS = 15_000
-let cached: { at: number; track: NowPlayingTrack | null } | null = null
+// On a Navidrome failure the last good answer stays up this long, then clears.
+const STALE_MS = 60_000
+let cached: { at: number; okAt: number; track: NowPlayingTrack | null } | null =
+  null
 let inflight: Promise<NowPlayingTrack | null> | null = null
 
 export async function getCurrentTrackCached() {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.track
   inflight ??= getCurrentTrack()
     .then((track) => {
-      if (track || !cached) cached = { at: Date.now(), track }
-      else cached = { at: Date.now(), track: cached.track }
+      const now = Date.now()
+      if (track !== undefined) cached = { at: now, okAt: now, track }
+      else {
+        const okAt = cached?.okAt ?? 0
+        const stale = now - okAt < STALE_MS ? (cached?.track ?? null) : null
+        cached = { at: now, okAt, track: stale }
+      }
       return cached.track
     })
     .finally(() => {
@@ -94,15 +101,19 @@ export async function getCurrentTrackCached() {
   return inflight
 }
 
-export async function getCurrentTrack(): Promise<NowPlayingTrack | null> {
+// undefined when Navidrome failed, null when nothing is playing.
+export async function getCurrentTrack(): Promise<
+  NowPlayingTrack | null | undefined
+> {
   const live = await subsonic<{ nowPlaying?: { entry?: SubsonicEntry[] } }>(
     "getNowPlaying",
     {}
   )
+  if (!live) return undefined
   // getNowPlaying lists every user's live plays, so a read-only service
   // account can report Malek's. NAVIDROME_LISTENER is whose plays to show.
   const listener = process.env.NAVIDROME_LISTENER ?? process.env.NAVIDROME_USER
-  const playing = live?.nowPlaying?.entry?.find(
+  const playing = live.nowPlaying?.entry?.find(
     (entry) => entry.username === listener
   )
 
