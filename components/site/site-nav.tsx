@@ -243,7 +243,7 @@ export function SiteNav() {
               </Link>
             ))}
           </nav>
-          <div className="pointer-events-auto">
+          <div className="pointer-events-auto md:hidden">
             <PhoneIndex entries={entries} current={current} />
           </div>
           <div className="pointer-events-auto">
