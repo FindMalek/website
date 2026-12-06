@@ -20,6 +20,8 @@ const contactSchema = z.object({
       z.object({ role: z.string().max(20), message: z.string().max(4000) })
     )
     .max(40),
+  // Bots fill every field; people never see this one.
+  website: z.string().max(200).optional(),
 })
 
 type ContactInput = z.infer<typeof contactSchema>
@@ -30,6 +32,7 @@ const notSent = { userEmailSent: false, ownerEmailSent: false }
 export async function sendContactEmailIntroduction(input: ContactInput) {
   const parsed = contactSchema.safeParse(input)
   if (!parsed.success) return notSent
+  if (parsed.data.website) return { userEmailSent: false, ownerEmailSent: true }
 
   const ip = clientIp(await headers())
   const hour = 60 * 60 * 1000

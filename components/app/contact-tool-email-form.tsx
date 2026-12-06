@@ -51,6 +51,14 @@ export function ContactToolEmailForm({ toolCall }: EmailFormProps) {
       {state.askingDetails && (
         <Form {...form}>
           <form className="space-y-4">
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="hidden"
+              {...form.register("website")}
+            />
             <FormField
               control={form.control}
               name="name"
