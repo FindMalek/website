@@ -59,6 +59,8 @@ It opens on [localhost:3000](http://localhost:3000). Every key in [`.env.example
 
 ```sh
 pnpm lint                          # eslint
-pnpm exec tsc --noEmit             # types
 SKIP_ENV_VALIDATION=1 pnpm build   # production build, like CI
+pnpm exec tsc --noEmit             # types
 ```
+
+`tsc` needs the types that content-collections and Next generate, so run it after `pnpm dev` or a build has run once.
