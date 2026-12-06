@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils"
 export function AskOrb({ className }: { className?: string }) {
   return (
     <svg
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
       aria-hidden
       className={cn("shrink-0 overflow-visible", className)}

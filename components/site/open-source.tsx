@@ -16,6 +16,8 @@ function Star() {
   return (
     <span className="relative grid size-4 place-items-center" aria-hidden>
       <svg
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         className="text-faint-foreground group-hover:text-signal size-3.5 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-[144deg] group-hover:scale-125"
         fill="currentColor"
