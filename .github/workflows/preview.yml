@@ -118,8 +118,9 @@ jobs:
         if: steps.reach.outputs.ok == 'true'
         continue-on-error: true
         run: |
+          read -ra paths <<< "$LIGHTHOUSE_PATHS"
           urls=()
-          for path in $LIGHTHOUSE_PATHS; do urls+=("--url=$URL$path"); done
+          for path in "${paths[@]}"; do urls+=("--url=$URL$path"); done
           npx --yes @lhci/cli@0.16.1 collect --config=.github/lighthouserc.json "${urls[@]}"
           npx --yes @lhci/cli@0.16.1 upload --config=.github/lighthouserc.json || echo "::warning::report upload failed"
           npx --yes @lhci/cli@0.16.1 assert --config=.github/lighthouserc.json

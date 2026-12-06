@@ -1,4 +1,5 @@
 // Shared helpers for the PR preview workflows. Node 24, no dependencies.
+import { randomUUID } from "node:crypto"
 import { appendFileSync } from "node:fs"
 
 export const PROJECT_NAME = "website-previews"
@@ -18,8 +19,13 @@ export function summary(text) {
   console.log(text)
 }
 
+// Delimiter form, so a value with a newline (paths come from file names) can't
+// set another output.
 export function output(values) {
-  const lines = Object.entries(values).map(([k, v]) => `${k}=${v}`)
+  const lines = Object.entries(values).map(([k, v]) => {
+    const eof = `EOF_${randomUUID()}`
+    return `${k}<<${eof}\n${v}\n${eof}`
+  })
   if (env.GITHUB_OUTPUT)
     appendFileSync(env.GITHUB_OUTPUT, `${lines.join("\n")}\n`)
 }
