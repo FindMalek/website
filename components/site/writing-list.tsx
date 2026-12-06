@@ -2,7 +2,12 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react"
 
 import { Link } from "@/components/site/link"
 
@@ -26,8 +31,8 @@ export function WritingList({
   showExcerpt?: boolean
 }) {
   const [hovered, setHovered] = useState<WritingRow | null>(null)
-  const [top, setTop] = useState(0)
-  const [left, setLeft] = useState(0)
+  const top = useMotionValue(0)
+  const left = useMotionValue(0)
   const listRef = useRef<HTMLUListElement>(null)
   const reduceMotion = useReducedMotion()
 
@@ -38,8 +43,8 @@ export function WritingList({
         className="-mx-3"
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse") return
-          setTop(event.clientY)
-          setLeft((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
+          top.set(event.clientY - 90)
+          left.set((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
         }}
         onPointerLeave={() => setHovered(null)}
       >
@@ -89,7 +94,7 @@ export function WritingList({
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             className="glass pointer-events-none fixed z-30 hidden w-[260px] overflow-hidden rounded-2xl shadow-2xl xl:block"
-            style={{ left, top: top - 90 }}
+            style={{ left, top }}
           >
             {hovered.image && (
               <div className="relative aspect-[1200/630] w-full">

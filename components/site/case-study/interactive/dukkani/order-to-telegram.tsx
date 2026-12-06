@@ -272,7 +272,7 @@ export function OrderToTelegram() {
                         className={cn(
                           "rounded-lg px-2 py-1.5 text-[0.6875rem] transition-colors",
                           shipped
-                            ? "bg-signal-soft text-signal"
+                            ? "bg-signal-soft text-signal-text"
                             : "bg-foreground/[0.07] hover:bg-foreground/[0.12]"
                         )}
                       >

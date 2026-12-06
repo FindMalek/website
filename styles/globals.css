@@ -12,6 +12,7 @@
   --font-display: var(--font-sans);
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
+  --color-signal-text: var(--signal-text);
   --color-faint-foreground: var(--faint-foreground);
   --color-glass: var(--glass);
   --color-glass-border: var(--glass-border);
@@ -164,6 +165,8 @@
   --ring: oklch(0.58 0.19 256);
   --signal: oklch(0.55 0.2 258);
   --signal-soft: oklch(0.55 0.2 258 / 12%);
+  /* Small text on --signal-soft needs a darker blue to reach 4.5:1. */
+  --signal-text: oklch(0.47 0.2 258);
   --glass: oklch(1 0 0 / 80%);
   --glass-border: oklch(0 0 0 / 8%);
   --chart-1: oklch(0.55 0.2 258);
@@ -205,6 +208,7 @@
   --ring: oklch(0.68 0.16 256);
   --signal: oklch(0.7 0.15 256);
   --signal-soft: oklch(0.7 0.15 256 / 16%);
+  --signal-text: var(--signal);
   --glass: oklch(0.19 0 0 / 78%);
   --glass-border: oklch(1 0 0 / 9%);
   --chart-1: oklch(0.7 0.15 256);
@@ -473,20 +477,20 @@
 
 @keyframes pipeline-flow {
   from {
-    left: -1.5rem;
+    transform: translateX(-1.5rem);
   }
   to {
-    left: 100%;
+    transform: translateX(100%);
   }
 }
 
 @keyframes eq {
   0%,
   100% {
-    height: 30%;
+    transform: scaleY(0.3);
   }
   50% {
-    height: 100%;
+    transform: scaleY(1);
   }
 }
 
