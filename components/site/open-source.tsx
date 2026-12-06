@@ -178,7 +178,7 @@ export async function OpenSourceSection() {
                         </span>
                       ) : (
                         <span className="border-glass-border text-muted-foreground rounded-full border px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider">
-                          Open
+                          {open} open
                         </span>
                       )}
                     </a>
