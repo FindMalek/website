@@ -133,6 +133,18 @@ function route(origin: Origin, service: Service): Route {
     state,
   })
 
+  if (origin === "tailnet" && service.id === "website") {
+    const outside = route("internet", service)
+    return {
+      ...outside,
+      steps: [
+        { Icon: LaptopIcon, label: "My laptop", state: "ok" },
+        ...outside.steps.slice(1),
+      ],
+      note: "AdGuard leaves malekgarahellal.com to public DNS, so my laptop takes the same path as any visitor.",
+    }
+  }
+
   if (origin === "tailnet") {
     return {
       steps: [
@@ -144,7 +156,22 @@ function route(origin: Origin, service: Service): Route {
       ],
       status: "200",
       ok: true,
-      note: "AdGuard answers every findmalek.engineer name with the box's Tailscale address. The request goes through the tunnel and never touches the router.",
+      note: "My findmalek.engineer names resolve to the box's Tailscale address, through AdGuard or, for previews, public DNS. The request goes through the tunnel and never touches the router.",
+    }
+  }
+
+  if (origin === "wifi" && service.id === "previews") {
+    return {
+      steps: [
+        { Icon: LaptopIcon, label: "My laptop", state: "ok" },
+        { Icon: SignpostIcon, label: "Router DNS", state: "off" },
+        { Icon: RouterIcon, label: "Router", state: "off" },
+        traefik("off"),
+        target("off"),
+      ],
+      status: "Not yet",
+      ok: false,
+      note: "Previews of this site started on Dec 1, after this outage. Their names resolve to a Tailscale address, so they never depend on the router turning traffic back inside.",
     }
   }
 
@@ -216,7 +243,6 @@ export function ServiceMap() {
 
   const service = SERVICES.find((s) => s.id === serviceId) ?? SERVICES[0]
   const path = route(origin, service)
-  const failAt = path.steps.findIndex((s) => s.state === "fail")
   const key = `${origin}-${service.id}`
 
   const pick = (nextOrigin: Origin, nextService: string) => {
@@ -260,7 +286,7 @@ export function ServiceMap() {
           className="relative mt-6 grid grid-cols-5"
         >
           {path.steps.map((step, i) => {
-            const lit = failAt === -1 || i <= failAt
+            const lit = step.state !== "off"
             return (
               <li
                 key={i}
