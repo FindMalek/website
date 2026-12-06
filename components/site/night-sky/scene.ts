@@ -55,13 +55,13 @@ const NARROW: Layout = {
   height: 172,
   horizon: 138,
   radius: 320,
-  tree: 26,
-  treeScale: 0.55,
-  man: 82,
+  tree: 22,
+  treeScale: 0.48,
+  man: 100,
   manScale: 1.35,
-  dish: 148,
-  dishScale: 0.84,
-  galaxy: [184, 10, 14],
+  dish: 176,
+  dishScale: 0.8,
+  galaxy: [212, 30, 14],
 }
 
 function fract(v: number) {
@@ -812,7 +812,7 @@ export class NightSkyScene {
     // Wired earphones: a bud in the ear, the cable down his neck to the
     // hoodie pocket.
     const ear = f(-0.8, 0.4)
-    ctx.strokeStyle = tone(0.8, D.lit)
+    ctx.strokeStyle = tone(0.55, D.lit)
     ctx.lineWidth = Math.max(0.6, 1 / (this.k * sc))
     ctx.beginPath()
     ctx.moveTo(ear.x, ear.y)
@@ -911,6 +911,7 @@ export class NightSkyScene {
       const g = wind(t - c * 3)
       const x = tx + (10 + i * 5) * ts + c * (40 + 50 * g) * ts
       const y = ty + i * 6 * ts + c * 70 * ts + Math.sin(c * 8 + i) * 4 * ts
+      if (y > this.groundY(x) - 1) continue
       const spin = c * 14 + i
       const fade = Math.sin(c * Math.PI)
       ctx.fillStyle = tone(0.2 + 0.25 * fade, DEPTH.leaf)

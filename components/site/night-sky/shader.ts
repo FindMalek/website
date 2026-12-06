@@ -104,7 +104,7 @@ void main() {
     // The figure gets a broad lit top plane, the way 1-bit shading bands a
     // form; everything else just a soft falloff under its edge.
     bevel = depth > 0.58
-      ? pow(1.0 - d / 16.0, 1.3) * 0.5
+      ? pow(1.0 - d / 16.0, 1.3) * 0.38
       : pow(1.0 - d / 16.0, 2.2) * 0.42;
     // Cells drawn with no light at all are in shadow: nothing reaches them.
     float shade = step(0.004, light);
@@ -123,7 +123,7 @@ void main() {
   float solidInk = depth > 0.06 ? 1.0 - uDark : 0.0;
   // Printed: a one-cell ink contour around every shape, and a halftone
   // inside that opens up where the light falls, like a two-colour print.
-  if (solidInk > 0.0) density = edge > 0.0 ? 1.0 : 0.62 - light * 1.1 - bevel * 0.35;
+  if (solidInk > 0.0) density = edge > 0.0 ? 0.8 : 0.62 - light * 1.1 - bevel * 0.35;
 
   // Open sky: the Milky Way and a far galaxy, the banner's own galaxy seen
   // from the ground, with the same arms, haze and core.
