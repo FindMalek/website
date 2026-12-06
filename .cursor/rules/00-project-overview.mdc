@@ -18,8 +18,8 @@ Malek Gara-Hellal's personal portfolio — `findmalek.com`. Single Next.js app, 
 
 - `pnpm dev` — Turbopack dev server
 - `pnpm build` — production build
-- `pnpm lint` — ESLint
-- `pnpm format` — Prettier + ESLint --fix
+- `pnpm lint` — oxlint (`.oxlintrc.json`)
+- `pnpm format` — Prettier + oxlint --fix
 
 ## Architecture — read this before touching routing
 

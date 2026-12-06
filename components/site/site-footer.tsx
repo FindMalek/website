@@ -15,6 +15,8 @@ const LINKS = [
 ]
 
 export function SiteFooter() {
+  // oxlint-disable-next-line react/purity -- server component, renders once per request
+  const year = new Date().getFullYear()
   return (
     <footer className="relative pb-36 pt-16 print:hidden">
       <div className="mb-10 empty:hidden">
@@ -42,8 +44,7 @@ export function SiteFooter() {
           )
         })}
         <span className="ml-auto">
-          © {new Date().getFullYear()} {siteConfig.author.name} · Built in
-          Monastir
+          © {year} {siteConfig.author.name} · Built in Monastir
         </span>
       </div>
     </footer>
