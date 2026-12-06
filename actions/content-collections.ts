@@ -1,6 +1,7 @@
 import { defineCollection, defineConfig } from "@content-collections/core"
 import { compileMDX } from "@content-collections/mdx"
 import rehypeShiki from "@shikijs/rehype"
+import type { Nodes, Root } from "mdast"
 import remarkGfm from "remark-gfm"
 import { z } from "zod"
 
@@ -86,34 +87,22 @@ const MDX_OPTIONS = {
   ],
 } satisfies Parameters<typeof compileMDX>[2]
 
-interface MarkdownPoint {
-  line: number
-  column: number
-}
-
-interface MarkdownNode {
-  type: string
-  depth?: number
-  children?: MarkdownNode[]
-  position?: { start: MarkdownPoint; end: MarkdownPoint }
-}
-
 // The case study header already renders the page's h1, so a `# ` line in the
 // body would be a second one. Fails the build instead of shipping it.
 function remarkNoH1() {
   return (
-    tree: MarkdownNode,
+    tree: Root,
     file: {
-      fail(reason: string, options: { place?: MarkdownNode["position"] }): never
+      fail(reason: string, options: { place?: Nodes["position"] }): never
     }
   ) => {
-    const walk = (node: MarkdownNode) => {
+    const walk = (node: Nodes) => {
       if (node.type === "heading" && node.depth === 1) {
         file.fail("Use ## in case studies, the page header is the h1", {
           place: node.position,
         })
       }
-      node.children?.forEach(walk)
+      if ("children" in node) node.children.forEach(walk)
     }
     walk(tree)
   }
