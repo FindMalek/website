@@ -16,27 +16,41 @@ const dateFormat = new Intl.DateTimeFormat("en", {
   day: "numeric",
 })
 
-// The newest pull request on this site's repo, refreshed hourly; each one
-// gets its own preview on the home lab.
+// My newest open or merged pull request on this site's repo, refreshed
+// hourly; each one gets its own preview on the home lab.
 async function getLatestPull(): Promise<LatestPull | null> {
   const repo = BLOG_REPO_URL.replace("https://github.com/", "")
+  const owner = repo.split("/")[0]
   try {
     const response = await fetch(
-      `https://api.github.com/repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=1`,
+      `https://api.github.com/repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=30`,
       {
         headers: env.GITHUB_TOKEN
           ? { Authorization: `token ${env.GITHUB_TOKEN}` }
           : undefined,
         next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(8000),
       }
     )
-    if (!response.ok) return null
-    const [pull] = (await response.json()) as Array<{
+    if (!response.ok) {
+      throw new Error(`${response.status} Network response was not ok`)
+    }
+    const pulls = (await response.json()) as Array<{
       number: number
       title: string
       html_url: string
       created_at: string
+      draft: boolean
+      state: "open" | "closed"
+      merged_at: string | null
+      user: { login: string } | null
     }>
+    const pull = pulls.find(
+      (pull) =>
+        pull.user?.login === owner &&
+        !pull.draft &&
+        (pull.state === "open" || pull.merged_at)
+    )
     if (!pull) return null
     return {
       number: pull.number,
@@ -45,7 +59,12 @@ async function getLatestPull(): Promise<LatestPull | null> {
       url: pull.html_url,
       createdAt: pull.created_at,
     }
-  } catch {
+  } catch (error) {
+    // Handled: the row falls back to the pull request list link.
+    console.warn(
+      "Error fetching latest pull request:",
+      error instanceof Error ? error.message : error
+    )
     return null
   }
 }
