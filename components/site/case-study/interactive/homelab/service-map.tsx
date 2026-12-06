@@ -98,14 +98,6 @@ const SERVICES: Service[] = [
     what: "OpenTelemetry traces from the server: every request, and every model call the chat makes. Prompts and outputs are not recorded.",
     memory: "371 MB",
   },
-  {
-    id: "dokploy",
-    name: "Dokploy",
-    kind: "Deploys",
-    tailnetOnly: false,
-    what: "Builds the images and runs everything on Docker Swarm. GitHub's push webhook and the preview workflow call its API.",
-    memory: "About 1.4 GB with its database",
-  },
 ]
 
 const ORIGINS: { id: Origin; label: string; short: string }[] = [
@@ -236,7 +228,7 @@ export function ServiceMap() {
   return (
     <Frame
       caption="Pick where you are, then a service. Memory is one reading from Dec 2."
-      hint="One box, eight services"
+      hint="One box, seven services"
     >
       <div className="p-4 sm:p-6">
         <div
