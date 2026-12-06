@@ -48,7 +48,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     href: "/projects/ritorno",
     title: "Ritorno",
     tagline: "Guest loyalty for small hotels",
-    meta: "Personal · Web, WhatsApp",
+    meta: "Personal · Web, email",
     description:
       "A guest scans a code, says yes to WhatsApp or email, and the hotel hears about a bad stay the same day. Arabic right to left included.",
     image: {
