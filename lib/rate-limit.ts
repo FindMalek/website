@@ -1,18 +1,21 @@
-// In-memory sliding window. The site runs as one container, so a Map is
-// enough; it resets on deploy, which is fine for abuse protection.
-const hits = new Map<string, number[]>()
+// In-memory sliding window: the site runs as one container and a reset on deploy is fine.
+interface Entry {
+  times: number[]
+  windowMs: number
+}
+
+const hits = new Map<string, Entry>()
 const MAX_KEYS = 5000
 
 function recent(key: string, windowMs: number, now: number) {
-  return (hits.get(key) ?? []).filter((t) => now - t < windowMs)
+  return (hits.get(key)?.times ?? []).filter((t) => now - t < windowMs)
 }
 
-function prune(windowMs: number, now: number) {
+function prune(now: number) {
   if (hits.size <= MAX_KEYS) return
-  for (const [key, times] of hits) {
+  for (const [key, { times, windowMs }] of hits) {
     if (times.every((t) => now - t >= windowMs)) hits.delete(key)
   }
-  // Still over: drop the oldest keys (Map keeps insertion order).
   for (const key of hits.keys()) {
     if (hits.size <= MAX_KEYS) break
     hits.delete(key)
@@ -25,8 +28,7 @@ interface Limit {
   windowMs: number
 }
 
-// Every limit must pass before any of them counts the request, so a
-// blocked request doesn't use up someone else's budget.
+// Every limit must pass before any of them counts, so a blocked request doesn't spend another key's budget.
 export function rateLimit(...limits: Limit[]) {
   const now = Date.now()
   for (const { key, limit, windowMs } of limits) {
@@ -34,11 +36,30 @@ export function rateLimit(...limits: Limit[]) {
       return { ok: false as const }
   }
   for (const { key, windowMs } of limits) {
+    const times = [...recent(key, windowMs, now), now]
+    // Re-insert so the Map order puts recently used keys last for prune().
     hits.delete(key)
-    hits.set(key, [...recent(key, windowMs, now), now])
-    prune(windowMs, now)
+    hits.set(key, { times, windowMs })
   }
+  prune(now)
   return { ok: true as const }
+}
+
+// One IPv6 visitor usually owns a whole /64, so keying by full address is free to rotate.
+function ipKey(ip: string) {
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip)
+  if (mapped) return mapped[1]
+  if (!ip.includes(":")) return ip
+  const [head = "", tail = ""] = ip.split("%")[0].split("::")
+  const left = head ? head.split(":") : []
+  const right = tail ? tail.split(":") : []
+  const zeros = Array<string>(Math.max(0, 8 - left.length - right.length)).fill(
+    "0"
+  )
+  const prefix = [...left, ...zeros, ...right]
+    .slice(0, 4)
+    .map((group) => parseInt(group, 16).toString(16))
+  return `${prefix.join(":")}::/64`
 }
 
 // Traefik is the only proxy in front of the container and appends the
@@ -46,5 +67,5 @@ export function rateLimit(...limits: Limit[]) {
 export function clientIp(headers: Headers) {
   const forwarded = headers.get("x-forwarded-for")
   const last = forwarded?.split(",").at(-1)?.trim()
-  return last || headers.get("x-real-ip") || "unknown"
+  return ipKey(last || headers.get("x-real-ip") || "unknown")
 }
