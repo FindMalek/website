@@ -63,7 +63,7 @@ Every pull request on this repo gets its own copy of the site at `pr-<N>-website
 4. Deploy, then poll every 10 seconds for up to 25 minutes.
 5. Update one sticky comment on the PR and a GitHub deployment, so the preview link shows up on the PR.
 
-A newer push cancels the run still in progress. Pull requests from forks are skipped, because they get no secrets. When a PR closes, a cleanup workflow deletes its app. A timer on the box also runs every hour and deletes previews whose pull request is closed, in case that workflow didn't run.
+A newer push cancels the run still in progress. Pull requests from forks are skipped, because they get no secrets. When a PR closes, a cleanup workflow deletes its app.
 
 Previews resolve to a Tailscale address, so they only open on my tailnet. Making them public takes a DNS record, a wildcard certificate and a repo variable, written down in the deploy notes. Ceraghit goes further and gets a whole stack per PR, with its own seeded Postgres and Mailpit, on the same box ([Ceraghit](/projects/ceraghit)).
 
