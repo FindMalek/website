@@ -31,13 +31,13 @@ This repo is the code behind [malekgarahellal.com](https://www.malekgarahellal.c
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/stack-dark.png">
-  <img alt="A pull request runs lint and build on GitHub Actions and gets its own preview app on the home lab. A push to main triggers a Dokploy webhook that builds production from the same Dockerfile. Both report to GlitchTip, OpenObserve and Umami." src=".github/readme/stack-light.png" width="100%">
+  <img alt="A pull request from a branch on this repo runs lint and build on GitHub Actions and gets its own preview app on the home lab. Fork pull requests get lint and build only. A push to main triggers a Dokploy webhook that builds production from the same Dockerfile. Both report to GlitchTip, OpenObserve and Umami." src=".github/readme/stack-light.png" width="100%">
 </picture>
 
 - **App.** Next.js 16 on the App Router, Tailwind v4, Geist and `motion`. Monochrome with one signal blue, light and dark.
 - **Content.** Case studies, work and posts are MDX in [`data/`](data), loaded with content-collections. The CV is [`data/resume.json`](data/resume.json).
 - **Chat.** The dock answers questions about my work through the AI SDK, the model picked by one env var. See [`docs/chatbot.md`](docs/chatbot.md).
-- **Deploys.** Production and previews run on my home lab under Dokploy, built from the repo [`Dockerfile`](Dockerfile). Every pull request gets its own app and a sticky comment with the link. See [`docs/deploy.md`](docs/deploy.md).
+- **Deploys.** Production and previews run on my home lab under Dokploy, built from the repo [`Dockerfile`](Dockerfile). Every pull request from a branch on this repo gets its own app and a sticky comment with the link. Pull requests from forks get CI only. See [`docs/deploy.md`](docs/deploy.md).
 - **Observability.** Errors go to GlitchTip, traces to OpenObserve, page views to Umami. All self-hosted, all off until their env is set. See [`docs/observability.md`](docs/observability.md).
 
 <br>
