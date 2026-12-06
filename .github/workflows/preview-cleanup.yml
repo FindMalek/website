@@ -25,8 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # A fixed ref: a stacked PR's base branch may already be deleted when it closes.
-          ref: staging
+          # The PR's own head: it survives base-branch deletion and always has the scripts.
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24

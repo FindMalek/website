@@ -390,7 +390,7 @@
             "label": "github.com/FindMalek/ritorno",
             "inlineLink": true
           },
-          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/ritorno\">Loyalty and guest relationships for hotels</a> in Tunisia. A guest scans a QR code, gives consent per channel, and the hotel reaches them over WhatsApp and email in French, Arabic or English.</p></li><li><p>Consent lives in an append-only log, every message has an unsubscribe. Every merge deploys staging, every PR gets a preview. 167 merged PRs.</p></li></ul>"
+          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/ritorno\">Loyalty and guest relationships for hotels</a> in Tunisia. A guest scans a QR code, and gives consent per channel, in French, Arabic or English. Email is wired; WhatsApp waits on Meta's template approval.</p></li><li><p>Consent lives in an append-only log, every message has an unsubscribe. Every merge deploys staging, every PR gets a preview. 167 merged PRs.</p></li></ul>"
         },
         {
           "id": "2468c418-3a93-4dc8-b3fb-2926d0cb70c0",
