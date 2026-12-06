@@ -27,9 +27,11 @@ export function PipelineVisual() {
                 className="absolute left-1/2 top-[13px] h-px w-full overflow-hidden bg-[color-mix(in_oklch,var(--signal)_35%,transparent)]"
               >
                 <span
-                  className="bg-signal absolute inset-y-0 w-6 rounded-full blur-[1px] motion-safe:animate-[pipeline-flow_2.4s_linear_infinite]"
+                  className="absolute inset-0 motion-safe:animate-[pipeline-flow_2.4s_linear_infinite]"
                   style={{ animationDelay: `${index * 0.6}s` }}
-                />
+                >
+                  <span className="bg-signal absolute inset-y-0 left-0 w-6 rounded-full blur-[1px]" />
+                </span>
               </span>
             )}
             <span
