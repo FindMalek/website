@@ -44,11 +44,12 @@ This repo is the code behind [malekgarahellal.com](https://www.malekgarahellal.c
 
 ## Run it locally
 
-Node 22 or newer, pnpm through Corepack.
+Node 22 or newer, pnpm through Corepack. Node 25 and later no longer bundle Corepack, so install it first there.
 
 ```sh
 git clone https://github.com/FindMalek/website.git
 cd website
+npm install -g corepack   # Node 25+ only
 corepack enable
 pnpm install
 pnpm dev
