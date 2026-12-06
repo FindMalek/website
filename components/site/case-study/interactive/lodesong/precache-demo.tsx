@@ -385,7 +385,12 @@ export function LodesongPrecache() {
                   <span className="min-w-0 flex-1 truncate text-[0.8125rem]">
                     {song.title}
                   </span>
-                  <span className="text-faint-foreground hidden font-mono text-[0.6875rem] sm:inline">
+                  <span
+                    className={cn(
+                      "hidden font-mono text-[0.6875rem] sm:inline",
+                      isCurrent ? "text-foreground/70" : "text-faint-foreground"
+                    )}
+                  >
                     {formatDuration(song.duration)}
                   </span>
                   <span
@@ -393,7 +398,7 @@ export function LodesongPrecache() {
                       "w-24 shrink-0 text-right font-mono text-[0.625rem] uppercase tracking-wider",
                       sim.saved[i] && i > sim.current
                         ? "text-signal"
-                        : label === "needs network"
+                        : label === "needs network" || isCurrent
                           ? "text-foreground/70"
                           : "text-faint-foreground"
                     )}

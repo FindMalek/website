@@ -29,8 +29,13 @@ jobs:
   lint:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
     steps:
+      # React Doctor needs the merge base with the PR base branch to report
+      # only the issues a PR introduces. blob:none keeps the full history cheap.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -45,7 +50,15 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: pnpm exec turbo run lint --filter=@findmalek/website
+        run: pnpm lint
+
+      # Fails only on new error-level issues. The doctor script passes
+      # --no-score and --no-supply-chain, so the run stays offline.
+      - name: React Doctor
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: pnpm run doctor --blocking error --scope changed --base "origin/$BASE_REF"
 
   build:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
