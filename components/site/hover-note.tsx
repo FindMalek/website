@@ -64,6 +64,11 @@ export function HoverNote({
   useEffect(() => {
     if (!open) return
     const close = () => setOpen(false)
+    // Mobile browsers resize the height when the URL bar collapses on scroll
+    const width = window.innerWidth
+    const onResize = () => {
+      if (window.innerWidth !== width) close()
+    }
     const onPointerDown = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&
@@ -83,11 +88,11 @@ export function HoverNote({
     }
     document.addEventListener("pointerdown", onPointerDown)
     document.addEventListener("keydown", onKeyDown)
-    window.addEventListener("resize", close)
+    window.addEventListener("resize", onResize)
     return () => {
       document.removeEventListener("pointerdown", onPointerDown)
       document.removeEventListener("keydown", onKeyDown)
-      window.removeEventListener("resize", close)
+      window.removeEventListener("resize", onResize)
     }
   }, [open])
 
