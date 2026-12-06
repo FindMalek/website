@@ -58,7 +58,12 @@ export function LocalTime({ timeZone }: { timeZone: string }) {
   useEffect(() => {
     let timer = 0
     const tick = () => {
-      setText(formatClock(timeZone))
+      try {
+        setText(formatClock(timeZone))
+      } catch {
+        // Browsers without `longOffset` throw a RangeError; hide the clock.
+        setText("")
+      }
       const now = new Date()
       timer = window.setTimeout(
         tick,
