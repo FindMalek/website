@@ -46,6 +46,25 @@ test("rejects oversized request bodies including hidden tool data", async () => 
   )
 })
 
+test("stops reading an oversized body instead of buffering all of it", async () => {
+  let pulls = 0
+  const body = new ReadableStream({
+    pull(controller) {
+      pulls++
+      if (pulls > 1000) controller.close()
+      else controller.enqueue(new Uint8Array(10_000))
+    },
+  })
+  const init: RequestInit & { duplex: "half" } = {
+    method: "POST",
+    body,
+    duplex: "half",
+  }
+  const req = new Request("http://localhost/api/chat", init)
+  await assert.rejects(parseChatRequest(req), /shorter message/)
+  assert.ok(pulls < 10, `read ${pulls} chunks`)
+})
+
 test("rejects image uploads rather than paying for vision input", async () => {
   await assert.rejects(
     parseChatRequest(

@@ -41,11 +41,31 @@ const requestSchema = z.object({
     .catch(undefined),
 })
 
-export async function parseChatRequest(req: Request) {
-  const body = await req.text()
-  if (new TextEncoder().encode(body).length > 48_000) {
-    throw new Error("Please send a shorter message.")
+const MAX_BODY_BYTES = 48_000
+
+async function readBody(req: Request) {
+  const tooLong = new Error("Please send a shorter message.")
+  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) throw tooLong
+  if (!req.body) return ""
+
+  const reader = req.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0
+  let text = ""
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) return text + decoder.decode()
+    size += value.byteLength
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel()
+      throw tooLong
+    }
+    text += decoder.decode(value, { stream: true })
   }
+}
+
+export async function parseChatRequest(req: Request) {
+  const body = await readBody(req)
 
   const parsed = requestSchema.parse(JSON.parse(body))
   const validated = await safeValidateUIMessages({ messages: parsed.messages })
