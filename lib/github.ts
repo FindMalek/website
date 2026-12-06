@@ -251,8 +251,13 @@ export async function getPullRequestCounts(
       incomplete_results: boolean
       items: PullRequestSearchItem[]
     } = await response.json()
-    if (data.incomplete_results || data.total_count > data.items.length) {
-      throw new Error("Partial search results")
+    if (data.incomplete_results) {
+      throw new Error("GitHub search timed out and returned partial results")
+    }
+    if (data.total_count > data.items.length) {
+      throw new Error(
+        `Search found ${data.total_count} pull requests, more than one page of ${data.items.length}`
+      )
     }
 
     const counts: Record<string, PullRequestCounts> = {}
