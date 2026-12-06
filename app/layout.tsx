@@ -3,7 +3,7 @@ import "@/styles/globals.css"
 import type { Metadata, Viewport } from "next"
 import { ChatProvider } from "@/providers/chat-provider"
 
-import { fontDisplay, fontMono, fontSans } from "@/config/fonts"
+import { fontMono, fontSans } from "@/config/fonts"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn(fontSans.variable, fontMono.variable, fontDisplay.variable)}
+      className={cn(fontSans.variable, fontMono.variable)}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />

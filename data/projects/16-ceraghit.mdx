@@ -4,7 +4,7 @@ image: "/project/ceraghit.webp"
 name: "ceraghit"
 overview: "An online shop I built as a freelancer for Ceraghit Creation, a ceramics studio in Tunisia. A storefront in French, English and Arabic, an owner dashboard made for a phone, an api with a REST mirror, and a full preview environment for every pull request."
 status: "published"
-link: "https://github.com/FindMalek/ceraghit"
+link: "https://ceraghit.com"
 href: "/projects/ceraghit"
 tags: ["TypeScript", "Next.js", "oRPC", "PostgreSQL", "Drizzle", "Freelance"]
 startDate: "October, 2026"
@@ -55,6 +55,8 @@ So the repo is three apps. A storefront in French, English and Arabic. An owner 
 
 ## Checkout and the dashboard
 
+<OrderJourney />
+
 Tunisia pays cash on delivery, in dinars only. Other countries pay by bank transfer: the account is on the order page and in the confirmation email, and the owner marks the order paid when the money arrives. The owner turns each method on or off in the dashboard ([#204](https://github.com/FindMalek/ceraghit/pull/204)), and the page refuses a save that leaves Tunisia or abroad with no way to pay.
 
 
@@ -63,15 +65,21 @@ The owner is not a developer and he's on his phone. The dashboard is phone first
 <Gallery
   title="From cart to paid"
   items={[
-    { src: "/project/ceraghit/add-to-cart.gif", alt: "Adding the Medusa bas-relief to the cart: the button is clicked and a cart drawer slides in with the piece and the subtotal.", caption: "Add to cart, local run with the demo seed.", wide: true },
-    { src: "/project/ceraghit/checkout-transfer.webp", alt: "The checkout page from France, in euros: the delivery address form, a summary with a total of 286.5 euros, and bank transfer as the only payment method.", caption: "Checkout from France. Bank transfer is the only option abroad.", wide: true },
-    { src: "/project/ceraghit/dashboard-mark-paid.gif", alt: "On a phone, the owner opens a pending transfer order, taps Mark paid, picks the method in a confirmation sheet and confirms. The order moves to paid.", caption: "The owner confirms a transfer by hand, audited (#250)." },
-    { src: "/project/ceraghit/dashboard-phones.webp", alt: "The owner dashboard on two phones.", caption: "The dashboard is phone first, in French." },
-    { src: "/project/ceraghit/phones-ar.webp", alt: "The storefront in Arabic on phones.", caption: "The storefront in Arabic on a phone." },
+    { src: "/project/ceraghit/add-to-cart.gif", alt: "Adding the Medusa bas-relief to the cart: the button is clicked and a cart drawer slides in with the piece and the subtotal.", caption: "Add to cart, local run with the demo seed.", aspect: 1.47 },
+    { src: "/project/ceraghit/checkout-transfer.webp", alt: "The checkout page from France, in euros: the delivery address form, a summary with a total of 286.5 euros, and bank transfer as the only payment method.", caption: "Checkout from France. Bank transfer is the only option abroad.", aspect: 1.6 },
+    { src: "/project/ceraghit/dashboard-mark-paid.gif", alt: "On a phone, the owner opens a pending transfer order, taps Mark paid, picks the method in a confirmation sheet and confirms. The order moves to paid.", caption: "The owner confirms a transfer by hand, audited (#250).", aspect: 0.72 },
+    { src: "/project/ceraghit/dashboard-phones.webp", alt: "The owner dashboard on two phones.", caption: "The dashboard is phone first, in French.", aspect: 1.6 },
+    { src: "/project/ceraghit/phones-ar.webp", alt: "The storefront in Arabic on phones.", caption: "The storefront in Arabic on a phone.", aspect: 1.6 },
   ]}
 />
 
 ## Key decisions
+
+Two of them shape every order, so here they are as one small machine. Pick a country, then try to switch a payment method off:
+
+<CheckoutSimulator />
+
+<Decisions>
 
 <Decision
   n={1}
@@ -109,6 +117,8 @@ The owner is not a developer and he's on his phone. The dashboard is phone first
   tradeoff="Previews and staging depend on the home lab being up. Images are only rebuilt for the apps a PR touches, the others are retagged from main."
 />
 
+</Decisions>
+
 The sources: [`docs/payments.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/payments.md), [#68](https://github.com/FindMalek/ceraghit/pull/68) and [#405](https://github.com/FindMalek/ceraghit/pull/405) for photos, [#280](https://github.com/FindMalek/ceraghit/pull/280) for the cleanup job, [#49](https://github.com/FindMalek/ceraghit/pull/49) for the runner split, [`preview.yml`](https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/preview.yml) and [#216](https://github.com/FindMalek/ceraghit/pull/216) for previews. A sticky comment on each PR has the links and the dashboard login, and closing the PR deletes the apps, the database and the uploads.
 
 The repo is public and it handles orders, bank details and the owner's login, so security is tested end to end ([`test/e2e/specs/security`](https://github.com/FindMalek/ceraghit/tree/main/test/e2e/specs/security)). Each app's `/api` proxy only forwards its own namespace, so the storefront can't reach an admin procedure even by hand. Every admin route answers 401 to a visitor and to a forged cookie. Prices and payment status are never taken from the request, and [forged price and payment requests](https://github.com/FindMalek/ceraghit/blob/main/test/e2e/specs/checkout/forged-requests.e2e.ts) change nothing.
@@ -128,7 +138,7 @@ The repo is public and it handles orders, bank details and the owner's login, so
     { value: "263", label: "commits on main, Oct 22 to Nov 27", detail: "About seven a day for five weeks." },
     { value: "252", label: "merged pull requests of mine", detail: "Each one got its own full preview environment." },
     { value: "75", label: "Playwright spec files", detail: "Run in French, English and Arabic, on Chromium and an iPhone in WebKit." },
-    { value: "143", label: "unit test files" },
+    { value: "143", label: "unit test files", detail: "Next to the 75 Playwright specs, run on every PR and every night." },
   ]}
 />
 

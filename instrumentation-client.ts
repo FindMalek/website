@@ -10,8 +10,8 @@ if (dsn && typeof window !== "undefined") {
       : "production"
 
   const start = () => {
-    import("@sentry/browser").then((Sentry) => {
-      Sentry.init({
+    import("@/lib/glitchtip-browser").then(({ startGlitchtip }) => {
+      startGlitchtip({
         dsn,
         environment,
         tracesSampleRate: 0,
