@@ -36,13 +36,16 @@ function Star() {
   )
 }
 
-const PR_SEARCH = new URLSearchParams({ q: `is:pr involves:${GITHUB_HANDLE}` })
-
-function linkFor(contribution: Contribution) {
+// Matches the counted number: merged PRs, or open ones when none merged yet.
+function linkFor(contribution: Contribution, { merged }: PullRequestCounts) {
+  const state = merged > 0 ? "is:merged" : "is:open"
+  const search = new URLSearchParams({
+    q: `is:pr author:${GITHUB_HANDLE} ${state}`,
+  })
   return (
     contribution.href ??
     contribution.archive?.post ??
-    `${contribution.repo}/pulls?${PR_SEARCH}`
+    `${contribution.repo}/pulls?${search}`
   )
 }
 
@@ -78,9 +81,10 @@ export async function OpenSourceSection() {
       <ul className="grid gap-2 sm:grid-cols-2">
         {featured.map((contribution) => {
           const { owner, name } = repoName(contribution.repo)
-          const { merged, open } = countsFor(contribution)
+          const counts = countsFor(contribution)
+          const { merged, open } = counts
           const stars = starsFor(contribution.repo)
-          const href = linkFor(contribution)
+          const href = linkFor(contribution, counts)
           const external = !href.startsWith("/")
           return (
             <Reveal as="li" key={contribution.repo}>
@@ -147,11 +151,12 @@ export async function OpenSourceSection() {
             <ul className="border-t px-2 py-2">
               {more.map((contribution) => {
                 const { owner, name } = repoName(contribution.repo)
-                const { merged, open } = countsFor(contribution)
+                const counts = countsFor(contribution)
+                const { merged, open } = counts
                 return (
                   <li key={contribution.repo}>
                     <a
-                      href={linkFor(contribution)}
+                      href={linkFor(contribution, counts)}
                       target="_blank"
                       rel="noreferrer"
                       data-umami-event="oss-click"
