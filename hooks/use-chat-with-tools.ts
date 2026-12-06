@@ -1,37 +1,35 @@
-import { ChangeEvent, useState } from "react"
 import { useChat as useAIChat } from "@ai-sdk/react"
 import { DefaultChatTransport, type UIMessage } from "ai"
 import { nanoid } from "nanoid"
 
 import { PageContext } from "@/types"
 
+import { CHAT_GREETING, CHAT_GREETING_ID } from "@/config/consts"
 import { trimChatHistory } from "@/lib/chatbot-history"
 import { currentPersona } from "@/lib/persona"
+import { reportError } from "@/lib/report-error"
 
 const WELCOME_MESSAGE: UIMessage = {
-  id: "welcome-message",
+  id: CHAT_GREETING_ID,
   role: "assistant",
-  parts: [
-    {
-      type: "text",
-      text: "Hey, I'm Malek. Ask me about my work, my projects, or what it'd take to build yours. I can also grab a time on my calendar or send you my CV.",
-    },
-  ],
+  parts: [{ type: "text", text: CHAT_GREETING }],
 }
 
 let fallbackConversationId: string | undefined
 
 // Random per chat, so its turns can be grouped in the log. A reload clears
-// the chat, so its first message starts a new conversation.
-function conversationId(turn: number) {
+// the chat, so its first message starts a new conversation; a retry keeps it.
+function conversationId(turn: number, retry: boolean) {
   try {
     const saved = sessionStorage.getItem("chat-conversation")
-    if (saved && turn > 1) return saved
+    if (saved && (turn > 1 || retry)) return saved
     const id = nanoid()
     sessionStorage.setItem("chat-conversation", id)
     return id
   } catch {
-    if (!fallbackConversationId || turn === 1) fallbackConversationId = nanoid()
+    if (!fallbackConversationId || (turn === 1 && !retry)) {
+      fallbackConversationId = nanoid()
+    }
     return fallbackConversationId
   }
 }
@@ -47,9 +45,9 @@ function textMessage(
 /**
  * Custom hook that extends useChat with safe tool result handling.
  *
- * v5's useChat no longer manages input state or exposes a boolean
- * `isLoading`, so both are rebuilt here to keep the rest of the app's
- * v4-shaped consumers (use-contact-chat.ts, the tool hooks) unchanged.
+ * v5's useChat no longer exposes a boolean `isLoading`, so it is rebuilt
+ * here. The draft input lives in ChatProvider, which renders before this
+ * module loads.
  *
  * @param pageContext - what the visitor is currently looking at (route,
  * scroll section, or case-study slug); re-evaluated by the caller on every
@@ -60,7 +58,7 @@ export function useChatWithTools(pageContext?: PageContext) {
     messages: [WELCOME_MESSAGE],
     transport: new DefaultChatTransport({
       api: "/api/chat",
-      prepareSendMessagesRequest: ({ messages, body }) => {
+      prepareSendMessagesRequest: ({ messages, body, trigger }) => {
         const turn = messages.filter(
           (message) => message.role === "user"
         ).length
@@ -68,29 +66,29 @@ export function useChatWithTools(pageContext?: PageContext) {
           body: {
             ...body,
             messages: trimChatHistory(messages),
-            conversationId: conversationId(turn),
+            conversationId: conversationId(
+              turn,
+              trigger === "regenerate-message"
+            ),
             turn,
             persona: currentPersona(),
           },
         }
       },
     }),
+    onError: (error) => reportError(error, "chat"),
   })
-
-  const [input, setInput] = useState("")
 
   const isLoading =
     chatState.status === "submitted" || chatState.status === "streaming"
 
-  const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    setInput(e.target.value)
+  const send = (text: string) => {
+    chatState.sendMessage({ text }, { body: { pageContext } })
   }
 
-  const handleSubmit = (e?: { preventDefault?: () => void }) => {
-    e?.preventDefault?.()
-    if (!input.trim()) return
-    chatState.sendMessage({ text: input }, { body: { pageContext } })
-    setInput("")
+  const retry = () => {
+    chatState.clearError()
+    chatState.regenerate({ body: { pageContext } })
   }
 
   /**
@@ -179,9 +177,8 @@ export function useChatWithTools(pageContext?: PageContext) {
 
   return {
     ...chatState,
-    input,
-    handleInputChange,
-    handleSubmit,
+    send,
+    retry,
     isLoading,
     addToolResult: safeAddToolResult,
     cancelToolCall,

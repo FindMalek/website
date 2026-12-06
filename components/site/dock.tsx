@@ -8,13 +8,16 @@ import {
   ArrowDownIcon,
   ArrowUpIcon,
   XIcon as CloseIcon,
+  CornerDownLeftIcon,
   FileTextIcon,
   FolderIcon,
   MailIcon,
   MessagesSquareIcon,
+  SquareIcon,
 } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
+import { CHAT_GREETING, CHAT_GREETING_ID } from "@/config/consts"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { emitChatActivity } from "@/lib/chat-activity"
@@ -22,41 +25,26 @@ import { getChatActivityLabel } from "@/lib/chatbot-activity"
 import { cn } from "@/lib/utils"
 import { useContactChat } from "@/hooks/use-contact-chat"
 
+import { ChatActivityStatus } from "@/components/app/chat-activity-status"
+import { ContactChatBotErrorMessage } from "@/components/app/contact-chat-bot-error-message"
+import { ContactSuggestedPrompts } from "@/components/app/contact-suggeted-prompts"
+import { Icons } from "@/components/shared/icons"
 import { AskOrb } from "@/components/site/ask-orb"
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/site/brand-icons"
-import { PromptInputSubmit } from "@/components/ui/prompt-input"
+import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 
 // The transcript renderer pulls in markdown, code highlighting and math, so
-// it only loads once someone opens the chat.
-const ContactChatMessage = dynamic(
-  () =>
-    import("@/components/app/contact-chat-message").then(
-      (m) => m.ContactChatMessage
-    ),
-  { ssr: false }
-)
-const ContactSuggestedPrompts = dynamic(
-  () =>
-    import("@/components/app/contact-suggeted-prompts").then(
-      (m) => m.ContactSuggestedPrompts
-    ),
-  { ssr: false }
-)
-const ChatActivityStatus = dynamic(
-  () =>
-    import("@/components/app/chat-activity-status").then(
-      (m) => m.ChatActivityStatus
-    ),
-  { ssr: false }
-)
-const ContactChatBotErrorMessage = dynamic(
-  () =>
-    import("@/components/app/contact-chat-bot-error-message").then(
-      (m) => m.ContactChatBotErrorMessage
-    ),
-  { ssr: false }
-)
+// it only loads once someone shows intent to chat.
+const loadChatMessage = () =>
+  import("@/components/app/contact-chat-message").then(
+    (m) => m.ContactChatMessage
+  )
+const ContactChatMessage = dynamic(loadChatMessage, { ssr: false })
+
+const ENGINE_FAILED =
+  "Couldn't load the chat. Check your connection and try again."
 
 const AT_BOTTOM_THRESHOLD = 24
 const SPRING = { type: "spring", bounce: 0.16, duration: 0.5 } as const
@@ -72,7 +60,7 @@ const LINKS = [
 
 function DockLink({ link }: { link: (typeof LINKS)[number] }) {
   const className =
-    "group/link text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative grid size-8 place-items-center rounded-full transition-colors sm:size-9"
+    "group/link text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative grid size-8 place-items-center rounded-full transition-colors after:absolute after:-inset-x-[3px] after:-inset-y-1.5 sm:size-9"
   const content = (
     <>
       <link.Icon className="size-4" />
@@ -123,21 +111,21 @@ function useScrolledPast(offset: number) {
 }
 
 export function Dock() {
-  const { dockState, closeChat, openChat } = useChatDock()
+  const { dockState, closeChat, openChat, loadEngine, queued } = useChatDock()
   const {
+    chat,
+    engine,
     messages,
     hasError,
     errorMessage,
     isLoading,
     isCancelling,
-    showSuggestions,
     handleSuggestionClick,
     input,
     handleInputChange,
     inputRef,
     handleFormSubmit,
     isMessageLimitReached,
-    chatContext,
   } = useContactChat()
   const reduceMotion = useReducedMotion()
   const showTop = useScrolledPast(700)
@@ -150,7 +138,7 @@ export function Dock() {
       ? "compose"
       : "links"
 
-  const containerRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLElement>(null)
   const askRef = useRef<HTMLButtonElement>(null)
   const previousMode = useRef(mode)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
@@ -160,9 +148,18 @@ export function Dock() {
 
   const activityLabel = getChatActivityLabel(
     messages,
-    chatContext.status,
+    chat?.status ?? (queued ? "submitted" : "ready"),
     isCancelling
   )
+  const transcript = messages.filter(
+    (message) => message.id !== CHAT_GREETING_ID
+  )
+  const hasConversation = transcript.some((message) => message.role === "user")
+
+  const preload = () => {
+    loadEngine()
+    loadChatMessage().catch(() => {})
+  }
 
   const backToLinks = () => {
     closeChat()
@@ -183,10 +180,8 @@ export function Dock() {
     }
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return
-      if (mode === "open") {
-        closeChat()
-        setComposing(true)
-      } else setComposing(false)
+      closeChat()
+      setComposing(false)
     }
 
     document.addEventListener("pointerdown", handlePointerDown)
@@ -209,7 +204,7 @@ export function Dock() {
   useEffect(() => {
     if (!isOpen) return
     const behind = document.querySelectorAll<HTMLElement>(
-      "body > header, main, footer, [data-site-nav]"
+      "body > header, main, footer, [data-site-nav], [data-skip-links]"
     )
     behind.forEach((el) => (el.inert = true))
     return () => behind.forEach((el) => (el.inert = false))
@@ -261,9 +256,14 @@ export function Dock() {
         )}
       </AnimatePresence>
 
-      <div
+      <aside
         ref={containerRef}
-        className="fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] print:hidden"
+        id="dock"
+        tabIndex={-1}
+        aria-label="Chat and links"
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] outline-none print:hidden"
+        )}
       >
         <AnimatePresence>
           {isOpen && (
@@ -290,10 +290,7 @@ export function Dock() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    closeChat()
-                    setComposing(true)
-                  }}
+                  onClick={backToLinks}
                   aria-label="Close chat"
                   className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-7 place-items-center rounded-full transition-colors"
                 >
@@ -308,7 +305,22 @@ export function Dock() {
                 aria-busy={isLoading}
                 className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto p-4"
               >
-                {messages.map((message) => (
+                <div className="mb-4 flex flex-col gap-4">
+                  <div className="flex items-start gap-3">
+                    <div className="bg-primary text-primary-foreground hidden h-8 w-8 shrink-0 select-none items-center justify-center rounded-md border shadow md:flex">
+                      <Icons.logo className="aspect-square size-8 rounded-md object-cover" />
+                    </div>
+                    <p className="max-w-[85%] text-sm">{CHAT_GREETING}</p>
+                  </div>
+                  {!hasConversation && !queued && (
+                    <div className="md:pl-11">
+                      <ContactSuggestedPrompts
+                        onSuggestionClick={handleSuggestionClick}
+                      />
+                    </div>
+                  )}
+                </div>
+                {transcript.map((message) => (
                   <div
                     key={message.id}
                     ref={(el) => {
@@ -338,12 +350,6 @@ export function Dock() {
                 </button>
               )}
 
-              {showSuggestions && messages.length === 1 && (
-                <ContactSuggestedPrompts
-                  onSuggestionClick={handleSuggestionClick}
-                />
-              )}
-
               <p className="text-faint-foreground border-glass-border border-t px-4 py-2 text-center text-[0.6875rem]">
                 Chats are saved so I can improve answers. Don&apos;t share
                 private details.
@@ -352,9 +358,19 @@ export function Dock() {
           )}
         </AnimatePresence>
 
-        {hasError && mode !== "links" && (
-          <div className="mb-2 flex justify-center">
-            <ContactChatBotErrorMessage message={errorMessage} />
+        {mode !== "links" && (engine === "failed" || hasError) && (
+          <div className="mb-2 flex w-full justify-center">
+            {engine === "failed" ? (
+              <ContactChatBotErrorMessage
+                message={ENGINE_FAILED}
+                onRetry={loadEngine}
+              />
+            ) : (
+              <ContactChatBotErrorMessage
+                message={errorMessage}
+                onRetry={() => chat?.retry()}
+              />
+            )}
           </div>
         )}
 
@@ -378,18 +394,22 @@ export function Dock() {
                 animate={{ opacity: 1, filter: "blur(0px)" }}
                 exit={{ opacity: 0, filter: "blur(4px)" }}
                 transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                className="flex items-center gap-1"
+                className="flex items-center gap-1.5 sm:gap-1"
               >
                 <button
                   ref={askRef}
                   type="button"
+                  onPointerEnter={preload}
+                  onFocus={preload}
                   onClick={() => {
                     emitChatActivity({ type: "focus" })
-                    if (messages.length > 1) openChat()
+                    preload()
+                    openChat()
                     setComposing(true)
                   }}
                   aria-label="Ask me about my work"
-                  className="bg-foreground/8 hover:bg-foreground/12 text-foreground flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-2 text-[0.8125rem] font-medium transition-colors sm:pr-3.5"
+                  aria-haspopup="dialog"
+                  className="bg-foreground/8 hover:bg-foreground/12 text-foreground relative flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-2 text-[0.8125rem] font-medium transition-colors after:absolute after:-inset-1 sm:pr-3.5"
                 >
                   <AskOrb className="size-5" />
                   <span className="hidden sm:inline">Ask me</span>
@@ -408,7 +428,7 @@ export function Dock() {
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: "auto" }}
                       exit={{ opacity: 0, width: 0 }}
-                      className="flex items-center overflow-hidden"
+                      className="flex items-center overflow-x-clip"
                     >
                       <span
                         className="bg-glass-border mx-1 h-5 w-px"
@@ -423,7 +443,7 @@ export function Dock() {
                           })
                         }
                         aria-label="Back to top"
-                        className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[0.8125rem] transition-colors sm:px-3"
+                        className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[0.8125rem] transition-colors after:absolute after:-inset-y-1 after:inset-x-0 sm:px-3"
                       >
                         <ArrowUpIcon className="size-3.5" aria-hidden />
                         <span className="hidden sm:inline">Top</span>
@@ -479,7 +499,7 @@ export function Dock() {
                     className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
                   />
                 )}
-                {!isOpen && messages.length > 1 && (
+                {!isOpen && hasConversation && (
                   <button
                     type="button"
                     onClick={openChat}
@@ -489,20 +509,33 @@ export function Dock() {
                     <MessagesSquareIcon className="size-4" />
                   </button>
                 )}
-                <PromptInputSubmit
-                  status={isLoading ? "streaming" : undefined}
+                <Button
+                  type="submit"
+                  size="icon"
+                  aria-label={
+                    queued ? "Sending" : isLoading ? "Stop" : "Submit"
+                  }
                   disabled={
                     isMessageLimitReached ||
                     isCancelling ||
+                    queued ||
                     (!isLoading && !input.trim())
                   }
-                  className="size-10 shrink-0 rounded-full"
-                />
+                  className="size-10 shrink-0 rounded-full shadow-none"
+                >
+                  {queued ? (
+                    <Spinner />
+                  ) : isLoading ? (
+                    <SquareIcon className="size-4" />
+                  ) : (
+                    <CornerDownLeftIcon className="size-4" />
+                  )}
+                </Button>
               </motion.form>
             )}
           </AnimatePresence>
         </motion.div>
-      </div>
+      </aside>
     </>
   )
 }
