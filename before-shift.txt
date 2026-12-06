@@ -1,0 +1,4 @@
+before desktop live {"first":728,"final":752,"cls":0.0034,"shifts":[{"v":0.003373251028806584,"t":1904,"src":["DIV.reveal text-muted-foreground m","DIV.reveal mt-8","DD.leading-6","DT.text-faint-foreground font-mon"]}]}
+before desktop idle {"first":728,"final":728,"cls":0,"shifts":[]}
+before mobile live {"first":912,"final":936,"cls":0.0086,"shifts":[{"v":0.008648693246620882,"t":1729,"src":["DIV.reveal text-muted-foreground m","DD.leading-6","DT.text-faint-foreground font-mon"]}]}
+before mobile idle {"first":912,"final":912,"cls":0,"shifts":[]}

@@ -1,0 +1,4 @@
+after desktop live {"first":776,"final":776,"cls":0,"shifts":[]}
+after desktop idle {"first":776,"final":776,"cls":0,"shifts":[]}
+after mobile live {"first":984,"final":984,"cls":0,"shifts":[]}
+after mobile idle {"first":984,"final":984,"cls":0,"shifts":[]}
