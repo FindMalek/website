@@ -12,6 +12,7 @@
     "start": "next start",
     "preview": "next build && next start",
     "lint": "oxlint",
+    "doctor": "react-doctor . --yes",
     "eval:chat": "braintrust eval evals/chatbot.eval.ts --no-send-logs",
     "format": "prettier . --write && oxlint --fix"
   },
@@ -114,6 +115,7 @@
     "oxlint": "1.96.0",
     "prettier": "^3.2.5",
     "prettier-plugin-tailwindcss": "^0.5.14",
+    "react-doctor": "0.9.23",
     "react-email": "4.0.7",
     "tailwindcss": "^4",
     "turbo": "^2.5.4",

@@ -26,8 +26,13 @@ jobs:
   lint:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
     steps:
+      # React Doctor needs the merge base with the PR base branch to report
+      # only the issues a PR introduces. blob:none keeps the full history cheap.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -43,6 +48,14 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+      # Fails only on new error-level issues. --no-score and --no-supply-chain
+      # keep the run offline, so a third-party API outage can't fail CI.
+      - name: React Doctor
+        if: github.event_name == 'pull_request'
+        run: >-
+          pnpm doctor --no-score --no-supply-chain --blocking error
+          --scope changed --base "origin/${{ github.base_ref }}"
 
   build:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
