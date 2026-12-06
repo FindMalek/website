@@ -44,9 +44,9 @@ function splitLocation(location: string) {
 
 export async function Intro() {
   const resume = await getResumeData()
-  const { place, note } = splitLocation(resume.basics.location)
-  const school = resume.sections.education.items.find((item) =>
-    item.school.includes("ISIMM")
+  const { place, note } = splitLocation(resume.basics?.location ?? "")
+  const school = resume.sections?.education?.items?.find((item) =>
+    item.school?.includes("ISIMM")
   )
   const homeLab = allProjects.find(
     (project) =>
@@ -83,7 +83,7 @@ export async function Intro() {
           </span>
         </div>
         <p className="text-muted-foreground mt-2 text-[0.9375rem]">
-          Senior full-stack engineer ·{" "}
+          Senior full-stack engineer{place && " · "}
           {note ? (
             <HoverNote
               below
