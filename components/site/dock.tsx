@@ -1,6 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState, type ComponentType } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -236,6 +242,8 @@ export function Dock() {
   const formUnderDock = useFormUnderDock(containerRef)
   const tucked = mode === "links" && formUnderDock
   const askRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
   const previousMode = useRef(mode)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const messageRefs = useRef(new Map<string, HTMLDivElement>())
@@ -290,13 +298,49 @@ export function Dock() {
     }
   }, [mode, closeChat, input])
 
-  // Back to the links: give focus back to "Ask me" instead of the body.
+  // Whatever had focus outside the dock when the chat opened gets it back.
+  useLayoutEffect(() => {
+    if (!isOpen) return
+    const active = document.activeElement
+    if (
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      !containerRef.current?.contains(active)
+    ) {
+      openerRef.current = active
+    }
+  }, [isOpen])
+
+  // Back to the links: focus goes back to the opener, or to "Ask me",
+  // never the body.
   useEffect(() => {
     if (mode === "links" && previousMode.current !== "links") {
-      askRef.current?.focus({ preventScroll: true })
+      const opener = openerRef.current
+      openerRef.current = null
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
+      else askRef.current?.focus({ preventScroll: true })
     }
     previousMode.current = mode
   }, [mode])
+
+  const trapTab = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab" || !dialogRef.current) return
+    const focusable = [
+      ...dialogRef.current.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled]), textarea, input, [tabindex]:not([tabindex='-1'])"
+      ),
+    ].filter((el) => el.getClientRects().length > 0)
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (!first || !last) return
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
+  }
 
   // The open chat covers the page, so the page behind it leaves the tab order.
   useEffect(() => {
@@ -370,300 +414,309 @@ export function Dock() {
           tucked && "translate-y-full opacity-0"
         )}
       >
-        <AnimatePresence>
-          {isOpen && (
-            <motion.section
-              key="dock-transcript"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Ask about my work"
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={transition}
-              className="glass pointer-events-auto relative mb-2 flex max-h-[min(62vh,640px)] w-full max-w-[640px] flex-col overflow-hidden rounded-3xl shadow-2xl"
-            >
-              <div className="border-glass-border flex items-center justify-between border-b px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <AskOrb className="size-4" />
-                  <span className="text-[0.8125rem] font-medium">
-                    Ask about my work
-                  </span>
-                  <span className="text-faint-foreground text-[0.6875rem]">
-                    AI · can be wrong
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={backToLinks}
-                  aria-label="Close chat"
-                  className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-7 place-items-center rounded-full transition-colors"
-                >
-                  <CloseIcon className="size-3.5" />
-                </button>
-              </div>
-
-              <div
-                ref={scrollAreaRef}
-                onScroll={checkIsAtBottom}
-                aria-live="polite"
-                aria-busy={isLoading}
-                className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto p-4"
-              >
-                <div className="mb-4 flex flex-col gap-4">
-                  <div className="flex items-start gap-3">
-                    <div className="bg-primary text-primary-foreground hidden h-8 w-8 shrink-0 select-none items-center justify-center rounded-md border shadow md:flex">
-                      <Icons.logo className="aspect-square size-8 rounded-md object-cover" />
-                    </div>
-                    <p className="max-w-[85%] text-sm">{CHAT_GREETING}</p>
-                  </div>
-                  {!hasConversation && !queued && (
-                    <div className="md:pl-11">
-                      <ContactSuggestedPrompts
-                        onSuggestionClick={handleSuggestionClick}
-                      />
-                    </div>
-                  )}
-                </div>
-                {transcript.map((message) => (
-                  <div
-                    key={message.id}
-                    ref={(el) => {
-                      if (el) messageRefs.current.set(message.id, el)
-                      else messageRefs.current.delete(message.id)
-                    }}
-                  >
-                    <ContactChatMessage message={message} />
-                  </div>
-                ))}
-                <ChatActivityStatus label={activityLabel} />
-              </div>
-
-              {!isAtBottom && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    scrollAreaRef.current?.scrollTo({
-                      top: scrollAreaRef.current.scrollHeight,
-                      behavior: "smooth",
-                    })
-                  }
-                  aria-label="Scroll to bottom"
-                  className="bg-background absolute bottom-3 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full border shadow-md"
-                >
-                  <ArrowDownIcon className="size-4" />
-                </button>
-              )}
-
-              <ChatNotice
-                id="chat-notice-panel"
-                className="border-glass-border border-t px-4 py-2"
-              />
-            </motion.section>
-          )}
-        </AnimatePresence>
-
-        {mode !== "links" && (engine === "failed" || hasError) && (
-          <div className="mb-2 flex w-full justify-center [&>*]:pointer-events-auto">
-            {engine === "failed" ? (
-              <ContactChatBotErrorMessage
-                message={ENGINE_FAILED}
-                action={{ label: "Retry", onClick: loadEngine }}
-              />
-            ) : (
-              <ContactChatBotErrorMessage
-                message={errorMessage}
-                action={
-                  errorKind === "retry"
-                    ? { label: "Retry", onClick: () => chat?.retry() }
-                    : errorKind === "invalid"
-                      ? { label: "Start over", onClick: startOver }
-                      : undefined
-                }
-              />
-            )}
-          </div>
-        )}
-
-        <motion.div
-          data-dock-bar
-          layout
-          transition={transition}
-          style={{ borderRadius: 28 }}
-          className={cn(
-            "glass flex items-center shadow-[0_8px_32px_-12px_rgb(0_0_0/0.35)]",
-            !tucked && "pointer-events-auto",
-            mode === "links"
-              ? "gap-1 p-1.5"
-              : "w-full max-w-[640px] gap-2 p-1.5"
-          )}
+        {/* Open, the whole chat is one modal dialog: transcript, errors and
+            the input, so nothing it needs sits outside it. */}
+        <div
+          ref={dialogRef}
+          role={isOpen ? "dialog" : undefined}
+          aria-modal={isOpen || undefined}
+          aria-label={isOpen ? "Ask about my work" : undefined}
+          onKeyDown={isOpen ? trapTab : undefined}
+          className="flex w-full flex-col items-center"
         >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {mode === "links" ? (
-              <motion.div
-                key="links"
-                layout
-                initial={{ opacity: 0, filter: "blur(4px)" }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(4px)" }}
-                transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                className="flex items-center gap-1.5 sm:gap-1"
+          <AnimatePresence>
+            {isOpen && (
+              <motion.section
+                key="dock-transcript"
+                aria-label="Conversation"
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                transition={transition}
+                className="glass pointer-events-auto relative mb-2 flex max-h-[min(62vh,640px)] w-full max-w-[640px] flex-col overflow-hidden rounded-3xl shadow-2xl"
               >
-                <button
-                  ref={askRef}
-                  type="button"
-                  onPointerEnter={preload}
-                  onFocus={preload}
-                  onClick={() => {
-                    emitChatActivity({ type: "focus" })
-                    preload()
-                    openChat()
-                    setComposing(true)
-                  }}
-                  aria-label="Ask me about my work"
-                  aria-haspopup="dialog"
-                  className="bg-foreground/8 hover:bg-foreground/12 text-foreground relative flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-2 text-[0.8125rem] font-medium transition-colors after:absolute after:-inset-1 sm:pr-3.5"
-                >
-                  <AskOrb className="size-5" />
-                  <span className="hidden sm:inline">Ask me</span>
-                </button>
-                <span
-                  className="bg-glass-border mx-0.5 h-5 w-px sm:mx-1"
-                  aria-hidden
-                />
-                {LINKS.map((link) => (
-                  <DockLink key={link.label} link={link} />
-                ))}
-                <AnimatePresence initial={false}>
-                  {showTop && (
-                    <motion.div
-                      key="top"
-                      initial={{ opacity: 0, width: 0 }}
-                      animate={{ opacity: 1, width: "auto" }}
-                      exit={{ opacity: 0, width: 0 }}
-                      className="flex items-center overflow-x-clip"
-                    >
-                      <span
-                        className="bg-glass-border mx-1 h-5 w-px"
-                        aria-hidden
-                      />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          window.scrollTo({
-                            top: 0,
-                            behavior: reduceMotion ? "auto" : "smooth",
-                          })
-                        }
-                        aria-label="Back to top"
-                        className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[0.8125rem] transition-colors after:absolute after:-inset-y-1 after:inset-x-0 sm:px-3"
-                      >
-                        <ArrowUpIcon className="size-3.5" aria-hidden />
-                        <span className="hidden sm:inline">Top</span>
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ) : (
-              <motion.form
-                key="compose"
-                layout
-                onSubmit={handleFormSubmit}
-                initial={{ opacity: 0, filter: "blur(4px)" }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(4px)" }}
-                transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                className="flex w-full items-end gap-2"
-              >
-                <button
-                  type="button"
-                  onClick={backToLinks}
-                  aria-label="Show links"
-                  className="hover:bg-foreground/8 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
-                >
-                  <AskOrb className="size-5" />
-                </button>
-                {isMessageLimitReached ? (
-                  <p className="text-muted-foreground flex-1 py-2.5 text-sm">
-                    That&apos;s the limit for this chat. Email me instead.
-                  </p>
-                ) : (
-                  <Textarea
-                    ref={inputRef}
-                    value={input}
-                    onChange={handleInputChange}
-                    onFocus={() => emitChatActivity({ type: "focus" })}
-                    onBlur={() => emitChatActivity({ type: "blur" })}
-                    onKeyDown={(e) => {
-                      if (
-                        e.key === "Enter" &&
-                        !e.shiftKey &&
-                        !e.nativeEvent.isComposing
-                      ) {
-                        e.preventDefault()
-                        e.currentTarget.form?.requestSubmit()
-                      }
-                    }}
-                    maxLength={MAX_MESSAGE_LENGTH}
-                    placeholder="Ask about my work, stack or projects"
-                    aria-label="Ask a question"
-                    aria-describedby={
-                      isOpen ? "chat-notice-panel" : "chat-notice"
-                    }
-                    disabled={isLoading || isCancelling}
-                    rows={1}
-                    className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
-                  />
-                )}
-                {input.length > MAX_MESSAGE_LENGTH - 200 && (
-                  <span className="text-faint-foreground shrink-0 self-center text-[0.6875rem] tabular-nums">
-                    {input.length}/{MAX_MESSAGE_LENGTH}
-                  </span>
-                )}
-                {!isOpen && hasConversation && (
+                <div className="border-glass-border flex items-center justify-between border-b px-4 py-2.5">
+                  <div className="flex items-center gap-2">
+                    <AskOrb className="size-4" />
+                    <span className="text-[0.8125rem] font-medium">
+                      Ask about my work
+                    </span>
+                    <span className="text-faint-foreground text-[0.6875rem]">
+                      AI · can be wrong
+                    </span>
+                  </div>
                   <button
                     type="button"
-                    onClick={openChat}
-                    aria-label="Show the conversation"
-                    className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
+                    onClick={backToLinks}
+                    aria-label="Close chat"
+                    className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-7 place-items-center rounded-full transition-colors"
                   >
-                    <MessagesSquareIcon className="size-4" />
+                    <CloseIcon className="size-3.5" />
+                  </button>
+                </div>
+
+                <div
+                  ref={scrollAreaRef}
+                  onScroll={checkIsAtBottom}
+                  aria-live="polite"
+                  aria-busy={isLoading}
+                  className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto p-4"
+                >
+                  <div className="mb-4 flex flex-col gap-4">
+                    <div className="flex items-start gap-3">
+                      <div className="bg-primary text-primary-foreground hidden h-8 w-8 shrink-0 select-none items-center justify-center rounded-md border shadow md:flex">
+                        <Icons.logo className="aspect-square size-8 rounded-md object-cover" />
+                      </div>
+                      <p className="max-w-[85%] text-sm">{CHAT_GREETING}</p>
+                    </div>
+                    {!hasConversation && !queued && (
+                      <div className="md:pl-11">
+                        <ContactSuggestedPrompts
+                          onSuggestionClick={handleSuggestionClick}
+                        />
+                      </div>
+                    )}
+                  </div>
+                  {transcript.map((message) => (
+                    <div
+                      key={message.id}
+                      ref={(el) => {
+                        if (el) messageRefs.current.set(message.id, el)
+                        else messageRefs.current.delete(message.id)
+                      }}
+                    >
+                      <ContactChatMessage message={message} />
+                    </div>
+                  ))}
+                  <ChatActivityStatus label={activityLabel} />
+                </div>
+
+                {!isAtBottom && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      scrollAreaRef.current?.scrollTo({
+                        top: scrollAreaRef.current.scrollHeight,
+                        behavior: "smooth",
+                      })
+                    }
+                    aria-label="Scroll to bottom"
+                    className="bg-background absolute bottom-3 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full border shadow-md"
+                  >
+                    <ArrowDownIcon className="size-4" />
                   </button>
                 )}
-                <Button
-                  type="submit"
-                  size="icon"
-                  aria-label={
-                    queued ? "Sending" : isLoading ? "Stop" : "Submit"
-                  }
-                  disabled={
-                    isMessageLimitReached ||
-                    isCancelling ||
-                    queued ||
-                    (!isLoading && !input.trim())
-                  }
-                  className="size-10 shrink-0 rounded-full shadow-none"
-                >
-                  {queued ? (
-                    <Spinner />
-                  ) : isLoading ? (
-                    <SquareIcon className="size-4" />
-                  ) : (
-                    <CornerDownLeftIcon className="size-4" />
-                  )}
-                </Button>
-              </motion.form>
+
+                <ChatNotice
+                  id="chat-notice-panel"
+                  className="border-glass-border border-t px-4 py-2"
+                />
+              </motion.section>
             )}
           </AnimatePresence>
-        </motion.div>
 
-        {mode === "compose" && (
-          <ChatNotice
-            id="chat-notice"
-            className="glass pointer-events-auto mt-1.5 max-w-[640px] rounded-2xl px-3 py-1.5"
-          />
-        )}
+          {mode !== "links" && (engine === "failed" || hasError) && (
+            <div className="mb-2 flex w-full justify-center [&>*]:pointer-events-auto">
+              {engine === "failed" ? (
+                <ContactChatBotErrorMessage
+                  message={ENGINE_FAILED}
+                  action={{ label: "Retry", onClick: loadEngine }}
+                />
+              ) : (
+                <ContactChatBotErrorMessage
+                  message={errorMessage}
+                  action={
+                    errorKind === "retry"
+                      ? { label: "Retry", onClick: () => chat?.retry() }
+                      : errorKind === "invalid"
+                        ? { label: "Start over", onClick: startOver }
+                        : undefined
+                  }
+                />
+              )}
+            </div>
+          )}
+
+          <motion.div
+            data-dock-bar
+            layout
+            transition={transition}
+            style={{ borderRadius: 28 }}
+            className={cn(
+              "glass flex items-center shadow-[0_8px_32px_-12px_rgb(0_0_0/0.35)]",
+              !tucked && "pointer-events-auto",
+              mode === "links"
+                ? "gap-1 p-1.5"
+                : "focus-within:ring-signal/40 w-full max-w-[640px] gap-2 p-1.5 focus-within:ring-2"
+            )}
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              {mode === "links" ? (
+                <motion.div
+                  key="links"
+                  layout
+                  initial={{ opacity: 0, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, filter: "blur(4px)" }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                  className="flex items-center gap-1.5 sm:gap-1"
+                >
+                  <button
+                    ref={askRef}
+                    type="button"
+                    onPointerEnter={preload}
+                    onFocus={preload}
+                    onClick={() => {
+                      emitChatActivity({ type: "focus" })
+                      preload()
+                      openChat()
+                      setComposing(true)
+                    }}
+                    aria-label="Ask me about my work"
+                    aria-haspopup="dialog"
+                    className="bg-foreground/8 hover:bg-foreground/12 text-foreground relative flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-2 text-[0.8125rem] font-medium transition-colors after:absolute after:-inset-1 sm:pr-3.5"
+                  >
+                    <AskOrb className="size-5" />
+                    <span className="hidden sm:inline">Ask me</span>
+                  </button>
+                  <span
+                    className="bg-glass-border mx-0.5 h-5 w-px sm:mx-1"
+                    aria-hidden
+                  />
+                  {LINKS.map((link) => (
+                    <DockLink key={link.label} link={link} />
+                  ))}
+                  <AnimatePresence initial={false}>
+                    {showTop && (
+                      <motion.div
+                        key="top"
+                        initial={{ opacity: 0, width: 0 }}
+                        animate={{ opacity: 1, width: "auto" }}
+                        exit={{ opacity: 0, width: 0 }}
+                        className="flex items-center overflow-x-clip"
+                      >
+                        <span
+                          className="bg-glass-border mx-1 h-5 w-px"
+                          aria-hidden
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            window.scrollTo({
+                              top: 0,
+                              behavior: reduceMotion ? "auto" : "smooth",
+                            })
+                          }
+                          aria-label="Back to top"
+                          className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[0.8125rem] transition-colors after:absolute after:-inset-y-1 after:inset-x-0 sm:px-3"
+                        >
+                          <ArrowUpIcon className="size-3.5" aria-hidden />
+                          <span className="hidden sm:inline">Top</span>
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="compose"
+                  layout
+                  onSubmit={handleFormSubmit}
+                  initial={{ opacity: 0, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, filter: "blur(4px)" }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                  className="flex w-full items-end gap-2"
+                >
+                  <button
+                    type="button"
+                    onClick={backToLinks}
+                    aria-label="Show links"
+                    className="hover:bg-foreground/8 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
+                  >
+                    <AskOrb className="size-5" />
+                  </button>
+                  {isMessageLimitReached ? (
+                    <p className="text-muted-foreground flex-1 py-2.5 text-sm">
+                      That&apos;s the limit for this chat. Email me instead.
+                    </p>
+                  ) : (
+                    <Textarea
+                      ref={inputRef}
+                      value={input}
+                      onChange={handleInputChange}
+                      onFocus={() => emitChatActivity({ type: "focus" })}
+                      onBlur={() => emitChatActivity({ type: "blur" })}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Enter" &&
+                          !e.shiftKey &&
+                          !e.nativeEvent.isComposing
+                        ) {
+                          e.preventDefault()
+                          e.currentTarget.form?.requestSubmit()
+                        }
+                      }}
+                      maxLength={MAX_MESSAGE_LENGTH}
+                      placeholder="Ask about my work, stack or projects"
+                      aria-label="Ask a question"
+                      aria-describedby={
+                        isOpen ? "chat-notice-panel" : "chat-notice"
+                      }
+                      readOnly={isLoading || isCancelling}
+                      rows={1}
+                      className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
+                    />
+                  )}
+                  {input.length > MAX_MESSAGE_LENGTH - 200 && (
+                    <span className="text-faint-foreground shrink-0 self-center text-[0.6875rem] tabular-nums">
+                      {input.length}/{MAX_MESSAGE_LENGTH}
+                    </span>
+                  )}
+                  {!isOpen && hasConversation && (
+                    <button
+                      type="button"
+                      onClick={openChat}
+                      aria-label="Show the conversation"
+                      className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
+                    >
+                      <MessagesSquareIcon className="size-4" />
+                    </button>
+                  )}
+                  <Button
+                    type="submit"
+                    size="icon"
+                    aria-label={
+                      queued ? "Sending" : isLoading ? "Stop" : "Submit"
+                    }
+                    aria-disabled={
+                      isMessageLimitReached ||
+                      isCancelling ||
+                      queued ||
+                      (!isLoading && !input.trim())
+                    }
+                    className="size-10 shrink-0 rounded-full shadow-none aria-disabled:pointer-events-none aria-disabled:opacity-50"
+                  >
+                    {queued ? (
+                      <Spinner />
+                    ) : isLoading ? (
+                      <SquareIcon className="size-4" />
+                    ) : (
+                      <CornerDownLeftIcon className="size-4" />
+                    )}
+                  </Button>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </motion.div>
+
+          {mode === "compose" && (
+            <ChatNotice
+              id="chat-notice"
+              className="glass pointer-events-auto mt-1.5 max-w-[640px] rounded-2xl px-3 py-1.5"
+            />
+          )}
+        </div>
       </aside>
     </>
   )
