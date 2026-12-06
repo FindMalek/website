@@ -1,11 +1,8 @@
 import { trace } from "@opentelemetry/api"
 import type { LanguageModelUsage } from "ai"
 
+import { obsEnvironment as environment } from "@/lib/obs-environment"
 import type { Persona } from "@/lib/persona"
-
-// One OpenObserve record per chat turn, plus GlitchTip reports for failures.
-// Sent from after() so the visitor never waits on it, and only when the
-// OpenObserve env is set. See docs/observability.md.
 
 type Price = {
   input: number
@@ -14,12 +11,7 @@ type Price = {
   output: number
 }
 
-// USD per million tokens, checked 2026-12-02 on:
-// anthropic https://platform.claude.com/docs/en/about-claude/pricing
-//   (Haiku 5.5, prompts up to 100k tokens; 5-minute cache writes)
-// groq https://console.groq.com/docs/model/openai/gpt-oss-120b
-// openai https://developers.openai.com/api/docs/pricing (Standard tier)
-// Groq and OpenAI don't bill cache writes separately.
+// USD per million tokens from each provider's pricing page on 2026-12-02.
 export const MODEL_PRICES: Record<string, Price> = {
   "anthropic:claude-haiku-5-5": {
     input: 0.1,
@@ -94,8 +86,6 @@ export function maskContact(text: string) {
     })
 }
 
-const environment = process.env.OBS_ENVIRONMENT ?? process.env.NODE_ENV
-
 function parseHeaders(value: string | undefined) {
   const headers: Record<string, string> = {}
   for (const pair of value?.split(",") ?? []) {
@@ -111,8 +101,7 @@ function parseHeaders(value: string | undefined) {
   return headers
 }
 
-// Reuses the OTLP endpoint (OpenObserve's /api/<org> base) and its
-// Authorization header, so the chat log needs no credentials of its own.
+// Reuses the OTLP endpoint and its auth, so the chat log needs no secret of its own.
 function ingestTarget() {
   const base = process.env.OTEL_EXPORTER_OTLP_ENDPOINT
   const auth = parseHeaders(
@@ -129,6 +118,27 @@ function describe(error: unknown) {
   if (error instanceof Error) return `${error.name}: ${error.message}`
   return String(error)
 }
+
+// Messages can quote what the visitor typed, so GlitchTip gets type and frames only.
+export function scrub(failure: Failure) {
+  const original = failure.error
+  const name = original instanceof Error ? original.name : typeof original
+  const safe = new Error(
+    failure.tool ? `${failure.tool} tool failed` : `chat ${failure.kind} failed`
+  )
+  safe.name = name
+  const frames =
+    original instanceof Error
+      ? (original.stack ?? "")
+          .split("\n")
+          .filter((line) => /^\s+at \S.*:\d+:\d+\)?$/.test(line))
+      : []
+  safe.stack = [`${name}: ${safe.message}`, ...frames].join("\n")
+  return safe
+}
+
+const PAGE = /^\/[A-Za-z0-9/_.~-]{0,119}$/
+const LOCALE = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8}){0,2}$/
 
 function sumUsage(usages: LanguageModelUsage[]) {
   const add = (pick: (usage: LanguageModelUsage) => number | undefined) =>
@@ -149,9 +159,10 @@ function sumUsage(usages: LanguageModelUsage[]) {
   } satisfies LanguageModelUsage
 }
 
-type Failure = {
+export type Failure = {
   error: unknown
   kind: "provider" | "tool" | "route" | "abort"
+  tool?: string
 }
 
 export type ChatTurnInfo = {
@@ -205,7 +216,7 @@ export function startChatTurn(info: ChatTurnInfo) {
           ...(traceId ? { trace_id: traceId } : {}),
         })
         if (failure.kind === "abort") sentry.captureMessage("chat.aborted")
-        else sentry.captureException(failure.error)
+        else sentry.captureException(scrub(failure))
       })
       await sentry.flush(2000)
     } catch {}
@@ -244,9 +255,8 @@ export function startChatTurn(info: ChatTurnInfo) {
       } else if (chunk.type === "tool-error") {
         failures.push({
           kind: "tool",
-          error: new Error(
-            `${String(chunk.toolName)}: ${describe(chunk.error)}`
-          ),
+          tool: String(chunk.toolName),
+          error: chunk.error,
         })
       }
     },
@@ -272,8 +282,7 @@ export function startChatTurn(info: ChatTurnInfo) {
     },
     onAbort(event: { steps: { usage: LanguageModelUsage }[] }) {
       finishReason = "aborted"
-      // A step cut off mid-stream reports no usage, so with no finished
-      // step the cost is unknown rather than zero.
+      // A step cut off mid-stream has no usage: unknown cost, not zero.
       if (event.steps.length) {
         usage = sumUsage(event.steps.map((step) => step.usage))
       }
@@ -284,8 +293,7 @@ export function startChatTurn(info: ChatTurnInfo) {
       failures.push({ kind: "route", error })
       end()
     },
-    // Runs from after(): the response is done, so the stream callbacks have
-    // fired. The timeout only guards against a path that never settles.
+    // Runs from after(), so the callbacks have fired; the timeout is a backstop.
     async flush() {
       await Promise.race([
         settled,
@@ -298,9 +306,10 @@ export function startChatTurn(info: ChatTurnInfo) {
         environment,
         conversation_id: info.conversationId,
         turn: info.turn,
-        page: info.page,
+        page: info.page && PAGE.test(info.page) ? info.page : undefined,
         persona: info.persona ?? "visitor",
-        locale: info.locale,
+        locale:
+          info.locale && LOCALE.test(info.locale) ? info.locale : undefined,
         message: maskContact(info.message),
         answer: maskContact(answer),
         tool_names: tools.map((tool) => tool.name).join(","),
@@ -318,7 +327,13 @@ export function startChatTurn(info: ChatTurnInfo) {
         failed: errors.length > 0,
         error: errors.length
           ? maskContact(
-              errors.map((failure) => describe(failure.error)).join(" | ")
+              errors
+                .map(
+                  (failure) =>
+                    (failure.tool ? `${failure.tool}: ` : "") +
+                    describe(failure.error)
+                )
+                .join(" | ")
             )
           : undefined,
         error_kind: errors.length
