@@ -43,9 +43,7 @@ function CaseLink({
       data-umami-event-to={work.title}
       className={cn(
         "border-glass-border hover:border-signal/40 group flex min-h-11 items-center gap-4 rounded-2xl border p-5 transition-colors",
-        isNext
-          ? "order-first justify-between sm:order-none"
-          : "flex-row-reverse justify-end"
+        isNext ? "justify-between" : "flex-row-reverse justify-end"
       )}
     >
       <div className="min-w-0">
