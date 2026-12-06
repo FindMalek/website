@@ -25,8 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The base branch has the scripts even when the PR branch predates them.
-          ref: ${{ github.event.pull_request.base.ref }}
+          # A fixed ref: a stacked PR's base branch may already be deleted when it closes.
+          ref: staging
       - uses: actions/setup-node@v4
         with:
           node-version: 24

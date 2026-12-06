@@ -14,8 +14,7 @@ import {
 } from "@/lib/chatbot-search"
 import { getResumeData, type ResumeData } from "@/lib/get-resume-data"
 import { getContributionCounts } from "@/lib/github"
-
-import { getUserPlaylists } from "@/actions/spotify"
+import { getUserPlaylists } from "@/lib/spotify"
 
 type Project = (typeof allProjects)[number]
 type Work = (typeof allWorks)[number]

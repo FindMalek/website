@@ -156,14 +156,6 @@ export const CLIENTS: Client[] = [
     href: "https://www.sa7abox.com",
     logo: "/clients/sa7abox.svg",
   },
-  {
-    name: "Midday",
-    href: "https://github.com/midday-ai/midday",
-  },
-  {
-    name: "Databuddy",
-    href: "https://github.com/FindMalek/Databuddy",
-  },
 ]
 
 // Manually curated display order for the top of the /projects grid --
