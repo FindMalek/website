@@ -347,6 +347,19 @@ export const FEATURE_OPTIONS: FeatureOption[] = [
 
 export const MAX_MESSAGES_ALLOWED = 20
 
+export const CHAT_GREETING_ID = "welcome-message"
+
+export const CHAT_GREETING =
+  "Hey, I'm Malek. Ask me about my work, my projects, or what it'd take to build yours. I can also grab a time on my calendar or send you my CV."
+
+// From the eval set, so each one has a checked answer.
+export const CHAT_SUGGESTIONS = [
+  "What do you do at Jobflow?",
+  "What have you shipped with LLMs?",
+  "What's your stack?",
+  "What's your biggest project?",
+]
+
 export const OVERVIEW_CARDS: CardData[] = [
   {
     id: 1,
