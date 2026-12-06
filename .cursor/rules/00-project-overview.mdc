@@ -38,7 +38,7 @@ There is no standalone `/about`, `/work`, `/projects`, `/stack`, or `/contact` r
 
 ## Content model
 
-Adding a new work experience or project means **adding an MDX file** under `data/work/` or `data/projects/` with frontmatter matching `workSchema` / `projectSchema` in `config/schemas.ts` — not writing a new component or hardcoding data in TSX.
+Adding a new work experience or project means **adding an MDX file** under `data/work/` or `data/projects/` with frontmatter matching `workSchema` / `projectSchema` in `config/schemas.ts` — not writing a new component or hardcoding data in TSX. A work entry also needs `summary`, one line of at most 100 characters for the home page Experience ledger (`overview` stays the case study lead), and `country`, shown in the expanded ledger row. The build-time schema is in `actions/content-collections.ts`; keep `workSchema` in sync with it.
 
 Multiple positions at the same company are already supported: `lib/utils.ts`'s `groupWorkByCompany()` groups `data/work/*.mdx` entries by `company` field into `WorkExperienceGroup[]`, rendered by `components/app/work-experience-item.tsx` (company header) + `work-position-item.tsx` (per-position accordion row). Don't build a separate mechanism for "same company, new role" — add another MDX file with the same `company` value.
 
