@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useChatDock } from "@/providers/chat-provider"
 import {
   ArrowDownIcon,
@@ -110,6 +111,71 @@ function useScrolledPast(offset: number) {
   return past
 }
 
+// True while someone is typing in the message box or another form that sits
+// in the strip the dock covers, so the dock steps aside instead of floating
+// over the field. At rest the dock stays put, so "Ask me" is always there.
+// Only the focused form is watched, so forms that mount late count too.
+function useFormUnderDock(dockRef: React.RefObject<HTMLElement | null>) {
+  const pathname = usePathname()
+  const [covered, setCovered] = useState(false)
+  useEffect(() => {
+    let watched: Element | null = null
+    let observer: IntersectionObserver | undefined
+    const stop = () => {
+      observer?.disconnect()
+      observer = undefined
+      watched = null
+      setCovered(false)
+    }
+    const watch = (target: Element) => {
+      observer?.disconnect()
+      watched = target
+      // The bar plus the space under it, whatever is open above it.
+      const dock = dockRef.current
+      const bar = dock?.lastElementChild
+      if (!dock || !(bar instanceof HTMLElement)) return
+      const strip =
+        bar.offsetHeight + parseFloat(getComputedStyle(dock).paddingBottom)
+      observer = new IntersectionObserver(
+        ([entry]) => setCovered(entry.isIntersecting),
+        {
+          rootMargin: `-${Math.max(0, window.innerHeight - strip)}px 0px 0px 0px`,
+        }
+      )
+      observer.observe(target)
+    }
+    const formOf = (el: EventTarget | null) =>
+      el instanceof Element
+        ? el.closest("main [data-message-box], main form")
+        : null
+    const onFocusIn = (e: FocusEvent) => {
+      const target = formOf(e.target)
+      if (!target) stop()
+      else if (target !== watched) watch(target)
+    }
+    // Moving between fields fires focusout then focusin; only a blur to
+    // nothing ends the watch, so the dock doesn't flicker in between.
+    const onFocusOut = (e: FocusEvent) => {
+      if (!e.relatedTarget) stop()
+    }
+    const onResize = () => {
+      if (watched) watch(watched)
+    }
+    const focused = formOf(document.activeElement)
+    if (focused) watch(focused)
+    document.addEventListener("focusin", onFocusIn)
+    document.addEventListener("focusout", onFocusOut)
+    window.addEventListener("resize", onResize)
+    return () => {
+      document.removeEventListener("focusin", onFocusIn)
+      document.removeEventListener("focusout", onFocusOut)
+      window.removeEventListener("resize", onResize)
+      stop()
+    }
+  }, [pathname, dockRef])
+  return covered
+}
+
 export function Dock() {
   const { dockState, closeChat, openChat, loadEngine, queued } = useChatDock()
   const {
@@ -139,6 +205,8 @@ export function Dock() {
       : "links"
 
   const containerRef = useRef<HTMLElement>(null)
+  const formUnderDock = useFormUnderDock(containerRef)
+  const tucked = mode === "links" && formUnderDock
   const askRef = useRef<HTMLButtonElement>(null)
   const previousMode = useRef(mode)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
@@ -262,7 +330,9 @@ export function Dock() {
         tabIndex={-1}
         aria-label="Chat and links"
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] outline-none print:hidden"
+          "fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] outline-none transition-[translate,opacity] duration-300 motion-reduce:transition-none print:hidden",
+          tucked &&
+            "pointer-events-none translate-y-full opacity-0"
         )}
       >
         <AnimatePresence>

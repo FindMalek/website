@@ -417,6 +417,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps a focused element clear of the dock. */
+    scroll-padding-bottom: 6rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
