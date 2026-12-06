@@ -776,8 +776,8 @@ export class NightSkyScene {
 
     // Wired earphones: a bud in the ear, the cable down the chest to a pocket.
     const ear = f(-0.6, 0.6)
-    ctx.strokeStyle = tone(0.72, D.lit)
-    ctx.lineWidth = 0.8
+    ctx.strokeStyle = tone(0.9, D.lit)
+    ctx.lineWidth = Math.max(0.8, 1.05 / (this.k * sc))
     ctx.beginPath()
     ctx.moveTo(ear.x, ear.y)
     ctx.quadraticCurveTo(f(5, 6).x, f(5, 6).y, -22, -8)
@@ -787,7 +787,7 @@ export class NightSkyScene {
 
     ctx.globalCompositeOperation = "lighter"
     const ember = 0.5 + 0.5 * drag + 0.06 * Math.sin(t * 9)
-    const glowR = 3.5 + 5 * drag
+    const glowR = 2 + 3 * drag
     const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, glowR)
     glow.addColorStop(
       0,
@@ -800,7 +800,7 @@ export class NightSkyScene {
     ctx.fill()
     ctx.fillStyle = `rgb(255,0,${Math.round(255 * ember)})`
     ctx.beginPath()
-    ctx.arc(tip.x, tip.y, 0.9, 0, TAU)
+    ctx.arc(tip.x, tip.y, Math.max(0.9, 1.1 / (this.k * sc)), 0, TAU)
     ctx.fill()
 
     this.drawSmoke(ctx, t, tip, mouth, exhale)
@@ -872,7 +872,7 @@ export class NightSkyScene {
       const spin = c * 16 + i
       ctx.fillStyle = tone(0.45, DEPTH.leaf)
       ctx.beginPath()
-      ctx.ellipse(x, y, 1.7, 0.5 + 0.6 * Math.abs(Math.sin(spin)), spin, 0, TAU)
+      ctx.ellipse(x, y, 2.6, 0.9 + 0.9 * Math.abs(Math.sin(spin)), spin, 0, TAU)
       ctx.fill()
     }
   }
