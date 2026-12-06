@@ -232,7 +232,7 @@ export function ServiceMap() {
     >
       <div className="p-4 sm:p-6">
         <div
-          role="radiogroup"
+          role="group"
           aria-label="Where the request comes from"
           className="bg-foreground/[0.04] grid grid-cols-3 gap-1 rounded-full p-1"
         >
@@ -240,8 +240,7 @@ export function ServiceMap() {
             <button
               key={o.id}
               type="button"
-              role="radio"
-              aria-checked={origin === o.id}
+              aria-pressed={origin === o.id}
               onClick={() => pick(o.id, serviceId)}
               className={cn(
                 "rounded-full px-2 py-1.5 text-[0.75rem] transition-colors sm:text-[0.8125rem]",
