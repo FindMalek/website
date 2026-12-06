@@ -1,8 +1,6 @@
-import { createHash } from "node:crypto"
+import { createHash, randomBytes } from "node:crypto"
 
 const TIMEOUT_MS = 5000
-// A fixed salt keeps the token stable so Next can cache these fetches.
-const SALT = "findmalek"
 
 export interface NowPlayingTrack {
   title: string
@@ -29,38 +27,40 @@ function getConfig() {
   return { url: url.replace(/\/$/, ""), user, password }
 }
 
-function buildUrl(endpoint: string, params: Record<string, string>) {
+// Credentials go in a form body (OpenSubsonic formPost) so they never land in a URL, span or log.
+function navidromeFetch(endpoint: string, params: Record<string, string>) {
   const config = getConfig()
   if (!config) return null
 
-  const query = new URLSearchParams({
+  const salt = randomBytes(8).toString("hex")
+  const body = new URLSearchParams({
     u: config.user,
     t: createHash("md5")
-      .update(config.password + SALT)
+      .update(config.password + salt)
       .digest("hex"),
-    s: SALT,
+    s: salt,
     v: "1.16.1",
     c: "findmalek",
     f: "json",
     ...params,
   })
 
-  return `${config.url}/rest/${endpoint}?${query}`
+  return fetch(`${config.url}/rest/${endpoint}`, {
+    method: "POST",
+    body,
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
 }
 
 async function subsonic<T>(
   endpoint: string,
-  params: Record<string, string>,
-  revalidate: number
+  params: Record<string, string>
 ): Promise<T | null> {
-  const url = buildUrl(endpoint, params)
-  if (!url) return null
+  const request = navidromeFetch(endpoint, params)
+  if (!request) return null
 
   try {
-    const response = await fetch(url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      next: { revalidate },
-    })
+    const response = await request
     if (!response.ok) throw new Error(response.statusText)
 
     const body = (await response.json()) as {
@@ -97,8 +97,7 @@ export async function getCurrentTrackCached() {
 export async function getCurrentTrack(): Promise<NowPlayingTrack | null> {
   const live = await subsonic<{ nowPlaying?: { entry?: SubsonicEntry[] } }>(
     "getNowPlaying",
-    {},
-    0
+    {}
   )
   // getNowPlaying lists every user's live plays, so a read-only service
   // account can report Malek's. NAVIDROME_LISTENER is whose plays to show.
@@ -122,13 +121,11 @@ export async function getCurrentTrack(): Promise<NowPlayingTrack | null> {
 }
 
 export async function fetchCoverArt(id: string): Promise<Response | null> {
-  const url = buildUrl("getCoverArt", { id, size: "300" })
-  if (!url) return null
+  const request = navidromeFetch("getCoverArt", { id, size: "300" })
+  if (!request) return null
 
   try {
-    const response = await fetch(url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
+    const response = await request
     return response.ok &&
       response.headers.get("content-type")?.startsWith("image/")
       ? response
