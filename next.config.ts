@@ -4,6 +4,8 @@ import { createContentCollectionPlugin } from "@content-collections/next";
 const nextConfig: NextConfig = {
   // Self-hosted on Dokploy: the Dockerfile ships only .next/standalone.
   output: "standalone",
+  // The Dockerfile copies public/ itself; og-image's dynamic path would otherwise trace all of it in again.
+  outputFileTracingExcludes: { "*": ["public/**"] },
   images: {
     deviceSizes: [640, 828, 1200, 1920],
     imageSizes: [16, 32, 40, 48, 64, 96, 128, 256],
