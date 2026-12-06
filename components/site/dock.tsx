@@ -330,9 +330,8 @@ export function Dock() {
         tabIndex={-1}
         aria-label="Chat and links"
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] outline-none transition-[translate,opacity] duration-300 motion-reduce:transition-none print:hidden",
-          tucked &&
-            "pointer-events-none translate-y-full opacity-0"
+          "pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] outline-none transition-[translate,opacity] duration-300 motion-reduce:transition-none print:hidden",
+          tucked && "translate-y-full opacity-0"
         )}
       >
         <AnimatePresence>
@@ -346,7 +345,7 @@ export function Dock() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={transition}
-              className="glass relative mb-2 flex max-h-[min(62vh,640px)] w-full max-w-[640px] flex-col overflow-hidden rounded-3xl shadow-2xl"
+              className="glass pointer-events-auto relative mb-2 flex max-h-[min(62vh,640px)] w-full max-w-[640px] flex-col overflow-hidden rounded-3xl shadow-2xl"
             >
               <div className="border-glass-border flex items-center justify-between border-b px-4 py-2.5">
                 <div className="flex items-center gap-2">
@@ -429,7 +428,7 @@ export function Dock() {
         </AnimatePresence>
 
         {mode !== "links" && (engine === "failed" || hasError) && (
-          <div className="mb-2 flex w-full justify-center">
+          <div className="mb-2 flex w-full justify-center [&>*]:pointer-events-auto">
             {engine === "failed" ? (
               <ContactChatBotErrorMessage
                 message={ENGINE_FAILED}
@@ -450,6 +449,7 @@ export function Dock() {
           style={{ borderRadius: 28 }}
           className={cn(
             "glass flex items-center shadow-[0_8px_32px_-12px_rgb(0_0_0/0.35)]",
+            !tucked && "pointer-events-auto",
             mode === "links"
               ? "gap-1 p-1.5"
               : "w-full max-w-[640px] gap-2 p-1.5"
