@@ -147,7 +147,7 @@ export async function Intro() {
               data-umami-event-target="studying"
             >
               <a
-                href={school.website.url}
+                href={school.website?.url || undefined}
                 target="_blank"
                 rel="noreferrer"
                 data-umami-event="bio-click"
