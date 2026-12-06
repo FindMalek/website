@@ -91,7 +91,7 @@ The box is also where my music lives. Navidrome serves the library, and lodesong
   context="Every preview is a new hostname, and a busy week means a lot of them."
   considered="One Let's Encrypt certificate per host, Traefik's default and how it started."
   chose="One wildcard for *.findmalek.engineer and one for *.preview.findmalek.engineer, issued over DNS-01. Routers keep their resolver, and Traefik skips issuing for a host an existing certificate covers."
-  tradeoff="The box holds an API token for my DNS provider. In return a new preview costs no certificate order at all."
+  tradeoff="Wildcards only come over DNS-01, so issuing depends on my DNS provider's API. In return a new preview costs no certificate order at all."
 />
 
 <Decision
