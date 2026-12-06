@@ -89,6 +89,8 @@ motion and use polite screen-reader announcements.
   with tool calling disabled on the final step.
 - At most 600 output tokens per step, including tool arguments and any reasoning.
 - No automatic model-request retries.
+- In-memory rate limit (`allowChat` in `lib/chatbot-request.ts`): 10 messages a
+  minute per IP, 30 a minute and 500 a day across everyone, then a 429.
 - Twelve recent messages; old retrieval payloads are reduced before transmission.
 - Text-only visitor input, up to 2,000 characters per message and a 48 KB request.
 - Request cancellation propagates to the model. The route has a 30-second
@@ -112,7 +114,7 @@ controls are configured by these code changes. Check the grant's expiry date too
 The local request/retrieval/activity tests run without paid model calls:
 
 ```sh
-pnpm exec esbuild evals/chatbot-request.test.ts evals/chatbot-behavior.test.ts evals/chatbot-prompt.test.ts evals/chat-telemetry.test.ts --bundle --platform=node --outdir=.next/chat-tests
+pnpm dlx esbuild@0.28.1 evals/chatbot-request.test.ts evals/chatbot-behavior.test.ts evals/chatbot-prompt.test.ts evals/chat-telemetry.test.ts --bundle --platform=node --outdir=.next/chat-tests
 node --test .next/chat-tests/*.js
 ```
 

@@ -19,13 +19,20 @@ import {
   stripHtml,
 } from "@/lib/chatbot-context"
 import { buildChatPrompt } from "@/lib/chatbot-prompt"
-import { parseChatRequest } from "@/lib/chatbot-request"
+import { allowChat, parseChatRequest } from "@/lib/chatbot-request"
 import { getResumeData } from "@/lib/get-resume-data"
 import { sanitizeMessages } from "@/lib/utils"
 
 export const maxDuration = 30
 
 export async function POST(req: Request) {
+  if (!allowChat(req.headers)) {
+    return Response.json(
+      { error: "Too many messages. Try later or reach me at hi@findmalek.com." },
+      { status: 429 }
+    )
+  }
+
   let request: Awaited<ReturnType<typeof parseChatRequest>>
   try {
     request = await parseChatRequest(req)
