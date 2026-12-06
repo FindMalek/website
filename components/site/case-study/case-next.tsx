@@ -47,7 +47,7 @@ function CaseLink({
       )}
     >
       <div className="min-w-0">
-        <p className="eyebrow">{isNext ? "Next case study" : "Previous"}</p>
+        <p className="eyebrow">{isNext ? "Next case study" : "Previous case study"}</p>
         <p className="mt-2 font-medium">
           {work.title}
           {isNext && (
