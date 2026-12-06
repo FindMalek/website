@@ -51,7 +51,7 @@ export function RefreshCapacity() {
                 )}
               >
                 <span className="font-medium">visit {i + 1}</span>
-                <span className="truncate opacity-80">{label}</span>
+                <span className="truncate">{label}</span>
               </li>
             ))}
           </ol>

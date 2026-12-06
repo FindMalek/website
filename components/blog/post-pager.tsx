@@ -16,11 +16,7 @@ export function PostPager({ previous, next }: PostPagerProps) {
     <nav aria-label="More posts" className="grid gap-2 sm:grid-cols-2">
       {previous && <PagerLink post={previous} direction="previous" />}
       {next && (
-        <PagerLink
-          post={next}
-          direction="next"
-          className={cn("sm:col-start-2", !previous && "sm:col-start-2")}
-        />
+        <PagerLink post={next} direction="next" className="sm:col-start-2" />
       )}
     </nav>
   )
