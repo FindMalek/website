@@ -55,12 +55,13 @@ export const ChatEngine = memo(function ChatEngine({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Open the transcript whenever a message is added (from a send), never
-  // from closing it, so closing sticks until the next send.
+  // Open the transcript when a question goes out. The reply arriving doesn't
+  // reopen it, so closing the chat sticks until the next send.
   useEffect(() => {
-    if (chat.messages.length > previousMessageCount.current) onMessageAdded()
+    const added = chat.messages.length > previousMessageCount.current
     previousMessageCount.current = chat.messages.length
-  }, [chat.messages.length, onMessageAdded])
+    if (added && chat.messages.at(-1)?.role === "user") onMessageAdded()
+  }, [chat.messages, onMessageAdded])
 
   const replyRef = useRef({
     id: "",
