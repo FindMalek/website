@@ -1,9 +1,8 @@
 import { CONTRIBUTIONS } from "@/config/consts"
+import { getMultipleRepoInfo } from "@/lib/github"
 
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
-
-import { getMultipleRepoInfo } from "@/actions/github"
 
 function repoName(url: string) {
   const [owner, name] = url.replace("https://github.com/", "").split("/")

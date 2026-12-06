@@ -30,6 +30,7 @@ export function useEmailForm(toolCall: ToolCallLike) {
       name: "",
       email: "",
       message: "",
+      website: "",
     },
   })
 
@@ -73,6 +74,7 @@ export function useEmailForm(toolCall: ToolCallLike) {
         name: values.name,
         contactPurpose: values.message,
         conversation: conversationHistory,
+        website: values.website,
       })
 
       updateState("isSubmitted", true)

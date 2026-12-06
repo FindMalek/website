@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
   images: {
     // Rendered by app/opengraph-image.tsx.
     default: `${url}/opengraph-image`,
-    notFound: `${url}/not-found.png`,
+    notFound: `${url}/opengraph-image`,
     logo: `${url}/about/author.png`,
   },
   links: {

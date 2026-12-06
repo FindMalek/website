@@ -3,7 +3,7 @@ import { test } from "node:test"
 
 process.env.RESEND_API_KEY = "re_test"
 
-async function send(input: typeof contact) {
+async function send(input: typeof contact & { website?: string }) {
   const { sendContactEmailIntroduction } = await import("../actions/resend")
   return sendContactEmailIntroduction(input)
 }
@@ -37,6 +37,12 @@ test("contact email only goes to the owner", async (t) => {
 test("contact email rejects oversized input", async (t) => {
   const recipients = captureSends(t)
   await send({ ...contact, name: "a".repeat(10_000) })
+  assert.equal(recipients.length, 0)
+})
+
+test("contact email drops honeypot submissions", async (t) => {
+  const recipients = captureSends(t)
+  await send({ ...contact, website: "spam.example" })
   assert.equal(recipients.length, 0)
 })
 

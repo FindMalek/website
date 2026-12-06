@@ -18,6 +18,17 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 - Env and build args live in the Dokploy app (Environment tab). Nothing secret
   is in the repo.
 
+## Staging
+
+- Dokploy app `website-staging`, branch `staging`, Dockerfile build, domain
+  `staging.website.findmalek.engineer` (`certResolver: vercel`).
+- Build args: `NEXT_PUBLIC_APP_URL=https://staging.website.findmalek.engineer`
+  (canonical and `og:url` follow it) and `SITE_NOINDEX=1`.
+- Runtime: `OBS_ENVIRONMENT=staging`. Browser errors are tagged `staging` from
+  the hostname.
+- Public DNS for that name still falls through to the Vercel wildcard, so it
+  is not reachable from outside until a record points it at the box.
+
 ## PR previews
 
 `.github/workflows/preview.yml` runs on every same-repo PR (opened, reopened,
@@ -114,6 +125,11 @@ Order:
    (today it falls through to the Vercel wildcard).
 3. Wait for `dig +short www.malekgarahellal.com` to return the home IP, then
    check `https://www.malekgarahellal.com/api/health` and `/sitemap.xml`.
-4. Disable Vercel git deploys (Project → Settings → Git → disconnect, or
-   `git.deploymentEnabled: false`) so pushes stop building on Vercel. Keep the
+4. Before or with the flip, check `website-production`'s build arg
+   `NEXT_PUBLIC_APP_URL` is `https://www.malekgarahellal.com` (or unset):
+   `config/site.ts` builds canonical URLs, the sitemap and OG URLs from it,
+   so `website.findmalek.engineer` there would make that the canonical host.
+5. Disable Vercel git deploys (Project → Settings → Git → disconnect, or
+   `git.deploymentEnabled: false`, already in `vercel.json` but only read once
+   it reaches `main`) so pushes stop building on Vercel. Keep the
    Vercel project until the homelab has served traffic for a while.
