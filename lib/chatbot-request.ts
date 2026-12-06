@@ -10,6 +10,11 @@ const MINUTE = 60_000
 export function allowChat(headers: Headers) {
   return rateLimit(
     { key: `chat:${clientIp(headers)}`, limit: 10, windowMs: MINUTE },
+    {
+      key: `chat:day:${clientIp(headers)}`,
+      limit: 80,
+      windowMs: 1440 * MINUTE,
+    },
     { key: "chat:all", limit: 30, windowMs: MINUTE },
     { key: "chat:day", limit: 500, windowMs: 1440 * MINUTE }
   ).ok

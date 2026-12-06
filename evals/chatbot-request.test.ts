@@ -112,3 +112,15 @@ test("rate limits one visitor after 10 messages a minute", () => {
   assert.equal(allowChat(headers), false)
   assert.ok(allowChat(new Headers({ "x-forwarded-for": "203.0.113.8" })))
 })
+
+test("caps one visitor at 80 messages a day", (t) => {
+  let now = Date.now()
+  t.mock.method(Date, "now", () => now)
+  const headers = new Headers({ "x-forwarded-for": "203.0.113.20" })
+  for (let sent = 0; sent < 80; sent++) {
+    if (sent % 10 === 0) now += 61_000
+    assert.ok(allowChat(headers))
+  }
+  now += 61_000
+  assert.equal(allowChat(headers), false)
+})

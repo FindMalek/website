@@ -90,7 +90,8 @@ motion and use polite screen-reader announcements.
 - At most 600 output tokens per step, including tool arguments and any reasoning.
 - No automatic model-request retries.
 - In-memory rate limit (`allowChat` in `lib/chatbot-request.ts`): 10 messages a
-  minute per IP, 30 a minute and 500 a day across everyone, then a 429.
+  minute and 80 a day per IP, 30 a minute and 500 a day across everyone, then
+  a 429.
 - Twelve recent messages; old retrieval payloads are reduced before transmission.
 - Text-only visitor input, up to 2,000 characters per message and a 48 KB request.
 - Request cancellation propagates to the model. The route has a 30-second
