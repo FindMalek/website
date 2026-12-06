@@ -20,10 +20,24 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "img.logo.dev" },
     ],
   },
-  // PR previews build with SITE_NOINDEX=1 so search engines skip them.
   async headers() {
-    if (process.env.SITE_NOINDEX !== "1") return []
+    // public/ filenames aren't hashed, so cache for a day and revalidate in the background.
+    const assets = [
+      {
+        source:
+          "/:dir(project|work|blog|about|logos)/:file(.+\\.(?:png|jpe?g|webp|avif|gif|svg|mp4|webm))",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ]
+    // PR previews build with SITE_NOINDEX=1 so search engines skip them.
+    if (process.env.SITE_NOINDEX !== "1") return assets
     return [
+      ...assets,
       {
         source: "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
