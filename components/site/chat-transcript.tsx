@@ -1,24 +1,54 @@
 "use client"
 
-import { memo, useEffect, useLayoutEffect, useRef, useState } from "react"
+import {
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react"
 import dynamic from "next/dynamic"
 import type { ChatEngineValue } from "@/providers/chat-engine"
 import { useChatSession } from "@/providers/chat-provider"
+import type { UIMessage } from "ai"
 import { ArrowDownIcon } from "lucide-react"
 
 import { CHAT_GREETING, CHAT_GREETING_ID } from "@/config/consts"
 import { getChatActivityLabel } from "@/lib/chatbot-activity"
+import { reportError } from "@/lib/report-error"
+import { cn, getMessageText } from "@/lib/utils"
 
 import { ChatActivityStatus } from "@/components/app/chat-activity-status"
 import { ContactSuggestedPrompts } from "@/components/app/contact-suggeted-prompts"
 import { Icons } from "@/components/shared/icons"
 
 // The transcript renderer pulls in markdown, code highlighting and math, so
-// it only loads once someone shows intent to chat.
+// it only loads once someone shows intent to chat. If its chunk fails, the
+// transcript falls back to plain text instead of taking the page down.
+let chatMessagePromise: Promise<ComponentType<{ message: UIMessage }>> | null =
+  null
 export const loadChatMessage = () =>
-  import("@/components/app/contact-chat-message").then(
-    (m) => m.ContactChatMessage
+  (chatMessagePromise ??= import("@/components/app/contact-chat-message").then(
+    (m) => m.ContactChatMessage,
+    (error) => {
+      reportError(error, "chat-message-load")
+      return PlainChatMessage
+    }
+  ))
+
+function PlainChatMessage({ message }: { message: UIMessage }) {
+  return (
+    <p
+      className={cn(
+        "whitespace-pre-wrap text-sm",
+        message.role === "user" && "text-muted-foreground text-right"
+      )}
+    >
+      {getMessageText(message)}
+    </p>
   )
+}
 const ContactChatMessage = dynamic(loadChatMessage, { ssr: false })
 
 type Message = ChatEngineValue["messages"][number]

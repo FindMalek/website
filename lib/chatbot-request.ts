@@ -1,7 +1,7 @@
 import { safeValidateUIMessages, type UIMessage } from "ai"
 import { z } from "zod/v3"
 
-import { HOME_SECTION_IDS } from "@/config/consts"
+import { HOME_SECTION_IDS, MAX_MESSAGE_LENGTH } from "@/config/consts"
 import { trimChatHistory } from "@/lib/chatbot-history"
 import { clientIp, rateLimit } from "@/lib/rate-limit"
 
@@ -74,7 +74,8 @@ export async function parseChatRequest(req: Request) {
         message.role === "user" &&
         message.parts
           .filter((part) => part.type === "text")
-          .reduce((length, part) => length + part.text.length, 0) > 2000
+          .reduce((length, part) => length + part.text.length, 0) >
+          MAX_MESSAGE_LENGTH
     )
   ) {
     throw new Error("Please keep each message under 2,000 characters.")

@@ -35,7 +35,7 @@ function reportVital(metric: { name: string; value: number; rating?: string }) {
 // scroll depth per page and Core Web Vitals.
 export function Telemetry() {
   const pathname = usePathname()
-  const { draft, session } = useChatActions()
+  const { session } = useChatActions()
   const turn = useRef(0)
   const opened = useRef(false)
   const seenTools = useRef(new Set<string>())
@@ -65,7 +65,7 @@ export function Telemetry() {
         track("chat-open", { page: window.location.pathname })
       }
       if (activity.type === "submit") {
-        const text = draft.get()
+        const text = activity.text
         turn.current += 1
         const guess = classify(text)
         const { persona, changed } = mergePersona(guess)
@@ -79,7 +79,7 @@ export function Telemetry() {
         if (changed) identify({ persona, persona_source: "chat" })
       }
     })
-  }, [draft])
+  }, [])
 
   // Each tool the bot opens (pricing, email, meeting, CV) counts once.
   // Read from the store directly, so streamed tokens never render this.

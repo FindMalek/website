@@ -28,11 +28,11 @@ import {
 } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { MAX_MESSAGES_ALLOWED } from "@/config/consts"
+import { MAX_MESSAGE_LENGTH, MAX_MESSAGES_ALLOWED } from "@/config/consts"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { emitChatActivity } from "@/lib/chat-activity"
-import { chatErrorMessage } from "@/lib/chat-error"
+import { chatErrorKind, chatErrorMessage } from "@/lib/chat-error"
 import { useStore, type Store } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
@@ -218,6 +218,7 @@ const DraftInput = memo(function DraftInput({
           e.currentTarget.form?.requestSubmit()
         }
       }}
+      maxLength={MAX_MESSAGE_LENGTH}
       placeholder="Ask about my work, stack or projects"
       aria-label="Ask a question"
       aria-describedby={describedBy}
@@ -225,6 +226,23 @@ const DraftInput = memo(function DraftInput({
       rows={1}
       className="placeholder:text-muted-foreground field-sizing-content max-h-40 min-h-10 w-full flex-1 resize-none bg-transparent px-1 py-2.5 text-base outline-none sm:text-[0.9375rem]"
     />
+  )
+})
+
+// Shows only near the limit, so below it a keystroke doesn't render this.
+const DraftCounter = memo(function DraftCounter({
+  draft,
+}: {
+  draft: Store<string>
+}) {
+  const length = useStore(draft, (text) =>
+    text.length > MAX_MESSAGE_LENGTH - 200 ? text.length : 0
+  )
+  if (!length) return null
+  return (
+    <span className="text-faint-foreground shrink-0 self-center text-[0.6875rem] tabular-nums">
+      {length}/{MAX_MESSAGE_LENGTH}
+    </span>
   )
 })
 
@@ -258,9 +276,11 @@ export function Dock() {
   const openerRef = useRef<HTMLElement | null>(null)
   const previousMode = useRef(mode)
 
+  // Hover and focus only warm a load that hasn't failed; after a failure
+  // only a click or Retry tries again.
   const preload = () => {
-    loadEngine()
-    loadChatMessage().catch(() => {})
+    if (engine !== "failed") loadEngine()
+    void loadChatMessage()
   }
 
   const backToLinks = () => {
@@ -275,6 +295,11 @@ export function Dock() {
     },
     [draft]
   )
+
+  const startOver = () => {
+    const chat = session.get()
+    if (chat) draft.set(chat.startOver().slice(0, MAX_MESSAGE_LENGTH))
+  }
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -291,10 +316,7 @@ export function Dock() {
     }
 
     const text = draft.get()
-    if (text.trim()) {
-      emitChatActivity({ type: "submit" })
-      send(text)
-    }
+    if (text.trim()) send(text)
   }
 
   // Outside click or Escape steps back one level: open chat to the input,
@@ -310,7 +332,7 @@ export function Dock() {
       } else if (!draft.get().trim()) setComposing(false)
     }
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key !== "Escape") return
+      if (e.key !== "Escape" || e.isComposing) return
       closeChat()
       setComposing(false)
     }
@@ -470,12 +492,21 @@ export function Dock() {
               {engine === "failed" ? (
                 <ContactChatBotErrorMessage
                   message={ENGINE_FAILED}
-                  onRetry={loadEngine}
+                  action={{ label: "Retry", onClick: loadEngine }}
                 />
               ) : (
                 <ContactChatBotErrorMessage
                   message={chatErrorMessage(error)}
-                  onRetry={() => session.get()?.retry()}
+                  action={
+                    chatErrorKind(error) === "retry"
+                      ? {
+                          label: "Retry",
+                          onClick: () => session.get()?.retry(),
+                        }
+                      : chatErrorKind(error) === "invalid"
+                        ? { label: "Start over", onClick: startOver }
+                        : undefined
+                  }
                 />
               )}
             </div>
@@ -592,6 +623,7 @@ export function Dock() {
                       describedBy={isOpen ? "chat-notice-panel" : "chat-notice"}
                     />
                   )}
+                  <DraftCounter draft={draft} />
                   {!isOpen && hasConversation && (
                     <button
                       type="button"

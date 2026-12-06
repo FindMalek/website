@@ -347,6 +347,9 @@ export const FEATURE_OPTIONS: FeatureOption[] = [
 
 export const MAX_MESSAGES_ALLOWED = 20
 
+// The server rejects a longer message, so the input stops here.
+export const MAX_MESSAGE_LENGTH = 2000
+
 // The home page sections the chat is told about, in page order.
 export const HOME_SECTION_IDS = [
   "intro",
