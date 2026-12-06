@@ -21,6 +21,9 @@ import { Frame } from "../frame"
 
 type Origin = "internet" | "wifi" | "tailnet"
 
+// Flip once public DNS for malekgarahellal.com points at the box.
+const CUTOVER_DONE = false
+
 interface Service {
   id: string
   name: string
@@ -132,6 +135,38 @@ function route(origin: Origin, service: Service): Route {
     label: service.name,
     state,
   })
+
+  if (service.id === "website" && !CUTOVER_DONE) {
+    return {
+      steps: [
+        origin === "internet"
+          ? { Icon: GlobeIcon, label: "Visitor", state: "ok" }
+          : { Icon: LaptopIcon, label: "My laptop", state: "ok" },
+        { Icon: SignpostIcon, label: "Public DNS", state: "fail" },
+        { Icon: RouterIcon, label: "Router", state: "off" },
+        traefik("off"),
+        target("off"),
+      ],
+      status: "Cutover pending",
+      ok: false,
+      note: "Built and running on the box. Public DNS for malekgarahellal.com still points at Vercel, so the box doesn't serve it yet.",
+    }
+  }
+
+  if (origin === "wifi" && service.id === "website") {
+    return {
+      steps: [
+        { Icon: LaptopIcon, label: "My laptop", state: "ok" },
+        { Icon: SignpostIcon, label: "Router DNS", state: "off" },
+        { Icon: RouterIcon, label: "Router", state: "off" },
+        traefik("off"),
+        target("off"),
+      ],
+      status: "Not yet",
+      ok: false,
+      note: "On Nov 18 this site still ran on Vercel, so the outage didn't touch it.",
+    }
+  }
 
   if (origin === "tailnet" && service.id === "website") {
     const outside = route("internet", service)
@@ -447,7 +482,11 @@ export function ServiceMap() {
                 Who can open it
               </dt>
               <dd className="text-foreground/90 mt-0.5 text-[0.875rem]">
-                {service.tailnetOnly ? "Only my tailnet" : "Anyone"}
+                {service.id === "website" && !CUTOVER_DONE
+                  ? "Cutover pending"
+                  : service.tailnetOnly
+                    ? "Only my tailnet"
+                    : "Anyone"}
                 {service.host && (
                   <span className="text-muted-foreground block break-all font-mono text-[0.6875rem]">
                     {service.host}
@@ -463,7 +502,7 @@ export function ServiceMap() {
                 {service.memory}
               </dd>
             </div>
-            {service.replaced && (
+            {service.replaced && (service.id !== "website" || CUTOVER_DONE) && (
               <div>
                 <dt className="text-faint-foreground text-[0.75rem]">
                   Replaced
