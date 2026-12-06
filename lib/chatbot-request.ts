@@ -1,3 +1,5 @@
+import { createHash, timingSafeEqual } from "node:crypto"
+
 import { safeValidateUIMessages, type UIMessage } from "ai"
 import { z } from "zod/v3"
 
@@ -6,8 +8,20 @@ import { clientIp, rateLimit } from "@/lib/rate-limit"
 
 const MINUTE = 60_000
 
+function digest(value: string) {
+  return createHash("sha256").update(value).digest()
+}
+
+// Lets pnpm eval:chat run its whole dataset against a deployed site.
+function hasBypass(headers: Headers) {
+  const token = process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+  const sent = headers.get("x-chat-bypass")
+  return !!token && !!sent && timingSafeEqual(digest(token), digest(sent))
+}
+
 // Caps model spend: a turn costs real money and holds an after() task for up to 12s.
 export function allowChat(headers: Headers) {
+  if (hasBypass(headers)) return true
   return rateLimit(
     { key: `chat:${clientIp(headers)}`, limit: 10, windowMs: MINUTE },
     {

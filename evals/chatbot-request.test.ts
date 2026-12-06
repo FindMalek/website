@@ -124,3 +124,20 @@ test("caps one visitor at 80 messages a day", (t) => {
   now += 61_000
   assert.equal(allowChat(headers), false)
 })
+
+test("lets the eval token past the limit, and nothing else", () => {
+  process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN = "eval-token-1234567890"
+  try {
+    const ip = { "x-forwarded-for": "203.0.113.30" }
+    const withToken = new Headers({
+      ...ip,
+      "x-chat-bypass": "eval-token-1234567890",
+    })
+    for (let sent = 0; sent < 12; sent++) assert.ok(allowChat(withToken))
+    const wrong = new Headers({ ...ip, "x-chat-bypass": "guess" })
+    for (let sent = 0; sent < 10; sent++) allowChat(wrong)
+    assert.equal(allowChat(wrong), false)
+  } finally {
+    delete process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+  }
+})

@@ -123,6 +123,9 @@ That also runs the server tests: rate limits, the contact email, now playing,
 GlitchTip scrubbing and the site URL.
 
 After configuring a real key, start the site and run `pnpm eval:chat` to check
-factual answers and contact tools. This uses the selected provider and spends
+factual answers and contact tools. Against a deployed site (`EVAL_BASE_URL`), set the
+same `CHAT_RATE_LIMIT_BYPASS_TOKEN` on the server and in your shell, or the
+rate limit answers 429 after 10 questions. The eval sends it as
+`x-chat-bypass`; leave the variable unset in production otherwise. This uses the selected provider and spends
 API credits. Also manually check multi-turn follow-ups, activity indicators,
 tool errors, cancellation, French/Arabic responses, and mobile/reduced-motion UI.
