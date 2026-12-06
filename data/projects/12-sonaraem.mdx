@@ -184,7 +184,7 @@ A few things that didn't work on the first attempt — the actual interesting pa
 
 Beyond these fixes, a few PRs reflect the kind of infrastructure work a pipeline like this actually needs once it's past the demo stage: moving Spotify sync off the request path into a durable background job ([#303](https://github.com/FindMalek/sonaraem/pull/303)), normalizing LLM classification output into its own [`track_analysis` table](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/db/src/schema/track-analysis.ts#L11-L39) instead of loose JSON ([#278](https://github.com/FindMalek/sonaraem/pull/278)), instrumenting every external API call — Spotify, LRCLib, OpenAI, Groq — for observability ([#249](https://github.com/FindMalek/sonaraem/pull/249)), auto-deploying Trigger.dev tasks on merge to main ([#276](https://github.com/FindMalek/sonaraem/pull/276)), and most recently, extracting a swappable [`packages/ai-provider`](https://github.com/FindMalek/sonaraem/tree/7335f2b/packages/ai-provider) so the LLM client isn't hardcoded to one provider ([#316](https://github.com/FindMalek/sonaraem/pull/316)).
 
-One limitation I haven't fixed yet, in the interest of being honest about it: rate limiting is currently [in-memory per API process](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/orpc/src/utils/rate-limiter.ts#L1-L5), which means it stops being correct the moment this runs on more than one instance. Fine solo, on the list before it needs to scale.
+One limitation I didn't fix, in the interest of being honest about it: rate limiting was [in-memory per API process](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/orpc/src/utils/rate-limiter.ts#L1-L5), which meant it would stop being correct the moment this ran on more than one instance. Fine solo, on the list before it needed to scale.
 
 ---
 
@@ -304,7 +304,7 @@ That leaves growth to happen the other way. Instead of one instance trying to au
 
 ## Status
 
-Retired when its Spotify API access ended. The [self-hosting guide](https://github.com/FindMalek/sonaraem/pull/395) ([`SELFHOST.md`](https://github.com/FindMalek/sonaraem/blob/7335f2b/SELFHOST.md)) is still in the repo for anyone who wants to run a copy against their own Spotify developer app.
+Paused. The [self-hosting guide](https://github.com/FindMalek/sonaraem/pull/395) ([`SELFHOST.md`](https://github.com/FindMalek/sonaraem/blob/7335f2b/SELFHOST.md)) is still in the repo for anyone who wants to run a copy against their own Spotify developer app.
 
 Built and maintained solo: 201 commits, 175 pull requests and 234 issues of mine as of December 2026 — small, reviewable PRs rather than large batched commits, which is deliberate; it's the same discipline the fixes above came out of.
 
