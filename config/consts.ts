@@ -147,14 +147,6 @@ export const CLIENTS: Client[] = [
     href: "https://www.sa7abox.com",
     logo: "/clients/sa7abox.svg",
   },
-  {
-    name: "Midday",
-    href: "https://github.com/midday-ai/midday",
-  },
-  {
-    name: "Databuddy",
-    href: "https://github.com/FindMalek/Databuddy",
-  },
 ]
 
 // Manually curated display order for the top of the /projects grid --
@@ -253,10 +245,6 @@ export const CONTRIBUTIONS: Contribution[] = [
       { number: 20, title: "Feat/submission" },
       { number: 19, title: "Chore/secure api" },
     ],
-  },
-  {
-    repo: "https://github.com/midday-ai/midday",
-    pullRequests: [{ number: 39, title: "Typesafe theme-switch" }],
   },
   {
     repo: "https://github.com/withtally/tally-zero",

@@ -1,6 +1,4 @@
-// Who is probably on the other side, guessed from what they type. Only the
-// label leaves the browser, never the text. The strongest signal so far
-// wins for the rest of the session.
+// Guesses who is visiting from what they type; only the label leaves the browser, and the strongest signal wins.
 
 export type Persona = "recruiter" | "client" | "engineer" | "visitor"
 
@@ -11,8 +9,7 @@ const RANK: Record<Persona, number> = {
   recruiter: 3,
 }
 
-// Latin words use \b; Arabic has no ASCII word boundaries, so those are
-// plain substrings. A bare "role" isn't enough ("what role did you play").
+// Arabic has no ASCII word boundaries, so those are plain substrings; a bare "role" is too vague ("what role did you play").
 const RULES: [Persona, RegExp][] = [
   [
     "recruiter",
@@ -37,9 +34,14 @@ export function classify(text: string): Persona {
 
 const KEY = "persona"
 
+function isPersona(value: string | null): value is Persona {
+  return value !== null && Object.hasOwn(RANK, value)
+}
+
 export function currentPersona(): Persona {
   try {
-    return (sessionStorage.getItem(KEY) as Persona | null) ?? "visitor"
+    const stored = sessionStorage.getItem(KEY)
+    return isPersona(stored) ? stored : "visitor"
   } catch {
     return "visitor"
   }
