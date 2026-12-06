@@ -3,11 +3,10 @@ import { ChevronDownIcon } from "lucide-react"
 import type { Contribution, PullRequestCounts } from "@/types"
 
 import { CONTRIBUTIONS, GITHUB_HANDLE } from "@/config/consts"
+import { getMultipleRepoInfo, getPullRequestCounts } from "@/lib/github"
 
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
-
-import { getMultipleRepoInfo, getPullRequestCounts } from "@/actions/github"
 
 function repoName(url: string) {
   const [owner, name] = url.replace("https://github.com/", "").split("/")

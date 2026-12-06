@@ -1,4 +1,4 @@
-"use server"
+import "server-only"
 
 import { env } from "@/env"
 import { OpenSourceProject, PullRequestCounts } from "@/types"
