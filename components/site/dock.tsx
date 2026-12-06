@@ -252,8 +252,10 @@ export function Dock() {
   )
   const hasConversation = transcript.some((message) => message.role === "user")
 
+  // Hover and focus only warm a load that hasn't failed; after a failure
+  // only a click or Retry tries again.
   const preload = () => {
-    loadEngine()
+    if (engine !== "failed") loadEngine()
     void loadChatMessage()
   }
 
