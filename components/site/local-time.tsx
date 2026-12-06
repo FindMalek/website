@@ -16,10 +16,18 @@ function formatClock(timeZone: string) {
     minute: "2-digit",
     hourCycle: "h23",
   }).format(now)
-  const zoneMinutes =
-    (new Date(now.toLocaleString("en-US", { timeZone })).getTime() -
-      new Date(now.toLocaleString("en-US", { timeZone: "UTC" })).getTime()) /
-    60000
+  // "GMT+01:00", or "GMT" at UTC
+  const offset = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    timeZoneName: "longOffset",
+  })
+    .formatToParts(now)
+    .find((part) => part.type === "timeZoneName")
+    ?.value.match(/([+-])(\d{2}):(\d{2})/)
+  const zoneMinutes = offset
+    ? (offset[1] === "-" ? -1 : 1) *
+      (Number(offset[2]) * 60 + Number(offset[3]))
+    : 0
   const diff = Math.round(zoneMinutes + now.getTimezoneOffset())
   if (diff === 0) return time + " here, same time as you"
   const hours = Math.floor(Math.abs(diff) / 60)

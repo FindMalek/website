@@ -45,10 +45,11 @@ function splitLocation(location: string) {
 
 export async function Intro() {
   const resume = await getResumeData()
-  const { place, note } = splitLocation(resume.basics.location)
-  const school = resume.sections.education.items.find((item) =>
-    item.school.includes("ISIMM")
+  const { place, note } = splitLocation(resume.basics?.location ?? "")
+  const school = resume.sections?.education?.items?.find(
+    (item) => !item.hidden && item.school?.includes("ISIMM")
   )
+  const schoolYears = school?.period?.match(/\d{4}/g)?.join("–")
   const homeLab = allProjects.find(
     (project) =>
       project.href === "/projects/homelab" && project.status !== "draft"
@@ -104,7 +105,7 @@ export async function Intro() {
           </span>
         </div>
         <p className="text-muted-foreground mt-2 text-[0.9375rem]">
-          Senior full-stack engineer ·{" "}
+          Senior full-stack engineer{place && " · "}
           {note ? (
             <HoverNote
               below
@@ -192,7 +193,8 @@ export async function Intro() {
                     {school.school}
                   </span>
                   <span className="text-muted-foreground mt-0.5 block">
-                    {school.degree}, {school.period.match(/\d{4}/g)?.join("–")}
+                    {school.degree}
+                    {schoolYears && `, ${schoolYears}`}
                   </span>
                   <span className="text-muted-foreground block">
                     {school.grade}
