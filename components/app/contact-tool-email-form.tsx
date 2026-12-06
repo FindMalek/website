@@ -38,7 +38,7 @@ export function ContactToolEmailForm({ toolCall }: EmailFormProps) {
         </div>
         <p className="text-muted-foreground text-sm">
           Thank you for reaching out. I&apos;ll get back to you as soon as
-          possible. A confirmation has been sent to your email.
+          possible.
         </p>
       </div>
     )

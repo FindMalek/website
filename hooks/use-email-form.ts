@@ -68,12 +68,12 @@ export function useEmailForm(toolCall: ToolCallLike) {
         message: getMessageText(msg),
       }))
 
-      const result = await sendContactEmailIntroduction(
-        values.email,
-        values.name,
-        values.message,
-        conversationHistory
-      )
+      const result = await sendContactEmailIntroduction({
+        email: values.email,
+        name: values.name,
+        contactPurpose: values.message,
+        conversation: conversationHistory,
+      })
 
       updateState("isSubmitted", true)
 
