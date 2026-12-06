@@ -132,7 +132,7 @@ jobs:
   ci:
     name: ci
     needs: [lint, typecheck, unit, build, e2e]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
