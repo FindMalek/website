@@ -1,0 +1,48 @@
+pages: 46  titles>60: 17  descriptions>160: 36  no JSON-LD: ['/archive', '/blog']
+path | title len | desc len | og:image | JSON-LD types
+/ | 59 | 213 | opengraph-image?2f677496714c21a0 | WebSite,ProfilePage
+/archive | 27 | 92 | opengraph-image?c57a2c51504563f1 | 
+/work/jobflow | 73 | 199 | opengraph-image?56934e87c8c09038 | Article
+/work/function03 | 75 | 182 | opengraph-image?56934e87c8c09038 | Article
+/work/ceraghit | 69 | 251 | opengraph-image?56934e87c8c09038 | Article
+/work/hortensia | 58 | 210 | opengraph-image?56934e87c8c09038 | Article
+/work/endless-byte | 44 | 162 | opengraph-image?56934e87c8c09038 | Article
+/work/digital-army | 47 | 144 | opengraph-image?56934e87c8c09038 | Article
+/work/qtech | 60 | 209 | opengraph-image?56934e87c8c09038 | Article
+/work/deepmetis | 48 | 188 | opengraph-image?56934e87c8c09038 | Article
+/work/8returns | 77 | 167 | opengraph-image?56934e87c8c09038 | Article
+/work/undrstnd-labs | 48 | 219 | opengraph-image?56934e87c8c09038 | Article
+/projects/zero-locker | 31 | 233 | opengraph-image?0c51914d7d9fceec | Article
+/projects/dukkani | 27 | 214 | opengraph-image?0c51914d7d9fceec | Article
+/projects/sonaraem | 28 | 195 | opengraph-image?0c51914d7d9fceec | Article
+/projects/guesswork | 29 | 198 | opengraph-image?0c51914d7d9fceec | Article
+/projects/lodesong | 28 | 229 | opengraph-image?0c51914d7d9fceec | Article
+/projects/keep-dashboard | 34 | 209 | opengraph-image?0c51914d7d9fceec | Article
+/projects/ceraghit | 28 | 254 | opengraph-image?0c51914d7d9fceec | Article
+/projects/ritorno | 27 | 284 | opengraph-image?0c51914d7d9fceec | Article
+/projects/homelab | 27 | 227 | opengraph-image?0c51914d7d9fceec | Article
+/projects/findmalek | 29 | 100 | opengraph-image?0c51914d7d9fceec | Article
+/projects/lead-insight | 31 | 139 | opengraph-image?0c51914d7d9fceec | Article
+/projects/undrstnd-education | 38 | 195 | opengraph-image?0c51914d7d9fceec | Article
+/projects/findplate | 29 | 230 | opengraph-image?0c51914d7d9fceec | Article
+/projects/stageup | 27 | 145 | opengraph-image?0c51914d7d9fceec | Article
+/projects/photomater | 30 | 147 | opengraph-image?0c51914d7d9fceec | Article
+/projects/syncify | 27 | 210 | opengraph-image?0c51914d7d9fceec | Article
+/projects/undrstnd-developers | 39 | 60 | opengraph-image?0c51914d7d9fceec | Article
+/blog | 24 | 79 | opengraph-image?96f30f89487fcf01 | 
+/blog/gitcafe-agent-kit | 80 | 203 | cover.png | BlogPosting
+/blog/why-i-built-findplate | 62 | 235 | cover.png | BlogPosting
+/blog/a-deterministic-seed-script-for-databuddy-funnels | 51 | 203 | cover.png | BlogPosting
+/blog/a-discord-provider-for-databuddy-notifications | 81 | 208 | cover.png | BlogPosting
+/blog/databuddy-alarm-destination-registry | 93 | 209 | registry.png | BlogPosting
+/blog/databuddy-jev-grounding-evals | 102 | 281 | judge.png | BlogPosting
+/blog/databuddy-typed-alarm-triggers | 88 | 198 | gate.png | BlogPosting
+/blog/databuddy-what-i-built | 62 | 190 | timeline.png | BlogPosting
+/blog/the-funnel-cache-that-never-invalidated | 59 | 224 | cover.png | BlogPosting
+/blog/tolerating-unreadable-dashboard-fingerprints | 65 | 227 | cover.png | BlogPosting
+/blog/a-database-per-pull-request | 60 | 177 | cover.png | BlogPosting
+/blog/batching-clickhouse-queries-in-databuddy | 82 | 174 | cover.png | BlogPosting
+/blog/dotfiles-that-keep-every-agent-on-the-same-rules | 66 | 149 | cover.png | BlogPosting
+/blog/rate-limiting-orpc | 92 | 223 | cover.png | BlogPosting
+/blog/spotify-allowlist-rotation | 98 | 213 | cover.png | BlogPosting
+/blog/why-your-region-matters | 72 | 139 | cover.png | BlogPosting

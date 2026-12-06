@@ -1,0 +1,5801 @@
+{
+ "pagesInfo": [
+  {
+   "path": "/",
+   "status": 200,
+   "title": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+   "desc": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+   "canonical": "https://www.malekgarahellal.com",
+   "ogTitle": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+   "ogDesc": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+   "ogImage": "https://www.malekgarahellal.com/opengraph-image?2f677496714c21a0",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/opengraph-image?2f677496714c21a0",
+   "h1": [
+    "Malek Gara-Hellal"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "WebSite",
+       "@id": "https://www.malekgarahellal.com/#website",
+       "name": "Malek Gara-Hellal",
+       "url": "https://www.malekgarahellal.com"
+      },
+      {
+       "@type": "ProfilePage",
+       "url": "https://www.malekgarahellal.com",
+       "name": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+       "isPartOf": {
+        "@id": "https://www.malekgarahellal.com/#website"
+       },
+       "mainEntity": {
+        "@type": "Person",
+        "@id": "https://www.malekgarahellal.com/#person",
+        "name": "Malek Gara-Hellal",
+        "url": "https://www.malekgarahellal.com",
+        "image": "https://www.malekgarahellal.com/author.jpg",
+        "description": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+        "jobTitle": "Senior Full-Stack Engineer",
+        "worksFor": [
+         {
+          "@type": "Organization",
+          "name": "Jobflow GmbH",
+          "url": "https://www.jobflow.de"
+         }
+        ],
+        "alumniOf": [
+         {
+          "@type": "CollegeOrUniversity",
+          "name": "Higher Institute of Informatics and Mathematics of Monastir (ISIMM)",
+          "url": "https://isimm.rnu.tn/public/"
+         }
+        ],
+        "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Monastir",
+         "addressCountry": "Tunisia"
+        },
+        "sameAs": [
+         "https://github.com/FindMalek",
+         "https://www.linkedin.com/in/findmalek/",
+         "https://x.com/foundmalek"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/archive",
+   "status": 200,
+   "title": "Archive | Malek Gara-Hellal",
+   "desc": "Experiments, old products and things I stopped building. Kept because they're how I learned.",
+   "canonical": "https://www.malekgarahellal.com/archive",
+   "ogTitle": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+   "ogDesc": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+   "ogImage": "https://www.malekgarahellal.com/archive/opengraph-image?c57a2c51504563f1",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/archive/opengraph-image?c57a2c51504563f1",
+   "h1": [
+    "Everything else"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/work/jobflow",
+   "status": 200,
+   "title": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems) | Malek Gara-Hellal",
+   "desc": "Building and shipping the AI pipelines that turn recruiter conversations into interview confirmations and structured tasks, with evals and tracing, plus search and rendering work across the platform.",
+   "canonical": "https://www.malekgarahellal.com/work/jobflow",
+   "ogTitle": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems)",
+   "ogDesc": "Building and shipping the AI pipelines that turn recruiter conversations into interview confirmations and structured tasks, with evals and tracing, plus search and rendering work across the platform.",
+   "ogImage": "https://www.malekgarahellal.com/work/jobflow/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/jobflow/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "LLM pipelines for a recruiting platform"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems)",
+     "description": "Building and shipping the AI pipelines that turn recruiter conversations into interview confirmations and structured tasks, with evals and tracing, plus search and rendering work across the platform.",
+     "url": "https://www.malekgarahellal.com/work/jobflow",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/jobflow",
+     "image": "https://www.malekgarahellal.com/work/jobflow/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-12-02",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/function03",
+   "status": 200,
+   "title": "Function03 Labs: UX Engineer, then Blockchain Developer | Malek Gara-Hellal",
+   "desc": "Front-end and UX work on Function03's open-source web3 apps: UniswapHooks, TallyZero and WalletLabels. Part-time as a UX Engineer first, then as UX Engineer and Blockchain Developer.",
+   "canonical": "https://www.malekgarahellal.com/work/function03",
+   "ogTitle": "Function03 Labs: UX Engineer, then Blockchain Developer",
+   "ogDesc": "Front-end and UX work on Function03's open-source web3 apps: UniswapHooks, TallyZero and WalletLabels. Part-time as a UX Engineer first, then as UX Engineer and Blockchain Developer.",
+   "ogImage": "https://www.malekgarahellal.com/work/function03/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/function03/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "Auth, dashboards and API keys for WalletLabels"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Function03 Labs: UX Engineer, then Blockchain Developer",
+     "description": "Front-end and UX work on Function03's open-source web3 apps: UniswapHooks, TallyZero and WalletLabels. Part-time as a UX Engineer first, then as UX Engineer and Blockchain Developer.",
+     "url": "https://www.malekgarahellal.com/work/function03",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/function03",
+     "image": "https://www.malekgarahellal.com/work/function03/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/ceraghit",
+   "status": 200,
+   "title": "Ceraghit Creation: Freelance Full Stack Developer | Malek Gara-Hellal",
+   "desc": "I built the online shop of a ceramics studio in Tunisia: a storefront in French, English and Arabic, an owner dashboard made for a phone, an api with REST docs, production on Vercel and a full preview environment for every pull request on my home lab.",
+   "canonical": "https://www.malekgarahellal.com/work/ceraghit",
+   "ogTitle": "Ceraghit Creation: Freelance Full Stack Developer",
+   "ogDesc": "I built the online shop of a ceramics studio in Tunisia: a storefront in French, English and Arabic, an owner dashboard made for a phone, an api with REST docs, production on Vercel and a full preview environment for every pull request on my home lab.",
+   "ogImage": "https://www.malekgarahellal.com/work/ceraghit/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/ceraghit/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "A ceramics studio's shop in three languages"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Ceraghit Creation: Freelance Full Stack Developer",
+     "description": "I built the online shop of a ceramics studio in Tunisia: a storefront in French, English and Arabic, an owner dashboard made for a phone, an api with REST docs, production on Vercel and a full preview environment for every pull request on my home lab.",
+     "url": "https://www.malekgarahellal.com/work/ceraghit",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/ceraghit",
+     "image": "https://www.malekgarahellal.com/work/ceraghit/opengraph-image",
+     "datePublished": "2026-11-28",
+     "dateModified": "2026-11-28",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/hortensia",
+   "status": 200,
+   "title": "Hortensia Agency: Full Stack Developer | Malek Gara-Hellal",
+   "desc": "Agency work on two client products: Stelify, a landing page with an admin dashboard for analytics and song statistics, and Primevera, an e-learning platform where instructors post courses, with Stripe payments.",
+   "canonical": "https://www.malekgarahellal.com/work/hortensia",
+   "ogTitle": "Hortensia Agency: Full Stack Developer",
+   "ogDesc": "Agency work on two client products: Stelify, a landing page with an admin dashboard for analytics and song statistics, and Primevera, an e-learning platform where instructors post courses, with Stripe payments.",
+   "ogImage": "https://www.malekgarahellal.com/work/hortensia/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/hortensia/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "Stelify and the Primevera learning platform"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Hortensia Agency: Full Stack Developer",
+     "description": "Agency work on two client products: Stelify, a landing page with an admin dashboard for analytics and song statistics, and Primevera, an e-learning platform where instructors post courses, with Stripe payments.",
+     "url": "https://www.malekgarahellal.com/work/hortensia",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/hortensia",
+     "image": "https://www.malekgarahellal.com/work/hortensia/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-08-23",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/endless-byte",
+   "status": 200,
+   "title": "Endless Byte: Co-founder | Malek Gara-Hellal",
+   "desc": "A small software agency I ran with two university classmates while we studied. We built Promolab's trilingual product catalog and a membership CRM for gym chains.",
+   "canonical": "https://www.malekgarahellal.com/work/endless-byte",
+   "ogTitle": "Endless Byte: Co-founder",
+   "ogDesc": "A small software agency I ran with two university classmates while we studied. We built Promolab's trilingual product catalog and a membership CRM for gym chains.",
+   "ogImage": "https://www.malekgarahellal.com/work/endless-byte/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/endless-byte/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "Co-founding a software agency with classmates"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Endless Byte: Co-founder",
+     "description": "A small software agency I ran with two university classmates while we studied. We built Promolab's trilingual product catalog and a membership CRM for gym chains.",
+     "url": "https://www.malekgarahellal.com/work/endless-byte",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/endless-byte",
+     "image": "https://www.malekgarahellal.com/work/endless-byte/opengraph-image",
+     "datePublished": "2026-08-22",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/digital-army",
+   "status": 200,
+   "title": "Digital Army: Web Developer | Malek Gara-Hellal",
+   "desc": "Freelance web work: the Digital Army website in Next.js, and a custom Shopify theme and an AI-assisted product catalog for an e-commerce client.",
+   "canonical": "https://www.malekgarahellal.com/work/digital-army",
+   "ogTitle": "Digital Army: Web Developer",
+   "ogDesc": "Freelance web work: the Digital Army website in Next.js, and a custom Shopify theme and an AI-assisted product catalog for an e-commerce client.",
+   "ogImage": "https://www.malekgarahellal.com/work/digital-army/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/digital-army/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "A portfolio site and work on a Shopify store"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Digital Army: Web Developer",
+     "description": "Freelance web work: the Digital Army website in Next.js, and a custom Shopify theme and an AI-assisted product catalog for an e-commerce client.",
+     "url": "https://www.malekgarahellal.com/work/digital-army",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/digital-army",
+     "image": "https://www.malekgarahellal.com/work/digital-army/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-08-22",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/qtech",
+   "status": 200,
+   "title": "QTech AI (now Qorelo): Founding Engineer | Malek Gara-Hellal",
+   "desc": "Founding engineer for four months. I built the marketing site and the first document ingestion and retrieval pipeline for the pilot clients, before the team moved to SerenityGPT instead of keeping its own RAG.",
+   "canonical": "https://www.malekgarahellal.com/work/qtech",
+   "ogTitle": "QTech AI (now Qorelo): Founding Engineer",
+   "ogDesc": "Founding engineer for four months. I built the marketing site and the first document ingestion and retrieval pipeline for the pilot clients, before the team moved to SerenityGPT instead of keeping its own RAG.",
+   "ogImage": "https://www.malekgarahellal.com/work/qtech/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/qtech/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "The marketing site and first retrieval pipeline"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "QTech AI (now Qorelo): Founding Engineer",
+     "description": "Founding engineer for four months. I built the marketing site and the first document ingestion and retrieval pipeline for the pilot clients, before the team moved to SerenityGPT instead of keeping its own RAG.",
+     "url": "https://www.malekgarahellal.com/work/qtech",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/qtech",
+     "image": "https://www.malekgarahellal.com/work/qtech/opengraph-image",
+     "datePublished": "2025-10-15",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/deepmetis",
+   "status": 200,
+   "title": "DeepMetis: Technical Advisor | Malek Gara-Hellal",
+   "desc": "A short engagement in summer 2025. I built Go backend services and Svelte frontends and advised on the technical direction of Project Dori. It was my first production work in either stack.",
+   "canonical": "https://www.malekgarahellal.com/work/deepmetis",
+   "ogTitle": "DeepMetis: Technical Advisor",
+   "ogDesc": "A short engagement in summer 2025. I built Go backend services and Svelte frontends and advised on the technical direction of Project Dori. It was my first production work in either stack.",
+   "ogImage": "https://www.malekgarahellal.com/work/deepmetis/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/deepmetis/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "Go services, Svelte frontends and technical advice"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "DeepMetis: Technical Advisor",
+     "description": "A short engagement in summer 2025. I built Go backend services and Svelte frontends and advised on the technical direction of Project Dori. It was my first production work in either stack.",
+     "url": "https://www.malekgarahellal.com/work/deepmetis",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/deepmetis",
+     "image": "https://www.malekgarahellal.com/work/deepmetis/opengraph-image",
+     "datePublished": "2025-10-15",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/8returns",
+   "status": 200,
+   "title": "8Returns: Senior Frontend Engineer (AI Systems & Shopify) | Malek Gara-Hellal",
+   "desc": "Contract work on the Shopify-embedded return flow: an AI chatbot that handles refund, exchange and store credit requests, with a streaming chat UI against a Rails API.",
+   "canonical": "https://www.malekgarahellal.com/work/8returns",
+   "ogTitle": "8Returns: Senior Frontend Engineer (AI Systems & Shopify)",
+   "ogDesc": "Contract work on the Shopify-embedded return flow: an AI chatbot that handles refund, exchange and store credit requests, with a streaming chat UI against a Rails API.",
+   "ogImage": "https://www.malekgarahellal.com/work/8returns/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/8returns/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "Replacing fixed return flows with LLM pipelines"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "8Returns: Senior Frontend Engineer (AI Systems & Shopify)",
+     "description": "Contract work on the Shopify-embedded return flow: an AI chatbot that handles refund, exchange and store credit requests, with a streaming chat UI against a Rails API.",
+     "url": "https://www.malekgarahellal.com/work/8returns",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/8returns",
+     "image": "https://www.malekgarahellal.com/work/8returns/opengraph-image",
+     "datePublished": "2026-02-21",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/work/undrstnd-labs",
+   "status": 200,
+   "title": "Undrstnd Labs: Founder & CTO | Malek Gara-Hellal",
+   "desc": "Co-founded an AI inference company with Denis Cartin. Y Combinator rejected us, so we launched on our own, based in Rome. I built the inference API, compatible with the Vercel AI SDK, and a developer platform around it.",
+   "canonical": "https://www.malekgarahellal.com/work/undrstnd-labs",
+   "ogTitle": "Undrstnd Labs: Founder & CTO",
+   "ogDesc": "Co-founded an AI inference company with Denis Cartin. Y Combinator rejected us, so we launched on our own, based in Rome. I built the inference API, compatible with the Vercel AI SDK, and a developer platform around it.",
+   "ogImage": "https://www.malekgarahellal.com/work/undrstnd-labs/opengraph-image?56934e87c8c09038",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/work/undrstnd-labs/opengraph-image?56934e87c8c09038",
+   "h1": [
+    "Co-founding an AI inference company"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Undrstnd Labs: Founder & CTO",
+     "description": "Co-founded an AI inference company with Denis Cartin. Y Combinator rejected us, so we launched on our own, based in Rome. I built the inference API, compatible with the Vercel AI SDK, and a developer platform around it.",
+     "url": "https://www.malekgarahellal.com/work/undrstnd-labs",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/work/undrstnd-labs",
+     "image": "https://www.malekgarahellal.com/work/undrstnd-labs/opengraph-image",
+     "datePublished": "2026-08-22",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/zero-locker",
+   "status": 200,
+   "title": "Zero Locker | Malek Gara-Hellal",
+   "desc": "A self-hosted, open-source password manager built with Next.js 15, TypeScript, Prisma, and Neon Postgres — encrypting credentials, payment cards, and secrets with AES-256-GCM behind a type-safe oRPC API and BetterAuth authentication.",
+   "canonical": "https://www.malekgarahellal.com/projects/zero-locker",
+   "ogTitle": "Zero Locker",
+   "ogDesc": "A self-hosted, open-source password manager built with Next.js 15, TypeScript, Prisma, and Neon Postgres — encrypting credentials, payment cards, and secrets with AES-256-GCM behind a type-safe oRPC API and BetterAuth authentication.",
+   "ogImage": "https://www.malekgarahellal.com/projects/zero-locker/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/zero-locker/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Zero Locker"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Zero Locker",
+     "description": "A self-hosted, open-source password manager built with Next.js 15, TypeScript, Prisma, and Neon Postgres — encrypting credentials, payment cards, and secrets with AES-256-GCM behind a type-safe oRPC API and BetterAuth authentication.",
+     "url": "https://www.malekgarahellal.com/projects/zero-locker",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/zero-locker",
+     "image": "https://www.malekgarahellal.com/projects/zero-locker/opengraph-image",
+     "datePublished": "2025-10-15",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/dukkani",
+   "status": 200,
+   "title": "Dukkani | Malek Gara-Hellal",
+   "desc": "A mobile-first commerce platform for Tunisian merchants: dashboard, custom storefront, Telegram order notifications, and an oRPC API. Built as a Turborepo monorepo with Next.js, Prisma, PostgreSQL, and Better Auth.",
+   "canonical": "https://www.malekgarahellal.com/projects/dukkani",
+   "ogTitle": "Dukkani",
+   "ogDesc": "A mobile-first commerce platform for Tunisian merchants: dashboard, custom storefront, Telegram order notifications, and an oRPC API. Built as a Turborepo monorepo with Next.js, Prisma, PostgreSQL, and Better Auth.",
+   "ogImage": "https://www.malekgarahellal.com/projects/dukkani/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/dukkani/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Storefronts for Instagram and Facebook sellers"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Dukkani",
+     "description": "A mobile-first commerce platform for Tunisian merchants: dashboard, custom storefront, Telegram order notifications, and an oRPC API. Built as a Turborepo monorepo with Next.js, Prisma, PostgreSQL, and Better Auth.",
+     "url": "https://www.malekgarahellal.com/projects/dukkani",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/dukkani",
+     "image": "https://www.malekgarahellal.com/projects/dukkani/opengraph-image",
+     "datePublished": "2026-02-28",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/sonaraem",
+   "status": 200,
+   "title": "Sonaraem | Malek Gara-Hellal",
+   "desc": "A personal music intelligence system that syncs your Spotify library, classifies every track with an LLM, and auto-generates mood-based playlists — the crate-digging you'd do yourself, automated.",
+   "canonical": "https://www.malekgarahellal.com/projects/sonaraem",
+   "ogTitle": "Sonaraem",
+   "ogDesc": "A personal music intelligence system that syncs your Spotify library, classifies every track with an LLM, and auto-generates mood-based playlists — the crate-digging you'd do yourself, automated.",
+   "ogImage": "https://www.malekgarahellal.com/projects/sonaraem/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/sonaraem/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Sonaraem"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Sonaraem",
+     "description": "A personal music intelligence system that syncs your Spotify library, classifies every track with an LLM, and auto-generates mood-based playlists — the crate-digging you'd do yourself, automated.",
+     "url": "https://www.malekgarahellal.com/projects/sonaraem",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/sonaraem",
+     "image": "https://www.malekgarahellal.com/projects/sonaraem/opengraph-image",
+     "datePublished": "2026-08-27",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/guesswork",
+   "status": 200,
+   "title": "guesswork | Malek Gara-Hellal",
+   "desc": "Fish-style zsh autosuggestions, ranked by an AI model instead of prefix matching. Type 'gst', get 'git status'. It picks the right command out of a hundred candidates by intent, not just characters.",
+   "canonical": "https://www.malekgarahellal.com/projects/guesswork",
+   "ogTitle": "guesswork",
+   "ogDesc": "Fish-style zsh autosuggestions, ranked by an AI model instead of prefix matching. Type 'gst', get 'git status'. It picks the right command out of a hundred candidates by intent, not just characters.",
+   "ogImage": "https://www.malekgarahellal.com/projects/guesswork/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/guesswork/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Type gst, get git status"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "guesswork",
+     "description": "Fish-style zsh autosuggestions, ranked by an AI model instead of prefix matching. Type 'gst', get 'git status'. It picks the right command out of a hundred candidates by intent, not just characters.",
+     "url": "https://www.malekgarahellal.com/projects/guesswork",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/guesswork",
+     "image": "https://www.malekgarahellal.com/projects/guesswork/opengraph-image",
+     "datePublished": "2026-09-20",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/lodesong",
+   "status": 200,
+   "title": "lodesong | Malek Gara-Hellal",
+   "desc": "A monochrome, square-cornered web music player for Navidrome and any Subsonic server. It streams from my own home lab, with gapless playback, a service worker precache, typo-tolerant search and a keyboard shortcut for everything.",
+   "canonical": "https://www.malekgarahellal.com/projects/lodesong",
+   "ogTitle": "lodesong",
+   "ogDesc": "A monochrome, square-cornered web music player for Navidrome and any Subsonic server. It streams from my own home lab, with gapless playback, a service worker precache, typo-tolerant search and a keyboard shortcut for everything.",
+   "ogImage": "https://www.malekgarahellal.com/projects/lodesong/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/lodesong/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "A music player for my own server"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "lodesong",
+     "description": "A monochrome, square-cornered web music player for Navidrome and any Subsonic server. It streams from my own home lab, with gapless playback, a service worker precache, typo-tolerant search and a keyboard shortcut for everything.",
+     "url": "https://www.malekgarahellal.com/projects/lodesong",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/lodesong",
+     "image": "https://www.malekgarahellal.com/projects/lodesong/opengraph-image",
+     "datePublished": "2026-10-28",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/keep-dashboard",
+   "status": 200,
+   "title": "keep-dashboard | Malek Gara-Hellal",
+   "desc": "A monochrome live dashboard for a single-box homelab: system, containers, uptime, jobs and activity on square corners, refreshed every second, with a host agent that only accepts a short list of known actions.",
+   "canonical": "https://www.malekgarahellal.com/projects/keep-dashboard",
+   "ogTitle": "keep-dashboard",
+   "ogDesc": "A monochrome live dashboard for a single-box homelab: system, containers, uptime, jobs and activity on square corners, refreshed every second, with a host agent that only accepts a short list of known actions.",
+   "ogImage": "https://www.malekgarahellal.com/projects/keep-dashboard/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/keep-dashboard/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "keep-dashboard"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "keep-dashboard",
+     "description": "A monochrome live dashboard for a single-box homelab: system, containers, uptime, jobs and activity on square corners, refreshed every second, with a host agent that only accepts a short list of known actions.",
+     "url": "https://www.malekgarahellal.com/projects/keep-dashboard",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/keep-dashboard",
+     "image": "https://www.malekgarahellal.com/projects/keep-dashboard/opengraph-image",
+     "datePublished": "2026-10-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/ceraghit",
+   "status": 200,
+   "title": "Ceraghit | Malek Gara-Hellal",
+   "desc": "An online shop I built as a freelancer for Ceraghit Creation, a ceramics studio in Tunisia. A storefront in French, English and Arabic, an owner dashboard made for a phone, an api with a REST mirror, and a full preview environment for every pull request.",
+   "canonical": "https://www.malekgarahellal.com/projects/ceraghit",
+   "ogTitle": "Ceraghit",
+   "ogDesc": "An online shop I built as a freelancer for Ceraghit Creation, a ceramics studio in Tunisia. A storefront in French, English and Arabic, an owner dashboard made for a phone, an api with a REST mirror, and a full preview environment for every pull request.",
+   "ogImage": "https://www.malekgarahellal.com/projects/ceraghit/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/ceraghit/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "A ceramics studio's shop in three languages"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Ceraghit",
+     "description": "An online shop I built as a freelancer for Ceraghit Creation, a ceramics studio in Tunisia. A storefront in French, English and Arabic, an owner dashboard made for a phone, an api with a REST mirror, and a full preview environment for every pull request.",
+     "url": "https://www.malekgarahellal.com/projects/ceraghit",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/ceraghit",
+     "image": "https://www.malekgarahellal.com/projects/ceraghit/opengraph-image",
+     "datePublished": "2026-11-28",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/ritorno",
+   "status": 200,
+   "title": "Ritorno | Malek Gara-Hellal",
+   "desc": "Loyalty and guest relationships for small hotels in Tunisia. A guest scans a QR code, says yes to WhatsApp or email, and the hotel can welcome them, send a birthday offer, ask how the stay went and hear about a bad one the same day. English, French and Arabic, right to left included.",
+   "canonical": "https://www.malekgarahellal.com/projects/ritorno",
+   "ogTitle": "Ritorno",
+   "ogDesc": "Loyalty and guest relationships for small hotels in Tunisia. A guest scans a QR code, says yes to WhatsApp or email, and the hotel can welcome them, send a birthday offer, ask how the stay went and hear about a bad one the same day. English, French and Arabic, right to left included.",
+   "ogImage": "https://www.malekgarahellal.com/projects/ritorno/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/ritorno/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "WhatsApp and email follow-ups for hotel guests"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Ritorno",
+     "description": "Loyalty and guest relationships for small hotels in Tunisia. A guest scans a QR code, says yes to WhatsApp or email, and the hotel can welcome them, send a birthday offer, ask how the stay went and hear about a bad one the same day. English, French and Arabic, right to left included.",
+     "url": "https://www.malekgarahellal.com/projects/ritorno",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/ritorno",
+     "image": "https://www.malekgarahellal.com/projects/ritorno/opengraph-image",
+     "datePublished": "2026-11-28",
+     "dateModified": "2026-12-01",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/homelab",
+   "status": 200,
+   "title": "homelab | Malek Gara-Hellal",
+   "desc": "One box at home that runs this site, a preview for every pull request, my error tracking, analytics and traces, and my music. Dokploy deploys it on Docker Swarm, Traefik routes it, and Tailscale keeps the private parts private.",
+   "canonical": "https://www.malekgarahellal.com/projects/homelab",
+   "ogTitle": "homelab",
+   "ogDesc": "One box at home that runs this site, a preview for every pull request, my error tracking, analytics and traces, and my music. Dokploy deploys it on Docker Swarm, Traefik routes it, and Tailscale keeps the private parts private.",
+   "ogImage": "https://www.malekgarahellal.com/projects/homelab/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/homelab/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "homelab"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "homelab",
+     "description": "One box at home that runs this site, a preview for every pull request, my error tracking, analytics and traces, and my music. Dokploy deploys it on Docker Swarm, Traefik routes it, and Tailscale keeps the private parts private.",
+     "url": "https://www.malekgarahellal.com/projects/homelab",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/homelab",
+     "image": "https://www.malekgarahellal.com/projects/homelab/opengraph-image",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/findmalek",
+   "status": 200,
+   "title": "FindMalek | Malek Gara-Hellal",
+   "desc": "The first two versions of this site, from 2023 on. Every version since was rebuilt on the same repo.",
+   "canonical": "https://www.malekgarahellal.com/projects/findmalek",
+   "ogTitle": "FindMalek",
+   "ogDesc": "The first two versions of this site, from 2023 on. Every version since was rebuilt on the same repo.",
+   "ogImage": "https://www.malekgarahellal.com/projects/findmalek/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/findmalek/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "FindMalek"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "FindMalek",
+     "description": "The first two versions of this site, from 2023 on. Every version since was rebuilt on the same repo.",
+     "url": "https://www.malekgarahellal.com/projects/findmalek",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/findmalek",
+     "image": "https://www.malekgarahellal.com/projects/findmalek/opengraph-image",
+     "datePublished": "2025-04-20",
+     "dateModified": "2026-10-23",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/lead-insight",
+   "status": 200,
+   "title": "LeadInsight | Malek Gara-Hellal",
+   "desc": "Upload a CSV of leads, let a model score each one and write a personalized message, and track the follow-ups and what the model calls cost.",
+   "canonical": "https://www.malekgarahellal.com/projects/lead-insight",
+   "ogTitle": "LeadInsight",
+   "ogDesc": "Upload a CSV of leads, let a model score each one and write a personalized message, and track the follow-ups and what the model calls cost.",
+   "ogImage": "https://www.malekgarahellal.com/projects/lead-insight/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/lead-insight/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "LeadInsight"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "LeadInsight",
+     "description": "Upload a CSV of leads, let a model score each one and write a personalized message, and track the follow-ups and what the model calls cost.",
+     "url": "https://www.malekgarahellal.com/projects/lead-insight",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/lead-insight",
+     "image": "https://www.malekgarahellal.com/projects/lead-insight/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/undrstnd-education",
+   "status": 200,
+   "title": "Undrstnd Education | Malek Gara-Hellal",
+   "desc": "A university final project: an AI-powered learning platform where students ask questions over their own course material. RAG with LangChain and Pinecone, built with Next.js, Prisma, and NextAuth.",
+   "canonical": "https://www.malekgarahellal.com/projects/undrstnd-education",
+   "ogTitle": "Undrstnd Education",
+   "ogDesc": "A university final project: an AI-powered learning platform where students ask questions over their own course material. RAG with LangChain and Pinecone, built with Next.js, Prisma, and NextAuth.",
+   "ogImage": "https://www.malekgarahellal.com/projects/undrstnd-education/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/undrstnd-education/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Undrstnd Education"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Undrstnd Education",
+     "description": "A university final project: an AI-powered learning platform where students ask questions over their own course material. RAG with LangChain and Pinecone, built with Next.js, Prisma, and NextAuth.",
+     "url": "https://www.malekgarahellal.com/projects/undrstnd-education",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/undrstnd-education",
+     "image": "https://www.malekgarahellal.com/projects/undrstnd-education/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-23",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/findplate",
+   "status": 200,
+   "title": "FindPlate | Malek Gara-Hellal",
+   "desc": "One command, bunx findplate create, generates a production-ready full-stack turborepo and sets up what sits around it: the GitHub repo and project board, agent rules, CI and PR previews. 33 optional modules, 5 design presets, MIT.",
+   "canonical": "https://www.malekgarahellal.com/projects/findplate",
+   "ogTitle": "FindPlate",
+   "ogDesc": "One command, bunx findplate create, generates a production-ready full-stack turborepo and sets up what sits around it: the GitHub repo and project board, agent rules, CI and PR previews. 33 optional modules, 5 design presets, MIT.",
+   "ogImage": "https://www.malekgarahellal.com/projects/findplate/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/findplate/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "FindPlate"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "FindPlate",
+     "description": "One command, bunx findplate create, generates a production-ready full-stack turborepo and sets up what sits around it: the GitHub repo and project board, agent rules, CI and PR previews. 33 optional modules, 5 design presets, MIT.",
+     "url": "https://www.malekgarahellal.com/projects/findplate",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/findplate",
+     "image": "https://www.malekgarahellal.com/projects/findplate/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-11-02",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/stageup",
+   "status": 200,
+   "title": "StageUp | Malek Gara-Hellal",
+   "desc": "My end-of-year project: students find internships and apply, companies post them and review applications, and scrapers keep the listings current.",
+   "canonical": "https://www.malekgarahellal.com/projects/stageup",
+   "ogTitle": "StageUp",
+   "ogDesc": "My end-of-year project: students find internships and apply, companies post them and review applications, and scrapers keep the listings current.",
+   "ogImage": "https://www.malekgarahellal.com/projects/stageup/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/stageup/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "StageUp"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "StageUp",
+     "description": "My end-of-year project: students find internships and apply, companies post them and review applications, and scrapers keep the listings current.",
+     "url": "https://www.malekgarahellal.com/projects/stageup",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/stageup",
+     "image": "https://www.malekgarahellal.com/projects/stageup/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/photomater",
+   "status": 200,
+   "title": "Photomater | Malek Gara-Hellal",
+   "desc": "A Python CLI that rewrites text layers across Photoshop files in bulk, made for the weekly date changes I used to do by hand as a graphic designer.",
+   "canonical": "https://www.malekgarahellal.com/projects/photomater",
+   "ogTitle": "Photomater",
+   "ogDesc": "A Python CLI that rewrites text layers across Photoshop files in bulk, made for the weekly date changes I used to do by hand as a graphic designer.",
+   "ogImage": "https://www.malekgarahellal.com/projects/photomater/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/photomater/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Photomater"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Photomater",
+     "description": "A Python CLI that rewrites text layers across Photoshop files in bulk, made for the weekly date changes I used to do by hand as a graphic designer.",
+     "url": "https://www.malekgarahellal.com/projects/photomater",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/photomater",
+     "image": "https://www.malekgarahellal.com/projects/photomater/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/syncify",
+   "status": 200,
+   "title": "Syncify | Malek Gara-Hellal",
+   "desc": "A Python app that saves the songs behind a Spotify track, album or playlist link and converts them with full metadata and cover art. I built it because a Spotify subscription could not be paid for from Tunisia.",
+   "canonical": "https://www.malekgarahellal.com/projects/syncify",
+   "ogTitle": "Syncify",
+   "ogDesc": "A Python app that saves the songs behind a Spotify track, album or playlist link and converts them with full metadata and cover art. I built it because a Spotify subscription could not be paid for from Tunisia.",
+   "ogImage": "https://www.malekgarahellal.com/projects/syncify/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/syncify/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Syncify"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Syncify",
+     "description": "A Python app that saves the songs behind a Spotify track, album or playlist link and converts them with full metadata and cover art. I built it because a Spotify subscription could not be paid for from Tunisia.",
+     "url": "https://www.malekgarahellal.com/projects/syncify",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/syncify",
+     "image": "https://www.malekgarahellal.com/projects/syncify/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/projects/undrstnd-developers",
+   "status": 200,
+   "title": "Undrstnd Developers | Malek Gara-Hellal",
+   "desc": "One place for AI API keys, usage and docs. It never shipped.",
+   "canonical": "https://www.malekgarahellal.com/projects/undrstnd-developers",
+   "ogTitle": "Undrstnd Developers",
+   "ogDesc": "One place for AI API keys, usage and docs. It never shipped.",
+   "ogImage": "https://www.malekgarahellal.com/projects/undrstnd-developers/opengraph-image?0c51914d7d9fceec",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/projects/undrstnd-developers/opengraph-image?0c51914d7d9fceec",
+   "h1": [
+    "Undrstnd Developers"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Article",
+     "headline": "Undrstnd Developers",
+     "description": "One place for AI API keys, usage and docs. It never shipped.",
+     "url": "https://www.malekgarahellal.com/projects/undrstnd-developers",
+     "mainEntityOfPage": "https://www.malekgarahellal.com/projects/undrstnd-developers",
+     "image": "https://www.malekgarahellal.com/projects/undrstnd-developers/opengraph-image",
+     "datePublished": "2025-04-19",
+     "dateModified": "2026-10-19",
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog/gitcafe-agent-kit",
+   "status": 200,
+   "title": "What GitCafe is missing for coding agents, with working code | Malek Gara-Hellal",
+   "desc": "I ran coding agents against GitCafe's public surface, built four small fixes (an API slicer, a Turborepo cache, a rate-limit guard and an issue runner) and wrote down what I could and couldn't reproduce.",
+   "canonical": "https://www.malekgarahellal.com/blog/gitcafe-agent-kit",
+   "ogTitle": "What GitCafe is missing for coding agents, with working code",
+   "ogDesc": "I ran coding agents against GitCafe's public surface, built four small fixes (an API slicer, a Turborepo cache, a rate-limit guard and an issue runner) and wrote down what I could and couldn't reproduce.",
+   "ogImage": "https://www.malekgarahellal.com/blog/gitcafe-agent-kit/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/gitcafe-agent-kit/cover.png",
+   "h1": [
+    "What GitCafe is missing for coding agents, with working code"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "What GitCafe is missing for coding agents, with working code",
+     "description": "I ran coding agents against GitCafe's public surface, built four small fixes (an API slicer, a Turborepo cache, a rate-limit guard and an issue runner) and wrote down what I could and couldn't reproduce.",
+     "datePublished": "2026-11-19",
+     "dateModified": "2026-11-19",
+     "url": "https://www.malekgarahellal.com/blog/gitcafe-agent-kit",
+     "image": "https://www.malekgarahellal.com/blog/gitcafe-agent-kit/cover.png",
+     "keywords": [
+      "gitcafe",
+      "agents",
+      "turborepo",
+      "openapi",
+      "ci"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/why-i-built-findplate",
+   "status": 200,
+   "title": "Why I replaced my starter with a generator | Malek Gara-Hellal",
+   "desc": "FindPlate v1 was a Next.js starter you clone and then delete from. v2 is a CLI that generates the repo and also sets up the board, rules, CI and previews around it. Why I made the switch, what went wrong, and what I haven't tested yet.",
+   "canonical": "https://www.malekgarahellal.com/blog/why-i-built-findplate",
+   "ogTitle": "Why I replaced my starter with a generator",
+   "ogDesc": "FindPlate v1 was a Next.js starter you clone and then delete from. v2 is a CLI that generates the repo and also sets up the board, rules, CI and previews around it. Why I made the switch, what went wrong, and what I haven't tested yet.",
+   "ogImage": "https://www.malekgarahellal.com/blog/why-i-built-findplate/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/why-i-built-findplate/cover.png",
+   "h1": [
+    "Why I replaced my starter with a generator"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Why I replaced my starter with a generator",
+     "description": "FindPlate v1 was a Next.js starter you clone and then delete from. v2 is a CLI that generates the repo and also sets up the board, rules, CI and previews around it. Why I made the switch, what went wrong, and what I haven't tested yet.",
+     "datePublished": "2026-10-28",
+     "dateModified": "2026-10-28",
+     "url": "https://www.malekgarahellal.com/blog/why-i-built-findplate",
+     "image": "https://www.malekgarahellal.com/blog/why-i-built-findplate/cover.png",
+     "keywords": [
+      "findplate",
+      "cli",
+      "turborepo",
+      "tooling"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+   "status": 200,
+   "title": "A seed script you can run twice | Malek Gara-Hellal",
+   "desc": "Databuddy's db:seed never called faker.seed(), and every event picked its page at random. So demos couldn't be diffed and funnels showed nothing. I added a seed flag and a weighted page-transition table.",
+   "canonical": "https://www.malekgarahellal.com/blog/a-deterministic-seed-script-for-databuddy-funnels",
+   "ogTitle": "A seed script you can run twice",
+   "ogDesc": "Databuddy's db:seed never called faker.seed(), and every event picked its page at random. So demos couldn't be diffed and funnels showed nothing. I added a seed flag and a weighted page-transition table.",
+   "ogImage": "https://www.malekgarahellal.com/blog/a-deterministic-seed-script-for-databuddy-funnels/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/a-deterministic-seed-script-for-databuddy-funnels/cover.png",
+   "h1": [
+    "A seed script you can run twice"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "A seed script you can run twice",
+     "description": "Databuddy's db:seed never called faker.seed(), and every event picked its page at random. So demos couldn't be diffed and funnels showed nothing. I added a seed flag and a weighted page-transition table.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/a-deterministic-seed-script-for-databuddy-funnels",
+     "image": "https://www.malekgarahellal.com/blog/a-deterministic-seed-script-for-databuddy-funnels/cover.png",
+     "keywords": [
+      "open-source",
+      "testing",
+      "faker",
+      "analytics",
+      "typescript"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/a-discord-provider-for-databuddy-notifications",
+   "status": 200,
+   "title": "A Discord provider for Databuddy, and the 6000 character rule | Malek Gara-Hellal",
+   "desc": "Databuddy's TODO said Discord alerts were done. The code said otherwise. I wrote the provider next to the Slack one, then a review bot reminded me that Discord caps the whole embed, not just each piece of it.",
+   "canonical": "https://www.malekgarahellal.com/blog/a-discord-provider-for-databuddy-notifications",
+   "ogTitle": "A Discord provider for Databuddy, and the 6000 character rule",
+   "ogDesc": "Databuddy's TODO said Discord alerts were done. The code said otherwise. I wrote the provider next to the Slack one, then a review bot reminded me that Discord caps the whole embed, not just each piece of it.",
+   "ogImage": "https://www.malekgarahellal.com/blog/a-discord-provider-for-databuddy-notifications/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/a-discord-provider-for-databuddy-notifications/cover.png",
+   "h1": [
+    "A Discord provider for Databuddy, and the 6000 character rule"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "A Discord provider for Databuddy, and the 6000 character rule",
+     "description": "Databuddy's TODO said Discord alerts were done. The code said otherwise. I wrote the provider next to the Slack one, then a review bot reminded me that Discord caps the whole embed, not just each piece of it.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/a-discord-provider-for-databuddy-notifications",
+     "image": "https://www.malekgarahellal.com/blog/a-discord-provider-for-databuddy-notifications/cover.png",
+     "keywords": [
+      "open-source",
+      "notifications",
+      "discord",
+      "typescript",
+      "testing"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/databuddy-alarm-destination-registry",
+   "status": 200,
+   "title": "Four copies of the same list: an alarm destination registry for Databuddy | Malek Gara-Hellal",
+   "desc": "Slack, email and webhook alarm destinations were defined in four places that had to agree by hand. I collapsed them into one registry, found a header that was saved but never sent, and then changed my own fix.",
+   "canonical": "https://www.malekgarahellal.com/blog/databuddy-alarm-destination-registry",
+   "ogTitle": "Four copies of the same list: an alarm destination registry for Databuddy",
+   "ogDesc": "Slack, email and webhook alarm destinations were defined in four places that had to agree by hand. I collapsed them into one registry, found a header that was saved but never sent, and then changed my own fix.",
+   "ogImage": "https://www.malekgarahellal.com/blog/databuddy-alarm-destination-registry/registry.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/databuddy-alarm-destination-registry/registry.png",
+   "h1": [
+    "Four copies of the same list: an alarm destination registry for Databuddy"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Four copies of the same list: an alarm destination registry for Databuddy",
+     "description": "Slack, email and webhook alarm destinations were defined in four places that had to agree by hand. I collapsed them into one registry, found a header that was saved but never sent, and then changed my own fix.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/databuddy-alarm-destination-registry",
+     "image": "https://www.malekgarahellal.com/blog/databuddy-alarm-destination-registry/registry.png",
+     "keywords": [
+      "open-source",
+      "typescript",
+      "refactoring",
+      "zod",
+      "databuddy"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/databuddy-jev-grounding-evals",
+   "status": 200,
+   "title": "A number can exist and still be wrong: grounding evals for Databuddy's AI insights | Malek Gara-Hellal",
+   "desc": "Databuddy's insights agent had a guard that checked every number in a finding appeared in the data. It could not tell a transaction count from revenue. I built an eval-only judge on Jev that asks whether each claim is attached to the right metric, population, period and direction.",
+   "canonical": "https://www.malekgarahellal.com/blog/databuddy-jev-grounding-evals",
+   "ogTitle": "A number can exist and still be wrong: grounding evals for Databuddy's AI insights",
+   "ogDesc": "Databuddy's insights agent had a guard that checked every number in a finding appeared in the data. It could not tell a transaction count from revenue. I built an eval-only judge on Jev that asks whether each claim is attached to the right metric, population, period and direction.",
+   "ogImage": "https://www.malekgarahellal.com/blog/databuddy-jev-grounding-evals/judge.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/databuddy-jev-grounding-evals/judge.png",
+   "h1": [
+    "A number can exist and still be wrong: grounding evals for Databuddy's AI insigh"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "A number can exist and still be wrong: grounding evals for Databuddy's AI insights",
+     "description": "Databuddy's insights agent had a guard that checked every number in a finding appeared in the data. It could not tell a transaction count from revenue. I built an eval-only judge on Jev that asks whether each claim is attached to the right metric, population, period and direction.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/databuddy-jev-grounding-evals",
+     "image": "https://www.malekgarahellal.com/blog/databuddy-jev-grounding-evals/judge.png",
+     "keywords": [
+      "ai",
+      "evals",
+      "llm-as-judge",
+      "open-source",
+      "typescript",
+      "databuddy"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/databuddy-typed-alarm-triggers",
+   "status": 200,
+   "title": "Alarms that could never fire: typing trigger conditions in Databuddy | Malek Gara-Hellal",
+   "desc": "Databuddy let you save traffic spike and error rate alarms that had no code behind them. I typed the trigger conditions with a discriminated union and made the API refuse anything it can't evaluate.",
+   "canonical": "https://www.malekgarahellal.com/blog/databuddy-typed-alarm-triggers",
+   "ogTitle": "Alarms that could never fire: typing trigger conditions in Databuddy",
+   "ogDesc": "Databuddy let you save traffic spike and error rate alarms that had no code behind them. I typed the trigger conditions with a discriminated union and made the API refuse anything it can't evaluate.",
+   "ogImage": "https://www.malekgarahellal.com/blog/databuddy-typed-alarm-triggers/gate.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/databuddy-typed-alarm-triggers/gate.png",
+   "h1": [
+    "Alarms that could never fire: typing trigger conditions in Databuddy"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Alarms that could never fire: typing trigger conditions in Databuddy",
+     "description": "Databuddy let you save traffic spike and error rate alarms that had no code behind them. I typed the trigger conditions with a discriminated union and made the API refuse anything it can't evaluate.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/databuddy-typed-alarm-triggers",
+     "image": "https://www.malekgarahellal.com/blog/databuddy-typed-alarm-triggers/gate.png",
+     "keywords": [
+      "open-source",
+      "typescript",
+      "zod",
+      "api-design",
+      "databuddy"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/databuddy-what-i-built",
+   "status": 200,
+   "title": "What I built in Databuddy before it closed | Malek Gara-Hellal",
+   "desc": "Nine pull requests and branches in Databuddy between August and October 2026, which ones merged, which ones I can't prove merged, and where the code lives now that the repo is closed source.",
+   "canonical": "https://www.malekgarahellal.com/blog/databuddy-what-i-built",
+   "ogTitle": "What I built in Databuddy before it closed",
+   "ogDesc": "Nine pull requests and branches in Databuddy between August and October 2026, which ones merged, which ones I can't prove merged, and where the code lives now that the repo is closed source.",
+   "ogImage": "https://www.malekgarahellal.com/blog/databuddy-what-i-built/timeline.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/databuddy-what-i-built/timeline.png",
+   "h1": [
+    "What I built in Databuddy before it closed"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "What I built in Databuddy before it closed",
+     "description": "Nine pull requests and branches in Databuddy between August and October 2026, which ones merged, which ones I can't prove merged, and where the code lives now that the repo is closed source.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/databuddy-what-i-built",
+     "image": "https://www.malekgarahellal.com/blog/databuddy-what-i-built/timeline.png",
+     "keywords": [
+      "open-source",
+      "databuddy",
+      "retrospective"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/the-funnel-cache-that-never-invalidated",
+   "status": 200,
+   "title": "The funnel cache that never invalidated | Malek Gara-Hellal",
+   "desc": "Databuddy had caching switched off on every funnel read, with a TODO saying why. The invalidation helper was deleting a key nobody ever wrote. Fixing that exposed a worse problem: the permission check lived inside the cache.",
+   "canonical": "https://www.malekgarahellal.com/blog/the-funnel-cache-that-never-invalidated",
+   "ogTitle": "The funnel cache that never invalidated",
+   "ogDesc": "Databuddy had caching switched off on every funnel read, with a TODO saying why. The invalidation helper was deleting a key nobody ever wrote. Fixing that exposed a worse problem: the permission check lived inside the cache.",
+   "ogImage": "https://www.malekgarahellal.com/blog/the-funnel-cache-that-never-invalidated/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/the-funnel-cache-that-never-invalidated/cover.png",
+   "h1": [
+    "The funnel cache that never invalidated"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "The funnel cache that never invalidated",
+     "description": "Databuddy had caching switched off on every funnel read, with a TODO saying why. The invalidation helper was deleting a key nobody ever wrote. Fixing that exposed a worse problem: the permission check lived inside the cache.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/the-funnel-cache-that-never-invalidated",
+     "image": "https://www.malekgarahellal.com/blog/the-funnel-cache-that-never-invalidated/cover.png",
+     "keywords": [
+      "open-source",
+      "redis",
+      "caching",
+      "security",
+      "typescript"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/tolerating-unreadable-dashboard-fingerprints",
+   "status": 200,
+   "title": "Don't crash the API because a proxy sent HTML | Malek Gara-Hellal",
+   "desc": "Databuddy's API refuses to boot if its auth secret differs from the dashboard's. That check is good. Except it also refused to boot when the dashboard answered with a 200 that wasn't JSON, which proves nothing about the secret.",
+   "canonical": "https://www.malekgarahellal.com/blog/tolerating-unreadable-dashboard-fingerprints",
+   "ogTitle": "Don't crash the API because a proxy sent HTML",
+   "ogDesc": "Databuddy's API refuses to boot if its auth secret differs from the dashboard's. That check is good. Except it also refused to boot when the dashboard answered with a 200 that wasn't JSON, which proves nothing about the secret.",
+   "ogImage": "https://www.malekgarahellal.com/blog/tolerating-unreadable-dashboard-fingerprints/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/tolerating-unreadable-dashboard-fingerprints/cover.png",
+   "h1": [
+    "Don't crash the API because a proxy sent HTML"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Don't crash the API because a proxy sent HTML",
+     "description": "Databuddy's API refuses to boot if its auth secret differs from the dashboard's. That check is good. Except it also refused to boot when the dashboard answered with a 200 that wasn't JSON, which proves nothing about the secret.",
+     "datePublished": "2026-10-23",
+     "dateModified": "2026-10-23",
+     "url": "https://www.malekgarahellal.com/blog/tolerating-unreadable-dashboard-fingerprints",
+     "image": "https://www.malekgarahellal.com/blog/tolerating-unreadable-dashboard-fingerprints/cover.png",
+     "keywords": [
+      "open-source",
+      "authentication",
+      "reliability",
+      "typescript",
+      "testing"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/a-database-per-pull-request",
+   "status": 200,
+   "title": "Every pull request gets its own database | Malek Gara-Hellal",
+   "desc": "How Dukkani spins up a full preview stack per PR on Vercel, with its own Neon branch, its own R2 folder and seeded demo data, and how it all gets thrown away when the PR closes.",
+   "canonical": "https://www.malekgarahellal.com/blog/a-database-per-pull-request",
+   "ogTitle": "Every pull request gets its own database",
+   "ogDesc": "How Dukkani spins up a full preview stack per PR on Vercel, with its own Neon branch, its own R2 folder and seeded demo data, and how it all gets thrown away when the PR closes.",
+   "ogImage": "https://www.malekgarahellal.com/blog/a-database-per-pull-request/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/a-database-per-pull-request/cover.png",
+   "h1": [
+    "Every pull request gets its own database"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Every pull request gets its own database",
+     "description": "How Dukkani spins up a full preview stack per PR on Vercel, with its own Neon branch, its own R2 folder and seeded demo data, and how it all gets thrown away when the PR closes.",
+     "datePublished": "2026-09-30",
+     "dateModified": "2026-10-01",
+     "url": "https://www.malekgarahellal.com/blog/a-database-per-pull-request",
+     "image": "https://www.malekgarahellal.com/blog/a-database-per-pull-request/cover.png",
+     "keywords": [
+      "dukkani",
+      "vercel",
+      "neon",
+      "postgres",
+      "ci"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/batching-clickhouse-queries-in-databuddy",
+   "status": 200,
+   "title": "40 queries for one dashboard: batching ClickHouse in Databuddy | Malek Gara-Hellal",
+   "desc": "The goals dashboard in Databuddy fired two ClickHouse queries per goal. I batched them into one, then a bot review found two ways my batch could break, and I had to fix both.",
+   "canonical": "https://www.malekgarahellal.com/blog/batching-clickhouse-queries-in-databuddy",
+   "ogTitle": "40 queries for one dashboard: batching ClickHouse in Databuddy",
+   "ogDesc": "The goals dashboard in Databuddy fired two ClickHouse queries per goal. I batched them into one, then a bot review found two ways my batch could break, and I had to fix both.",
+   "ogImage": "https://www.malekgarahellal.com/blog/batching-clickhouse-queries-in-databuddy/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/batching-clickhouse-queries-in-databuddy/cover.png",
+   "h1": [
+    "40 queries for one dashboard: batching ClickHouse in Databuddy"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "40 queries for one dashboard: batching ClickHouse in Databuddy",
+     "description": "The goals dashboard in Databuddy fired two ClickHouse queries per goal. I batched them into one, then a bot review found two ways my batch could break, and I had to fix both.",
+     "datePublished": "2026-09-30",
+     "dateModified": "2026-09-30",
+     "url": "https://www.malekgarahellal.com/blog/batching-clickhouse-queries-in-databuddy",
+     "image": "https://www.malekgarahellal.com/blog/batching-clickhouse-queries-in-databuddy/cover.png",
+     "keywords": [
+      "open-source",
+      "clickhouse",
+      "performance",
+      "typescript"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+   "status": 200,
+   "title": "My dotfiles are mostly rules for AI agents now | Malek Gara-Hellal",
+   "desc": "I use four coding agents across two laptops. This is how one repo, one install script and a bunch of symlinks keep them all following the same rules.",
+   "canonical": "https://www.malekgarahellal.com/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+   "ogTitle": "My dotfiles are mostly rules for AI agents now",
+   "ogDesc": "I use four coding agents across two laptops. This is how one repo, one install script and a bunch of symlinks keep them all following the same rules.",
+   "ogImage": "https://www.malekgarahellal.com/blog/dotfiles-that-keep-every-agent-on-the-same-rules/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/dotfiles-that-keep-every-agent-on-the-same-rules/cover.png",
+   "h1": [
+    "My dotfiles are mostly rules for AI agents now"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "My dotfiles are mostly rules for AI agents now",
+     "description": "I use four coding agents across two laptops. This is how one repo, one install script and a bunch of symlinks keep them all following the same rules.",
+     "datePublished": "2026-09-30",
+     "dateModified": "2026-10-18",
+     "url": "https://www.malekgarahellal.com/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+     "image": "https://www.malekgarahellal.com/blog/dotfiles-that-keep-every-agent-on-the-same-rules/cover.png",
+     "keywords": [
+      "dotfiles",
+      "ai-agents",
+      "shell",
+      "tooling"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/rate-limiting-orpc",
+   "status": 200,
+   "title": "Rate limiting an oRPC API with a Map, and everything that Map gets wrong | Malek Gara-Hellal",
+   "desc": "The rate limiter I shipped in Zero Locker is an in-memory Map with a counter per IP. It works, but it's a fixed window I called a sliding window, and it trusts headers it shouldn't. Here's the real code and what I'd change.",
+   "canonical": "https://www.malekgarahellal.com/blog/rate-limiting-orpc",
+   "ogTitle": "Rate limiting an oRPC API with a Map, and everything that Map gets wrong",
+   "ogDesc": "The rate limiter I shipped in Zero Locker is an in-memory Map with a counter per IP. It works, but it's a fixed window I called a sliding window, and it trusts headers it shouldn't. Here's the real code and what I'd change.",
+   "ogImage": "https://www.malekgarahellal.com/blog/rate-limiting-orpc/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/rate-limiting-orpc/cover.png",
+   "h1": [
+    "Rate limiting an oRPC API with a Map, and everything that Map gets wrong"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Rate limiting an oRPC API with a Map, and everything that Map gets wrong",
+     "description": "The rate limiter I shipped in Zero Locker is an in-memory Map with a counter per IP. It works, but it's a fixed window I called a sliding window, and it trusts headers it shouldn't. Here's the real code and what I'd change.",
+     "datePublished": "2026-09-30",
+     "dateModified": "2026-10-01",
+     "url": "https://www.malekgarahellal.com/blog/rate-limiting-orpc",
+     "image": "https://www.malekgarahellal.com/blog/rate-limiting-orpc/cover.png",
+     "keywords": [
+      "orpc",
+      "rate-limiting",
+      "security",
+      "nextjs"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/spotify-allowlist-rotation",
+   "status": 200,
+   "title": "Five seats, five adds a day: how Sonaraem rotates Spotify's dev-mode allowlist | Malek Gara-Hellal",
+   "desc": "Spotify lets a dev-mode app have 5 users and, as I found out the hard way, only 5 allowlist adds per day. This is the scheduler I built so a few friends can share those seats without me ever tripping the throttle.",
+   "canonical": "https://www.malekgarahellal.com/blog/spotify-allowlist-rotation",
+   "ogTitle": "Five seats, five adds a day: how Sonaraem rotates Spotify's dev-mode allowlist",
+   "ogDesc": "Spotify lets a dev-mode app have 5 users and, as I found out the hard way, only 5 allowlist adds per day. This is the scheduler I built so a few friends can share those seats without me ever tripping the throttle.",
+   "ogImage": "https://www.malekgarahellal.com/blog/spotify-allowlist-rotation/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/spotify-allowlist-rotation/cover.png",
+   "h1": [
+    "Five seats, five adds a day: how Sonaraem rotates Spotify's dev-mode allowlist"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Five seats, five adds a day: how Sonaraem rotates Spotify's dev-mode allowlist",
+     "description": "Spotify lets a dev-mode app have 5 users and, as I found out the hard way, only 5 allowlist adds per day. This is the scheduler I built so a few friends can share those seats without me ever tripping the throttle.",
+     "datePublished": "2026-09-30",
+     "dateModified": "2026-10-01",
+     "url": "https://www.malekgarahellal.com/blog/spotify-allowlist-rotation",
+     "image": "https://www.malekgarahellal.com/blog/spotify-allowlist-rotation/cover.png",
+     "keywords": [
+      "spotify",
+      "scheduling",
+      "postgres",
+      "side-projects"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/blog/why-your-region-matters",
+   "status": 200,
+   "title": "My app was in Virginia, my database was in Frankfurt | Malek Gara-Hellal",
+   "desc": "Zero Locker felt slow in production and instant on localhost. The code was fine. The functions were just on the wrong side of the Atlantic.",
+   "canonical": "https://www.malekgarahellal.com/blog/why-your-region-matters",
+   "ogTitle": "My app was in Virginia, my database was in Frankfurt",
+   "ogDesc": "Zero Locker felt slow in production and instant on localhost. The code was fine. The functions were just on the wrong side of the Atlantic.",
+   "ogImage": "https://www.malekgarahellal.com/blog/why-your-region-matters/cover.png",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/why-your-region-matters/cover.png",
+   "h1": [
+    "My app was in Virginia, my database was in Frankfurt"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "My app was in Virginia, my database was in Frankfurt",
+     "description": "Zero Locker felt slow in production and instant on localhost. The code was fine. The functions were just on the wrong side of the Atlantic.",
+     "datePublished": "2026-09-30",
+     "dateModified": "2026-09-30",
+     "url": "https://www.malekgarahellal.com/blog/why-your-region-matters",
+     "image": "https://www.malekgarahellal.com/blog/why-your-region-matters/cover.png",
+     "keywords": [
+      "vercel",
+      "performance",
+      "postgres",
+      "nextjs"
+     ],
+     "author": {
+      "@type": "Person",
+      "@id": "https://www.malekgarahellal.com/#person",
+      "name": "Malek Gara-Hellal",
+      "url": "https://www.malekgarahellal.com"
+     }
+    }
+   ]
+  },
+  {
+   "path": "/nope",
+   "status": 404,
+   "title": "Not found | Malek Gara-Hellal",
+   "desc": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+   "ogTitle": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+   "ogDesc": "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+   "ogImage": "https://www.malekgarahellal.com/opengraph-image?2f677496714c21a0",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/opengraph-image?2f677496714c21a0",
+   "h1": [
+    "Nothing here"
+   ],
+   "ld": [],
+   "robots": "noindex"
+  },
+  {
+   "path": "/blog?q=gitcafe",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=agents",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=turborepo",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=openapi",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=ci",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=findplate",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=cli",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=tooling",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=open-source",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=testing",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=faker",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=analytics",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=typescript",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=notifications",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=discord",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=refactoring",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=zod",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=databuddy",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=ai",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=evals",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=llm-as-judge",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=api-design",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=retrospective",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=redis",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=caching",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=security",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=authentication",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=reliability",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=dukkani",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=vercel",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=neon",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=postgres",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=clickhouse",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=performance",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=dotfiles",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=ai-agents",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=shell",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=orpc",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=rate-limiting",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=nextjs",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=spotify",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=scheduling",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  },
+  {
+   "path": "/blog?q=side-projects",
+   "status": 200,
+   "title": "Blog | Malek Gara-Hellal",
+   "desc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "canonical": "https://www.malekgarahellal.com/blog",
+   "ogTitle": "Blog | Malek Gara-Hellal",
+   "ogDesc": "Notes from building things: what broke, what I tried, and what actually worked.",
+   "ogImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "ogImageW": "1200",
+   "tw": "summary_large_image",
+   "twImage": "https://www.malekgarahellal.com/blog/opengraph-image?96f30f89487fcf01",
+   "h1": [
+    "Notes from building"
+   ],
+   "ld": []
+  }
+ ],
+ "bad": [
+  [
+   "/work/function03-ux",
+   308
+  ],
+  [
+   "/nope",
+   404
+  ],
+  [
+   "/cv.pdf",
+   302
+  ]
+ ],
+ "badAnchors": [],
+ "ext": [
+  [
+   "https://gitista.com/search/?country=TN&handle=FindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/pull/374",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://jobflow.de",
+   [
+    "/",
+    "/work/jobflow"
+   ]
+  ],
+  [
+   "https://cal.com/findmalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://www.qorelo.com",
+   [
+    "/",
+    "/work/qtech"
+   ]
+  ],
+  [
+   "https://www.8returns.com",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://ceraghit.com",
+   [
+    "/",
+    "/work/ceraghit",
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://www.databuddy.cc",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://midday.ai",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/midday-ai/midday/commits?author=FindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/magicuidesign/magicui/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/withtally/tally-zero/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/unixorn/awesome-zsh-plugins/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/hamzaamry/hevier/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/WalletLabels/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/uniswaphooks/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/0xaaiden/uniswaphooks/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/docs-walletlabels/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/0xaaiden/fn03-new-brand/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/serkandyck/realtime-voice-assistant-groq/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/cookieclicker123/RAG/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/fleetdm/fleet/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/opencoredev/asciicn/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/superloglabs/responder-oss/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/k4m4/terminals-are-sexy/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/jonnyoo/glance/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://github.com/openstatusHQ/goat-stack/pulls?q=is%3Apr+involves%3AFindMalek",
+   [
+    "/"
+   ]
+  ],
+  [
+   "https://go.findmalek.com/x",
+   [
+    "/",
+    "/archive",
+    "/work/jobflow",
+    "/work/function03",
+    "/work/ceraghit",
+    "/work/hortensia",
+    "/work/endless-byte",
+    "/work/digital-army",
+    "/work/qtech",
+    "/work/deepmetis",
+    "/work/8returns",
+    "/work/undrstnd-labs",
+    "/projects/zero-locker",
+    "/projects/dukkani",
+    "/projects/sonaraem",
+    "/projects/guesswork",
+    "/projects/lodesong",
+    "/projects/keep-dashboard",
+    "/projects/ceraghit",
+    "/projects/ritorno",
+    "/projects/homelab",
+    "/projects/findmalek",
+    "/projects/lead-insight",
+    "/projects/undrstnd-education",
+    "/projects/findplate",
+    "/projects/stageup",
+    "/projects/photomater",
+    "/projects/syncify",
+    "/projects/undrstnd-developers",
+    "/blog",
+    "/blog/gitcafe-agent-kit",
+    "/blog/why-i-built-findplate",
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-jev-grounding-evals",
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built",
+    "/blog/the-funnel-cache-that-never-invalidated",
+    "/blog/tolerating-unreadable-dashboard-fingerprints",
+    "/blog/a-database-per-pull-request",
+    "/blog/batching-clickhouse-queries-in-databuddy",
+    "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+    "/blog/rate-limiting-orpc",
+    "/blog/spotify-allowlist-rotation",
+    "/blog/why-your-region-matters",
+    "/nope",
+    "/blog?q=gitcafe",
+    "/blog?q=agents",
+    "/blog?q=turborepo",
+    "/blog?q=openapi",
+    "/blog?q=ci",
+    "/blog?q=findplate",
+    "/blog?q=cli",
+    "/blog?q=tooling",
+    "/blog?q=open-source",
+    "/blog?q=testing",
+    "/blog?q=faker",
+    "/blog?q=analytics",
+    "/blog?q=typescript",
+    "/blog?q=notifications",
+    "/blog?q=discord",
+    "/blog?q=refactoring",
+    "/blog?q=zod",
+    "/blog?q=databuddy",
+    "/blog?q=ai",
+    "/blog?q=evals",
+    "/blog?q=llm-as-judge",
+    "/blog?q=api-design",
+    "/blog?q=retrospective",
+    "/blog?q=redis",
+    "/blog?q=caching",
+    "/blog?q=security",
+    "/blog?q=authentication",
+    "/blog?q=reliability",
+    "/blog?q=dukkani",
+    "/blog?q=vercel",
+    "/blog?q=neon",
+    "/blog?q=postgres",
+    "/blog?q=clickhouse",
+    "/blog?q=performance",
+    "/blog?q=dotfiles",
+    "/blog?q=ai-agents",
+    "/blog?q=shell",
+    "/blog?q=orpc",
+    "/blog?q=rate-limiting",
+    "/blog?q=nextjs",
+    "/blog?q=spotify",
+    "/blog?q=scheduling",
+    "/blog?q=side-projects"
+   ]
+  ],
+  [
+   "https://go.findmalek.com/li",
+   [
+    "/",
+    "/archive",
+    "/work/jobflow",
+    "/work/function03",
+    "/work/ceraghit",
+    "/work/hortensia",
+    "/work/endless-byte",
+    "/work/digital-army",
+    "/work/qtech",
+    "/work/deepmetis",
+    "/work/8returns",
+    "/work/undrstnd-labs",
+    "/projects/zero-locker",
+    "/projects/dukkani",
+    "/projects/sonaraem",
+    "/projects/guesswork",
+    "/projects/lodesong",
+    "/projects/keep-dashboard",
+    "/projects/ceraghit",
+    "/projects/ritorno",
+    "/projects/homelab",
+    "/projects/findmalek",
+    "/projects/lead-insight",
+    "/projects/undrstnd-education",
+    "/projects/findplate",
+    "/projects/stageup",
+    "/projects/photomater",
+    "/projects/syncify",
+    "/projects/undrstnd-developers",
+    "/blog",
+    "/blog/gitcafe-agent-kit",
+    "/blog/why-i-built-findplate",
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-jev-grounding-evals",
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built",
+    "/blog/the-funnel-cache-that-never-invalidated",
+    "/blog/tolerating-unreadable-dashboard-fingerprints",
+    "/blog/a-database-per-pull-request",
+    "/blog/batching-clickhouse-queries-in-databuddy",
+    "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+    "/blog/rate-limiting-orpc",
+    "/blog/spotify-allowlist-rotation",
+    "/blog/why-your-region-matters",
+    "/nope",
+    "/blog?q=gitcafe",
+    "/blog?q=agents",
+    "/blog?q=turborepo",
+    "/blog?q=openapi",
+    "/blog?q=ci",
+    "/blog?q=findplate",
+    "/blog?q=cli",
+    "/blog?q=tooling",
+    "/blog?q=open-source",
+    "/blog?q=testing",
+    "/blog?q=faker",
+    "/blog?q=analytics",
+    "/blog?q=typescript",
+    "/blog?q=notifications",
+    "/blog?q=discord",
+    "/blog?q=refactoring",
+    "/blog?q=zod",
+    "/blog?q=databuddy",
+    "/blog?q=ai",
+    "/blog?q=evals",
+    "/blog?q=llm-as-judge",
+    "/blog?q=api-design",
+    "/blog?q=retrospective",
+    "/blog?q=redis",
+    "/blog?q=caching",
+    "/blog?q=security",
+    "/blog?q=authentication",
+    "/blog?q=reliability",
+    "/blog?q=dukkani",
+    "/blog?q=vercel",
+    "/blog?q=neon",
+    "/blog?q=postgres",
+    "/blog?q=clickhouse",
+    "/blog?q=performance",
+    "/blog?q=dotfiles",
+    "/blog?q=ai-agents",
+    "/blog?q=shell",
+    "/blog?q=orpc",
+    "/blog?q=rate-limiting",
+    "/blog?q=nextjs",
+    "/blog?q=spotify",
+    "/blog?q=scheduling",
+    "/blog?q=side-projects"
+   ]
+  ],
+  [
+   "https://go.findmalek.com/gh",
+   [
+    "/",
+    "/archive",
+    "/work/jobflow",
+    "/work/function03",
+    "/work/ceraghit",
+    "/work/hortensia",
+    "/work/endless-byte",
+    "/work/digital-army",
+    "/work/qtech",
+    "/work/deepmetis",
+    "/work/8returns",
+    "/work/undrstnd-labs",
+    "/projects/zero-locker",
+    "/projects/dukkani",
+    "/projects/sonaraem",
+    "/projects/guesswork",
+    "/projects/lodesong",
+    "/projects/keep-dashboard",
+    "/projects/ceraghit",
+    "/projects/ritorno",
+    "/projects/homelab",
+    "/projects/findmalek",
+    "/projects/lead-insight",
+    "/projects/undrstnd-education",
+    "/projects/findplate",
+    "/projects/stageup",
+    "/projects/photomater",
+    "/projects/syncify",
+    "/projects/undrstnd-developers",
+    "/blog",
+    "/blog/gitcafe-agent-kit",
+    "/blog/why-i-built-findplate",
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-jev-grounding-evals",
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built",
+    "/blog/the-funnel-cache-that-never-invalidated",
+    "/blog/tolerating-unreadable-dashboard-fingerprints",
+    "/blog/a-database-per-pull-request",
+    "/blog/batching-clickhouse-queries-in-databuddy",
+    "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+    "/blog/rate-limiting-orpc",
+    "/blog/spotify-allowlist-rotation",
+    "/blog/why-your-region-matters",
+    "/nope",
+    "/blog?q=gitcafe",
+    "/blog?q=agents",
+    "/blog?q=turborepo",
+    "/blog?q=openapi",
+    "/blog?q=ci",
+    "/blog?q=findplate",
+    "/blog?q=cli",
+    "/blog?q=tooling",
+    "/blog?q=open-source",
+    "/blog?q=testing",
+    "/blog?q=faker",
+    "/blog?q=analytics",
+    "/blog?q=typescript",
+    "/blog?q=notifications",
+    "/blog?q=discord",
+    "/blog?q=refactoring",
+    "/blog?q=zod",
+    "/blog?q=databuddy",
+    "/blog?q=ai",
+    "/blog?q=evals",
+    "/blog?q=llm-as-judge",
+    "/blog?q=api-design",
+    "/blog?q=retrospective",
+    "/blog?q=redis",
+    "/blog?q=caching",
+    "/blog?q=security",
+    "/blog?q=authentication",
+    "/blog?q=reliability",
+    "/blog?q=dukkani",
+    "/blog?q=vercel",
+    "/blog?q=neon",
+    "/blog?q=postgres",
+    "/blog?q=clickhouse",
+    "/blog?q=performance",
+    "/blog?q=dotfiles",
+    "/blog?q=ai-agents",
+    "/blog?q=shell",
+    "/blog?q=orpc",
+    "/blog?q=rate-limiting",
+    "/blog?q=nextjs",
+    "/blog?q=spotify",
+    "/blog?q=scheduling",
+    "/blog?q=side-projects"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/uniswaphooks/pull/1",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/uniswaphooks/pull/11",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/uniswaphooks/commits?author=FindMalek",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/withtally/tally-zero/pull/8",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/tally-zero/commits?author=FindMalek",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/WalletLabels/pull/15",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/WalletLabels/pull/19",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/WalletLabels/commits?author=FindMalek",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://walletlabels.xyz",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/function03-labs/website",
+   [
+    "/work/function03"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit",
+   [
+    "/work/ceraghit",
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://hortensia-agency.com",
+   [
+    "/work/hortensia"
+   ]
+  ],
+  [
+   "https://www.linkedin.com/company/endless-byte/",
+   [
+    "/work/endless-byte"
+   ]
+  ],
+  [
+   "https://promolab.tn",
+   [
+    "/work/endless-byte"
+   ]
+  ],
+  [
+   "https://digital-army.clients.malek.engineering",
+   [
+    "/work/digital-army"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Digi.ar",
+   [
+    "/work/digital-army"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/qtech-www",
+   [
+    "/work/qtech"
+   ]
+  ],
+  [
+   "https://www.deepmetis.com",
+   [
+    "/work/deepmetis"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/jobmetis-pokemon",
+   [
+    "/work/deepmetis"
+   ]
+  ],
+  [
+   "https://8returns.com",
+   [
+    "/work/8returns"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev",
+   [
+    "/work/undrstnd-labs",
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd",
+   [
+    "/work/undrstnd-labs",
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://www.zero-locker.com",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/tree/1b912b4/prisma/schema",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/encryption.ts#L13-L74",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker",
+   [
+    "/projects/zero-locker",
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/encryption.ts#L36-L74",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/enums.prisma#L132-L137",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/utils/default-containers.ts#L29-L36",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/orpc/routers/credential.ts#L657-L665",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/auth/server.ts#L9-L21",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/credential.prisma#L23-L57",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/cards.prisma#L27-L66",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/secrets.prisma#L17-L42",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/encryption.prisma#L15-L36",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/credential.prisma#L48-L49",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/cards.prisma#L55-L59",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/secrets.prisma#L35-L36",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/utils.prisma#L90-L117",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/permissions/utils.ts#L30-L40",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/orpc/routers/index.ts#L10-L21",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/components/app/dashboard-add-card-dialog.tsx#L83-L96",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/credential.prisma#L70-L88",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/blob/1b912b4/docker-compose.yml#L1-L19",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker#readme",
+   [
+    "/projects/zero-locker"
+   ]
+  ],
+  [
+   "https://dukkani.co",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/ademNr",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/order.service.ts#L647-L661",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/telegram.service.ts#L296-L353",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/telegram.service.ts#L603-L660",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/apps/api/src/app/api/webhooks/%5Bprovider%5D/route.ts#L12-L33",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/telegram.service.ts#L45-L48",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/apps/dashboard/src/components/app/auth/onboarding-store-setup-form.tsx#L27",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/common/src/services/notification.service.ts#L61-L75",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://demo.dukkani.co",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/pull/290",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/storage/src/service.ts#L136-L149",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/ci-tools/src/commands/cleanup-preview.ts#L21-L38",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/cleanup-preview.yml",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/lighthouse-ci.yml",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/pull/267",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/ci-failure-analysis.yml",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/packages/ci-tools/src/commands/check-pinned-deps.ts#L29-L36",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/pull/608",
+   [
+    "/projects/dukkani",
+    "/blog/a-database-per-pull-request"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/pull/514",
+   [
+    "/projects/dukkani",
+    "/blog/a-database-per-pull-request"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/issues/570",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/pull/582",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/issues/593",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/dukkani/blob/4245f8c/.github/workflows/ci.yml",
+   [
+    "/projects/dukkani"
+   ]
+  ],
+  [
+   "https://www.sonaraem.com",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/tree/7335f2b/apps",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/organize.ts#L45-L143",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/music/lyrics/lrclib-client.ts#L138",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/ai-provider/src/models.ts#L16",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/brain/embeddings.ts#L16",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/brain/clustering.ts#L86-L100",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/brain/playlist-generator.ts#L679-L714",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/brain/track-matcher.ts#L150-L178",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/pnpm-workspace.yaml#L45-L46",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/stages/classify.ts#L62-L64",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/brain/clustering.ts#L401-L440",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/pnpm-workspace.yaml#L1-L3",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/.github/workflows/ci.yml#L19-L44",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/.github/workflows/commit-lint.yml",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/.github/workflows/trigger-deploy.yml#L14-L20",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/organize-weekly-cron.ts#L175-L177",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/organize-weekly-cron.ts#L19-L43",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/organize.ts#L183-L192",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/emails/send-organize-complete.ts#L66-L74",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/email/emails/organize-weekly-digest.tsx#L18-L28",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/99",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/273",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/ai-provider/src/retry.ts#L27-L41",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/100",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/111",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/329",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/112",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/101",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/303",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/db/src/schema/track-analysis.ts#L11-L39",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/278",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/249",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/276",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/tree/7335f2b/packages/ai-provider",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/316",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/orpc/src/utils/rate-limiter.ts#L1-L5",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/constants/spotify-allowlist.ts#L8-L9",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/services/spotify-allowlist/dashboard-automation.ts#L27-L65",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/290",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/371",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/373",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/372",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/385",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/390",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/auth/src/index.ts#L243-L248",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/392",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/414",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/395",
+   [
+    "/projects/sonaraem",
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/blob/7335f2b/SELFHOST.md",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem",
+   [
+    "/projects/sonaraem"
+   ]
+  ],
+  [
+   "https://guesswork.findmalek.com",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/mrnugget/jev-shell-history",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/history.ts#L100-L114",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L85-L103",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L121-L135",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L136-L142",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L50-L62",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/suggest.ts#L13-L15",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L146-L148",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L72-L89",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/zsh/guesswork.plugin.zsh#L101-L110",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/site/src/app/api/suggest/route.ts#L25-L61",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/site/src/lib/rate-limiter.ts#L100-L110",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/pull/24",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/setup.ts#L321-L342",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/commit/37fdd02",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/pull/6",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/pull/14",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/cloudflare.ts#L26-L63",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/README.md#L174",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/issues/1",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/README.md#L157-L168",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/src/anthropic.ts#L96-L120",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/commit/579a275",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/.github/workflows/clone-stats.yml#L3-L12",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/.github/workflows/project-review-status.yml",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/issues/2",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/issues/5",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/.github/workflows/ci.yml#L19-L28",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/guesswork/blob/2b79a31/.github/workflows/ci.yml#L30-L56",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://github.com/unixorn/awesome-zsh-plugins",
+   [
+    "/projects/guesswork"
+   ]
+  ],
+  [
+   "https://lodesong.findmalek.engineer",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://www.navidrome.org",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://player.findmalek.engineer",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://demo.lodesong.findmalek.engineer",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/test/mock/server.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/lib/virtual.tsx",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/e2e/virtual.e2e.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/commit/1fd02d43c08ed2bcf6d07ff6cf3f6b16eb6b6809",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/apps/api/src/search-index.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/lib/queries.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/sw.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/apps/player/src/lib/player.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/apps/player/src/sw.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/player/src/lib/decks.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/e2e/every-shortcut.e2e.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/404",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/685",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/docs/ios-device-checklist.md",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/465",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/api.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/sessions.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/search-index.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/apps/server/src/search.ts",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/docs/ios.md",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/446",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/720",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/700",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/commit/c0da4f8a07dd5ff986bae5e81d3ccb6e460d7d5f",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/commit/4455cfbb8fa907adbc97a6646fa0b11a8f5d43e8",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/741",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/commit/07d08bef3744af95b009014f35e169e47930f7dc",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/668",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/742",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/pull/747",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/db4685f40be6de5ecd7116a62aef7af4144f79c5/docs/sync.md",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lodesong/blob/main/docs/ROADMAP.md",
+   [
+    "/projects/lodesong"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://keep.findmalek.engineer/",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/commit/f69ee5352e72ff4a81ac4043b0138d583eee14e1",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/pull/5",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/pull/6",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/pull/7",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/pull/9",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/pull/11",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/web/pages/overview-page.tsx",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/web/pages/system-page.tsx",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/web/pages/uptime-page.tsx",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/collectors/kuma.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/8c1f5c06c1a7e9df47b1213d86ac79ca7db9c96a/src/web/lib/outages.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/web/pages/apps-page.tsx",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/web/pages/jobs-page.tsx",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/web/pages/activity-page.tsx",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/server.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/tree/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/collectors",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/src/lib/history-db.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/f69ee5352e72ff4a81ac4043b0138d583eee14e1/host/keep-agent.py",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/tree/f69ee5352e72ff4a81ac4043b0138d583eee14e1/host/systemd",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/3e4a285b9c77a37aaa8dde9cac0c6a9e2b00450c/host/keep-cleanup.py",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/3e4a285b9c77a37aaa8dde9cac0c6a9e2b00450c/host/keep-tidy.py",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308dfdd5a122237d1ba73fb279f/src/lib/gate.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308dfdd5a122237d1ba73fb279f/docker-proxy/server.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308dfdd5a122237d1ba73fb279f/.github/workflows/ci.yml",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308dfdd5a122237d1ba73fb279f/src/lib/gate.test.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/dcfefcc65d8a39da031621f481db0b4fbaf00d54/src/web/lib/range-label.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/a076de6f8e8bd4c601b00b833d79d24c58057ffe/src/collectors/jobs.test.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308dfdd5a122237d1ba73fb279f/docker-proxy/server.test.ts",
+   [
+    "/projects/keep-dashboard"
+   ]
+  ],
+  [
+   "https://ceraghit.findmalek.engineer",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/81",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/apps/web/test/messages-parity.test.ts",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/66",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/89",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/86",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/88",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/242",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/docs/payments.md",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/68",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/405",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/280",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/49",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/preview.yml",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/216",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/tree/main/test/e2e/specs/security",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/test/e2e/specs/checkout/forged-requests.e2e.ts",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/381",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/368",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/396",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/422",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/404",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/pull/354",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/deploy.yml",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/docs/release.md",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/blob/main/docs/aramex.md",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ceraghit/issues/414",
+   [
+    "/projects/ceraghit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://ritorno.findmalek.engineer",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/common/src/survey.ts",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/401",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/315",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/issues/214",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/246",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/250",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/ui/src/brand/pixel-sky.tsx",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/issues/252",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/258",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/consent-log-append-only.mdx",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/email-and-whatsapp-first.mdx",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/recognition-over-points.mdx",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/apps/docs/content/docs/decisions/hotel-is-organization.mdx",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/lib/messages.ts",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/lib/automations.ts",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/blob/f2f6eacd6a05848908cae0a5ff12ea1acc3445ee/packages/orpc/src/routers/tests/isolation.test.ts",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/issues/201",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/231",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/235",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/242",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/391",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/issues/251",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/253",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/240",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/176",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/188",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/ritorno/pull/277",
+   [
+    "/projects/ritorno"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/main/Dockerfile",
+   [
+    "/projects/homelab"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/main/docs/deploy.md",
+   [
+    "/projects/homelab"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/main/.github/workflows/preview.yml",
+   [
+    "/projects/homelab"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/main/.github/scripts/preview.mjs",
+   [
+    "/projects/homelab"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/main/docs/observability.md",
+   [
+    "/projects/homelab"
+   ]
+  ],
+  [
+   "https://www.findmalek.com",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://excalidraw.com",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://www.figma.com/design/3bowVHzPN7MWZYvqmaNlCh/FindMalek---Personal-Portfolio?node-id=302-4&p=f&t=ykkwbqp3uMHyYroh-0",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/a0b8903/components/shared/next-page.tsx#L12",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://excalidraw.com/#json=X4XHEVX32Gi_TsasX9L6b,PNCkLrUjraPiB95dWlfuMA",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/components/layout/footer.tsx#L38-L40",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/components/app/about-overview-cards-stack.tsx#L15-L51",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/pull/21",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/app/projects/%5Bslug%5D/page.tsx#L47",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/app/work/%5Bslug%5D/page.tsx#L41",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/components/app/clients-marquee.tsx#L63",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L70-L154",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/pull/16",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/actions/resend.tsx#L14-L30",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-meeting-scheduler.tsx",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-resume-generator.tsx",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/lib/chatbot-context.ts#L218",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/027a92e/hooks/use-pricing-estimator.ts#L19",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/a0b8903/package.json#L58",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/a0b8903/package.json#L60",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/website/blob/a0b8903/package.json#L95",
+   [
+    "/projects/findmalek"
+   ]
+  ],
+  [
+   "https://lead-insight.vercel.app",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/services/csv-parser.service.ts#L40-L116",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/commit/b05625f",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/prisma/schema/upload.prisma#L56-L71",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/services/import-file.service.ts#L47-L61",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/components/app/dashboard-processing-terminal.tsx",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/package.json#L73-L75",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/package.json#L108-L108",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/prisma/schema/schema.prisma#L6-L9",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/prisma/schema/apollo.prisma",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/components/layout/analytics.tsx",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/vercel.json",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight/blob/804f9d6/app/api/cron/keep-alive/route.ts",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/lead-insight",
+   [
+    "/projects/lead-insight"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/actions/classroom.ts#L57-L71",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/components/app/feed-classroom-share.tsx#L42-L49",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/config/universities.ts",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/actions/classroom.ts#L7-L55",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/actions/post.ts#L83-L99",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/actions/reaction.ts#L7-L19",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/actions/comment.ts#L5-L19",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/components/shared/download-file-button.tsx",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/actions/pinecone.ts#L11-L26",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/app/api/chat/route.ts#L106-L134",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/commit/4642bcc",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/components/app/chat-upload-file.tsx",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/prisma/schema.prisma#L165-L182",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/package.json#L83-L83",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/app/%5Blocale%5D/layout.tsx",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://github.com/undrstnd-labs/education/blob/a2ec2d0/prisma/schema.prisma#L6-L10",
+   [
+    "/projects/undrstnd-education"
+   ]
+  ],
+  [
+   "https://plate.findmalek.engineer",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/tree/v1",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/issues/3",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/packages/cli/src/commands/create.ts",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/tree/4624929/template",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://plate.findmalek.engineer/docs/why",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/template/findplate.json",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/template/.ruler/AGENTS.md",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/intellectronica/ruler",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/packages/cli/src/github/plan.ts",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/.github/scripts/module-matrix.mjs",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://plate.findmalek.engineer/docs/trust",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://dokploy.com",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/tree/4624929/template/.github/scripts",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://ui.shadcn.com/create",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/packages/cli/src/generate/strip.ts",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/commit/bbcf387",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/commit/2aa0799",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/commit/9da8ded",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/commit/6464828",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/issues/59",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/commit/68d284e",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/issues/78",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/pull/79",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/commit/a646ae3",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/issues/61",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/blob/4624929/packages/cli/src/tasks.ts",
+   [
+    "/projects/findplate",
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://plate.findmalek.engineer/docs/provision",
+   [
+    "/projects/findplate"
+   ]
+  ],
+  [
+   "https://stage-up.vercel.app",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/app/api/internship/route.ts#L130-L160",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/app/(authed)/internships/page.tsx#L9-L25",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/components/sections/internships/InternshipFilter.tsx",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/lib/storage.ts#L4-L15",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/components/sections/forms/Intern.tsx#L183-L205",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/app/(authed)/applications/page.tsx",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/components/sections/application/enterprise/DataTable.tsx",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/components/sections/application/enterprise/DialogNewInternship.tsx",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/package.json#L38",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/prisma/schema.prisma#L59-L122",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp/blob/95086d4/lib/auth.ts#L20-L34",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/StageUp",
+   [
+    "/projects/stageup"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/controllers/photoshop_controller.py#L76-L94",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/controllers/photoshop_controller.py#L54-L58",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/services/date_service.py#L11-L24",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/controllers/photoshop_controller.py#L116-L142",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/controllers/photoshop_controller.py#L144-L157",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/controllers/photoshop_controller.py#L16-L19",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/cli/main_cli.py#L9-L16",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/utils/cli_utils.py#L1-L35",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/services/file_service.py#L10-L20",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Photomater/blob/7c25ec9/app/models/file_model.py#L1-L21",
+   [
+    "/projects/photomater"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/SyncifyFunctions/systemFunctions.py#L189-L195",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/spotifyHandler/requestsHandeling.py#L34-L58",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/main.py#L95-L108",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/main.py#L359-L366",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/SyncifyFunctions/systemFunctions.py#L217-L226",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/downloadHandler/audioManager.py#L45-L67",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/spotifyHandler/requestsHandeling.py#L18-L31",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Syncify/blob/5443e1e/spotifyHandler/systemHandeling.py#L3-L22",
+   [
+    "/projects/syncify"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/actions/key.ts#L50-L61",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/actions/usage.ts#L51-L65",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/app/api/(compilation)/route.ts#L130-L175",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/prisma/schema.prisma#L131-L144",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/lib/undrstnd.ts#L1-L22",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/app/api/(compilation)/route.ts#L157-L202",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/package.json#L85",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/undrstnd-dev/blob/f0c0244/lib/supabase.ts",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/apps/app/package.json#L33-L35",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/design-system/package.json",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/database/index.ts#L1-L22",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/apps/api/app/webhooks/clerk/route.ts",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/apps/api/app/webhooks/stripe/route.ts",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/security/index.ts#L12-L53",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/observability/instrumentation.ts",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/observability/log.ts",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/analytics/posthog/server.ts",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/developers-undrstnd/blob/a6d2857/packages/email/package.json#L15",
+   [
+    "/projects/undrstnd-developers"
+   ]
+  ],
+  [
+   "https://git.cafe/findmalek/gitcafe-agent-kit",
+   [
+    "/blog/gitcafe-agent-kit"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/gitcafe-agent-kit",
+   [
+    "/blog/gitcafe-agent-kit"
+   ]
+  ],
+  [
+   "https://github.com/vercel/next-forge",
+   [
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/t3-oss/create-t3-app",
+   [
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/pull/66",
+   [
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/findplate/pull/67",
+   [
+    "/blog/why-i-built-findplate"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy",
+   [
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-jev-grounding-evals",
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built",
+    "/blog/the-funnel-cache-that-never-invalidated",
+    "/blog/tolerating-unreadable-dashboard-fingerprints",
+    "/blog/batching-clickhouse-queries-in-databuddy"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/1833c9f34",
+   [
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/a09587e3d",
+   [
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/6a2494e71",
+   [
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/5f6361065",
+   [
+    "/blog/a-deterministic-seed-script-for-databuddy-funnels"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/febc699c6",
+   [
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/batching-clickhouse-queries-in-databuddy"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/a75cf7223",
+   [
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/ced4de2be",
+   [
+    "/blog/a-discord-provider-for-databuddy-notifications"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/e9a7f522b",
+   [
+    "/blog/a-discord-provider-for-databuddy-notifications"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/07b65f03a",
+   [
+    "/blog/a-discord-provider-for-databuddy-notifications",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/f74d6f5ab",
+   [
+    "/blog/a-discord-provider-for-databuddy-notifications"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/610b74d1e",
+   [
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/0846f2a23",
+   [
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/048dce18c",
+   [
+    "/blog/databuddy-alarm-destination-registry",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/blob/af9e38259/apps/insights/src/agent.ts",
+   [
+    "/blog/databuddy-jev-grounding-evals"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/5999bb34a",
+   [
+    "/blog/databuddy-jev-grounding-evals",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/tree/feat/jev-grounding-evals",
+   [
+    "/blog/databuddy-jev-grounding-evals"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/53b9f0179",
+   [
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/blob/53b9f0179/packages/rpc/src/routers/alarms.ts",
+   [
+    "/blog/databuddy-typed-alarm-triggers"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/f427d2a1c",
+   [
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/e3d9d07f0",
+   [
+    "/blog/databuddy-typed-alarm-triggers",
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/13c006a58",
+   [
+    "/blog/databuddy-what-i-built",
+    "/blog/the-funnel-cache-that-never-invalidated"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/9c1e36ef9",
+   [
+    "/blog/databuddy-what-i-built",
+    "/blog/the-funnel-cache-that-never-invalidated"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/ca3b23c9d",
+   [
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/dcef46562",
+   [
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/41629db55",
+   [
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/34d9da28f",
+   [
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/af9e38259",
+   [
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/2dc24d526",
+   [
+    "/blog/databuddy-what-i-built"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/39824f929",
+   [
+    "/blog/the-funnel-cache-that-never-invalidated",
+    "/blog/batching-clickhouse-queries-in-databuddy"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/6093a6904",
+   [
+    "/blog/the-funnel-cache-that-never-invalidated"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/79767d7d6",
+   [
+    "/blog/the-funnel-cache-that-never-invalidated"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/17a9908bc",
+   [
+    "/blog/the-funnel-cache-that-never-invalidated"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/231b172b5",
+   [
+    "/blog/tolerating-unreadable-dashboard-fingerprints"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/2c7176dd8",
+   [
+    "/blog/tolerating-unreadable-dashboard-fingerprints"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/2099347fc",
+   [
+    "/blog/tolerating-unreadable-dashboard-fingerprints"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/Databuddy/commit/417c3e33b",
+   [
+    "/blog/batching-clickhouse-queries-in-databuddy"
+   ]
+  ],
+  [
+   "https://github.com/izadoesdev",
+   [
+    "/blog/batching-clickhouse-queries-in-databuddy"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/pull/27",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/pull/26",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/pull/29",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/pull/38",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/issues/43",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/zero-locker/pull/44",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://www.zero-locker.com/articles/building-bulletproof-apis-rate-limiting-orpc",
+   [
+    "/blog/rate-limiting-orpc"
+   ]
+  ],
+  [
+   "https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://developer.spotify.com/blog/2025-04-15-updating-the-criteria-for-web-api-extended-access",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/240",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/394",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/409",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/408",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/pull/400",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/410",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://github.com/FindMalek/sonaraem/issues/391",
+   [
+    "/blog/spotify-allowlist-rotation"
+   ]
+  ],
+  [
+   "https://www.zero-locker.com/articles/region-deployment-importance",
+   [
+    "/blog/why-your-region-matters"
+   ]
+  ]
+ ]
+}

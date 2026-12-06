@@ -1,0 +1,24 @@
+ERR UND_ERR_CONNECT_TIMEOUT | https://keep.findmalek.engineer/ | from /projects/keep-dashboard
+402 | https://ceraghit.com | from / /work/ceraghit /projects/ceraghit
+402 | https://demo.dukkani.co | from /projects/dukkani
+402 | https://digital-army.clients.malek.engineering | from /work/digital-army
+402 | https://dukkani.co | from /projects/dukkani
+402 | https://guesswork.findmalek.com | from /projects/guesswork
+402 | https://lead-insight.vercel.app | from /projects/lead-insight
+402 | https://plate.findmalek.engineer | from /projects/findplate /blog/why-i-built-findplate
+402 | https://plate.findmalek.engineer/docs/provision | from /projects/findplate
+402 | https://plate.findmalek.engineer/docs/trust | from /projects/findplate
+402 | https://plate.findmalek.engineer/docs/why | from /projects/findplate
+402 | https://stage-up.vercel.app | from /projects/stageup
+402 | https://www.findmalek.com | from /projects/findmalek
+402 | https://www.sonaraem.com | from /projects/sonaraem
+402 | https://www.zero-locker.com | from /projects/zero-locker
+402 | https://www.zero-locker.com/articles/building-bulletproof-apis-rate-limiting-orpc | from /blog/rate-limiting-orpc
+402 | https://www.zero-locker.com/articles/region-deployment-importance | from /blog/why-your-region-matters
+404 | https://github.com/FindMalek/website/blob/main/.github/scripts/preview.mjs | from /projects/homelab
+404 | https://github.com/FindMalek/website/blob/main/.github/workflows/preview.yml | from /projects/homelab
+404 | https://github.com/FindMalek/website/blob/main/Dockerfile | from /projects/homelab
+404 | https://github.com/FindMalek/website/blob/main/docs/deploy.md | from /projects/homelab
+404 | https://github.com/FindMalek/website/blob/main/docs/observability.md | from /projects/homelab
+404 | https://lodesong.findmalek.engineer | from /projects/lodesong
+999 | https://go.findmalek.com/li | from / /archive /work/jobflow
