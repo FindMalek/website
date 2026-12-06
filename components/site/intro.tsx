@@ -25,7 +25,6 @@ const SHIPPED_FOR = [
     href: "https://www.databuddy.cc",
     logo: "/logos/databuddy.png",
   },
-  { name: "Midday", href: "https://midday.ai", logo: "/logos/midday.png" },
 ]
 
 export function Intro() {

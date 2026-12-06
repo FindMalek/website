@@ -27,6 +27,11 @@ About two years later I redesigned it on the same code instead of starting over.
 - One page per project and per job ([`projects/[slug]`](https://github.com/FindMalek/website/blob/027a92e/app/projects/%5Bslug%5D/page.tsx#L47), [`work/[slug]`](https://github.com/FindMalek/website/blob/027a92e/app/work/%5Bslug%5D/page.tsx#L41)) instead of sheets, and a [clients marquee](https://github.com/FindMalek/website/blob/027a92e/components/app/clients-marquee.tsx#L63).
 - The contact form became a chat on the Vercel AI SDK with [tool calls](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L70-L154) ([#16](https://github.com/FindMalek/website/pull/16)). It could [send me an email](https://github.com/FindMalek/website/blob/027a92e/actions/resend.tsx#L14-L30) through Resend, [book a meeting](https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-meeting-scheduler.tsx) on Cal.com, [share my resume](https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-resume-generator.tsx), answer as me from [my bio](https://github.com/FindMalek/website/blob/027a92e/lib/chatbot-context.ts#L218), and [estimate a project price](https://github.com/FindMalek/website/blob/027a92e/hooks/use-pricing-estimator.ts#L19).
 
-![The price estimator in the version 2 chat](/project/findmalek-pricing-estimator.gif)
+<CaseVideo
+  src="/project/findmalek-pricing-estimator.mp4"
+  webm="/project/findmalek-pricing-estimator.webm"
+  poster="/project/findmalek-pricing-estimator-poster.webp"
+  label="The price estimator in the version 2 chat"
+/>
 
 It ran on [Next.js 15](https://github.com/FindMalek/website/blob/a0b8903/package.json#L58), [React 19](https://github.com/FindMalek/website/blob/a0b8903/package.json#L60) and [Tailwind CSS](https://github.com/FindMalek/website/blob/a0b8903/package.json#L95), on Vercel.
