@@ -78,6 +78,6 @@ export const ARCHIVE: ArchiveEntry[] = [
   {
     name: "StageUp",
     state: "Open source",
-    line: "Matches students with internships, with scrapers that keep the listings fresh.",
+    line: "Matches students with internships, with scrapers that kept the listings fresh.",
   },
 ]
