@@ -62,8 +62,7 @@ function ipKey(ip: string) {
   return `${prefix.join(":")}::/64`
 }
 
-// Traefik is the only proxy in front of the container and appends the
-// address it saw, so the last X-Forwarded-For entry is the one to trust.
+// Dokploy's Traefik sets no forwardedHeaders.trustedIPs, so it drops client-sent X-Forwarded-For and the last entry is the peer it saw. Revisit if a CDN goes in front.
 export function clientIp(headers: Headers) {
   const forwarded = headers.get("x-forwarded-for")
   const last = forwarded?.split(",").at(-1)?.trim()
