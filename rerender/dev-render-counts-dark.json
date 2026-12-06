@@ -1,0 +1,1540 @@
+{
+ "idle_10s": {
+  "seconds": 10.051,
+  "commits": 2,
+  "commitsPerSec": 0.2,
+  "componentRenders": 3,
+  "rendersPerSec": 0.3,
+  "top": [
+   {
+    "comp": "LocalTime",
+    "renders": 1,
+    "reasons": [
+     [
+      "state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Clock",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "ForwardRef",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "scroll_top_to_bottom": {
+  "seconds": 4.456,
+  "commits": 12,
+  "commitsPerSec": 2.69,
+  "componentRenders": 299,
+  "rendersPerSec": 67.1,
+  "top": [
+   {
+    "comp": "LinkComponent",
+    "renders": 26,
+    "reasons": [
+     [
+      "props:children state ctx?",
+      19
+     ],
+     [
+      "props:aria-current,children state ctx?",
+      7
+     ]
+    ]
+   },
+   {
+    "comp": "Marker",
+    "renders": 24,
+    "reasons": [
+     [
+      "props:(same keys, new object) state",
+      16
+     ],
+     [
+      "props:lit state",
+      8
+     ]
+    ]
+   },
+   {
+    "comp": "EntryLabel",
+    "renders": 20,
+    "reasons": [
+     [
+      "props:entry",
+      20
+     ]
+    ]
+   },
+   {
+    "comp": "ForwardRef",
+    "renders": 19,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      18
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayout",
+    "renders": 16,
+    "reasons": [
+     [
+      "mount",
+      5
+     ],
+     [
+      "props:transition ctx?",
+      4
+     ],
+     [
+      "props:transition,children ctx?",
+      3
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayoutWithContext",
+    "renders": 16,
+    "reasons": [
+     [
+      "mount",
+      5
+     ],
+     [
+      "props:transition",
+      4
+     ],
+     [
+      "props:transition,children",
+      3
+     ]
+    ]
+   },
+   {
+    "comp": "DockLink",
+    "renders": 12,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      12
+     ]
+    ]
+   },
+   {
+    "comp": "StarMark",
+    "renders": 12,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      7
+     ],
+     [
+      "mount",
+      5
+     ]
+    ]
+   },
+   {
+    "comp": "motion.span",
+    "renders": 12,
+    "reasons": [
+     [
+      "mount",
+      5
+     ],
+     [
+      "props:transition state ctx?",
+      4
+     ],
+     [
+      "props:transition,children state ctx?",
+      3
+     ]
+    ]
+   },
+   {
+    "comp": "AnimatePresence",
+    "renders": 8,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      5
+     ],
+     [
+      "props:children state ctx?",
+      3
+     ]
+    ]
+   },
+   {
+    "comp": "Popover",
+    "renders": 8,
+    "reasons": [
+     [
+      "props:children",
+      4
+     ],
+     [
+      "props:children state",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PopoverTrigger",
+    "renders": 8,
+    "reasons": [
+     [
+      "props:aria-label,children",
+      4
+     ],
+     [
+      "props:aria-label,children state ctx?",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "motion.div",
+    "renders": 5,
+    "reasons": [
+     [
+      "props:style,children state ctx?",
+      2
+     ],
+     [
+      "props:initial,animate,exit,transition,children state ctx?",
+      2
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "SiteNav",
+    "renders": 4,
+    "reasons": [
+     [
+      "state ctx?",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PhoneIndex",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:entries,current state",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "Popper",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children state",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PopperProvider",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children state",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PopoverProvider",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children state",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PopperAnchor",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children state ctx?",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.div",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.div.Slot",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.div.SlotClone",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.button",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:aria-label,children,ref,onClick",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "ChevronDown",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PopoverContent",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:children",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "theme_toggle": {
+  "seconds": 4.155,
+  "commits": 10,
+  "commitsPerSec": 2.41,
+  "componentRenders": 46,
+  "rendersPerSec": 11.1,
+  "top": [
+   {
+    "comp": "Toaster",
+    "renders": 6,
+    "reasons": [
+     [
+      "ctx?",
+      2
+     ],
+     [
+      "props:theme,style state",
+      2
+     ],
+     [
+      "state",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "Cursor",
+    "renders": 4,
+    "reasons": [
+     [
+      "state",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "ForwardRef",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "lx",
+    "renders": 4,
+    "reasons": [
+     [
+      "state ctx?",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "V",
+    "renders": 2,
+    "reasons": [
+     [
+      "state",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "ThemeSwitch",
+    "renders": 2,
+    "reasons": [
+     [
+      "state ctx?",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "motion.span",
+    "renders": 2,
+    "reasons": [
+     [
+      "mount",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayout",
+    "renders": 2,
+    "reasons": [
+     [
+      "mount",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayoutWithContext",
+    "renders": 2,
+    "reasons": [
+     [
+      "mount",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "Sun",
+    "renders": 2,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "Moon",
+    "renders": 2,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "Starfield",
+    "renders": 2,
+    "reasons": [
+     [
+      "state",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "GalaxyBanner",
+    "renders": 2,
+    "reasons": [
+     [
+      "state",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "b",
+    "renders": 1,
+    "reasons": [
+     [
+      "state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "l_",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "L",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eY",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eH",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:state,children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eW",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:state,children state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eZ",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:state state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "lp",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "ty",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:(same keys, new object) ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "to",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "cursor_over_cards_5s": {
+  "seconds": 6.101,
+  "commits": 75,
+  "commitsPerSec": 12.29,
+  "componentRenders": 130,
+  "rendersPerSec": 21.3,
+  "top": [
+   {
+    "comp": "Cursor",
+    "renders": 41,
+    "reasons": [
+     [
+      "state",
+      41
+     ]
+    ]
+   },
+   {
+    "comp": "LinkComponent",
+    "renders": 7,
+    "reasons": [
+     [
+      "props:children state ctx?",
+      6
+     ],
+     [
+      "props:aria-current,children state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "ForwardRef",
+    "renders": 7,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      6
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Marker",
+    "renders": 6,
+    "reasons": [
+     [
+      "props:(same keys, new object) state",
+      4
+     ],
+     [
+      "props:lit state",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "DockLink",
+    "renders": 6,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      6
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayout",
+    "renders": 5,
+    "reasons": [
+     [
+      "mount",
+      2
+     ],
+     [
+      "props:transition ctx?",
+      1
+     ],
+     [
+      "props:style,children ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayoutWithContext",
+    "renders": 5,
+    "reasons": [
+     [
+      "mount",
+      2
+     ],
+     [
+      "props:transition",
+      1
+     ],
+     [
+      "props:style,children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "EntryLabel",
+    "renders": 5,
+    "reasons": [
+     [
+      "props:entry",
+      5
+     ]
+    ]
+   },
+   {
+    "comp": "AnimatePresence",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      2
+     ],
+     [
+      "props:children state ctx?",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "StarMark",
+    "renders": 3,
+    "reasons": [
+     [
+      "mount",
+      2
+     ],
+     [
+      "props:(same keys, new object)",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "motion.span",
+    "renders": 3,
+    "reasons": [
+     [
+      "mount",
+      2
+     ],
+     [
+      "props:transition state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "motion.div",
+    "renders": 3,
+    "reasons": [
+     [
+      "props:style,children state ctx?",
+      1
+     ],
+     [
+      "props:initial,animate,exit,transition,children state ctx?",
+      1
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Popover",
+    "renders": 2,
+    "reasons": [
+     [
+      "props:children",
+      1
+     ],
+     [
+      "props:children state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopoverTrigger",
+    "renders": 2,
+    "reasons": [
+     [
+      "props:aria-label,children",
+      1
+     ],
+     [
+      "props:aria-label,children state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PresenceChild",
+    "renders": 2,
+    "reasons": [
+     [
+      "props:children state",
+      1
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "SiteNav",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PhoneIndex",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:entries,current state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Popper",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopperProvider",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopoverProvider",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopperAnchor",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.div",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.div.Slot",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.div.SlotClone",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Primitive.button",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:aria-label,children,ref,onClick",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "chat_open": {
+  "seconds": 1.599,
+  "commits": 6,
+  "commitsPerSec": 3.75,
+  "componentRenders": 50,
+  "rendersPerSec": 31.3,
+  "top": [
+   {
+    "comp": "AnimatePresence",
+    "renders": 5,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      2
+     ],
+     [
+      "state ctx?",
+      2
+     ],
+     [
+      "props:children state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayout",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      2
+     ],
+     [
+      "props:style,className,children ctx?",
+      1
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayoutWithContext",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:style,className,children",
+      1
+     ],
+     [
+      "props:isPresent,safeToRemove",
+      1
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "lx",
+    "renders": 4,
+    "reasons": [
+     [
+      "state ctx?",
+      4
+     ]
+    ]
+   },
+   {
+    "comp": "PresenceChild",
+    "renders": 3,
+    "reasons": [
+     [
+      "props:isPresent,onExitComplete state",
+      1
+     ],
+     [
+      "mount",
+      1
+     ],
+     [
+      "props:(same keys, new object) state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopChild",
+    "renders": 3,
+    "reasons": [
+     [
+      "props:isPresent state ctx?",
+      1
+     ],
+     [
+      "mount",
+      1
+     ],
+     [
+      "props:(same keys, new object) state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopChildMeasure",
+    "renders": 3,
+    "reasons": [
+     [
+      "props:isPresent,children",
+      1
+     ],
+     [
+      "mount",
+      1
+     ],
+     [
+      "props:children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Cursor",
+    "renders": 2,
+    "reasons": [
+     [
+      "state",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "motion.div",
+    "renders": 2,
+    "reasons": [
+     [
+      "props:style,className,children state ctx?",
+      1
+     ],
+     [
+      "props:(same keys, new object) state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "motion.form",
+    "renders": 2,
+    "reasons": [
+     [
+      "mount",
+      1
+     ],
+     [
+      "props:(same keys, new object) state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Dock",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "AskOrb",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Textarea",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PromptInputSubmit",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "InputGroupButton",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Button",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "CornerDownLeft",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "ForwardRef",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "b",
+    "renders": 1,
+    "reasons": [
+     [
+      "state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "l_",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "L",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:children ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eY",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eH",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:state,children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eW",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:state,children state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "eZ",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:state state",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "chat_type_30_chars": {
+  "seconds": 3.476,
+  "commits": 34,
+  "commitsPerSec": 9.78,
+  "componentRenders": 288,
+  "rendersPerSec": 82.9,
+  "top": [
+   {
+    "comp": "ForwardRef",
+    "renders": 63,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      60
+     ],
+     [
+      "mount",
+      3
+     ]
+    ]
+   },
+   {
+    "comp": "AnimatePresence",
+    "renders": 36,
+    "reasons": [
+     [
+      "props:children state ctx?",
+      31
+     ],
+     [
+      "props:(same keys, new object) state ctx?",
+      2
+     ],
+     [
+      "state ctx?",
+      2
+     ]
+    ]
+   },
+   {
+    "comp": "motion.div",
+    "renders": 33,
+    "reasons": [
+     [
+      "props:initial,animate,exit,children state ctx?",
+      29
+     ],
+     [
+      "mount",
+      2
+     ],
+     [
+      "props:style,className,children state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PresenceChild",
+    "renders": 33,
+    "reasons": [
+     [
+      "props:children state",
+      29
+     ],
+     [
+      "mount",
+      2
+     ],
+     [
+      "props:isPresent,onExitComplete state",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "MessageBox",
+    "renders": 30,
+    "reasons": [
+     [
+      "state",
+      30
+     ]
+    ]
+   },
+   {
+    "comp": "ArrowUp",
+    "renders": 30,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      30
+     ]
+    ]
+   },
+   {
+    "comp": "Calendar",
+    "renders": 30,
+    "reasons": [
+     [
+      "props:(same keys, new object)",
+      30
+     ]
+    ]
+   },
+   {
+    "comp": "DockLink",
+    "renders": 6,
+    "reasons": [
+     [
+      "mount",
+      6
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayout",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      2
+     ],
+     [
+      "props:style,className,children ctx?",
+      1
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "MeasureLayoutWithContext",
+    "renders": 4,
+    "reasons": [
+     [
+      "props:style,className,children",
+      1
+     ],
+     [
+      "props:isPresent,safeToRemove",
+      1
+     ],
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopChild",
+    "renders": 3,
+    "reasons": [
+     [
+      "props:isPresent state ctx?",
+      1
+     ],
+     [
+      "mount",
+      1
+     ],
+     [
+      "props:(same keys, new object) state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "PopChildMeasure",
+    "renders": 3,
+    "reasons": [
+     [
+      "props:isPresent,children",
+      1
+     ],
+     [
+      "mount",
+      1
+     ],
+     [
+      "props:children",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Cursor",
+    "renders": 3,
+    "reasons": [
+     [
+      "state",
+      3
+     ]
+    ]
+   },
+   {
+    "comp": "Dock",
+    "renders": 1,
+    "reasons": [
+     [
+      "state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "motion.form",
+    "renders": 1,
+    "reasons": [
+     [
+      "props:(same keys, new object) state ctx?",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "AskOrb",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "LinkComponent",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Folder",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "Mail",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "XIcon",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "LinkedInIcon",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "GitHubIcon",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   },
+   {
+    "comp": "FileText",
+    "renders": 1,
+    "reasons": [
+     [
+      "mount",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+}

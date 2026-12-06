@@ -1,0 +1,36 @@
+{
+ "scenario": "idle 61s, now-playing mocked live with identical payload",
+ "nowPlayingFetches": 5,
+ "commits": 5,
+ "renders": 16,
+ "byComponent": [
+  [
+   "LinkComponent <props:children state ctx?>",
+   5
+  ],
+  [
+   "ROOT NowPlaying <state>",
+   3
+  ],
+  [
+   "Bars <props:(same keys, new object)>",
+   3
+  ],
+  [
+   "ROOT NowPlayingRow <state>",
+   2
+  ],
+  [
+   "ROOT LocalTime <state>",
+   1
+  ],
+  [
+   "Clock <props:(same keys, new object)>",
+   1
+  ],
+  [
+   "ForwardRef <props:(same keys, new object)>",
+   1
+  ]
+ ]
+}

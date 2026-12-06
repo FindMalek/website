@@ -1,0 +1,130 @@
+{
+ "scenario": "stream 120 tokens at 25ms (3s)",
+ "seconds": 5.565,
+ "commits": 322,
+ "componentRenders": 9073,
+ "roots": {
+  "ChatProvider": 122,
+  "Streamdown": 166,
+  "Dock": 1
+ },
+ "top": [
+  [
+   "ForwardRef",
+   994
+  ],
+  [
+   "AnimatePresence",
+   488
+  ],
+  [
+   "LoadableComponent",
+   488
+  ],
+  [
+   "PresenceChild",
+   486
+  ],
+  [
+   "BailoutToCSRForNextDynamic",
+   461
+  ],
+  [
+   "Streamdown",
+   394
+  ],
+  [
+   "motion.div",
+   364
+  ],
+  [
+   "ContactChatMessage",
+   342
+  ],
+  [
+   "Message",
+   342
+  ],
+  [
+   "MessageContent",
+   342
+  ],
+  [
+   "at",
+   280
+  ],
+  [
+   "MeasureLayout",
+   246
+  ],
+  [
+   "MeasureLayoutWithContext",
+   246
+  ],
+  [
+   "AskOrb",
+   245
+  ],
+  [
+   "LogoIcon",
+   228
+  ],
+  [
+   "Block",
+   176
+  ],
+  [
+   "MarkdownLi",
+   170
+  ],
+  [
+   "MarkdownParagraph",
+   162
+  ],
+  [
+   "MarkdownUl",
+   156
+  ],
+  [
+   "Dock",
+   123
+  ],
+  [
+   "PopChild",
+   123
+  ],
+  [
+   "PopChildMeasure",
+   123
+  ],
+  [
+   "motion.form",
+   123
+  ],
+  [
+   "Textarea",
+   123
+  ],
+  [
+   "PromptInputSubmit",
+   123
+  ]
+ ],
+ "longTasks": [
+  84,
+  53,
+  102,
+  53,
+  90,
+  76,
+  60,
+  146,
+  87,
+  125,
+  78,
+  184,
+  93,
+  62,
+  54
+ ]
+}

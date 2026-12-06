@@ -1,0 +1,30 @@
+{
+ "cpu1x": {
+  "dockInput": {
+   "slowEvents": 150,
+   "max": 144,
+   "p75": 64,
+   "maxProcessing": 2.699999999254942
+  },
+  "homeMessageBox": {
+   "slowEvents": 154,
+   "max": 128,
+   "p75": 64,
+   "maxProcessing": 5.199999999254942
+  }
+ },
+ "cpu4x": {
+  "dockInput": {
+   "slowEvents": 150,
+   "max": 168,
+   "p75": 96,
+   "maxProcessing": 13.300000000745058
+  },
+  "homeMessageBox": {
+   "slowEvents": 154,
+   "max": 312,
+   "p75": 120,
+   "maxProcessing": 28.799999997019768
+  }
+ }
+}
