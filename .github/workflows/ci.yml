@@ -1,6 +1,6 @@
-# Every PR and every push to main: five lanes in parallel, each on its own
-# runner, so a lint failure never hides a type or build failure. e2e reuses the
-# build lane's output instead of building again.
+# Every PR and every push to main or staging: five lanes in parallel, each on
+# its own runner, so a lint failure never hides a type or build failure. e2e
+# reuses the build lane's output instead of building again.
 #
 # Branch protection only needs one required check: `ci`, which passes when
 # every lane passed (a skipped or cancelled lane counts as a failure).
@@ -15,10 +15,10 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, staging]
 
 concurrency:
-  # A new push to a PR cancels its older run; every main commit keeps its own.
+  # A new push to a PR cancels its older run; every branch commit keeps its own.
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
