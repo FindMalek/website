@@ -245,6 +245,11 @@ export function Dock() {
   const dialogRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
   const previousMode = useRef(mode)
+  // Read by the outside-click handler, so typing doesn't re-register it.
+  const inputValue = useRef(input)
+  useEffect(() => {
+    inputValue.current = input
+  })
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const messageRefs = useRef(new Map<string, HTMLDivElement>())
   const lastScrolledMessageId = useRef<string | null>(null)
@@ -282,7 +287,7 @@ export function Dock() {
       if (mode === "open") {
         closeChat()
         setComposing(true)
-      } else if (!input.trim()) setComposing(false)
+      } else if (!inputValue.current.trim()) setComposing(false)
     }
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return
@@ -296,7 +301,7 @@ export function Dock() {
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
     }
-  }, [mode, closeChat, input])
+  }, [mode, closeChat])
 
   // Whatever had focus outside the dock when the chat opened gets it back.
   useLayoutEffect(() => {
