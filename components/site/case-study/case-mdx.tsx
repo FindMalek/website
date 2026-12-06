@@ -8,6 +8,7 @@ import { GateLab } from "@/components/site/case-study/interactive/guesswork/gate
 import { ProviderSwitch } from "@/components/site/case-study/interactive/guesswork/provider-switch"
 import { LiveEmbed } from "@/components/site/case-study/interactive/live-embed"
 import { LocationRace } from "@/components/site/case-study/interactive/location-race"
+import { PhonePair } from "@/components/site/case-study/interactive/phone-pair"
 import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch"
 import { TraceExplorer } from "@/components/site/case-study/interactive/trace-explorer"
 import { CERAGHIT_BLOCKS } from "@/components/site/case-study/registry/ceraghit"
@@ -163,6 +164,7 @@ export const CASE_MDX_COMPONENTS = {
   GateLab,
   ProviderSwitch,
   ShotSwitch,
+  PhonePair,
   Gallery,
   GuessTerminal,
   EvalPlayground,
