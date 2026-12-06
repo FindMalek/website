@@ -147,6 +147,11 @@ export function Starfield() {
     }
 
     const frame = (now: number) => {
+      // Slow drift; 30fps is plenty, like the galaxy.
+      if (!reduceMotion && now - last < 33) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
       const dt = Math.min(64, now - last)
       last = now
       const scroll = window.scrollY
