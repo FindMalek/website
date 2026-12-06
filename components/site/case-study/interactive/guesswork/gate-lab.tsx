@@ -197,7 +197,7 @@ export function GateLab() {
             className={cn(
               "rounded-xl px-3 py-2.5 text-[0.8125rem] leading-snug",
               visible
-                ? "bg-signal-soft text-signal"
+                ? "bg-signal-soft text-signal-text"
                 : "bg-foreground/[0.04] text-muted-foreground"
             )}
           >

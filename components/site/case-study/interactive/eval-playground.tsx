@@ -206,7 +206,7 @@ export function EvalPlayground() {
               ? "bg-foreground/[0.04] text-muted-foreground"
               : failures
                 ? "bg-destructive/10 text-destructive"
-                : "bg-signal-soft text-signal"
+                : "bg-signal-soft text-signal-text"
           )}
         >
           <span>

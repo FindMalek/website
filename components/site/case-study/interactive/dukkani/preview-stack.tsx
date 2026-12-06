@@ -339,7 +339,7 @@ export function PreviewStack() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: reduceMotion ? 0 : 0.2 }}
-              className="border-signal/40 bg-signal-soft text-signal shrink-0 rounded-full border px-2.5 py-1 font-mono text-[0.6875rem]"
+              className="border-signal/40 bg-signal-soft text-signal-text shrink-0 rounded-full border px-2.5 py-1 font-mono text-[0.6875rem]"
             >
               {step.chip}
             </motion.span>

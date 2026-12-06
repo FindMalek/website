@@ -117,7 +117,7 @@ export function GuessTerminal() {
                 <span className="text-[#9ece6a]">❯</span> {line.prompt}
               </p>
             )}
-            {line.output && <p className="text-[#6b7280]">{line.output}</p>}
+            {line.output && <p className="text-[#9ca3af]">{line.output}</p>}
           </div>
         ))}
         <label className="flex items-center gap-2">
@@ -162,7 +162,7 @@ export function GuessTerminal() {
           </span>
         </label>
         <p
-          className="mt-3 min-h-5 text-[0.75rem] text-[#6b7280]"
+          className="mt-3 min-h-5 text-[0.75rem] text-[#9ca3af]"
           aria-live="polite"
         >
           {status === "thinking" && "ranking…"}
