@@ -18,9 +18,7 @@ export function Analytics() {
       // Query strings (blog search, UTM tags) never reach Umami as page
       // views; referrers still record where visits came from.
       data-exclude-search="true"
-      // Waits for the page to finish loading so it never takes bandwidth
-      // from the page itself on a slow link.
-      strategy="lazyOnload"
+      strategy="afterInteractive"
     />
   )
 }
