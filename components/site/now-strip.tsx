@@ -26,7 +26,7 @@ async function getLatestPull(): Promise<LatestPull | null> {
   const owner = repo.split("/")[0]
   try {
     const response = await fetch(
-      `https://api.github.com/repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=30`,
+      `https://api.github.com/repos/${repo}/pulls?state=all&sort=created&direction=desc&per_page=10`,
       {
         headers: env.GITHUB_TOKEN
           ? { Authorization: `token ${env.GITHUB_TOKEN}` }
