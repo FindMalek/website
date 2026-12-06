@@ -20,11 +20,7 @@ concurrency:
   group: preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-  deployments: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 jobs:
   deploy:
@@ -33,12 +29,19 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+      issues: write
     outputs:
       url: ${{ steps.preview.outputs.url }}
       ready: ${{ steps.preview.outputs.ready }}
       paths: ${{ steps.preview.outputs.paths }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -64,14 +67,19 @@ jobs:
     if: needs.deploy.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
     env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       URL: ${{ needs.deploy.outputs.url }}
       LIGHTHOUSE_PATHS: ${{ needs.deploy.outputs.paths }}
       HAS_TAILSCALE: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -84,6 +92,8 @@ jobs:
           tags: tag:ci
       - name: Reach the preview
         id: reach
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # Dokploy reports done before the container's healthcheck passes
         # (start period 20s), so the probe retries for about 90s.
         run: |
@@ -115,6 +125,8 @@ jobs:
           npx --yes @lhci/cli@0.16.1 assert --config=.github/lighthouserc.json
       - name: Scores to the PR comment
         if: steps.reach.outputs.ok == 'true' && !cancelled()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node .github/scripts/preview-lighthouse.mjs report
       - uses: actions/upload-artifact@v7
         if: steps.reach.outputs.ok == 'true' && !cancelled()
