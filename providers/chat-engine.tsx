@@ -51,7 +51,9 @@ export const ChatEngine = memo(function ChatEngine({
   // A message sent before this module arrived goes out once it's here.
   useEffect(() => {
     const text = takeQueued()
-    if (text) chat.send(text)
+    if (!text) return
+    emitChatActivity({ type: "submit", text })
+    chat.send(text)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

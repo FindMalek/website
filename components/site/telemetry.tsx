@@ -35,16 +35,11 @@ function reportVital(metric: { name: string; value: number; rating?: string }) {
 // scroll depth per page and Core Web Vitals.
 export function Telemetry() {
   const pathname = usePathname()
-  const { chat, input } = useChatDock()
+  const { chat } = useChatDock()
   const messages = chat?.messages
-  const inputRef = useRef(input)
   const turn = useRef(0)
   const opened = useRef(false)
   const seenTools = useRef(new Set<string>())
-
-  useEffect(() => {
-    inputRef.current = input
-  })
 
   useReportWebVitals(reportVital)
 
@@ -71,7 +66,7 @@ export function Telemetry() {
         track("chat-open", { page: window.location.pathname })
       }
       if (activity.type === "submit") {
-        const text = inputRef.current
+        const text = activity.text
         turn.current += 1
         const guess = classify(text)
         const { persona, changed } = mergePersona(guess)

@@ -64,7 +64,6 @@ export function useContactChat() {
     }
 
     if (input.trim()) {
-      emitChatActivity({ type: "submit" })
       send(input)
     }
   }

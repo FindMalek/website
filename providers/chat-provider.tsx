@@ -15,6 +15,7 @@ import type { ChatEngineProps, ChatEngineValue } from "@/providers/chat-engine"
 import { PageContext } from "@/types"
 
 import { HOME_SECTION_IDS, MAX_MESSAGE_LENGTH } from "@/config/consts"
+import { emitChatActivity } from "@/lib/chat-activity"
 import { reportError } from "@/lib/report-error"
 import { useActiveSection } from "@/hooks/use-active-section"
 
@@ -118,6 +119,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const send = useCallback(
     (text: string) => {
       if (chat) {
+        emitChatActivity({ type: "submit", text })
         chat.send(text)
         setInput("")
         return
