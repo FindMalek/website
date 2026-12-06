@@ -60,12 +60,19 @@ export function turnCost(modelId: string, usage: LanguageModelUsage) {
   return Math.round(usd * 1e9) / 1e9
 }
 
+// Bounded parts keep a long run without "@" linear; the text is up to 2,000 chars.
 const EMAIL =
-  /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu
+  /[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]{1,63}(?:\.[\p{L}\p{N}-]{1,63}){0,8}\.\p{L}{2,24}/gu
 const PHONE_CANDIDATE = /\+?\(?\p{Nd}[\p{Nd}\s().-]{6,}\p{Nd}/gu
-// Year ranges and dates have 8 digits too; Tunisian mobiles have just 8.
-const DATE_LIKE =
-  /^((19|20)\d{2}\s*[-–/]\s*(19|20)\d{2}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})$/
+// Tunisian mobiles have just 8 digits, so years, dates and IPs can look alike.
+const NOT_PHONE =
+  /^(?:(?:19|20)\d{2}[\s/-]+)+(?:19|20)\d{2}$|^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$|^\d{1,2}[-/.]\d{1,2}[-/.]\d{4}$|^\d{1,3}(?:\.\d{1,3}){3}$/
+const RANGE = /^([1-9]\d*)\s*-\s*([1-9]\d*)$/
+
+function isRange(text: string) {
+  const range = RANGE.exec(text)
+  return !!range && Number(range[1]) < Number(range[2])
+}
 
 export function maskContact(text: string) {
   return text
@@ -74,7 +81,13 @@ export function maskContact(text: string) {
     )
     .replace(PHONE_CANDIDATE, (match) => {
       const digits = match.match(/\p{Nd}/gu)?.length ?? 0
-      if (digits < 8 || digits > 19 || DATE_LIKE.test(match.trim())) {
+      const trimmed = match.trim()
+      if (
+        digits < 8 ||
+        digits > 19 ||
+        NOT_PHONE.test(trimmed) ||
+        isRange(trimmed)
+      ) {
         return match
       }
       return "[phone]"

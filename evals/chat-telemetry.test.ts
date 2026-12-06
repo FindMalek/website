@@ -12,6 +12,25 @@ test("masks emails and phone numbers but keeps years, dates and my email", () =>
   )
 })
 
+test("keeps numeric ranges, year lists and IPs that are not phones", () => {
+  const text = "budget 5000-10000, 2019 2020 2021, host 192.168.100.200"
+  assert.equal(maskContact(text), text)
+  assert.equal(maskContact("call 06-12345678"), "call [phone]")
+})
+
+test("masks a 2,000 char run without @ in under 5ms", () => {
+  for (const run of [
+    "a".repeat(2000),
+    "a.".repeat(1000),
+    `a@${"a.".repeat(999)}`,
+  ]) {
+    maskContact(run)
+    const start = performance.now()
+    maskContact(run)
+    assert.ok(performance.now() - start < 5, `${run.slice(0, 4)}...`)
+  }
+})
+
 test("prices fresh, cached and output tokens per model", () => {
   const usage = {
     inputTokens: 12_000,
