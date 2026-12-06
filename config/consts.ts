@@ -347,6 +347,15 @@ export const FEATURE_OPTIONS: FeatureOption[] = [
 
 export const MAX_MESSAGES_ALLOWED = 20
 
+// The home page sections the chat is told about, in page order.
+export const HOME_SECTION_IDS = [
+  "intro",
+  "work",
+  "trajectory",
+  "writing",
+  "open-source",
+] as const
+
 export const CHAT_GREETING_ID = "welcome-message"
 
 export const CHAT_GREETING =

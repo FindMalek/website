@@ -1,6 +1,7 @@
 import { safeValidateUIMessages, type UIMessage } from "ai"
 import { z } from "zod/v3"
 
+import { HOME_SECTION_IDS } from "@/config/consts"
 import { trimChatHistory } from "@/lib/chatbot-history"
 
 const requestSchema = z.object({
@@ -9,10 +10,8 @@ const requestSchema = z.object({
     .object({
       route: z.string().startsWith("/").max(200),
       slug: z.string().max(120).optional(),
-      section: z
-        .enum(["work", "education", "projects", "stack", "about"])
-        .nullable()
-        .default(null),
+      // A client on older section ids still gets an answer.
+      section: z.enum(HOME_SECTION_IDS).nullable().default(null).catch(null),
     })
     .optional(),
   // Logging fields only: a bad value is dropped, never a failed chat.

@@ -14,6 +14,7 @@ import type { ChatEngineProps, ChatEngineValue } from "@/providers/chat-engine"
 
 import { PageContext } from "@/types"
 
+import { HOME_SECTION_IDS } from "@/config/consts"
 import { reportError } from "@/lib/report-error"
 import { useActiveSection } from "@/hooks/use-active-section"
 
@@ -65,13 +66,7 @@ function importEngine() {
 
 export function ChatProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const activeSection = useActiveSection([
-    "work",
-    "education",
-    "projects",
-    "stack",
-    "about",
-  ])
+  const activeSection = useActiveSection(HOME_SECTION_IDS)
 
   const pageContext = useMemo<PageContext>(() => {
     const slugMatch = pathname.match(/^\/(?:work|projects|blog)\/(.+)$/)
