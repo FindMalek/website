@@ -34,39 +34,42 @@ So the repo is three apps. A storefront in French, English and Arabic. An owner 
 
 **Language follows the device.** The storefront reads `Accept-Language`: French, English or Arabic, anything else gets French. A switch in the footer overrides it ([#81](https://github.com/FindMalek/ceraghit/pull/81)). Arabic is right to left, and the whole page mirrors, not only the text. A [parity test](https://github.com/FindMalek/ceraghit/blob/main/apps/web/test/messages-parity.test.ts) keeps the three languages about the same length, so a layout that fits French doesn't break in Arabic.
 
-![The home page in Arabic on desktop: the layout is mirrored, the title and buttons on the right, the photo on the left.](/project/ceraghit/home-ar.webp)
-
-_The home page in Arabic, on the staging copy._
+<Compare
+  before={{ src: "/project/ceraghit/home.webp", alt: "The home page in French on desktop, title and buttons on the left.", label: "Français" }}
+  after={{ src: "/project/ceraghit/home-ar.webp", alt: "The home page in Arabic on desktop: the layout is mirrored, the title and buttons on the right, the photo on the left.", label: "العربية" }}
+  caption="Same page, French and Arabic. The whole layout mirrors, not only the text. Staging copy."
+/>
 
 **Price follows the country.** Visitors in Tunisia see dinars, everyone else sees euros. There is no currency switch on purpose ([#66](https://github.com/FindMalek/ceraghit/pull/66)).
 
-![The Medusa bas-relief product page on desktop, priced 410 DT, with a photo gallery on the left and material, technique and dimensions on the right.](/project/ceraghit/product.webp)
-
-_A product page from Tunisia. Price in dinars._
-
-![The same Medusa product page in English, priced 120 euros.](/project/ceraghit/product-eur.webp)
-
-_The same piece seen from abroad. The second price the owner typed, not a conversion._
+<ShotSwitch
+  options={[
+    { label: "From Tunisia · DT", src: "/project/ceraghit/product.webp", alt: "The Medusa bas-relief product page on desktop, priced 410 DT, with a photo gallery on the left and material, technique and dimensions on the right.", note: "From Tunisia: the price in dinars." },
+    { label: "From abroad · €", src: "/project/ceraghit/product-eur.webp", alt: "The same Medusa product page in English, priced 120 euros.", note: "From abroad: the second price the owner typed, not a conversion." },
+  ]}
+/>
 
 **Every page has its own social card.** Each page gets a generated 1200x630 Open Graph image in all three languages ([#89](https://github.com/FindMalek/ceraghit/pull/89)). Arabic cards use Tajawal, because the renderer can't read the shaping tables of Amiri, the font the site uses.
 
-![Adding the Medusa bas-relief to the cart: the button is clicked and a cart drawer slides in with the piece and the subtotal.](/project/ceraghit/add-to-cart.gif)
 
-_Add to cart, local run with the demo seed._
 
 ## Checkout and the dashboard
 
 Tunisia pays cash on delivery, in dinars only. Other countries pay by bank transfer: the account is on the order page and in the confirmation email, and the owner marks the order paid when the money arrives. The owner turns each method on or off in the dashboard ([#204](https://github.com/FindMalek/ceraghit/pull/204)), and the page refuses a save that leaves Tunisia or abroad with no way to pay.
 
-![The checkout page from France, in euros: the delivery address form, a summary with a total of 286.5 euros, and bank transfer as the only payment method.](/project/ceraghit/checkout-transfer.webp)
-
-_Checkout from France. Bank transfer is the only option abroad._
 
 The owner is not a developer and he's on his phone. The dashboard is phone first, with a tab bar and badges ([#86](https://github.com/FindMalek/ceraghit/pull/86)), call and WhatsApp buttons on every order ([#88](https://github.com/FindMalek/ceraghit/pull/88)), sales per currency, a media library, invoices ([#242](https://github.com/FindMalek/ceraghit/pull/242)), an onboarding wizard and tutorial videos. All of it is in French.
 
-![On a phone, the owner opens a pending transfer order, taps Mark paid, picks the method in a confirmation sheet and confirms. The order moves to paid.](/project/ceraghit/dashboard-mark-paid.gif)
-
-_Confirming a transfer by hand. The one path to paid that doesn't come from a gateway, and it's audited ([#250](https://github.com/FindMalek/ceraghit/pull/250))._
+<Gallery
+  title="From cart to paid"
+  items={[
+    { src: "/project/ceraghit/add-to-cart.gif", alt: "Adding the Medusa bas-relief to the cart: the button is clicked and a cart drawer slides in with the piece and the subtotal.", caption: "Add to cart, local run with the demo seed.", wide: true },
+    { src: "/project/ceraghit/checkout-transfer.webp", alt: "The checkout page from France, in euros: the delivery address form, a summary with a total of 286.5 euros, and bank transfer as the only payment method.", caption: "Checkout from France. Bank transfer is the only option abroad.", wide: true },
+    { src: "/project/ceraghit/dashboard-mark-paid.gif", alt: "On a phone, the owner opens a pending transfer order, taps Mark paid, picks the method in a confirmation sheet and confirms. The order moves to paid.", caption: "The owner confirms a transfer by hand, audited (#250)." },
+    { src: "/project/ceraghit/dashboard-phones.webp", alt: "The owner dashboard on two phones.", caption: "The dashboard is phone first, in French." },
+    { src: "/project/ceraghit/phones-ar.webp", alt: "The storefront in Arabic on phones.", caption: "The storefront in Arabic on a phone." },
+  ]}
+/>
 
 ## Key decisions
 
@@ -122,9 +125,9 @@ The repo is public and it handles orders, bank details and the owner's login, so
 
 <Stats
   items={[
-    { value: "263", label: "commits on main, Oct 22 to Nov 27" },
-    { value: "252", label: "merged pull requests of mine" },
-    { value: "75", label: "Playwright spec files" },
+    { value: "263", label: "commits on main, Oct 22 to Nov 27", detail: "About seven a day for five weeks." },
+    { value: "252", label: "merged pull requests of mine", detail: "Each one got its own full preview environment." },
+    { value: "75", label: "Playwright spec files", detail: "Run in French, English and Arabic, on Chromium and an iPhone in WebKit." },
     { value: "143", label: "unit test files" },
   ]}
 />
@@ -132,10 +135,3 @@ The repo is public and it handles orders, bank details and the owner's login, so
 The Playwright suite runs every flow in French, English and Arabic, on desktop Chromium and an iPhone in WebKit, on every PR and every night ([#354](https://github.com/FindMalek/ceraghit/pull/354)). Production deploys on every merge, after migrations and before a smoke test ([`deploy.yml`](https://github.com/FindMalek/ceraghit/blob/main/.github/workflows/deploy.yml)).
 
 There are no order or sales numbers here. Going live is still a series of switches only the owner can flip: the real catalogue with his prices and stock, the Aramex contract and keys, his Payoneer account ([`docs/release.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/release.md)). The Aramex side was built against the sandbox, so some values are still guesses in [`docs/aramex.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/aramex.md). The mobile LCP budget for the product page is 4 s, not the 3.5 s I wanted ([#414](https://github.com/FindMalek/ceraghit/issues/414)).
-
-## Links
-
-- Shop: [ceraghit.com](https://ceraghit.com)
-- Demo copy: [ceraghit.findmalek.engineer](https://ceraghit.findmalek.engineer)
-- Repo: [github.com/FindMalek/ceraghit](https://github.com/FindMalek/ceraghit)
-- Owner's guide, in French: [`docs/handover.md`](https://github.com/FindMalek/ceraghit/blob/main/docs/handover.md)

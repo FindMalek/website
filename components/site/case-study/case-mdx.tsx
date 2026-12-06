@@ -1,4 +1,12 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { Compare } from "@/components/site/case-study/interactive/compare"
+import { EvalPlayground } from "@/components/site/case-study/interactive/eval-playground"
+import { Gallery } from "@/components/site/case-study/interactive/gallery"
+import { GuessTerminal } from "@/components/site/case-study/interactive/guess-terminal"
+import { LiveEmbed } from "@/components/site/case-study/interactive/live-embed"
+import { LocationRace } from "@/components/site/case-study/interactive/location-race"
+import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch"
+import { TraceExplorer } from "@/components/site/case-study/interactive/trace-explorer"
 
 // Building blocks the case-study MDX can use. They render inside
 // .blog-prose, so each one opts out of prose styling with not-prose.
@@ -82,18 +90,29 @@ export function Decision({
 }
 
 interface StatsProps {
-  items: { value: string; label: string }[]
+  items: { value: string; label: string; detail?: string }[]
 }
 
 export function Stats({ items }: StatsProps) {
   return (
     <div className="not-prose my-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-border)] sm:grid-cols-4">
       {items.map((item) => (
-        <div key={item.label} className="bg-background p-4">
-          <p className="font-display text-[2rem] leading-none">{item.value}</p>
+        <div
+          key={item.label}
+          tabIndex={item.detail ? 0 : undefined}
+          className="bg-background group relative p-4 outline-none transition-colors hover:bg-[var(--signal-soft)] focus-visible:bg-[var(--signal-soft)]"
+        >
+          <p className="font-display group-hover:text-signal text-[2rem] leading-none transition-colors">
+            {item.value}
+          </p>
           <p className="text-muted-foreground mt-2 text-[0.8125rem] leading-snug">
             {item.label}
           </p>
+          {item.detail && (
+            <p className="text-foreground/80 mt-2 max-h-0 overflow-hidden text-[0.75rem] leading-snug opacity-0 transition-all duration-300 group-hover:max-h-24 group-hover:opacity-100 group-focus-visible:max-h-24 group-focus-visible:opacity-100">
+              {item.detail}
+            </p>
+          )}
         </div>
       ))}
     </div>
@@ -110,6 +129,14 @@ export function Callout({ children }: { children: React.ReactNode }) {
 
 export const CASE_MDX_COMPONENTS = {
   ...POST_MDX_COMPONENTS,
+  Compare,
+  ShotSwitch,
+  Gallery,
+  GuessTerminal,
+  EvalPlayground,
+  TraceExplorer,
+  LocationRace,
+  LiveEmbed,
   RoleTable,
   Decision,
   Stats,

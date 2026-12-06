@@ -56,9 +56,15 @@ _The page a guest lands on after scanning, in the three languages. The Arabic on
 
 The dashboard is what the hotel uses every day, at the desk or on a phone. Home is "needs you now": unhappy guests with call, WhatsApp and email buttons. `⌘K` searches guests from anywhere ([#401](https://github.com/FindMalek/ritorno/pull/401)).
 
-![The dashboard home for the demo hotel Sunset Bay Resort: Hello Karim, a search box, and a needs you now list of guests with low survey scores, their comment and call, WhatsApp, email and mark contacted buttons.](/project/ritorno/dashboard-home.webp)
-
-_Home, signed in as the demo owner. Local seed data._
+<ShotSwitch
+  options={[
+    { label: "Home", src: "/project/ritorno/dashboard-home.webp", alt: "The dashboard home for the demo hotel Sunset Bay Resort: a needs you now list of guests with low survey scores and call, WhatsApp and email buttons.", note: "Home, signed in as the demo owner. Local seed data." },
+    { label: "Guests", src: "/project/ritorno/dashboard-guests.webp", alt: "The guests list of the demo hotel.", note: "The guests list." },
+    { label: "Feedback", src: "/project/ritorno/dashboard-feedback.webp", alt: "Survey feedback in the dashboard.", note: "Survey answers." },
+    { label: "Campaigns", src: "/project/ritorno/dashboard-campaigns.webp", alt: "Campaigns in the dashboard.", note: "Birthday and welcome campaigns." },
+    { label: "العربية", src: "/project/ritorno/dashboard-metrics-ar.webp", alt: "The metrics page in Arabic, mirrored right to left.", note: "In Arabic the whole shell mirrors." },
+  ]}
+/>
 
 In Arabic the sidebar moves to the right and the whole shell mirrors, because every class is logical (`ms-`, `pe-`, `start-`, never `ml-` or `left-`). At phone width the sidebar becomes a bottom bar. There's also a view only demo account for sales meetings ([#315](https://github.com/FindMalek/ritorno/pull/315)): the api refuses every write and export from it, so a hotel owner can hold the phone without breaking anything.
 
@@ -142,9 +148,3 @@ Two more that weren't about consent:
 Every merge deploys staging, release-please cuts versions, and every PR gets its own preview for the apps it changed ([#176](https://github.com/FindMalek/ritorno/pull/176)). CI runs lint, types, 96 unit and integration test files on a real Postgres, Playwright on mobile and desktop in all three languages, and axe and Lighthouse budgets ([#188](https://github.com/FindMalek/ritorno/pull/188)).
 
 Ritorno is not in a hotel yet, so there are no usage numbers. The `v1.0.0` milestone is the pilot launch, and it hasn't happened. The prices in the docs are guesses I haven't tested with a single owner. The WhatsApp guest templates are still waiting on Meta's review ([#277](https://github.com/FindMalek/ritorno/pull/277)), so live WhatsApp sending isn't proven end to end. And four days is fast: 28 of the commits are `fix(...)`, and 76 issues were still open when I wrote this.
-
-## Links
-
-- Landing: [ritorno.findmalek.engineer](https://ritorno.findmalek.engineer)
-- Roadmap and release notes: [ritorno.findmalek.engineer/roadmap](https://ritorno.findmalek.engineer/roadmap)
-- Repo: [github.com/FindMalek/ritorno](https://github.com/FindMalek/ritorno)
