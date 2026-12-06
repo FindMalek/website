@@ -1,0 +1,324 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "tags": [
+   "cat.color",
+   "wcag2aa",
+   "wcag143",
+   "TTv5",
+   "TT13.c",
+   "EN-301-549",
+   "EN-9.1.4.3",
+   "ACT",
+   "RGAAv4",
+   "RGAA-3.2.1"
+  ],
+  "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+  "nodes": [
+   {
+    "any": [
+     {
+      "id": "color-contrast",
+      "data": {
+       "fgColor": "#696969",
+       "bgColor": "#dde9f7",
+       "contrastRatio": 4.46,
+       "fontSize": "8.3pt (11px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1"
+      },
+      "relatedNodes": [
+       {
+        "html": "<button type=\"button\" aria-current=\"true\" class=\"hover:bg-foreground/[0.03] flex h-11 w-full items-center gap-3 px-3 text-left transition-colors bg-signal-soft\">",
+        "target": [
+         ".bg-signal-soft"
+        ]
+       },
+       {
+        "html": "<div class=\"ring-glass-border bg-background relative overflow-hidden rounded-[14px] ring-1\">",
+        "target": [
+         ".my-10.not-prose:nth-child(19) > .rounded-\\[22px\\].p-2\\.5.sm\\:p-3 > .rounded-\\[14px\\].bg-background.ring-glass-border"
+        ]
+       }
+      ],
+      "impact": "serious",
+      "message": "Element has insufficient color contrast of 4.46 (foreground color: #696969, background color: #dde9f7, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "serious",
+    "html": "<span class=\"text-faint-foreground hidden font-mono text-[0.6875rem] sm:inline\">5:03</span>",
+    "target": [
+     ".bg-signal-soft > .sm\\:inline.hidden.text-\\[0\\.6875rem\\]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #696969, background color: #dde9f7, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "any": [
+     {
+      "id": "color-contrast",
+      "data": {
+       "fgColor": "#696969",
+       "bgColor": "#dde9f7",
+       "contrastRatio": 4.46,
+       "fontSize": "7.5pt (10px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1"
+      },
+      "relatedNodes": [
+       {
+        "html": "<button type=\"button\" aria-current=\"true\" class=\"hover:bg-foreground/[0.03] flex h-11 w-full items-center gap-3 px-3 text-left transition-colors bg-signal-soft\">",
+        "target": [
+         ".bg-signal-soft"
+        ]
+       },
+       {
+        "html": "<div class=\"ring-glass-border bg-background relative overflow-hidden rounded-[14px] ring-1\">",
+        "target": [
+         ".my-10.not-prose:nth-child(19) > .rounded-\\[22px\\].p-2\\.5.sm\\:p-3 > .rounded-\\[14px\\].bg-background.ring-glass-border"
+        ]
+       }
+      ],
+      "impact": "serious",
+      "message": "Element has insufficient color contrast of 4.46 (foreground color: #696969, background color: #dde9f7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "serious",
+    "html": "<span class=\"w-24 shrink-0 text-right font-mono text-[0.625rem] uppercase tracking-wider text-faint-foreground\">up first</span>",
+    "target": [
+     ".bg-signal-soft > .w-24.text-\\[0\\.625rem\\].uppercase"
+    ],
+    "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #696969, background color: #dde9f7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "label-title-only",
+  "impact": "serious",
+  "tags": [
+   "cat.forms",
+   "best-practice"
+  ],
+  "description": "Ensure that every form element has a visible label and is not solely labeled using hidden labels, or the title or aria-describedby attributes",
+  "help": "Form elements should have a visible label",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-title-only?application=playwright",
+  "nodes": [
+   {
+    "any": [],
+    "all": [],
+    "none": [
+     {
+      "id": "title-only",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Only title used to generate label for form element"
+     }
+    ],
+    "impact": "serious",
+    "html": "<input id=\"_R_thbsnpfblb_\" placeholder=\"Search 10,000 songs\" aria-describedby=\"_R_thbsnpfblb_-status\" spellcheck=\"false\" autocomplete=\"off\" autocapitalize=\"off\" class=\"placeholder:text-faint-foreground min-w-0 flex-1 bg-transparent text-base outline-none sm:text-[0.9375rem]\" value=\"\">",
+    "target": [
+     "#_R_thbsnpfblb_"
+    ],
+    "failureSummary": "Fix all of the following:\n  Only title used to generate label for form element"
+   }
+  ]
+ },
+ {
+  "id": "region",
+  "impact": "moderate",
+  "tags": [
+   "cat.keyboard",
+   "best-practice",
+   "RGAAv4",
+   "RGAA-9.2.1"
+  ],
+  "description": "Ensure all page content is contained by landmarks",
+  "help": "All page content should be contained by landmarks",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+  "nodes": [
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<a aria-label=\"Archive\" class=\"group/link text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative grid size-8 place-items-center rounded-full transition-colors sm:size-9\" data-umami-event=\"dock-click\" data-umami-event-target=\"Archive\" href=\"/archive\">",
+    "target": [
+     "a[aria-label=\"Archive\"]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<a href=\"mailto:hi@findmalek....\" aria-label=\"Email\" class=\"group/link text-mute...\" data-umami-event=\"contact-click\" data-umami-event-tar...=\"Email\" data-umami-event-fro...=\"dock\">",
+    "target": [
+     "a[href$=\"mailto:hi@findmalek.com\"]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<a href=\"https://go.findmalek...\" aria-label=\"X\" class=\"group/link text-mute...\" data-umami-event=\"contact-click\" data-umami-event-tar...=\"X\" data-umami-event-fro...=\"dock\" target=\"_blank\" rel=\"noreferrer\">",
+    "target": [
+     "a[href=\"https://go.findmalek.com/x\"]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<a href=\"https://go.findmalek...\" aria-label=\"LinkedIn\" class=\"group/link text-mute...\" data-umami-event=\"contact-click\" data-umami-event-tar...=\"LinkedIn\" data-umami-event-fro...=\"dock\" target=\"_blank\" rel=\"noreferrer\">",
+    "target": [
+     "a[href=\"https://go.findmalek.com/li\"]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<a href=\"https://go.findmalek...\" aria-label=\"GitHub\" class=\"group/link text-mute...\" data-umami-event=\"contact-click\" data-umami-event-tar...=\"GitHub\" data-umami-event-fro...=\"dock\" target=\"_blank\" rel=\"noreferrer\">",
+    "target": [
+     "a[href=\"https://go.findmalek.com/gh\"]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "any": [
+     {
+      "id": "region",
+      "data": {
+       "isIframe": false
+      },
+      "relatedNodes": [],
+      "impact": "moderate",
+      "message": "Some page content is not contained by landmarks"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "moderate",
+    "html": "<a href=\"/cv.pdf\" aria-label=\"CV\" class=\"group/link text-muted-foreground hover:text-foreground hover:bg-foreground/8 relative grid size-8 place-items-center rounded-full transition-colors sm:size-9\" data-umami-event=\"contact-click\" data-umami-event-target=\"CV\" data-umami-event-from=\"dock\">",
+    "target": [
+     "a[aria-label=\"CV\"]"
+    ],
+    "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   }
+  ]
+ },
+ {
+  "id": "scrollable-region-focusable",
+  "impact": "serious",
+  "tags": [
+   "cat.keyboard",
+   "wcag2a",
+   "wcag211",
+   "wcag213",
+   "TTv5",
+   "TT4.a",
+   "EN-301-549",
+   "EN-9.2.1.1",
+   "EN-9.2.1.3",
+   "RGAAv4",
+   "RGAA-7.3.2"
+  ],
+  "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+  "help": "Scrollable region must have keyboard access",
+  "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+  "nodes": [
+   {
+    "any": [
+     {
+      "id": "focusable-content",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Element should have focusable content"
+     },
+     {
+      "id": "focusable-element",
+      "data": null,
+      "relatedNodes": [],
+      "impact": "serious",
+      "message": "Element should be focusable"
+     }
+    ],
+    "all": [],
+    "none": [],
+    "impact": "serious",
+    "html": "<div data-cursor=\"Drag\" class=\"no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto scroll-smooth px-5 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0\">",
+    "target": [
+     ".no-scrollbar"
+    ],
+    "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+   }
+  ]
+ }
+]

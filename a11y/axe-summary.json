@@ -1,0 +1,120 @@
+{
+ "home-dark": {
+  "status": 200,
+  "v": [
+   "color-contrast(serious) x2: div:nth-child(1) > p > .text-white\\/40 | div:nth-child(3) > p > .text-white\\/40",
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "jobflow-dark": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "function03-dark": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "lodesong-dark": {
+  "status": 200,
+  "v": [
+   "color-contrast(serious) x2: .bg-signal-soft > .sm\\:inline.hidden.text-\\[0\\.6875rem\\] | .bg-signal-soft > .w-24.text-\\[0\\.625rem\\].uppercase",
+   "label-title-only(serious) x1: #_R_thbsnpfblb_",
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]",
+   "scrollable-region-focusable(serious) x1: .no-scrollbar"
+  ]
+ },
+ "syncify-dark": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "blog-dark": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "post-dark": {
+  "status": 200,
+  "v": [
+   "label-content-name-mismatch(serious) x6: button[aria-current=\"step\"] | button[aria-label=\"Step 2: Claim\"] | button[aria-label=\"Step 3: Worktree\"] | button[aria-label=\"Step 4: Agent\"]",
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "archive-dark": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "notfound-dark": {
+  "status": 404,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "home-light": {
+  "status": 200,
+  "v": [
+   "color-contrast(serious) x2: div:nth-child(1) > p > .text-white\\/40 | div:nth-child(3) > p > .text-white\\/40",
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "jobflow-light": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "function03-light": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "lodesong-light": {
+  "status": 200,
+  "v": [
+   "color-contrast(serious) x2: .bg-signal-soft > .sm\\:inline.hidden.text-\\[0\\.6875rem\\] | .bg-signal-soft > .w-24.text-\\[0\\.625rem\\].uppercase",
+   "label-title-only(serious) x1: #_R_thbsnpfblb_",
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]",
+   "scrollable-region-focusable(serious) x1: .no-scrollbar"
+  ]
+ },
+ "syncify-light": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "blog-light": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "post-light": {
+  "status": 200,
+  "v": [
+   "label-content-name-mismatch(serious) x6: button[aria-current=\"step\"] | button[aria-label=\"Step 2: Claim\"] | button[aria-label=\"Step 3: Worktree\"] | button[aria-label=\"Step 4: Agent\"]",
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "archive-light": {
+  "status": 200,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ },
+ "notfound-light": {
+  "status": 404,
+  "v": [
+   "region(moderate) x6: a[aria-label=\"Archive\"] | a[href$=\"mailto:hi@findmalek.com\"] | a[href=\"https://go.findmalek.com/x\"] | a[href=\"https://go.findmalek.com/li\"]"
+  ]
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "/": {
+  "h": [
+   "H1 Malek Gara-Hellal",
+   "H2 01Case studies",
+   "H3 Jobflow · AI recruiting pipelines",
+   "H3 Ceraghit · A ceramics studio's shop",
+   "H3 lodesong · A music player for my own server",
+   "H3 Ritorno · Guest loyalty for small hotels",
+   "H3 guesswork · Shell suggestions ranked by a mod",
+   "H3 Dukkani · Storefronts for Tunisian sellers",
+   "H2 02Experience",
+   "H2 03Writing",
+   "H2 04Open source",
+   "H2 Reading"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
+  "lang": "en",
+  "wide": []
+ },
+ "/work/jobflow": {
+  "h": [
+   "H1 LLM pipelines for a recruiting platform",
+   "H2 Overview#",
+   "H2 My role#",
+   "H2 Interview confirmation and task extraction#",
+   "H2 Evals and tracing#",
+   "H2 Search that stopped being slow#",
+   "H2 CV and cover letter rendering#",
+   "H2 By the numbers#"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "nav[On this page]",
+   "nav[More case studies]",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Jobflow GmbH: Senior Full-Stack Engineer (AI Systems) | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ },
+ "/work/function03": {
+  "h": [
+   "H1 Auth, dashboards and API keys for WalletLabel",
+   "H2 Two periods#",
+   "H2 What I did#"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "nav[On this page]",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Function03 Labs: UX Engineer, then Blockchain Developer | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ },
+ "/projects/lodesong": {
+  "h": [
+   "H1 A music player for my own server",
+   "H2 Why I built it#",
+   "H2 My role#",
+   "H2 Speed and offline#",
+   "H2 The iPhone app#",
+   "H2 Key decisions#",
+   "H3 The browser never talks to Navidrome",
+   "H3 My own search index",
+   "H3 Precache only once the song is safe",
+   "H3 Sideload the iPhone app",
+   "H2 What broke#",
+   "H2 Impact#"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "nav[On this page]",
+   "nav[More case studies]",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "lodesong | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ },
+ "/projects/syncify": {
+  "h": [
+   "H1 Syncify",
+   "H2 Why I built it#",
+   "H2 How it works#",
+   "H2 Code#"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "nav[On this page]",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Syncify | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ },
+ "/blog": {
+  "h": [
+   "H1 Notes from building"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Blog | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ },
+ "/blog/gitcafe-agent-kit": {
+  "h": [
+   "H1 What GitCafe is missing for coding agents, wi",
+   "H2 Ground rules#",
+   "H2 The API spec is too big to load#",
+   "H2 CI has no cache#",
+   "H2 One budget for every credential#",
+   "H2 Turning an issue into a stack#",
+   "H2 What I couldn't reproduce#",
+   "H2 Smaller things that are real#",
+   "H2 What's still open#",
+   "H2 The takeaway#"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "nav[More posts]",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "What GitCafe is missing for coding agents, with working code | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": [
+   "CODE. r=606",
+   "SPAN.line r=606",
+   "SPAN. r=606"
+  ]
+ },
+ "/archive": {
+  "h": [
+   "H1 Everything else",
+   "H2 2026",
+   "H2 2025",
+   "H2 2024",
+   "H2 2023",
+   "H2 2021",
+   "H2 Earlier"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Archive | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ },
+ "/nope": {
+  "h": [
+   "H1 Nothing here"
+  ],
+  "land": [
+   "header",
+   "nav[Index]",
+   "main",
+   "nav[Pages]",
+   "footer",
+   "section[Notifications alt+T]"
+  ],
+  "sw": 320,
+  "title": "Not found | Malek Gara-Hellal",
+  "lang": "en",
+  "wide": []
+ }
+}

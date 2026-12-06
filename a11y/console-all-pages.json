@@ -1,0 +1,70 @@
+{
+ "home-dark": [
+  "http 404: http://localhost:3220/_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "warning: [.WebGL-0x13c008a3a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x13c008a3a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x13c008a3a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "warning: [.WebGL-0x13c008a3a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "jobflow-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "function03-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "lodesong-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "syncify-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "blog-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "post-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "archive-dark": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "notfound-dark": [
+  "http 404: http://localhost:3220/does-not-exist",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "home-light": [
+  "http 404: http://localhost:3220/_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "jobflow-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "function03-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "lodesong-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "syncify-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "blog-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "post-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "archive-light": [
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "notfound-light": [
+  "http 404: http://localhost:3220/does-not-exist",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "warning: The resource http://localhost:3220/logos/isimm.webp was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ]
+}
