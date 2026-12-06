@@ -95,10 +95,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # Dokploy reports done before the container's healthcheck passes
-        # (start period 20s), so the probe retries for about 90s.
+        # (start period 20s), so the probe retries for up to 90s, reachable or
+        # not.
         run: |
           code=0
-          curl -fsS --max-time 20 --retry 15 --retry-delay 6 --retry-all-errors \
+          curl -fsS --connect-timeout 5 --max-time 20 --retry 15 --retry-delay 6 \
+            --retry-all-errors --retry-max-time 90 \
             -o /dev/null "$URL/api/health" || code=$?
           if [ "$code" = 0 ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
