@@ -526,15 +526,8 @@ function ChatNotice({ id, className }: { id: string; className: string }) {
         className
       )}
     >
-      Chats are kept 90 days so I can improve answers. Don&apos;t share private
-      details. To delete yours, email{" "}
-      <a
-        href={`mailto:${siteConfig.author.email}`}
-        className="hover:text-foreground underline underline-offset-2"
-      >
-        {siteConfig.author.email}
-      </a>
-      .
+      Chats are kept 90 days to improve answers. Don&apos;t share private
+      details.
     </p>
   )
 }
