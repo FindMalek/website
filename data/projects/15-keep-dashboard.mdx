@@ -34,12 +34,12 @@ The repo is only a week old, and I will not pretend the history is a long saga. 
 
 ![Timeline from October 11 to October 17: initial release, an open issue about published ports, the security fix, range tabs, uptime hover, and sleeping app controls.](/project/keep-dashboard/timeline.png)
 
-_Six commits, five merged pull requests, and one issue that is still open._
+_Six commits, five merged pull requests, and one issue, fixed on Oct 26._
 
 | Date   | What landed                                                                                                                                                                                               |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Oct 11 | [Initial release](https://github.com/FindMalek/keep-dashboard/commit/f69ee5352e72ff4a81ac4043b0138d583eee14e1). All six pages, the host agent with its systemd units, SQLite history and the live stream. |
-| Oct 13 | Issue 1 opened after an audit: containers publish ports past the firewall. Still open.                                                                                                                    |
+| Oct 13 | Issue 1 opened after an audit: containers publish ports past the firewall. Fixed Oct 26.                                                                                                                  |
 | Oct 15 | Security [pull request](https://github.com/FindMalek/keep-dashboard/pull/5): the API only answers through the private route, Docker is read through a proxy. CI and the first tests arrive with it.       |
 | Oct 15 | [Range tabs](https://github.com/FindMalek/keep-dashboard/pull/6) on the system page stop showing stale data and say where history starts.                                                                 |
 | Oct 15 | [Uptime bars](https://github.com/FindMalek/keep-dashboard/pull/7) show each half hour and when it was down when you hover or arrow through them.                                                          |
@@ -140,7 +140,7 @@ I added [CI](https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308df
 
 Two lessons were not about security. The 7 day and 30 day graphs looked broken, because history only goes back to the day the dashboard went live. Range tabs now clear old data at once and say where history starts ([#6](https://github.com/FindMalek/keep-dashboard/pull/6), [`range-label.ts`](https://github.com/FindMalek/keep-dashboard/blob/dcfefcc65d8a39da031621f481db0b4fbaf00d54/src/web/lib/range-label.ts)). And my cleanup once deleted a sleeping game server and its image, because it looked stopped and unused. Now the tidy job skips containers labeled as sleepers ([#11](https://github.com/FindMalek/keep-dashboard/pull/11)), and the jobs page has start and stop buttons for those ([#9](https://github.com/FindMalek/keep-dashboard/pull/9), [`jobs.test.ts`](https://github.com/FindMalek/keep-dashboard/blob/a076de6f8e8bd4c601b00b833d79d24c58057ffe/src/collectors/jobs.test.ts)).
 
-The general lesson I took from the open issue: Docker edits the firewall itself when it publishes a port, so a rule you wrote can be skipped without you noticing. I found that in an audit and the fix is still open. I am not going to describe the details of my own box here.
+The general lesson I took from that issue: Docker edits the firewall itself when it publishes a port, so a rule you wrote can be skipped without you noticing. I found that in an audit and fixed it on Oct 26. I am not going to describe the details of my own box here.
 
 ## Power cuts
 
@@ -149,7 +149,6 @@ Tunisia has frequent power cuts. I set the BIOS so the box powers on by itself w
 ## What is still rough
 
 - No login of its own. It relies on being reachable only through the tailnet, which is fine for me and a bad default for anyone else.
-- The published ports issue above is open.
 - The agent is about 330 lines of Python with no tests. The server side has a few small ones, for the gate, the Docker proxy ([`server.test.ts`](https://github.com/FindMalek/keep-dashboard/blob/1447fa12ce909308dfdd5a122237d1ba73fb279f/docker-proxy/server.test.ts)), jobs, outages and range labels.
 - No alerts of its own. Uptime Kuma and ntfy do that.
 
