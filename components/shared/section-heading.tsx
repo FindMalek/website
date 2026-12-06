@@ -1,9 +1,8 @@
-import Link from "next/link"
-
 import { link } from "@/config/styles"
 import { cn } from "@/lib/utils"
 
 import { PanelCopyLinkButton } from "@/components/app/panel-copy-link-button"
+import { Link } from "@/components/site/link"
 
 interface Direct {
   href: string

@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import type { ArchiveEntry, ArchiveState } from "@/config/archive"
 import { cn } from "@/lib/utils"
+
+import { Link } from "@/components/site/link"
 
 export interface ArchiveRow extends ArchiveEntry {
   href: string

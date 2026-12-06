@@ -1,10 +1,10 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { SELECTED_WORK, type SelectedWork } from "@/config/selected-work"
 
 import { JobflowCover } from "@/components/site/jobflow-cover"
+import { Link } from "@/components/site/link"
 import { PipelineVisual } from "@/components/site/pipeline-visual"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"

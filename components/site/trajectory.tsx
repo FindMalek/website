@@ -1,8 +1,8 @@
-import Link from "next/link"
 import { allWorks } from "content-collections"
 
 import { groupWorkByCompany, sortWorkExperiences } from "@/lib/utils"
 
+import { Link } from "@/components/site/link"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
 import { TrajectoryRail } from "@/components/site/trajectory-rail"

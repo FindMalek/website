@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MDXContent } from "@content-collections/mdx/react"
 import { ArrowLeft } from "lucide-react"
@@ -22,6 +21,7 @@ import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
 import { PostCover } from "@/components/blog/post-cover"
 import { PostPager } from "@/components/blog/post-pager"
 import { PostToolbar } from "@/components/blog/post-toolbar"
+import { Link } from "@/components/site/link"
 import { Badge } from "@/components/ui/badge"
 
 interface BlogPostPageProps {

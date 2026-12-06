@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 
 import type { NowPlayingTrack } from "@/lib/navidrome"
 import { cn } from "@/lib/utils"
+
+import { Link } from "@/components/site/link"
 
 const POLL_MS = 20_000
 

@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import {
   SiClaude,
   SiGithub,
@@ -14,6 +13,7 @@ import { cn } from "@/lib/utils"
 import { useCopyClipboard } from "@/hooks/use-copy-clipboard"
 
 import { Icons } from "@/components/shared/icons"
+import { Link } from "@/components/site/link"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
 import {

@@ -1,9 +1,8 @@
-import Link from "next/link"
-
 import type { PostSummary } from "@/lib/blog"
 import { formatPostDate } from "@/lib/format-post-date"
 
 import { PostCover } from "@/components/blog/post-cover"
+import { Link } from "@/components/site/link"
 import { Badge } from "@/components/ui/badge"
 
 export function PostCard({

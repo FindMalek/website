@@ -1,8 +1,8 @@
-import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { getVisiblePosts } from "@/lib/blog"
 
+import { Link } from "@/components/site/link"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
 import { WritingList } from "@/components/site/writing-list"

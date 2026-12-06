@@ -1,12 +1,12 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowLeftIcon } from "lucide-react"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
+import { Link } from "@/components/site/link"
 import { NAV_SECTIONS } from "@/components/site/nav-sections"
 import { ThemeSwitch } from "@/components/site/theme-switch"
 import { useActiveSection } from "@/components/site/use-active-section"

@@ -1,8 +1,7 @@
-import Link from "next/link"
-
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 
+import { Link } from "@/components/site/link"
 import { NowPlaying } from "@/components/site/now-playing"
 
 // CV and llms.txt are route handlers, not pages: a plain anchor keeps

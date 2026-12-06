@@ -1,7 +1,8 @@
-import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
 import { SELECTED_WORK } from "@/config/selected-work"
+
+import { Link } from "@/components/site/link"
 
 // The next selected case study, wrapping around; nothing for archive pages.
 export function CaseNext({ href }: { href: string }) {
