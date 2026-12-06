@@ -56,7 +56,7 @@ test("sends GlitchTip the error type and frames, never the message", () => {
   assert.match(safe.stack ?? "", /\n\s+at /)
 })
 
-test("drops a page or locale that is not a path or a language tag", async () => {
+test("drops bad page and locale, masks topics and caps the error", async () => {
   process.env.OTEL_EXPORTER_OTLP_ENDPOINT = "https://o2.test/api/org"
   process.env.OTEL_EXPORTER_OTLP_HEADERS = "Authorization=Basic%20x"
   const bodies: string[] = []
@@ -85,6 +85,26 @@ test("drops a page or locale that is not a path or a language tag", async () => 
     const bad = await log(`/${"x".repeat(300)}`, "x".repeat(200))
     assert.equal(bad.page, undefined)
     assert.equal(bad.locale, undefined)
+
+    const turn = startChatTurn({
+      conversationId: "abcdefgh",
+      turn: 1,
+      page: "/",
+      persona: undefined,
+      locale: "en",
+      message: "hi",
+    })
+    turn.onChunk({
+      type: "tool-call",
+      toolName: "searchPortfolio",
+      input: { query: "x", topics: ["call me 22123456"] },
+    })
+    turn.fail(new Error(`jane@acme.co ${"y".repeat(900)}`))
+    await turn.flush()
+    const record = JSON.parse(bodies.at(-1) ?? "[]")[0]
+    assert.equal(JSON.parse(record.tool_calls)[0].topics, "call me [phone]")
+    assert.ok(record.error.length <= 500)
+    assert.doesNotMatch(record.error, /jane/)
   } finally {
     globalThis.fetch = realFetch
     delete process.env.OTEL_EXPORTER_OTLP_ENDPOINT

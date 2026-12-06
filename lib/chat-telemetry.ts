@@ -245,7 +245,7 @@ export function startChatTurn(info: ChatTurnInfo) {
       } else if (chunk.type === "tool-call") {
         const input = chunk.input
         tools.push({
-          name: String(chunk.toolName),
+          name: maskContact(String(chunk.toolName)).slice(0, 64),
           ...(typeof input === "object" &&
           input &&
           "query" in input &&
@@ -256,7 +256,7 @@ export function startChatTurn(info: ChatTurnInfo) {
           input &&
           "topics" in input &&
           Array.isArray(input.topics)
-            ? { topics: input.topics.join(",") }
+            ? { topics: maskContact(input.topics.join(",")).slice(0, 200) }
             : {}),
         })
       } else if (chunk.type === "tool-error") {
@@ -341,7 +341,7 @@ export function startChatTurn(info: ChatTurnInfo) {
                     describe(failure.error)
                 )
                 .join(" | ")
-            )
+            ).slice(0, 500)
           : undefined,
         error_kind: errors.length
           ? [...new Set(errors.map((failure) => failure.kind))].join(",")
