@@ -1,0 +1,475 @@
+[
+ {
+  "scheme": "light",
+  "route": "/",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href$=\"mailto:hi@findmalek.com\"][aria-label=\"Email\"][data-umami-event-target=\"Email\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href=\"https://go.findmalek.com/x\"][aria-label=\"X\"][data-umami-event-target=\"X\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href=\"https://go.findmalek.com/li\"][aria-label=\"LinkedIn\"][data-umami-event-target=\"LinkedIn\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href=\"https://go.findmalek.com/gh\"][aria-label=\"GitHub\"][data-umami-event-target=\"GitHub\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[aria-label=\"CV\"][href$=\"cv.pdf\"][data-umami-event-target=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/projects/dukkani",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 9,
+    "nodes": [
+     ".truncate.text-\\[0\\.8125rem\\].font-medium :: Element has insufficient color contrast of 2.2 (foreground color: #ababab, background color: #fafafa, font size: 9.8pt (13px), font weight: ",
+     ".min-w-0 > .text-\\[0\\.6875rem\\].text-muted-foreground :: Element has insufficient color contrast of 1.78 (foreground color: #bebebe, background color: #fafafa, font size: 8.3pt (11px), font weight:",
+     ".mt-3.gap-3.items-center > .font-mono.text-\\[0\\.75rem\\] :: Element has insufficient color contrast of 2.2 (foreground color: #ababab, background color: #fafafa, font size: 9.0pt (12px), font weight: ",
+     ".justify-between.text-muted-foreground.flex > dt :: Element has insufficient color contrast of 1.78 (foreground color: #bebebe, background color: #fafafa, font size: 9.0pt (12px), font weight:",
+     ".justify-between.text-muted-foreground.flex > dd :: Element has insufficient color contrast of 1.78 (foreground color: #bebebe, background color: #fafafa, font size: 9.0pt (12px), font weight:",
+     ".justify-between.font-medium.flex > dt :: Element has insufficient color contrast of 2.2 (foreground color: #ababab, background color: #fafafa, font size: 9.0pt (12px), font weight: "
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/projects/guesswork",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 4,
+    "nodes": [
+     "div:nth-child(2) > .text-\\[\\#6b7280\\] :: Element has insufficient color contrast of 4.02 (foreground color: #6b7280, background color: #0b0d10, font size: 9.8pt (13px), font weight:",
+     ".py-2\\.5 :: Element has insufficient color contrast of 4.04 (foreground color: #076be3, background color: #dde9f7, font size: 9.8pt (13px), font weight:",
+     ".mb-2.text-\\[\\#6b7280\\].text-\\[0\\.625rem\\] :: Element has insufficient color contrast of 4.02 (foreground color: #6b7280, background color: #0b0d10, font size: 7.5pt (10px), font weight:",
+     ".break-words :: Element has insufficient color contrast of 1.46 (foreground color: #c0caf5, background color: #f4f4f4, font size: 9.8pt (13px), font weight:"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/projects/lodesong",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     ".bg-signal-soft > .sm\\:inline.hidden.text-\\[0\\.6875rem\\] :: Element has insufficient color contrast of 4.46 (foreground color: #696969, background color: #dde9f7, font size: 8.3pt (11px), font weight:",
+     ".bg-signal-soft > .w-24.text-\\[0\\.625rem\\].uppercase :: Element has insufficient color contrast of 4.46 (foreground color: #696969, background color: #dde9f7, font size: 7.5pt (10px), font weight:"
+    ]
+   },
+   {
+    "id": "label-title-only",
+    "n": 1,
+    "nodes": [
+     "#_R_tdbsnpfblb_ :: Only title used to generate label for form element"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "n": 1,
+    "nodes": [
+     ".no-scrollbar :: Element should have focusable content"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/projects/ceraghit",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     ".opacity-50 :: Element has insufficient color contrast of 2.05 (foreground color: #b1b1b1, background color: #fafafa, font size: 9.8pt (13px), font weight:",
+     ".opacity-50 > .text-\\[0\\.625rem\\].font-mono :: Element has insufficient color contrast of 2.05 (foreground color: #b1b1b1, background color: #fafafa, font size: 7.5pt (10px), font weight:"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "n": 1,
+    "nodes": [
+     ".no-scrollbar :: Element should have focusable content"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/projects/ritorno",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/work/jobflow",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/blog/spotify-allowlist-rotation",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 62,
+    "nodes": [
+     ".h-11.leading-tight.rounded-lg:nth-child(3) > .truncate.opacity-80 :: Element has insufficient color contrast of 3.73 (foreground color: #818181, background color: #fafafa, font size: 8.3pt (11px), font weight:",
+     ".h-11.leading-tight.rounded-lg:nth-child(4) > .truncate.opacity-80 :: Element has insufficient color contrast of 3.73 (foreground color: #818181, background color: #fafafa, font size: 8.3pt (11px), font weight:",
+     ".group\\/code.my-6.relative:nth-child(33) > pre > code > .line:nth-child(1) > span:nth-child(1) :: Element has insufficient color contrast of 4.15 (foreground color: #d73a49, background color: #f4f4f4, font size: 9.8pt (13px), font weight:",
+     ".group\\/code.my-6.relative:nth-child(33) > pre > code > .line:nth-child(1) > span:nth-child(2) :: Element has insufficient color contrast of 4.15 (foreground color: #d73a49, background color: #f4f4f4, font size: 9.8pt (13px), font weight:",
+     ".group\\/code.my-6.relative:nth-child(33) > pre > code > .line:nth-child(3) > span:nth-child(1) :: Element has insufficient color contrast of 4.15 (foreground color: #d73a49, background color: #f4f4f4, font size: 9.8pt (13px), font weight:",
+     ".group\\/code.my-6.relative:nth-child(33) > pre > code > .line:nth-child(3) > span:nth-child(2) :: Element has insufficient color contrast of 4.15 (foreground color: #d73a49, background color: #f4f4f4, font size: 9.8pt (13px), font weight:"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "light",
+  "route": "/blog/gitcafe-agent-kit",
+  "violations": [
+   {
+    "id": "label-content-name-mismatch",
+    "n": 6,
+    "nodes": [
+     "button[aria-current=\"step\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 2: Claim\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 3: Worktree\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 4: Agent\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 5: Dry run\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 6: Submit, not reached\"] :: Text inside the element is not included in the accessible name"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href$=\"mailto:hi@findmalek.com\"][aria-label=\"Email\"][data-umami-event-target=\"Email\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href=\"https://go.findmalek.com/x\"][aria-label=\"X\"][data-umami-event-target=\"X\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href=\"https://go.findmalek.com/li\"][aria-label=\"LinkedIn\"][data-umami-event-target=\"LinkedIn\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[href=\"https://go.findmalek.com/gh\"][aria-label=\"GitHub\"][data-umami-event-target=\"GitHub\"] :: Some page content is not contained by landmarks",
+     ".gap-1.items-center > a[aria-label=\"CV\"][href$=\"cv.pdf\"][data-umami-event-target=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/projects/dukkani",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/projects/guesswork",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     "div:nth-child(2) > .text-\\[\\#6b7280\\] :: Element has insufficient color contrast of 4.02 (foreground color: #6b7280, background color: #0b0d10, font size: 9.8pt (13px), font weight:",
+     ".mb-2.text-\\[\\#6b7280\\].text-\\[0\\.625rem\\] :: Element has insufficient color contrast of 4.02 (foreground color: #6b7280, background color: #0b0d10, font size: 7.5pt (10px), font weight:"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/projects/lodesong",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     ".bg-signal-soft > .sm\\:inline.hidden.text-\\[0\\.6875rem\\] :: Element has insufficient color contrast of 4.41 (foreground color: #868686, background color: #172230, font size: 8.3pt (11px), font weight:",
+     ".bg-signal-soft > .w-24.text-\\[0\\.625rem\\].uppercase :: Element has insufficient color contrast of 4.41 (foreground color: #868686, background color: #172230, font size: 7.5pt (10px), font weight:"
+    ]
+   },
+   {
+    "id": "label-title-only",
+    "n": 1,
+    "nodes": [
+     "#_R_tdbsnpfblb_ :: Only title used to generate label for form element"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "n": 1,
+    "nodes": [
+     ".no-scrollbar :: Element should have focusable content"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/projects/ceraghit",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     ".opacity-50 :: Element has insufficient color contrast of 2.16 (foreground color: #484848, background color: #0a0a0a, font size: 9.8pt (13px), font weight:",
+     ".opacity-50 > .text-\\[0\\.625rem\\].font-mono :: Element has insufficient color contrast of 2.16 (foreground color: #484848, background color: #0a0a0a, font size: 7.5pt (10px), font weight:"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "n": 1,
+    "nodes": [
+     ".no-scrollbar :: Element should have focusable content"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/projects/ritorno",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/work/jobflow",
+  "violations": [
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/blog/spotify-allowlist-rotation",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     ".group\\/code.my-6.relative:nth-child(36) > pre > code > .line:nth-child(7) > span :: Element has insufficient color contrast of 3.89 (foreground color: #6a737d, background color: #121212, font size: 9.8pt (13px), font weight:",
+     ".group\\/code.my-6.relative:nth-child(36) > pre > code > .line:nth-child(8) > span :: Element has insufficient color contrast of 3.89 (foreground color: #6a737d, background color: #121212, font size: 9.8pt (13px), font weight:",
+     ".group\\/code.my-6.relative:nth-child(51) > pre > code > .line:nth-child(4) > span:nth-child(1) :: Element has insufficient color contrast of 3.89 (foreground color: #6a737d, background color: #121212, font size: 9.8pt (13px), font weight:"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ {
+  "scheme": "dark",
+  "route": "/blog/gitcafe-agent-kit",
+  "violations": [
+   {
+    "id": "label-content-name-mismatch",
+    "n": 6,
+    "nodes": [
+     "button[aria-current=\"step\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 2: Claim\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 3: Worktree\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 4: Agent\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 5: Dry run\"] :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Step 6: Submit, not reached\"] :: Text inside the element is not included in the accessible name"
+    ]
+   },
+   {
+    "id": "region",
+    "n": 6,
+    "nodes": [
+     "a[aria-label=\"Archive\"] :: Some page content is not contained by landmarks",
+     "a[href$=\"mailto:hi@findmalek.com\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/x\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/li\"] :: Some page content is not contained by landmarks",
+     "a[href=\"https://go.findmalek.com/gh\"] :: Some page content is not contained by landmarks",
+     "a[aria-label=\"CV\"] :: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ }
+]
