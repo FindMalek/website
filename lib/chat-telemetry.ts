@@ -55,7 +55,8 @@ export function turnCost(modelId: string, usage: LanguageModelUsage) {
 // Bounded parts keep a long run without "@" linear; the text is up to 2,000 chars.
 const EMAIL =
   /[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]{1,63}(?:\.[\p{L}\p{N}-]{1,63}){0,8}\.\p{L}{2,24}/gu
-const PHONE_CANDIDATE = /\+?\(?\p{Nd}[\p{Nd}\s().-]{6,}\p{Nd}/gu
+const PHONE_CANDIDATE =
+  /\+?\(?\p{Nd}[\p{Nd}\s().\u2010-\u2015\u2212-]{6,}\p{Nd}/gu
 // Tunisian mobiles have just 8 digits, so years, dates and IPs can look alike.
 const NOT_PHONE =
   /^(?:(?:19|20)\d{2}[\s/-]+)+(?:19|20)\d{2}$|^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$|^\d{1,2}[-/.]\d{1,2}[-/.]\d{4}$|^\d{1,3}(?:\.\d{1,3}){3}$/
@@ -74,7 +75,7 @@ export function maskContact(text: string) {
     )
     .replace(PHONE_CANDIDATE, (match) => {
       const digits = match.match(/\p{Nd}/gu)?.length ?? 0
-      const trimmed = match.trim()
+      const trimmed = match.trim().replace(/[\u2010-\u2015\u2212]/g, "-")
       if (
         digits < 8 ||
         digits > 19 ||
@@ -131,7 +132,9 @@ export function scrub(failure: Failure) {
   const original = failure.error
   const name = original instanceof Error ? original.name : typeof original
   const safe = new Error(
-    failure.tool ? `${failure.tool} tool failed` : `chat ${failure.kind} failed`
+    failure.tool
+      ? `${maskContact(failure.tool).slice(0, 64)} tool failed`
+      : `chat ${failure.kind} failed`
   )
   safe.name = name
   const frames =

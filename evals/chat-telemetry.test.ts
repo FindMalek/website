@@ -31,6 +31,14 @@ test("masks dashed phones that look like ranges", () => {
   assert.equal(maskContact("10000-20000"), "10000-20000")
 })
 
+test("masks phones written with Unicode dashes but keeps year ranges", () => {
+  assert.equal(
+    maskContact("+216 20\u2011123\u2011456 or 415\u2013555\u20130134"),
+    "[phone] or [phone]"
+  )
+  assert.equal(maskContact("2019\u20132023"), "2019\u20132023")
+})
+
 test("masks a 2,000 char run without @ in under 5ms", () => {
   for (const run of [
     "a".repeat(2000),
@@ -52,6 +60,13 @@ test("sends GlitchTip the error type and frames, never the message", () => {
   const safe = scrub({ kind: "tool", tool: "searchPortfolio", error })
   assert.equal(safe.name, "InvalidToolInputError")
   assert.equal(safe.message, "searchPortfolio tool failed")
+  const named = scrub({
+    kind: "tool",
+    tool: `mail jane@acme.co ${"z".repeat(99)}`,
+    error,
+  })
+  assert.doesNotMatch(named.message, /jane/)
+  assert.ok(named.message.length <= 64 + " tool failed".length)
   assert.doesNotMatch(safe.stack ?? "", /jane|query/)
   assert.match(safe.stack ?? "", /\n\s+at /)
 })
