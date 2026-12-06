@@ -1,0 +1,57 @@
+[
+ {
+  "s": 0,
+  "heapMB": 6.54,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": 10,
+  "heapMB": 7.97,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": 20,
+  "heapMB": 9.4,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": 30,
+  "heapMB": 12.61,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": 40,
+  "heapMB": 10.83,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": 50,
+  "heapMB": 9.92,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": 60,
+  "heapMB": 15.25,
+  "nodes": 2221,
+  "listeners": 563,
+  "docs": 4
+ },
+ {
+  "s": "60+gc",
+  "heapMB": 6.53,
+  "nodes": 2221,
+  "listeners": 563
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "mobile-4x": {
+  "theme->light": {
+   "name": "pointerdown",
+   "d": 104,
+   "inDelay": 43,
+   "proc": 1,
+   "pres": 60,
+   "target": "svg",
+   "label": "theme->light"
+  },
+  "theme->dark": {
+   "name": "pointerdown",
+   "d": 80,
+   "inDelay": 27,
+   "proc": 1,
+   "pres": 52,
+   "target": "path",
+   "label": "theme->dark"
+  },
+  "open chat (Ask me)": {
+   "name": "pointerdown",
+   "d": 536,
+   "inDelay": 24,
+   "proc": 0,
+   "pres": 512,
+   "target": null,
+   "label": "open chat (Ask me)"
+  },
+  "type in chat": {
+   "name": "keyup",
+   "d": 48,
+   "inDelay": 1,
+   "proc": 0,
+   "pres": 47,
+   "target": "Ask a question",
+   "label": "type in chat"
+  },
+  "Escape": {
+   "name": "keydown",
+   "d": 56,
+   "inDelay": 0,
+   "proc": 24,
+   "pres": 32,
+   "target": "Ask a question",
+   "label": "Escape"
+  },
+  "open index nav": {
+   "name": "pointerdown",
+   "d": 88,
+   "inDelay": 25,
+   "proc": 1,
+   "pres": 62,
+   "target": "SPAN",
+   "label": "open index nav"
+  },
+  "click work card": {
+   "name": "click",
+   "d": 640,
+   "inDelay": 88,
+   "proc": 18,
+   "pres": 534,
+   "target": null,
+   "label": "click work card"
+  }
+ },
+ "desktop-4x": {
+  "theme->light": {
+   "name": "pointerdown",
+   "d": 120,
+   "inDelay": 37,
+   "proc": 4,
+   "pres": 80,
+   "target": "svg",
+   "label": "theme->light"
+  },
+  "theme->dark": {
+   "name": "pointerdown",
+   "d": 64,
+   "inDelay": 3,
+   "proc": 2,
+   "pres": 59,
+   "target": "path",
+   "label": "theme->dark"
+  },
+  "open chat (Ask me)": {
+   "name": "pointerdown",
+   "d": 88,
+   "inDelay": 10,
+   "proc": 2,
+   "pres": 76,
+   "target": "SPAN",
+   "label": "open chat (Ask me)"
+  },
+  "type in chat": {
+   "name": "keydown",
+   "d": 48,
+   "inDelay": 2,
+   "proc": 2,
+   "pres": 45,
+   "target": "Ask a question",
+   "label": "type in chat"
+  },
+  "Escape": {
+   "name": "keydown",
+   "d": 56,
+   "inDelay": 1,
+   "proc": 29,
+   "pres": 26,
+   "target": "Ask a question",
+   "label": "Escape"
+  },
+  "click work card": {
+   "name": "pointerdown",
+   "d": 72,
+   "inDelay": 18,
+   "proc": 21,
+   "pres": 33,
+   "target": "DIV",
+   "label": "click work card"
+  }
+ }
+}

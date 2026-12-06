@@ -1,0 +1,2142 @@
+{
+ "mobile /": {
+  "nav": {
+   "ttfb": 7.699999999254942,
+   "dcl": 486.5999999977648,
+   "load": 500.0999999977648
+  },
+  "lcp": {
+   "t": 316,
+   "size": 56520,
+   "url": "",
+   "load": 0,
+   "render": 316,
+   "el": "P  | I build AI products and the systems underneath them: LLM pip"
+  },
+  "breakdown": {
+   "ttfb": 8,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 308
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 42,
+    "d": 78,
+    "attr": []
+   },
+   {
+    "t": 123,
+    "d": 57,
+    "attr": [
+     "::38"
+    ]
+   },
+   {
+    "t": 183,
+    "d": 112,
+    "attr": []
+   },
+   {
+    "t": 340,
+    "d": 130,
+    "attr": [
+     "1f-8uxi_4-nju.js::117"
+    ]
+   },
+   {
+    "t": 546,
+    "d": 85,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:81"
+    ]
+   },
+   {
+    "t": 632,
+    "d": 59,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:57"
+    ]
+   },
+   {
+    "t": 837,
+    "d": 108,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:102"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 34025
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Image": {
+    "n": 12,
+    "bytes": 130745
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Fetch": {
+    "n": 11,
+    "bytes": 44896
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/_next/image?url=%2Fproject%2Fdukkani%2Fstorefront-en.webp&w=640&q=75",
+    "bytes": 41623,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Fritorno%2Fcover-phone.webp&w=640&q=75",
+    "bytes": 33681,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Fceraghit%2Fcover-phone.webp&w=640&q=75",
+    "bytes": 14771,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "bytes": 12110,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fauthor.jpg&w=256&q=75",
+    "bytes": 8365,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/ceraghit.webp",
+    "bytes": 7005,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/jobflow/wordmark-white.svg",
+    "bytes": 4011,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/work/8returns.webp",
+    "bytes": 1620,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/qtech.svg",
+    "bytes": 1364,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/work/jobflow.svg",
+    "bytes": 995,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75",
+    "bytes": 57,
+    "mime": "text/plain"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/_next/image?url=%2Fauthor.jpg&w=256&q=75",
+    "nat": "128x127",
+    "rendered": "56x56",
+    "loading": "auto",
+    "fetchpriority": "auto",
+    "top": 211,
+    "dpr": 2
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1152,
+    "dpr": 2
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 2
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 2
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 2
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 2
+   },
+   {
+    "src": "/work/jobflow/wordmark-white.svg",
+    "nat": "2681x599",
+    "rendered": "125x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1374,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "nat": "112x244",
+    "rendered": "92x179",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1316,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Fceraghit%2Fcover-phone.webp&w=640&q=75",
+    "nat": "116x246",
+    "rendered": "188x357",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1673,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75",
+    "nat": "0x0",
+    "rendered": "189x366",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2040,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Fritorno%2Fcover-phone.webp&w=640&q=75",
+    "nat": "192x435",
+    "rendered": "190x382",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2406,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Fdukkani%2Fstorefront-en.webp&w=640&q=75",
+    "nat": "225x486",
+    "rendered": "189x366",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 3161,
+    "dpr": 2
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200",
+   "/api/music/now-playing 200"
+  ],
+  "dom": 1017
+ },
+ "mobile /work/jobflow": {
+  "nav": {
+   "ttfb": 8.800000000745058,
+   "dcl": 175.69999999925494,
+   "load": 393.4000000022352
+  },
+  "lcp": {
+   "t": 192,
+   "size": 57996,
+   "url": "",
+   "load": 0,
+   "render": 192,
+   "el": "P text-muted-foreground mt-5 text-pretty text-[1rem] leading-[1.65] sm:text-[1.062 | Building and shipping the AI pipelines that turn recruiter c"
+  },
+  "breakdown": {
+   "ttfb": 9,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 183
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 36,
+    "d": 130,
+    "attr": []
+   },
+   {
+    "t": 178,
+    "d": 147,
+    "attr": [
+     "1vc6d0mgetc1o.js::107"
+    ]
+   },
+   {
+    "t": 419,
+    "d": 83,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:82"
+    ]
+   },
+   {
+    "t": 626,
+    "d": 73,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:5",
+     "1vc6d0mgetc1o.js:z:59"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 21861
+   },
+   "Image": {
+    "n": 7,
+    "bytes": 146419
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Media": {
+    "n": 1,
+    "bytes": 0
+   },
+   "Fetch": {
+    "n": 6,
+    "bytes": 22426
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/work/jobflow/ai-tasks-poster.webp",
+    "bytes": 58632,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=640&q=75",
+    "bytes": 37430,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-calendar.webp&w=640&q=75",
+    "bytes": 27870,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "bytes": 12110,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/jobflow/wordmark-white.svg",
+    "bytes": 4011,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/work/jobflow/message-analysis-flow.svg",
+    "bytes": 1223,
+    "mime": "image/svg+xml"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/work/jobflow/wordmark-white.svg",
+    "nat": "2681x599",
+    "rendered": "125x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 480,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "nat": "112x244",
+    "rendered": "92x179",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 443,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=640&q=75",
+    "nat": "168x366",
+    "rendered": "150x324",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2285,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-calendar.webp&w=640&q=75",
+    "nat": "168x366",
+    "rendered": "150x324",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2285,
+    "dpr": 2
+   },
+   {
+    "src": "/work/jobflow/message-analysis-flow.svg",
+    "nat": "300x130",
+    "rendered": "335x147",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2742,
+    "dpr": 2
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 588
+ },
+ "mobile /projects/lodesong": {
+  "nav": {
+   "ttfb": 6.399999998509884,
+   "dcl": 342.5999999977648,
+   "load": 371
+  },
+  "lcp": {
+   "t": 256,
+   "size": 72695,
+   "url": "http://localhost:3220/_next/image?url=%2Fproject%2Flodesong.jpg&w=828&q=75",
+   "load": 230.69999999925494,
+   "render": 256,
+   "el": "IMG object-cover object-top | "
+  },
+  "breakdown": {
+   "ttfb": 6,
+   "loadDelay": 24,
+   "loadTime": 153,
+   "renderDelay": 73
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 31,
+    "d": 179,
+    "attr": []
+   },
+   {
+    "t": 246,
+    "d": 115,
+    "attr": [
+     "1vc6d0mgetc1o.js::92",
+     "0pxpczykyjz_h.js::13"
+    ]
+   },
+   {
+    "t": 409,
+    "d": 82,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:81"
+    ]
+   },
+   {
+    "t": 492,
+    "d": 56,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:55"
+    ]
+   },
+   {
+    "t": 562,
+    "d": 105,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:5",
+     "1vc6d0mgetc1o.js:z:95"
+    ]
+   },
+   {
+    "t": 758,
+    "d": 96,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:89"
+    ]
+   },
+   {
+    "t": 972,
+    "d": 515,
+    "attr": [
+     "05otps4tlyqpa.js::511"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 31193
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Image": {
+    "n": 9,
+    "bytes": 172676
+   },
+   "Fetch": {
+    "n": 6,
+    "bytes": 22396
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-home.webp&w=828&q=75",
+    "bytes": 34370,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-now-playing.webp&w=828&q=75",
+    "bytes": 27779,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong.jpg&w=828&q=75",
+    "bytes": 25489,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-stats.webp&w=828&q=75",
+    "bytes": 19561,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-lyrics.webp&w=828&q=75",
+    "bytes": 18480,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-equalizer.webp&w=828&q=75",
+    "bytes": 15775,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-shortcuts.webp&w=828&q=75",
+    "bytes": 14745,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-search.webp&w=828&q=75",
+    "bytes": 11334,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong.jpg&w=828&q=75",
+    "nat": "375x234",
+    "rendered": "315x197",
+    "loading": "auto",
+    "fetchpriority": "auto",
+    "top": 426,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-home.webp&w=828&q=75",
+    "nat": "375x234",
+    "rendered": "315x197",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1532,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-now-playing.webp&w=828&q=75",
+    "nat": "360x225",
+    "rendered": "352x220",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1904,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-lyrics.webp&w=828&q=75",
+    "nat": "360x225",
+    "rendered": "352x220",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1904,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-search.webp&w=828&q=75",
+    "nat": "360x225",
+    "rendered": "352x220",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1904,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-stats.webp&w=828&q=75",
+    "nat": "360x225",
+    "rendered": "352x220",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1904,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-equalizer.webp&w=828&q=75",
+    "nat": "360x225",
+    "rendered": "352x220",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1904,
+    "dpr": 2
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-shortcuts.webp&w=828&q=75",
+    "nat": "360x225",
+    "rendered": "352x220",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1904,
+    "dpr": 2
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 794
+ },
+ "mobile /blog": {
+  "nav": {
+   "ttfb": 14.199999999254942,
+   "dcl": 173.30000000074506,
+   "load": 308.69999999925494
+  },
+  "lcp": {
+   "t": 168,
+   "size": 35209,
+   "url": "",
+   "load": 0,
+   "render": 168,
+   "el": "H1 font-display mt-3 text-[2.75rem] leading-none tracking-[-0.015em] | Notes from building"
+  },
+  "breakdown": {
+   "ttfb": 14,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 154
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 38,
+    "d": 112,
+    "attr": []
+   },
+   {
+    "t": 170,
+    "d": 109,
+    "attr": [
+     "1vc6d0mgetc1o.js::100"
+    ]
+   },
+   {
+    "t": 341,
+    "d": 79,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:79"
+    ]
+   },
+   {
+    "t": 421,
+    "d": 56,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:55"
+    ]
+   },
+   {
+    "t": 496,
+    "d": 60,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:6",
+     "1vc6d0mgetc1o.js:z:6",
+     "1vc6d0mgetc1o.js:z:48"
+    ]
+   },
+   {
+    "t": 600,
+    "d": 99,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:6",
+     "1vc6d0mgetc1o.js:z:87"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 15593
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 415996
+   },
+   "Fetch": {
+    "n": 18,
+    "bytes": 108261
+   },
+   "Image": {
+    "n": 1,
+    "bytes": 5143
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 311
+ },
+ "mobile /blog/a-database-per-pull-request": {
+  "nav": {
+   "ttfb": 12.100000001490116,
+   "dcl": 240.70000000298023,
+   "load": 343.30000000074506
+  },
+  "lcp": {
+   "t": 224,
+   "size": 45264,
+   "url": "",
+   "load": 0,
+   "render": 224,
+   "el": "P text-muted-foreground mt-5 text-pretty text-[1.0625rem] leading-[1.7] | How Dukkani spins up a full preview stack per PR on Vercel, "
+  },
+  "breakdown": {
+   "ttfb": 12,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 212
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 42,
+    "d": 163,
+    "attr": []
+   },
+   {
+    "t": 240,
+    "d": 94,
+    "attr": [
+     "1vc6d0mgetc1o.js::75",
+     "0pxpczykyjz_h.js::13"
+    ]
+   },
+   {
+    "t": 377,
+    "d": 76,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:76"
+    ]
+   },
+   {
+    "t": 615,
+    "d": 92,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:87"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 31673
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 415996
+   },
+   "Image": {
+    "n": 2,
+    "bytes": 40774
+   },
+   "Fetch": {
+    "n": 15,
+    "bytes": 62291
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/_next/image?url=%2Fblog%2Fa-database-per-pull-request%2Fpreview-flow.webp&w=828&q=75",
+    "bytes": 35631,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/_next/image?url=%2Fblog%2Fa-database-per-pull-request%2Fpreview-flow.webp&w=828&q=75",
+    "nat": "375x295",
+    "rendered": "335x265",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1464,
+    "dpr": 2
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 723
+ },
+ "mobile /archive": {
+  "nav": {
+   "ttfb": 5,
+   "dcl": 161.80000000074506,
+   "load": 308.5
+  },
+  "lcp": {
+   "t": 156,
+   "size": 62192,
+   "url": "",
+   "load": 0,
+   "render": 156,
+   "el": "P text-muted-foreground mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed | Experiments, old products and things I stopped. None of thes"
+  },
+  "breakdown": {
+   "ttfb": 5,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 151
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 33,
+    "d": 109,
+    "attr": []
+   },
+   {
+    "t": 160,
+    "d": 118,
+    "attr": [
+     "1vc6d0mgetc1o.js::109"
+    ]
+   },
+   {
+    "t": 346,
+    "d": 85,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:85"
+    ]
+   },
+   {
+    "t": 432,
+    "d": 59,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:58"
+    ]
+   },
+   {
+    "t": 587,
+    "d": 79,
+    "attr": [
+     "1vc6d0mgetc1o.js:z:74"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 11444
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Fetch": {
+    "n": 14,
+    "bytes": 60566
+   },
+   "Image": {
+    "n": 1,
+    "bytes": 5143
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 319
+ },
+ "desktop /": {
+  "nav": {
+   "ttfb": 7.299999997019768,
+   "dcl": 107.09999999776483,
+   "load": 150.39999999850988
+  },
+  "lcp": {
+   "t": 124,
+   "size": 71338,
+   "url": "",
+   "load": 0,
+   "render": 124,
+   "el": "P  | I've shipped production software since 2021, first while stu"
+  },
+  "breakdown": {
+   "ttfb": 7,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 117
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 15,
+    "d": 50,
+    "attr": [
+     "::10"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 34025
+   },
+   "Image": {
+    "n": 14,
+    "bytes": 130353
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Fetch": {
+    "n": 11,
+    "bytes": 44896
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/_next/image?url=%2Fproject%2Fdukkani%2Fstorefront-en.webp&w=640&q=75",
+    "bytes": 41623,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Fritorno%2Fcover-phone.webp&w=640&q=75",
+    "bytes": 33681,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Fceraghit%2Fcover-phone.webp&w=640&q=75",
+    "bytes": 14771,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "bytes": 12110,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/ceraghit.webp",
+    "bytes": 7005,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/jobflow/wordmark-white.svg",
+    "bytes": 4011,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/_next/image?url=%2Fauthor.jpg&w=128&q=75",
+    "bytes": 3527,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/midday.png",
+    "bytes": 2254,
+    "mime": "image/png"
+   },
+   {
+    "url": "/logos/databuddy.png",
+    "bytes": 2192,
+    "mime": "image/png"
+   },
+   {
+    "url": "/work/8returns.webp",
+    "bytes": 1620,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/qtech.svg",
+    "bytes": 1364,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/work/jobflow.svg",
+    "bytes": 995,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75",
+    "bytes": 57,
+    "mime": "text/plain"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/_next/image?url=%2Fauthor.jpg&w=128&q=75",
+    "nat": "128x127",
+    "rendered": "56x56",
+    "loading": "auto",
+    "fetchpriority": "auto",
+    "top": 224,
+    "dpr": 1
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/databuddy.png",
+    "nat": "64x64",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/midday.png",
+    "nat": "64x64",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/databuddy.png",
+    "nat": "64x64",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/midday.png",
+    "nat": "64x64",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/databuddy.png",
+    "nat": "64x64",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/midday.png",
+    "nat": "64x64",
+    "rendered": "28x28",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 965,
+    "dpr": 1
+   },
+   {
+    "src": "/work/jobflow.svg",
+    "nat": "533x533",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 1
+   },
+   {
+    "src": "/work/qtech.svg",
+    "nat": "385x385",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 1
+   },
+   {
+    "src": "/work/8returns.webp",
+    "nat": "128x128",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 1
+   },
+   {
+    "src": "/work/ceraghit.webp",
+    "nat": "128x128",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/databuddy.png",
+    "nat": "64x64",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 1
+   },
+   {
+    "src": "/logos/midday.png",
+    "nat": "64x64",
+    "rendered": "0x0",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 0,
+    "dpr": 1
+   },
+   {
+    "src": "/work/jobflow/wordmark-white.svg",
+    "nat": "2681x599",
+    "rendered": "240x54",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1250,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "nat": "180x391",
+    "rendered": "186x363",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1125,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Fceraghit%2Fcover-phone.webp&w=640&q=75",
+    "nat": "98x207",
+    "rendered": "173x329",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1615,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75",
+    "nat": "0x0",
+    "rendered": "174x337",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1615,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Fritorno%2Fcover-phone.webp&w=640&q=75",
+    "nat": "162x368",
+    "rendered": "175x352",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1988,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Fdukkani%2Fstorefront-en.webp&w=640&q=75",
+    "nat": "190x411",
+    "rendered": "174x337",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2361,
+    "dpr": 1
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200",
+   "/api/music/now-playing 200"
+  ],
+  "dom": 1022
+ },
+ "desktop /work/jobflow": {
+  "nav": {
+   "ttfb": 6.5,
+   "dcl": 56.600000001490116,
+   "load": 142.90000000223517
+  },
+  "lcp": {
+   "t": 116,
+   "size": 97860,
+   "url": "http://localhost:3220/work/jobflow/wordmark-white.svg",
+   "load": 85,
+   "render": 116,
+   "el": "IMG h-auto w-[72%] drop-shadow-[0_6px_24px_rgb(0_0_0/0.25)] | "
+  },
+  "breakdown": {
+   "ttfb": 7,
+   "loadDelay": 58,
+   "loadTime": 7,
+   "renderDelay": 45
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 21861
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Image": {
+    "n": 7,
+    "bytes": 146419
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Media": {
+    "n": 1,
+    "bytes": 0
+   },
+   "Fetch": {
+    "n": 6,
+    "bytes": 22426
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/work/jobflow/ai-tasks-poster.webp",
+    "bytes": 58632,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=640&q=75",
+    "bytes": 37430,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-calendar.webp&w=640&q=75",
+    "bytes": 27870,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "bytes": 12110,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/work/jobflow/wordmark-white.svg",
+    "bytes": 4011,
+    "mime": "image/svg+xml"
+   },
+   {
+    "url": "/work/jobflow/message-analysis-flow.svg",
+    "bytes": 1223,
+    "mime": "image/svg+xml"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/work/jobflow/wordmark-white.svg",
+    "nat": "2681x599",
+    "rendered": "240x54",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 583,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=256&q=75",
+    "nat": "180x391",
+    "rendered": "186x363",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 497,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-task.webp&w=640&q=75",
+    "nat": "256x556",
+    "rendered": "256x554",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2205,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fwork%2Fjobflow%2Fios-calendar.webp&w=640&q=75",
+    "nat": "256x556",
+    "rendered": "256x554",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2205,
+    "dpr": 1
+   },
+   {
+    "src": "/work/jobflow/message-analysis-flow.svg",
+    "nat": "300x130",
+    "rendered": "640x279",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 2888,
+    "dpr": 1
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 593
+ },
+ "desktop /projects/lodesong": {
+  "nav": {
+   "ttfb": 6,
+   "dcl": 57.69999999925494,
+   "load": 86.60000000149012
+  },
+  "lcp": {
+   "t": 72,
+   "size": 274492,
+   "url": "http://localhost:3220/_next/image?url=%2Fproject%2Flodesong.jpg&w=640&q=75",
+   "load": 37.30000000074506,
+   "render": 72,
+   "el": "IMG object-cover object-top | "
+  },
+  "breakdown": {
+   "ttfb": 6,
+   "loadDelay": 9,
+   "loadTime": 2,
+   "renderDelay": 55
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 188,
+    "d": 114,
+    "attr": [
+     "05otps4tlyqpa.js::109"
+    ]
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 31193
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Image": {
+    "n": 8,
+    "bytes": 106516
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Fetch": {
+    "n": 6,
+    "bytes": 22426
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-home.webp&w=640&q=75",
+    "bytes": 23511,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong.jpg&w=640&q=75",
+    "bytes": 16880,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-now-playing.webp&w=640&q=75",
+    "bytes": 16572,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-stats.webp&w=640&q=75",
+    "bytes": 13290,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-lyrics.webp&w=640&q=75",
+    "bytes": 12611,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-equalizer.webp&w=640&q=75",
+    "bytes": 10393,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-search.webp&w=640&q=75",
+    "bytes": 8116,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong.jpg&w=640&q=75",
+    "nat": "640x400",
+    "rendered": "616x385",
+    "loading": "auto",
+    "fetchpriority": "auto",
+    "top": 450,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-home.webp&w=640&q=75",
+    "nat": "640x400",
+    "rendered": "616x385",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1440,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-now-playing.webp&w=640&q=75",
+    "nat": "519x324",
+    "rendered": "512x320",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1979,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-lyrics.webp&w=640&q=75",
+    "nat": "519x324",
+    "rendered": "512x320",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1979,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-search.webp&w=640&q=75",
+    "nat": "519x324",
+    "rendered": "512x320",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1979,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-stats.webp&w=640&q=75",
+    "nat": "519x324",
+    "rendered": "512x320",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1979,
+    "dpr": 1
+   },
+   {
+    "src": "/_next/image?url=%2Fproject%2Flodesong%2Fdemo-equalizer.webp&w=640&q=75",
+    "nat": "519x324",
+    "rendered": "512x320",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1979,
+    "dpr": 1
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 804
+ },
+ "desktop /blog": {
+  "nav": {
+   "ttfb": 4.600000001490116,
+   "dcl": 50.400000002235174,
+   "load": 109
+  },
+  "lcp": {
+   "t": 68,
+   "size": 49794,
+   "url": "",
+   "load": 0,
+   "render": 68,
+   "el": "P text-muted-foreground mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed | Notes from building things: what broke, what I tried, and wh"
+  },
+  "breakdown": {
+   "ttfb": 5,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 63
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 15593
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 415996
+   },
+   "Fetch": {
+    "n": 28,
+    "bytes": 175086
+   },
+   "Image": {
+    "n": 1,
+    "bytes": 5143
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [],
+  "fonts": [
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   },
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 342
+ },
+ "desktop /blog/a-database-per-pull-request": {
+  "nav": {
+   "ttfb": 6.5,
+   "dcl": 41.600000001490116,
+   "load": 109.80000000074506
+  },
+  "lcp": {
+   "t": 84,
+   "size": 66465,
+   "url": "",
+   "load": 0,
+   "render": 84,
+   "el": "P  | So PR A adds a column, runs its migration against that share"
+  },
+  "breakdown": {
+   "ttfb": 7,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 78
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [
+   {
+    "t": 14,
+    "d": 51,
+    "attr": []
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 31673
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 415996
+   },
+   "Image": {
+    "n": 2,
+    "bytes": 40773
+   },
+   "Fetch": {
+    "n": 15,
+    "bytes": 62291
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/_next/image?url=%2Fblog%2Fa-database-per-pull-request%2Fpreview-flow.webp&w=828&q=75",
+    "bytes": 35630,
+    "mime": "image/webp"
+   },
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/_next/image?url=%2Fblog%2Fa-database-per-pull-request%2Fpreview-flow.webp&w=828&q=75",
+    "nat": "736x580",
+    "rendered": "640x505",
+    "loading": "lazy",
+    "fetchpriority": "auto",
+    "top": 1071,
+    "dpr": 1
+   }
+  ],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 728
+ },
+ "desktop /archive": {
+  "nav": {
+   "ttfb": 4.5,
+   "dcl": 47.400000002235174,
+   "load": 98.90000000223517
+  },
+  "lcp": {
+   "t": 60,
+   "size": 63958,
+   "url": "",
+   "load": 0,
+   "render": 60,
+   "el": "P text-muted-foreground mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed | Experiments, old products and things I stopped. None of thes"
+  },
+  "breakdown": {
+   "ttfb": 5,
+   "loadDelay": 0,
+   "loadTime": 0,
+   "renderDelay": 56
+  },
+  "cls": [],
+  "clsTotal": 0,
+  "longFrames": [],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "bytes": 11444
+   },
+   "Stylesheet": {
+    "n": 2,
+    "bytes": 31986
+   },
+   "Font": {
+    "n": 2,
+    "bytes": 52996
+   },
+   "Script": {
+    "n": 23,
+    "bytes": 434898
+   },
+   "Fetch": {
+    "n": 16,
+    "bytes": 69714
+   },
+   "Image": {
+    "n": 1,
+    "bytes": 5143
+   }
+  },
+  "imgBytes": [
+   {
+    "url": "/logos/isimm.webp",
+    "bytes": 5143,
+    "mime": "image/webp"
+   }
+  ],
+  "imgs": [],
+  "fonts": [
+   {
+    "url": "07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+    "bytes": 23408
+   },
+   {
+    "url": "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+    "bytes": 29588
+   }
+  ],
+  "other": [],
+  "apis": [
+   "/api/music/now-playing 200"
+  ],
+  "dom": 324
+ }
+}

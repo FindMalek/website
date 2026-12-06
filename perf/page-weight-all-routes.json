@@ -1,0 +1,387 @@
+[
+ {
+  "u": "/",
+  "status": 200,
+  "initialKB": 711,
+  "fullScrollKB": 847,
+  "big": [],
+  "bad": [
+   "404 /_next/image?url=%2Fproject%2Flodesong%2Fphone-album.webp&w=640&q=75"
+  ]
+ },
+ {
+  "u": "/archive",
+  "status": 200,
+  "initialKB": 591,
+  "fullScrollKB": 634,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/jobflow",
+  "status": 200,
+  "initialKB": 694,
+  "fullScrollKB": 726,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/function03",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/ceraghit",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/hortensia",
+  "status": 200,
+  "initialKB": 555,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/function03-ux",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/endless-byte",
+  "status": 200,
+  "initialKB": 555,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/digital-army",
+  "status": 200,
+  "initialKB": 555,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/qtech",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/deepmetis",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/8returns",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/work/undrstnd-labs",
+  "status": 200,
+  "initialKB": 545,
+  "fullScrollKB": 555,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/zero-locker",
+  "status": 200,
+  "initialKB": 558,
+  "fullScrollKB": 568,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/dukkani",
+  "status": 200,
+  "initialKB": 669,
+  "fullScrollKB": 777,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/sonaraem",
+  "status": 200,
+  "initialKB": 571,
+  "fullScrollKB": 582,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/guesswork",
+  "status": 200,
+  "initialKB": 568,
+  "fullScrollKB": 600,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/lodesong",
+  "status": 200,
+  "initialKB": 664,
+  "fullScrollKB": 3463,
+  "big": [
+   "/_next/image?url=%2Fproject%2Flodesong%2Fios-play-lyrics.gif&w=828&q=75 2.81MB"
+  ],
+  "bad": []
+ },
+ {
+  "u": "/projects/keep-dashboard",
+  "status": 200,
+  "initialKB": 638,
+  "fullScrollKB": 756,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/ceraghit",
+  "status": 200,
+  "initialKB": 703,
+  "fullScrollKB": 910,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/ritorno",
+  "status": 200,
+  "initialKB": 2072,
+  "fullScrollKB": 3734,
+  "big": [
+   "/_next/image?url=%2Fproject%2Fritorno%2Fsky.gif&w=828&q=75 1.50MB",
+   "/_next/image?url=%2Fproject%2Fritorno%2Fjourney.gif&w=828&q=75 1.67MB"
+  ],
+  "bad": []
+ },
+ {
+  "u": "/projects/homelab",
+  "status": 200,
+  "initialKB": 568,
+  "fullScrollKB": 578,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/findmalek",
+  "status": 200,
+  "initialKB": 46658,
+  "fullScrollKB": 46667,
+  "big": [
+   "/_next/image?url=%2Fproject%2Ffindmalek-pricing-estimator.gif&w=828&q=75 47.17MB"
+  ],
+  "bad": []
+ },
+ {
+  "u": "/projects/lead-insight",
+  "status": 200,
+  "initialKB": 552,
+  "fullScrollKB": 562,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/undrstnd-education",
+  "status": 200,
+  "initialKB": 566,
+  "fullScrollKB": 576,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/findplate",
+  "status": 200,
+  "initialKB": 599,
+  "fullScrollKB": 632,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/stageup",
+  "status": 200,
+  "initialKB": 555,
+  "fullScrollKB": 565,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/photomater",
+  "status": 200,
+  "initialKB": 550,
+  "fullScrollKB": 567,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/syncify",
+  "status": 200,
+  "initialKB": 549,
+  "fullScrollKB": 559,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/projects/undrstnd-developers",
+  "status": 200,
+  "initialKB": 551,
+  "fullScrollKB": 561,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog",
+  "status": 200,
+  "initialKB": 680,
+  "fullScrollKB": 773,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/gitcafe-agent-kit",
+  "status": 200,
+  "initialKB": 841,
+  "fullScrollKB": 841,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/why-i-built-findplate",
+  "status": 200,
+  "initialKB": 612,
+  "fullScrollKB": 612,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/a-deterministic-seed-script-for-databuddy-funnels",
+  "status": 200,
+  "initialKB": 599,
+  "fullScrollKB": 599,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/a-discord-provider-for-databuddy-notifications",
+  "status": 200,
+  "initialKB": 598,
+  "fullScrollKB": 598,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/databuddy-alarm-destination-registry",
+  "status": 200,
+  "initialKB": 606,
+  "fullScrollKB": 606,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/databuddy-jev-grounding-evals",
+  "status": 200,
+  "initialKB": 604,
+  "fullScrollKB": 604,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/databuddy-typed-alarm-triggers",
+  "status": 200,
+  "initialKB": 581,
+  "fullScrollKB": 597,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/databuddy-what-i-built",
+  "status": 200,
+  "initialKB": 583,
+  "fullScrollKB": 583,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/the-funnel-cache-that-never-invalidated",
+  "status": 200,
+  "initialKB": 595,
+  "fullScrollKB": 595,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/tolerating-unreadable-dashboard-fingerprints",
+  "status": 200,
+  "initialKB": 598,
+  "fullScrollKB": 598,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/a-database-per-pull-request",
+  "status": 200,
+  "initialKB": 620,
+  "fullScrollKB": 620,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/batching-clickhouse-queries-in-databuddy",
+  "status": 200,
+  "initialKB": 590,
+  "fullScrollKB": 633,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/dotfiles-that-keep-every-agent-on-the-same-rules",
+  "status": 200,
+  "initialKB": 618,
+  "fullScrollKB": 642,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/rate-limiting-orpc",
+  "status": 200,
+  "initialKB": 636,
+  "fullScrollKB": 636,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/spotify-allowlist-rotation",
+  "status": 200,
+  "initialKB": 604,
+  "fullScrollKB": 628,
+  "big": [],
+  "bad": []
+ },
+ {
+  "u": "/blog/why-your-region-matters",
+  "status": 200,
+  "initialKB": 592,
+  "fullScrollKB": 592,
+  "big": [],
+  "bad": []
+ }
+]

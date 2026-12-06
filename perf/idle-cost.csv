@@ -1,0 +1,9 @@
+label,secs,script_ms_per_s,task_ms_per_s,style_recalc_per_s,raf_per_s,heap_MB
+home idle top,10,50.1,129.4,57.9,115.8,9.2
+home mouse-move top,14,51.8,150.3,113.7,170.2,14.7
+home idle scrolled 3000,10,50.9,134,60,60,8.3
+home idle reduced-motion,10,0,0.2,0,0,9.1
+home idle light,10,24.9,106.2,60.1,120,11.8
+archive idle (starfield only),10,54.7,78.3,0,60.1,12.7
+archive mouse-move,13.8,61.9,121,93.1,147.9,15.9
+home idle mobile 375,10,16.6,114.7,60,120.1,11.8
