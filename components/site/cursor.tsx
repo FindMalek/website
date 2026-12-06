@@ -109,8 +109,7 @@ export function Cursor() {
       if (!raf) raf = requestAnimationFrame(loop)
     }
 
-    // Below and right of the tip, flipped to the other side when that would
-    // spill out of the labelled area onto whatever is around it.
+    // Flips to the other side of the tip rather than spill past the labelled area.
     const place = () => {
       goal.x = target.x + 14
       goal.y = target.y + 16
@@ -119,8 +118,9 @@ export function Cursor() {
         const area = box.getBoundingClientRect()
         if (goal.x + width > area.right - 6) goal.x = target.x - width - 6
         if (goal.y + height > area.bottom - 6) goal.y = target.y - height - 6
-        goal.x = Math.max(6, Math.min(goal.x, window.innerWidth - width - 6))
-        goal.y = Math.max(6, Math.min(goal.y, window.innerHeight - height - 6))
+        const { clientWidth, clientHeight } = document.documentElement
+        goal.x = Math.max(6, Math.min(goal.x, clientWidth - width - 6))
+        goal.y = Math.max(6, Math.min(goal.y, clientHeight - height - 6))
       }
       schedule()
     }
