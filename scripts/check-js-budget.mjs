@@ -25,6 +25,11 @@ for (const [route, budget] of Object.entries(BUDGET_KB)) {
       (match) => match[1]
     )
   )
+  if (scripts.size === 0) {
+    throw new Error(
+      `${route}: no /_next/static scripts found in ${html(route)}`
+    )
+  }
   let bytes = 0
   for (const src of scripts) {
     bytes += gzipSync(readFileSync(`.next${src.slice("/_next".length)}`)).length
