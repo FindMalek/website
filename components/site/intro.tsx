@@ -32,7 +32,6 @@ const SHIPPED_FOR = [
     href: "https://www.databuddy.cc",
     logo: "/logos/databuddy.png",
   },
-  { name: "Midday", href: "https://midday.ai", logo: "/logos/midday.png" },
 ]
 
 const OSS_RANK_URL = "https://gitista.com/search/?country=TN&handle=FindMalek"
