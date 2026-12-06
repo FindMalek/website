@@ -31,7 +31,7 @@ export function PhoneClip({
     if (!video || reduceMotion || paused) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => undefined)
+        if (entry.intersectionRatio >= 0.4) video.play().catch(() => undefined)
         else video.pause()
       },
       { threshold: 0.4 }
