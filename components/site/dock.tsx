@@ -296,6 +296,12 @@ export function Dock() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [messages])
 
+  // Reopening shows where the conversation left off, not its first message.
+  useEffect(() => {
+    const el = scrollAreaRef.current
+    if (isOpen && el) el.scrollTop = el.scrollHeight
+  }, [isOpen])
+
   const checkIsAtBottom = () => {
     const el = scrollAreaRef.current
     if (!el) return
