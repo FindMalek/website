@@ -1,9 +1,9 @@
 import "server-only"
 
 import { env } from "@/env"
-import { OpenSourceProject, PullRequestCounts } from "@/types"
+import { Contribution, OpenSourceProject, PullRequestCounts } from "@/types"
 
-import { LANGUAGES_COLORS } from "@/config/consts"
+import { GITHUB_HANDLE, LANGUAGES_COLORS } from "@/config/consts"
 
 interface PullRequestSearchItem {
   repository_url: string
@@ -278,5 +278,21 @@ export async function getPullRequestCounts(
       error instanceof Error ? error.message : error
     )
     return {}
+  }
+}
+
+// Live counts where GitHub search can see the repo, else the hand-written list.
+export async function getContributionCounts(contributions: Contribution[]) {
+  const fetched = await getPullRequestCounts(
+    GITHUB_HANDLE,
+    contributions.filter((c) => !c.href && !c.archive).map((c) => c.repo)
+  )
+  return (contribution: Contribution): PullRequestCounts => {
+    const key = contribution.repo
+      .replace("https://github.com/", "")
+      .toLowerCase()
+    if (fetched[key]) return fetched[key]
+    const open = contribution.pullRequests.filter((pr) => pr.open).length
+    return { merged: contribution.pullRequests.length - open, open }
   }
 }

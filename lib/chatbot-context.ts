@@ -13,6 +13,7 @@ import {
   type KnowledgeDocument,
 } from "@/lib/chatbot-search"
 import { getResumeData, type ResumeData } from "@/lib/get-resume-data"
+import { getContributionCounts } from "@/lib/github"
 
 import { getUserPlaylists } from "@/actions/spotify"
 
@@ -106,15 +107,19 @@ function getProjectsData() {
     }))
 }
 
-function getOpenSourceContributionsData() {
+async function getOpenSourceContributionsData() {
+  const countsFor = await getContributionCounts(CONTRIBUTIONS)
   return CONTRIBUTIONS.map((contribution) => {
     const describe = (pullRequest: ContributionPullRequest) => ({
       title: pullRequest.title,
       url: pullRequest.url ?? `${contribution.repo}/pull/${pullRequest.number}`,
       writeUp: pullRequest.post,
     })
+    const { merged, open } = countsFor(contribution)
     return {
       repository: contribution.repo,
+      mergedPullRequestCount: merged,
+      openPullRequestCount: open,
       mergedPullRequests: contribution.pullRequests
         .filter((pullRequest) => !pullRequest.open)
         .map(describe),
@@ -378,7 +383,7 @@ export async function searchPortfolio(
     }
   }
   if (topics.includes("contributions")) {
-    for (const contribution of getOpenSourceContributionsData()) {
+    for (const contribution of await getOpenSourceContributionsData()) {
       add(
         `Open source contributions: ${contribution.repository}`,
         contribution.repository,

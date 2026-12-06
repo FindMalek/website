@@ -3,7 +3,7 @@ import { ChevronDownIcon } from "lucide-react"
 import type { Contribution, PullRequestCounts } from "@/types"
 
 import { CONTRIBUTIONS, GITHUB_HANDLE } from "@/config/consts"
-import { getMultipleRepoInfo, getPullRequestCounts } from "@/lib/github"
+import { getContributionCounts, getMultipleRepoInfo } from "@/lib/github"
 
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
@@ -56,22 +56,12 @@ function mergedLabel(count: number) {
 export async function OpenSourceSection() {
   const featured = CONTRIBUTIONS.filter((c) => c.featured)
   const more = CONTRIBUTIONS.filter((c) => !c.featured)
-  const [infos, fetchedCounts] = await Promise.all([
+  const [infos, countsFor] = await Promise.all([
     getMultipleRepoInfo(featured.map((c) => c.repo)),
-    getPullRequestCounts(
-      GITHUB_HANDLE,
-      CONTRIBUTIONS.filter((c) => !c.href && !c.archive).map((c) => c.repo)
-    ),
+    getContributionCounts(CONTRIBUTIONS),
   ])
   const starsFor = (repo: string) =>
     infos.find((info) => info.url.toLowerCase() === repo.toLowerCase())?.stars
-  const countsFor = (contribution: Contribution): PullRequestCounts => {
-    const { owner, name } = repoName(contribution.repo)
-    const fetched = fetchedCounts[`${owner}/${name}`.toLowerCase()]
-    if (fetched) return fetched
-    const open = contribution.pullRequests.filter((pr) => pr.open).length
-    return { merged: contribution.pullRequests.length - open, open }
-  }
   const moreCounts = more.map(countsFor)
   const moreMerged = moreCounts.reduce((sum, c) => sum + c.merged, 0)
   const moreOpen = moreCounts.reduce((sum, c) => sum + c.open, 0)
