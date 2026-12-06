@@ -111,8 +111,9 @@ export function OrderJourney() {
           />
           <motion.span
             aria-hidden
-            className="bg-signal absolute left-[8%] top-5 h-px origin-left"
-            animate={{ width: `${(active / (STEPS.length - 1)) * 84}%` }}
+            className="bg-signal absolute left-[8%] top-5 h-px w-[84%] origin-left"
+            initial={false}
+            animate={{ scaleX: active / (STEPS.length - 1) }}
             transition={{
               duration: reduceMotion ? 0 : 0.5,
               ease: [0.22, 1, 0.36, 1],
