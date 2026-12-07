@@ -1,17 +1,19 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
-import { CaseVideo } from "@/components/site/case-study/interactive/case-video"
-import { CheckoutSimulator } from "@/components/site/case-study/interactive/ceraghit/checkout-simulator"
-import { OrderJourney } from "@/components/site/case-study/interactive/ceraghit/order-journey"
-import { Compare } from "@/components/site/case-study/interactive/compare"
-import { EvalPlayground } from "@/components/site/case-study/interactive/eval-playground"
-import { Gallery } from "@/components/site/case-study/interactive/gallery"
-import { GuessTerminal } from "@/components/site/case-study/interactive/guess-terminal"
-import { GateLab } from "@/components/site/case-study/interactive/guesswork/gate-lab"
-import { ProviderSwitch } from "@/components/site/case-study/interactive/guesswork/provider-switch"
-import { LiveEmbed } from "@/components/site/case-study/interactive/live-embed"
-import { LocationRace } from "@/components/site/case-study/interactive/location-race"
-import { ShotSwitch } from "@/components/site/case-study/interactive/shot-switch"
-import { TraceExplorer } from "@/components/site/case-study/interactive/trace-explorer"
+import {
+  CaseVideo,
+  CheckoutSimulator,
+  Compare,
+  EvalPlayground,
+  Gallery,
+  GateLab,
+  GuessTerminal,
+  LiveEmbed,
+  LocationRace,
+  OrderJourney,
+  ProviderSwitch,
+  ShotSwitch,
+  TraceExplorer,
+} from "@/components/site/case-study/lazy-blocks"
 import { CERAGHIT_BLOCKS } from "@/components/site/case-study/registry/ceraghit"
 import { DUKKANI_BLOCKS } from "@/components/site/case-study/registry/dukkani"
 import { HOMELAB_BLOCKS } from "@/components/site/case-study/registry/homelab"

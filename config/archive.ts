@@ -18,8 +18,8 @@ export const ARCHIVE: ArchiveEntry[] = [
   {
     name: "Sonaraem",
     year: 2026,
-    state: "Retired",
-    line: "Synced a Spotify library, classified every track with an LLM and built mood playlists. Retired when its Spotify API access ended.",
+    state: "Paused",
+    line: "Synced a Spotify library, classified every track with an LLM and built mood playlists.",
   },
   {
     name: "keep-dashboard",
