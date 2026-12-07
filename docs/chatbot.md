@@ -89,6 +89,9 @@ motion and use polite screen-reader announcements.
   with tool calling disabled on the final step.
 - At most 600 output tokens per step, including tool arguments and any reasoning.
 - No automatic model-request retries.
+- In-memory rate limit (`allowChat` in `lib/chatbot-request.ts`): 10 messages a
+  minute and 80 a day per IP, 30 a minute and 500 a day across everyone, then
+  a 429.
 - Twelve recent messages; old retrieval payloads are reduced before transmission.
 - Text-only visitor input, up to 2,000 characters per message and a 48 KB request.
 - Request cancellation propagates to the model. The route has a 30-second
@@ -112,7 +115,7 @@ controls are configured by these code changes. Check the grant's expiry date too
 The local request/retrieval/activity tests run without paid model calls:
 
 ```sh
-pnpm exec esbuild evals/*.test.ts --bundle --platform=node --jsx=automatic --alias:next/headers=./evals/fakes/next-headers.ts --alias:server-only=next/dist/compiled/server-only/empty.js --outdir=.next/tests
+pnpm dlx esbuild@0.28.1 evals/*.test.ts --bundle --platform=node --jsx=automatic --alias:next/headers=./evals/fakes/next-headers.ts --alias:server-only=next/dist/compiled/server-only/empty.js --outdir=.next/tests
 SKIP_ENV_VALIDATION=1 node --test .next/tests/*.js
 ```
 
@@ -120,6 +123,9 @@ That also runs the server tests: rate limits, the contact email, now playing,
 GlitchTip scrubbing and the site URL.
 
 After configuring a real key, start the site and run `pnpm eval:chat` to check
-factual answers and contact tools. This uses the selected provider and spends
+factual answers and contact tools. Against a deployed site (`EVAL_BASE_URL`), set the
+same `CHAT_RATE_LIMIT_BYPASS_TOKEN` on the server and in your shell, or the
+rate limit answers 429 after 10 questions. The eval sends it as
+`x-chat-bypass`; leave the variable unset in production otherwise. This uses the selected provider and spends
 API credits. Also manually check multi-turn follow-ups, activity indicators,
 tool errors, cancellation, French/Arabic responses, and mobile/reduced-motion UI.

@@ -343,6 +343,11 @@ export function Dock() {
                   onSuggestionClick={handleSuggestionClick}
                 />
               )}
+
+              <ChatNotice
+                id="chat-notice-panel"
+                className="border-glass-border border-t px-4 py-2"
+              />
             </motion.section>
           )}
         </AnimatePresence>
@@ -469,6 +474,9 @@ export function Dock() {
                     }}
                     placeholder="Ask about my work, stack or projects"
                     aria-label="Ask a question"
+                    aria-describedby={
+                      isOpen ? "chat-notice-panel" : "chat-notice"
+                    }
                     disabled={isLoading || isCancelling}
                     rows={1}
                     className="max-h-40 min-h-10 flex-1 resize-none border-0 bg-transparent px-1 py-2.5 text-base shadow-none focus-visible:ring-0 sm:text-[0.9375rem] dark:bg-transparent"
@@ -497,7 +505,29 @@ export function Dock() {
             )}
           </AnimatePresence>
         </motion.div>
+
+        {mode === "compose" && (
+          <ChatNotice
+            id="chat-notice"
+            className="glass mt-1.5 max-w-[640px] rounded-2xl px-3 py-1.5"
+          />
+        )}
       </div>
     </>
+  )
+}
+
+function ChatNotice({ id, className }: { id: string; className: string }) {
+  return (
+    <p
+      id={id}
+      className={cn(
+        "text-faint-foreground text-center text-[0.6875rem]",
+        className
+      )}
+    >
+      Chats are kept 90 days to improve answers. Don&apos;t share private
+      details.
+    </p>
   )
 }

@@ -1,7 +1,38 @@
+import { createHash, timingSafeEqual } from "node:crypto"
+
 import { safeValidateUIMessages, type UIMessage } from "ai"
 import { z } from "zod/v3"
 
 import { trimChatHistory } from "@/lib/chatbot-history"
+import { clientIp, rateLimit } from "@/lib/rate-limit"
+
+const MINUTE = 60_000
+
+function digest(value: string) {
+  return createHash("sha256").update(value).digest()
+}
+
+// Lets pnpm eval:chat run its whole dataset against a deployed site.
+function hasBypass(headers: Headers) {
+  const token = process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+  const sent = headers.get("x-chat-bypass")
+  return !!token && !!sent && timingSafeEqual(digest(token), digest(sent))
+}
+
+// Caps model spend: a turn costs real money and holds an after() task for up to 12s.
+export function allowChat(headers: Headers) {
+  if (hasBypass(headers)) return true
+  return rateLimit(
+    { key: `chat:${clientIp(headers)}`, limit: 10, windowMs: MINUTE },
+    {
+      key: `chat:day:${clientIp(headers)}`,
+      limit: 80,
+      windowMs: 1440 * MINUTE,
+    },
+    { key: "chat:all", limit: 30, windowMs: MINUTE },
+    { key: "chat:day", limit: 500, windowMs: 1440 * MINUTE }
+  ).ok
+}
 
 const requestSchema = z.object({
   messages: z.array(z.unknown()).min(1).max(100),
@@ -15,6 +46,18 @@ const requestSchema = z.object({
         .default(null),
     })
     .optional(),
+  // Logging fields only: a bad value is dropped, never a failed chat.
+  conversationId: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{8,64}$/)
+    .refine((id) => id !== "test-setup")
+    .optional()
+    .catch(undefined),
+  turn: z.number().int().min(1).max(1000).optional().catch(undefined),
+  persona: z
+    .enum(["recruiter", "client", "engineer", "visitor"])
+    .optional()
+    .catch(undefined),
 })
 
 const MAX_BODY_BYTES = 48_000
@@ -78,5 +121,11 @@ export async function parseChatRequest(req: Request) {
   }
 
   const firstUser = recent.findIndex((message) => message.role === "user")
-  return { messages: recent.slice(firstUser), pageContext: parsed.pageContext }
+  return {
+    messages: recent.slice(firstUser),
+    pageContext: parsed.pageContext,
+    conversationId: parsed.conversationId,
+    turn: parsed.turn,
+    persona: parsed.persona,
+  }
 }
