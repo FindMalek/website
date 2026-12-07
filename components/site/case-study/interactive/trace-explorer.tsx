@@ -247,7 +247,7 @@ export function TraceExplorer() {
             aria-activedescendant={`${treeId}-${selected}`}
             tabIndex={0}
             onKeyDown={onKeyDown}
-            className="focus-visible:ring-signal/40 relative rounded-lg outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring relative rounded-lg outline-none focus-visible:ring-2"
           >
             <span
               aria-hidden

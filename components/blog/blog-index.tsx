@@ -173,7 +173,7 @@ function BlogIndexView({
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="search"
-            className="glass placeholder:text-faint-foreground focus-visible:ring-signal/40 h-11 w-full rounded-full pl-10 pr-10 text-base outline-none transition-[box-shadow] focus-visible:ring-2 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+            className="glass placeholder:text-faint-foreground focus-visible:ring-ring h-11 w-full rounded-full pl-10 pr-10 text-base outline-none transition-[box-shadow] focus-visible:ring-2 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -183,7 +183,7 @@ function BlogIndexView({
                 inputRef.current?.focus()
               }}
               aria-label="Clear search"
-              className="text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring/50 absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px]"
+              className="text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px]"
             >
               <Icons.close className="size-4" aria-hidden />
             </button>
