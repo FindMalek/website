@@ -13,7 +13,7 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
   only builds when the pushed branch is `main`.
 - Domains: `website.findmalek.engineer` today, `malekgarahellal.com` and
   `www.malekgarahellal.com` after the cutover below. All use
-  `certResolver: vercel` (DNS-01 through Vercel DNS), so a cert exists
+  `certResolver: cloudflare` (DNS-01 through Cloudflare DNS), so a cert exists
   before DNS points at the box.
 - Env and build args live in the Dokploy app (Environment tab). Nothing secret
   is in the repo.
@@ -21,7 +21,7 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 ## Staging
 
 - Dokploy app `website-staging`, branch `staging`, Dockerfile build, domain
-  `staging.website.findmalek.engineer` (`certResolver: vercel`).
+  `staging.website.findmalek.engineer` (`certResolver: cloudflare`).
 - Build args: `NEXT_PUBLIC_APP_URL=https://staging.website.findmalek.engineer`
   (canonical and `og:url` follow it) and `SITE_NOINDEX=1`.
 - Runtime: `OBS_ENVIRONMENT=staging`. Browser errors are tagged `staging` from
@@ -104,7 +104,7 @@ Order:
 
 1. In Dokploy, on `website-production`, add the domains
    `malekgarahellal.com` and `www.malekgarahellal.com` (port 3000, HTTPS,
-   certificate `custom`, resolver `vercel`). Traefik issues both certs over
+   certificate `custom`, resolver `cloudflare`). Traefik issues both certs over
    DNS-01 while Vercel still serves the site. Check with
    `curl -sI --resolve www.malekgarahellal.com:443:<home ip> https://www.malekgarahellal.com/api/health`
    from outside the LAN, or from `the-keep` with `127.0.0.1`.
