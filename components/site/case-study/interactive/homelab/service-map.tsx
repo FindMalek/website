@@ -335,9 +335,9 @@ export function ServiceMap() {
                     <span className="bg-glass-border absolute inset-0" />
                     <motion.span
                       key={`${key}-${i}`}
-                      className="bg-signal absolute inset-y-0 left-0"
-                      initial={{ width: reduceMotion ? "100%" : "0%" }}
-                      animate={{ width: lit ? "100%" : "0%" }}
+                      className="bg-signal absolute inset-0 origin-left"
+                      initial={{ scaleX: reduceMotion ? 1 : 0 }}
+                      animate={{ scaleX: lit ? 1 : 0 }}
                       transition={{
                         duration: reduceMotion ? 0 : 0.25,
                         delay: reduceMotion ? 0 : i * 0.18,
