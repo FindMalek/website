@@ -3,11 +3,14 @@
 const dsn = process.env.NEXT_PUBLIC_GLITCHTIP_DSN
 
 if (dsn && typeof window !== "undefined") {
-  const environment = window.location.hostname.includes(".preview.")
+  const { hostname } = window.location
+  const environment = hostname.includes(".preview.")
     ? "preview"
-    : window.location.hostname === "localhost"
-      ? "development"
-      : "production"
+    : hostname.startsWith("staging.")
+      ? "staging"
+      : hostname === "localhost"
+        ? "development"
+        : "production"
 
   const start = () => {
     import("@/lib/glitchtip-browser").then(({ startGlitchtip }) => {

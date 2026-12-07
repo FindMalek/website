@@ -1,4 +1,4 @@
-![](https://www.malekgarahellal.com/opengraph-image)
+![](assets/og/galaxy-readme.png)
 
 # 💫 [Malek Gara-Hellal](https://www.findmalek.com)
 
