@@ -40,7 +40,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     description:
       "Streams my library from my home lab: gapless playback, the next songs saved for offline, typo-tolerant search and a shortcut for everything.",
     image: {
-      src: "/project/lodesong/home.png",
+      src: "/project/lodesong/demo-home.webp",
       alt: "lodesong home screen with albums and the player",
     },
   },

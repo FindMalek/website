@@ -57,15 +57,6 @@ export const PAGES = {
   },
 } as const
 
-export const NAV_ITEMS = {
-  ABOUT: { ...PAGES.ABOUT, path: "/#about" },
-  WORK: { ...PAGES.WORK, path: "/#work" },
-  PROJECTS: { ...PAGES.PROJECTS, path: "/#projects" },
-  STACK: { ...PAGES.STACK, path: "/#stack" },
-  // CONTACT intentionally omitted: contact is no longer a nav destination,
-  // it becomes the floating chat trigger once that ships.
-} as const
-
 export type PagePath = (typeof PAGES)[keyof typeof PAGES]["path"]
 export type PageLabel = (typeof PAGES)[keyof typeof PAGES]["label"]
 
@@ -95,45 +86,45 @@ export const CERTIFICATES = [
 export const BOOKS = [
   {
     id: "1",
-    link: "https://www.goodreads.com/book/show/40121378-atomic-habits",
     image: "/books/atomic-habit.jpg",
     title: "Atomic Habits",
     author: "James Clear",
+    note: "",
   },
   {
     id: "2",
-    link: "https://www.goodreads.com/book/show/1303.The_48_Laws_of_Power",
     image: "/books/the-48-laws-of-power.jpg",
     title: "The 48 Laws of Power",
     author: "Robert Greene",
+    note: "",
   },
   {
     id: "3",
-    link: "https://www.goodreads.com/book/show/118700.The_Brothers_Karamazov",
     image: "/books/the-brothers-karamazov.jpg",
     title: "The Brothers Karamazov",
     author: "Fyodor Dostoevsky",
+    note: "",
   },
   {
     id: "4",
-    link: "https://www.goodreads.com/book/show/4069.Man_s_Search_for_Meaning",
     image: "/books/mans-search-for-meaning.jpg",
     title: "Man's Search for Meaning",
     author: "Viktor Frankl",
+    note: "",
   },
   {
     id: "5",
-    link: "https://www.goodreads.com/book/show/7144.Crime_and_Punishment",
     image: "/books/crime-and-punishment.jpg",
     title: "Crime and Punishment",
     author: "Fyodor Dostoevsky",
+    note: "",
   },
   {
     id: "6",
-    link: "https://www.goodreads.com/book/show/28862.The_Prince",
     image: "/books/the-prince.jpg",
     title: "The Prince",
     author: "Niccolò Machiavelli",
+    note: "",
   },
 ]
 
@@ -183,22 +174,22 @@ export const REPOSITORIES = [
   "https://github.com/FindMalek/Photomater",
 ]
 
-// Merged upstream PRs only, ordered by how substantial the work was. A repo
-// with no listed PRs stays hidden until one lands.
+export const GITHUB_HANDLE = "FindMalek"
+
+// Upstream PRs outside my account and work orgs. Featured repos show as cards
+// in this order, the rest fold into a short list. Closed-unmerged PRs stay out.
 export const CONTRIBUTIONS: Contribution[] = [
   {
-    repo: "https://github.com/hamzaamry/hevier",
+    // The repo's PR history was reset, so PR #39 is gone; the commit remains.
+    repo: "https://github.com/midday-ai/midday",
+    href: "https://github.com/midday-ai/midday/commits?author=FindMalek",
+    featured: true,
     pullRequests: [
-      { number: 25, title: "chore(repo): move to pnpm and turborepo" },
-      { number: 34, title: "fix(sync): swap restore safely" },
-      { number: 30, title: "fix(sync): lock sync and restore" },
-      { number: 29, title: "fix(sync): confirm pairing host" },
-      { number: 33, title: "perf(stats): skip old sets" },
-      { number: 20, title: "fix(db): make migrations atomic" },
-      { number: 21, title: "fix(backup): recover interrupted commit" },
-      { number: 24, title: "fix(import): handle lbs and bad rows" },
-      { number: 23, title: "fix(records): exclude warm-up sets" },
-      { number: 22, title: "fix(stats): guard chart scale NaN" },
+      {
+        number: 39,
+        title: "Typesafe theme-switch",
+        url: "https://github.com/midday-ai/midday/commit/a65d642b6",
+      },
     ],
   },
   {
@@ -206,6 +197,7 @@ export const CONTRIBUTIONS: Contribution[] = [
     // pages return 404. `repo` is my public fork and each PR links to its
     // commit there.
     repo: "https://github.com/FindMalek/Databuddy",
+    featured: true,
     archive: {
       note: "Closed source now. The work is kept in my fork.",
       post: "/blog/databuddy-what-i-built",
@@ -247,39 +239,171 @@ export const CONTRIBUTIONS: Contribution[] = [
     ],
   },
   {
-    repo: "https://github.com/function03-labs/WalletLabels",
-    pullRequests: [
-      { number: 15, title: "Refactor to NextJS 14" },
-      { number: 22, title: "Feat/pricing" },
-      { number: 20, title: "Feat/submission" },
-      { number: 19, title: "Chore/secure api" },
-    ],
-  },
-  {
-    repo: "https://github.com/withtally/tally-zero",
-    pullRequests: [{ number: 8, title: "Complete Refactor of Tally Zero" }],
-  },
-  {
-    repo: "https://github.com/function03-labs/uniswaphooks",
-    pullRequests: [
-      { number: 1, title: "Add user dashboard for admin and users" },
-    ],
-  },
-  {
     repo: "https://github.com/magicuidesign/magicui",
+    featured: true,
     pullRequests: [
       { number: 422, title: "Chore/dns" },
       { number: 394, title: "style: added Undrstnd Labs in showcase" },
     ],
   },
   {
+    repo: "https://github.com/withtally/tally-zero",
+    featured: true,
+    pullRequests: [{ number: 8, title: "Complete Refactor of Tally Zero" }],
+  },
+  {
     repo: "https://github.com/unixorn/awesome-zsh-plugins",
+    featured: true,
     pullRequests: [{ number: 2279, title: "Add guesswork" }],
   },
   {
-    // Open, not merged yet: https://github.com/zed-industries/zed/pull/64956
-    repo: "https://github.com/zed-industries/zed",
-    pullRequests: [],
+    repo: "https://github.com/hamzaamry/hevier",
+    featured: true,
+    pullRequests: [
+      { number: 25, title: "chore(repo): move to pnpm and turborepo" },
+      { number: 34, title: "fix(sync): swap restore safely" },
+      { number: 30, title: "fix(sync): lock sync and restore" },
+      { number: 29, title: "fix(sync): confirm pairing host" },
+      { number: 33, title: "perf(stats): skip old sets" },
+      { number: 20, title: "fix(db): make migrations atomic" },
+      { number: 21, title: "fix(backup): recover interrupted commit" },
+      { number: 24, title: "fix(import): handle lbs and bad rows" },
+      { number: 23, title: "fix(records): exclude warm-up sets" },
+      { number: 22, title: "fix(stats): guard chart scale NaN" },
+      { number: 35, title: "ci(repo): add full pipeline", open: true },
+      { number: 31, title: "feat(run): run logging and readiness", open: true },
+      { number: 27, title: "feat(web): add landing page", open: true },
+      {
+        number: 26,
+        title: "docs(repo): add roadmap and agent rules",
+        open: true,
+      },
+    ],
+  },
+  {
+    repo: "https://github.com/function03-labs/WalletLabels",
+    featured: true,
+    pullRequests: [
+      { number: 15, title: "Refactor to NextJS 14" },
+      { number: 22, title: "Feat/pricing" },
+      { number: 20, title: "Feat/submission" },
+      { number: 19, title: "Chore/secure api" },
+      { number: 21, title: "chore: removed community labels" },
+      { number: 18, title: "Fix/look up" },
+      { number: 17, title: "chore: working rename & dynamic chain indicator" },
+      { number: 2, title: "Refactor" },
+    ],
+  },
+  {
+    repo: "https://github.com/function03-labs/uniswaphooks",
+    featured: true,
+    pullRequests: [
+      { number: 1, title: "Add user dashboard for admin and users" },
+      { number: 11, title: "Chore/app struct" },
+      { number: 8, title: ":lipstick: Updated: File Explorer." },
+      { number: 7, title: ":recycle: Refactored: Fetching Categories." },
+      { number: 6, title: "Dev" },
+      { number: 5, title: ":bug: Fixed: About Pages." },
+      { number: 4, title: ":sparkles: Feature: Added File Cleanings." },
+      { number: 3, title: "Dev" },
+    ],
+  },
+  {
+    repo: "https://github.com/0xaaiden/uniswaphooks",
+    pullRequests: [
+      { number: 18, title: ":bug: Fixed: Not adding Resources & Hooks." },
+      { number: 17, title: "Fixing Tools Forms." },
+      {
+        number: 16,
+        title:
+          "Enhanced Community Hub and Dashboard with Rich Text Editor, Typescript Refactor, and More",
+      },
+      {
+        number: 15,
+        title: "New Hooks, Category Addition, and Sitemap Update",
+      },
+      {
+        number: 14,
+        title:
+          "Enhanced Security and Feature Updates in Response to Previous PR Feedback",
+      },
+      {
+        number: 12,
+        title:
+          "Enhancements in Dashboard Datatable, Search Bar Visibility, and Initial Authentication Setup",
+      },
+      {
+        number: 10,
+        title: "Enhancements to Landing Page UI and Functionality",
+      },
+    ],
+  },
+  {
+    repo: "https://github.com/function03-labs/docs-walletlabels",
+    pullRequests: [
+      { number: 9, title: "chore(order): re-ordered pages to api-ref" },
+      { number: 8, title: "PR" },
+      { number: 7, title: "PR" },
+    ],
+  },
+  {
+    repo: "https://github.com/0xaaiden/fn03-new-brand",
+    pullRequests: [
+      { number: 3, title: "Chore/merge" },
+      { number: 1, title: "style: removed live sites and edited footer" },
+    ],
+  },
+  {
+    repo: "https://github.com/serkandyck/realtime-voice-assistant-groq",
+    pullRequests: [{ number: 12, title: "fix: resolve '/api' fault" }],
+  },
+  {
+    repo: "https://github.com/cookieclicker123/RAG",
+    pullRequests: [{ number: 9, title: "unfied router tag fix" }],
+  },
+  {
+    repo: "https://github.com/fleetdm/fleet",
+    pullRequests: [
+      { number: 57262, title: "add cap fleet-maintained app", open: true },
+    ],
+  },
+  {
+    repo: "https://github.com/opencoredev/asciicn",
+    pullRequests: [
+      {
+        number: 1,
+        title: "stagger live previews on the catalog page",
+        open: true,
+      },
+    ],
+  },
+  {
+    repo: "https://github.com/superloglabs/responder-oss",
+    pullRequests: [
+      {
+        number: 485,
+        title: "feat(worker): paginate repo file list",
+        open: true,
+      },
+    ],
+  },
+  {
+    repo: "https://github.com/k4m4/terminals-are-sexy",
+    pullRequests: [{ number: 415, title: "Add guesswork", open: true }],
+  },
+  {
+    repo: "https://github.com/jonnyoo/glance",
+    pullRequests: [
+      {
+        number: 31,
+        title: "docs: fix xcodeproj path in build instructions",
+        open: true,
+      },
+    ],
+  },
+  {
+    repo: "https://github.com/openstatusHQ/goat-stack",
+    pullRequests: [{ number: 1, title: "feat: added 'vitest'", open: true }],
   },
 ]
 
@@ -334,6 +458,31 @@ export const FEATURE_OPTIONS: FeatureOption[] = [
 ]
 
 export const MAX_MESSAGES_ALLOWED = 20
+
+// The server rejects a longer message, so the input stops here.
+export const MAX_MESSAGE_LENGTH = 2000
+
+// The home page sections the chat is told about, in page order.
+export const HOME_SECTION_IDS = [
+  "intro",
+  "work",
+  "trajectory",
+  "writing",
+  "open-source",
+] as const
+
+export const CHAT_GREETING_ID = "welcome-message"
+
+export const CHAT_GREETING =
+  "Hey, I'm Malek. Ask me about my work, my projects, or what it'd take to build yours. I can also grab a time on my calendar or send you my CV."
+
+// From the eval set, so each one has a checked answer.
+export const CHAT_SUGGESTIONS = [
+  "What do you do at Jobflow?",
+  "What have you shipped with LLMs?",
+  "What's your stack?",
+  "What's your biggest project?",
+]
 
 export const OVERVIEW_CARDS: CardData[] = [
   {

@@ -78,18 +78,25 @@ feature behind it degrades instead of failing the build or the container.
 | `GITHUB_TOKEN` (`github_pat_`) | runtime | open source cards use the unauthenticated REST API (60 req/h) |
 | `RESEND_API_KEY` (`re_`) | runtime | contact form reports the email as not sent |
 | `AI_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 |
+| `CHAT_RATE_LIMIT_BYPASS_TOKEN` | runtime | `pnpm eval:chat` against a deployed site hits the chat rate limit |
 | `RXRESUME_API_KEY` | runtime | `/cv.pdf` redirects to the public Reactive Resume page |
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
 | `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`, `NAVIDROME_LISTENER` | runtime | no "listening now" pill or covers |
 | `NEXT_PUBLIC_GLITCHTIP_DSN` | build | no browser error reports |
 | `GLITCHTIP_DSN`, `APP_RELEASE` | runtime | no server error reports / no release tag on them |
-| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces |
-| `OBS_ENVIRONMENT` | runtime | errors and traces are tagged with `NODE_ENV` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces and no chat log (see docs/observability.md) |
+| `OBS_ENVIRONMENT` | runtime | errors, traces and the chat log are tagged with `NODE_ENV`; only exactly `production` logs chats to `website_chat` |
+| `OPENOBSERVE_CHAT_STREAM` | runtime | chat log stream is `website_chat` or `website_chat_preview` |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
 revalidates every hour, so runtime secrets added later show up without a
 rebuild.
+
+`GITHUB_TOKEN` stays out of the build args on purpose. The build prerenders
+the open source section unauthenticated, so if GitHub rate limits it the
+cards show the hand-written PR counts until the first revalidation fetches
+live ones with the token.
 
 ## Cutting malekgarahellal.com over from Vercel
 
