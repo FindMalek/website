@@ -82,6 +82,7 @@ feature behind it degrades instead of failing the build or the container.
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
 | `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`, `NAVIDROME_LISTENER` | runtime | no "listening now" pill or covers |
 | `NEXT_PUBLIC_GLITCHTIP_DSN` | build | no browser error reports |
+| `NEXT_PUBLIC_SW_KILL_SWITCH` | build | `1` replaces the service worker with one that removes itself (see below) |
 | `GLITCHTIP_DSN`, `APP_RELEASE` | runtime | no server error reports / no release tag on them |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces |
 | `OBS_ENVIRONMENT` | runtime | errors and traces are tagged with `NODE_ENV` |
@@ -90,6 +91,28 @@ Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
 revalidates every hour, so runtime secrets added later show up without a
 rebuild.
+
+## Service worker
+
+`app/sw.js/route.ts` serves `/sw.js`, registered by
+`components/layout/service-worker.tsx` after the page loads (never on
+localhost).
+
+- Hashed `/_next/static` files: cache first, kept across deploys.
+- Images: stale-while-revalidate.
+- Pages: network first. The saved copy is used when the network fails, answers
+  5xx, or takes longer than 1.5 s; a page never opened falls back to
+  `/offline`.
+- Every build is a new worker version, and activating it deletes the previous
+  build's saved pages. A deploy therefore wipes offline copies until each page
+  is opened again. That is on purpose: an old build's HTML never meets the new
+  server.
+
+**Kill switch.** If the worker misbehaves, build with
+`NEXT_PUBLIC_SW_KILL_SWITCH=1` (Dokploy: Build args and Environment) and
+deploy. Browsers pick up the new `/sw.js` on their next visit (it is served
+`no-cache`); it deletes every cache and unregisters itself, and the page stops
+registering a worker. Remove the variable and redeploy to turn it back on.
 
 ## Cutting malekgarahellal.com over from Vercel
 
