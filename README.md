@@ -60,7 +60,7 @@ It opens on [localhost:3000](http://localhost:3000). `NODE_ENV` is set by `next 
 ```sh
 pnpm lint                          # oxlint
 SKIP_ENV_VALIDATION=1 pnpm build   # production build, like CI
-pnpm exec tsc --noEmit             # types
+pnpm typecheck                     # generates content and route types, then tsc
+pnpm test                          # unit tests, vitest
+pnpm test:e2e                      # playwright smoke, after a build
 ```
-
-`tsc` needs the types that content-collections and Next generate, so run it after `pnpm dev` or a build has run once.
