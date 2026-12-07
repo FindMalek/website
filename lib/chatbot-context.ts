@@ -1,7 +1,7 @@
 import { llml } from "@zenbase/llml"
 import { allProjects, allWorks } from "content-collections"
 
-import { PageContext } from "@/types"
+import { ContributionPullRequest, PageContext } from "@/types"
 
 import { ABOUT_BIO, aboutSegmentsToText } from "@/config/about"
 import { BOOKS, CLIENTS, CONTRIBUTIONS, OVERVIEW_CARDS } from "@/config/consts"
@@ -13,6 +13,7 @@ import {
   type KnowledgeDocument,
 } from "@/lib/chatbot-search"
 import { getResumeData, type ResumeData } from "@/lib/get-resume-data"
+import { getContributionCounts } from "@/lib/github"
 import { getUserPlaylists } from "@/lib/spotify"
 
 type Project = (typeof allProjects)[number]
@@ -113,18 +114,32 @@ function getProjectsData() {
     }))
 }
 
-function getOpenSourceContributionsData() {
-  return CONTRIBUTIONS.filter(
-    (contribution) => contribution.pullRequests.length > 0
-  ).map((contribution) => ({
-    repository: contribution.repo,
-    mergedPullRequests: contribution.pullRequests.map((pullRequest) => ({
+async function getOpenSourceContributionsData() {
+  const countsFor = await getContributionCounts(CONTRIBUTIONS)
+  return CONTRIBUTIONS.map((contribution) => {
+    const describe = (pullRequest: ContributionPullRequest) => ({
       title: pullRequest.title,
       url: pullRequest.url ?? `${contribution.repo}/pull/${pullRequest.number}`,
       writeUp: pullRequest.post,
-    })),
-    note: contribution.archive?.note,
-  }))
+    })
+    const { merged, open } = countsFor(contribution)
+    return {
+      repository: contribution.repo,
+      mergedPullRequestCount: merged,
+      openPullRequestCount: open,
+      mergedPullRequests: contribution.pullRequests
+        .filter((pullRequest) => !pullRequest.open)
+        .map(describe),
+      openPullRequests: contribution.pullRequests
+        .filter((pullRequest) => pullRequest.open)
+        .map(describe),
+      note: contribution.archive?.note,
+    }
+  }).filter(
+    (contribution) =>
+      contribution.mergedPullRequests.length > 0 ||
+      contribution.openPullRequests.length > 0
+  )
 }
 
 function getPersonalData() {
@@ -382,7 +397,7 @@ export async function searchPortfolio(
     }
   }
   if (topics.includes("contributions")) {
-    for (const contribution of getOpenSourceContributionsData()) {
+    for (const contribution of await getOpenSourceContributionsData()) {
       add(
         `Open source contributions: ${contribution.repository}`,
         contribution.repository,

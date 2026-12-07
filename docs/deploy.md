@@ -93,6 +93,11 @@ Build-time values are inlined by `next build`, so in Dokploy they go in
 revalidates every hour, so runtime secrets added later show up without a
 rebuild.
 
+`GITHUB_TOKEN` stays out of the build args on purpose. The build prerenders
+the open source section unauthenticated, so if GitHub rate limits it the
+cards show the hand-written PR counts until the first revalidation fetches
+live ones with the token.
+
 ## Cutting malekgarahellal.com over from Vercel
 
 The zone is on Vercel DNS (`ns1/ns2.vercel-dns.com`). `home.findmalek.engineer`
