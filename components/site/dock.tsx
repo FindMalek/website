@@ -597,10 +597,10 @@ export function Dock() {
                     {showTop && (
                       <motion.div
                         key="top"
-                        initial={{ opacity: 0, width: 0 }}
-                        animate={{ opacity: 1, width: "auto" }}
-                        exit={{ opacity: 0, width: 0 }}
-                        className="flex items-center overflow-x-clip"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        className="flex origin-left items-center"
                       >
                         <span
                           className="bg-glass-border mx-1 h-5 w-px"
