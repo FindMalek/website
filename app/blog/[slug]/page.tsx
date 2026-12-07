@@ -12,8 +12,8 @@ import {
   getPostImageUrl,
   getPostMarkdown,
   getPostMarkdownUrl,
+  getPostSlugParams,
   getPostUrl,
-  getVisiblePosts,
 } from "@/lib/blog"
 import { formatPostDate } from "@/lib/format-post-date"
 
@@ -29,9 +29,10 @@ interface BlogPostPageProps {
 }
 
 export const dynamicParams = false
+export const revalidate = 3600
 
 export async function generateStaticParams() {
-  return getVisiblePosts().map((post) => ({ slug: post.slug }))
+  return getPostSlugParams()
 }
 
 export async function generateMetadata({

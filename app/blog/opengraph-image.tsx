@@ -9,6 +9,7 @@ import {
 export const alt = "Blog by Malek Gara-Hellal"
 export const size = OG_IMAGE_SIZE
 export const contentType = OG_IMAGE_CONTENT_TYPE
+export const revalidate = 3600
 
 export default function Image() {
   const posts = getVisiblePosts()
