@@ -24,7 +24,12 @@ type ChatResult = { text: string; tools: string[] }
 async function askChatbot(question: string): Promise<ChatResult> {
   const res = await fetch(`${BASE_URL}/api/chat`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+        ? { "x-chat-bypass": process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN }
+        : {}),
+    },
     body: JSON.stringify({
       messages: [
         {
