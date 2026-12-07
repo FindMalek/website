@@ -6,7 +6,7 @@ import type { NodeSDKConfiguration } from "@opentelemetry/sdk-node"
 type SpanExporter = NodeSDKConfiguration["traceExporter"]
 type ReadableSpan = Parameters<SpanExporter["export"]>[0][number]
 
-const environment = process.env.OBS_ENVIRONMENT ?? process.env.NODE_ENV
+const environment = process.env.OBS_ENVIRONMENT || process.env.NODE_ENV
 
 const URL_ATTRIBUTES = ["http.target", "http.url", "url.full"]
 
