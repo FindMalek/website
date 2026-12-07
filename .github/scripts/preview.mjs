@@ -55,7 +55,7 @@ async function ensureApplication(environment) {
       port: 3000,
       https: true,
       certificateType: "custom",
-      customCertResolver: "vercel",
+      customCertResolver: "cloudflare",
       domainType: "application",
     })
   }
