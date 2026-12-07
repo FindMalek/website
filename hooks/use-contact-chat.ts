@@ -6,6 +6,24 @@ import { useChatDock } from "@/providers/chat-provider"
 import { MAX_MESSAGES_ALLOWED } from "@/config/consts"
 import { emitChatActivity } from "@/lib/chat-activity"
 
+const FALLBACK_ERROR = "Chat hit a snag. Reach me at hi@findmalek.com."
+
+// The chat transport puts the raw response body in error.message.
+export function chatErrorMessage(error: Error | undefined) {
+  try {
+    const body: unknown = JSON.parse(error?.message ?? "")
+    if (
+      typeof body === "object" &&
+      body &&
+      "error" in body &&
+      typeof body.error === "string"
+    ) {
+      return body.error
+    }
+  } catch {}
+  return FALLBACK_ERROR
+}
+
 /**
  * Reads the single shared chat instance from ChatProvider instead of
  * calling useChatWithTools() itself. Calling it again here would spin up a
@@ -88,7 +106,7 @@ export function useContactChat() {
     chatContext,
     messages,
     hasError: !!error,
-    errorMessage: error?.message || "Something went wrong",
+    errorMessage: chatErrorMessage(error),
     isLoading,
     isCancelling,
     showSuggestions,

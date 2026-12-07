@@ -1,7 +1,39 @@
 // Loaded only on the Node.js runtime. Each tool is imported only when its
 // env is set, so a run without them pays for none of it.
 
-const environment = process.env.OBS_ENVIRONMENT ?? process.env.NODE_ENV
+import type { NodeSDKConfiguration } from "@opentelemetry/sdk-node"
+
+import { obsEnvironment as environment } from "@/lib/obs-environment"
+
+type SpanExporter = NodeSDKConfiguration["traceExporter"]
+type ReadableSpan = Parameters<SpanExporter["export"]>[0][number]
+
+const URL_ATTRIBUTES = ["http.target", "http.url", "url.full"]
+
+function withoutQuery(value: string) {
+  return value.split(/[?#]/)[0]
+}
+
+// Next puts the full URL, query included, in request and fetch spans; queries can carry search text or tokens.
+function redactSpan(span: ReadableSpan): ReadableSpan {
+  const attributes = { ...span.attributes }
+  for (const key of URL_ATTRIBUTES) {
+    const value = attributes[key]
+    if (typeof value === "string") attributes[key] = withoutQuery(value)
+  }
+  return Object.create(span, {
+    name: { value: withoutQuery(span.name) },
+    attributes: { value: attributes },
+  })
+}
+
+function redactingExporter(exporter: SpanExporter): SpanExporter {
+  return {
+    export: (spans, done) => exporter.export(spans.map(redactSpan), done),
+    shutdown: () => exporter.shutdown(),
+    forceFlush: () => exporter.forceFlush?.() ?? Promise.resolve(),
+  }
+}
 
 async function startTracing() {
   if (!process.env.OTEL_EXPORTER_OTLP_ENDPOINT) return
@@ -28,19 +60,24 @@ async function startTracing() {
       [ATTR_SERVICE_NAME]: process.env.OTEL_SERVICE_NAME ?? "website",
       "deployment.environment.name": environment,
     }),
-    traceExporter: new OTLPTraceExporter(),
+    traceExporter: redactingExporter(new OTLPTraceExporter()),
     instrumentations: [],
   }).start()
 
   // AI SDK 7 only emits spans through a registered integration.
-  registerTelemetry(new OpenTelemetry())
+  // runtimeContext puts the chat's conversation id and persona on its spans.
+  registerTelemetry(new OpenTelemetry({ runtimeContext: true }))
 }
 
 let sentry: typeof import("@sentry/node") | null = null
 
 async function startErrors() {
   if (!process.env.GLITCHTIP_DSN) return
-  sentry = await import("@sentry/node")
+  const [client, { dropConsoleBreadcrumb }] = await Promise.all([
+    import("@sentry/node"),
+    import("@/lib/chat-telemetry"),
+  ])
+  sentry = client
   sentry.init({
     dsn: process.env.GLITCHTIP_DSN,
     environment,
@@ -49,6 +86,7 @@ async function startErrors() {
     // performance integrations off; traces go to OpenObserve.
     skipOpenTelemetrySetup: true,
     sendDefaultPii: false,
+    beforeBreadcrumb: dropConsoleBreadcrumb,
   })
 }
 

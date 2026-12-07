@@ -14,7 +14,10 @@ export function ContactChatBotErrorMessage({
   }
 
   return (
-    <Badge variant={"destructive"}>
+    <Badge
+      variant={"destructive"}
+      className="max-w-full whitespace-normal text-center"
+    >
       <Icons.alertCircle className="h-3 w-3" />
       <span>{message}</span>
       <Button

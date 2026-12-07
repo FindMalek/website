@@ -16,6 +16,8 @@ const LINKS = [
 ]
 
 export function SiteFooter() {
+  // oxlint-disable-next-line react/purity -- prerendered, so the year is fixed at build time
+  const year = new Date().getFullYear()
   return (
     <footer className="relative pt-16 print:hidden">
       <div data-now-playing className="mb-10 empty:hidden">
@@ -43,7 +45,7 @@ export function SiteFooter() {
           )
         })}
         <span className="ml-auto">
-          © {new Date().getFullYear()} {siteConfig.author.name}
+          © {year} {siteConfig.author.name} · Built in Monastir
         </span>
       </div>
       <NightSky />
