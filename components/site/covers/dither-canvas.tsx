@@ -139,8 +139,9 @@ export function DitherCanvas({
 
     // Nothing is painted, and no photo fetched, until the cover is near.
     const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
+      // A hash jump can batch a stale "out" record before the "in" one.
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
         near.disconnect()
         start()
       },
