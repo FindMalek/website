@@ -16,8 +16,10 @@ import {
   getVisiblePosts,
 } from "@/lib/blog"
 import { formatPostDate } from "@/lib/format-post-date"
+import { AUTHOR_JSON_LD } from "@/lib/structured-data"
 
 import { ArticleContent } from "@/components/app/article-content"
+import { JsonLd } from "@/components/app/json-ld"
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
 import { PostCover } from "@/components/blog/post-cover"
 import { PostPager } from "@/components/blog/post-pager"
@@ -107,21 +109,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     url: getPostUrl(post),
     image: getPostImageUrl(post),
     keywords: tags,
-    author: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: siteConfig.author.url,
-    },
+    author: AUTHOR_JSON_LD,
   }
 
   return (
     <div className="w-full">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
 
       <article className="pt-28">
         <div className="flex items-center justify-between gap-2">

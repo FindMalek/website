@@ -26,6 +26,13 @@ export const siteConfig: SiteConfig = {
     spotify: "https://go.findmalek.com/sp",
     resume: "https://go.findmalek.com/cv",
   },
+  // Where the go.findmalek.com links above resolve; structured data wants the
+  // final profile URLs, not redirects.
+  sameAs: [
+    "https://github.com/FindMalek",
+    "https://www.linkedin.com/in/findmalek/",
+    "https://x.com/foundmalek",
+  ],
   author: {
     name: "Malek Gara-Hellal",
     url: "https://www.malekgarahellal.com",
