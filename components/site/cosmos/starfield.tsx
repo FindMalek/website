@@ -31,6 +31,13 @@ interface Nova {
   duration: number
 }
 
+const ALPHA_STEPS = 16
+
+// Stars under the 640px text column are dimmed, so a bright one never sits
+// between two words like a stray full stop.
+const COLUMN_MASK =
+  "linear-gradient(90deg, #000 calc(50% - 360px), rgb(0 0 0 / 0.25) calc(50% - 320px), rgb(0 0 0 / 0.25) calc(50% + 320px), #000 calc(50% + 360px))"
+
 const INTERACTIVE =
   "a,button,input,textarea,select,label,[role=button],[role=radio]"
 
@@ -97,12 +104,20 @@ export function Starfield() {
       if (reduceMotion) frame(performance.now())
     }
 
-    const starColor = (tint: number, alpha: number) => {
-      if (!dark) return `rgba(30, 34, 48, ${alpha * 0.55})`
-      if (tint > 0.9) return `rgba(255, 226, 196, ${alpha})`
-      if (tint > 0.55) return `rgba(196, 214, 255, ${alpha})`
-      return `rgba(240, 244, 255, ${alpha})`
-    }
+    // Colours are built once and stars are drawn in one path per colour,
+    // so a frame allocates no strings and calls fill() at most 48 times.
+    const tints = dark
+      ? ["240, 244, 255", "196, 214, 255", "255, 226, 196"]
+      : ["30, 34, 48", "30, 34, 48", "30, 34, 48"]
+    const alphaScale = dark ? 1 : 0.55
+    const palette = tints.flatMap((rgb) =>
+      Array.from(
+        { length: ALPHA_STEPS },
+        (_, i) => `rgba(${rgb}, ${((i + 1) / ALPHA_STEPS) * alphaScale})`
+      )
+    )
+    const buckets: number[][] = palette.map(() => [])
+    const tintIndex = (tint: number) => (tint > 0.9 ? 2 : tint > 0.55 ? 1 : 0)
 
     const drawNova = (nova: Nova) => {
       const t = nova.age / nova.duration
@@ -157,18 +172,28 @@ export function Starfield() {
       const scroll = window.scrollY
       ctx.clearRect(0, 0, width, height)
 
-      for (const star of stars) {
-        const drift = scroll * [0.02, 0.05, 0.1][star.depth]
-        const y = (((star.y - drift) % height) + height) % height
+      for (const bucket of buckets) bucket.length = 0
+      stars.forEach((star, index) => {
         const twinkle = reduceMotion
           ? 0.8
           : 0.55 + 0.45 * Math.sin(now * 0.001 * star.speed + star.phase)
         const alpha = [0.45, 0.7, 0.95][star.depth] * twinkle
-        ctx.fillStyle = starColor(star.tint, alpha)
+        const step = Math.max(0, Math.round(alpha * ALPHA_STEPS) - 1)
+        buckets[tintIndex(star.tint) * ALPHA_STEPS + step].push(index)
+      })
+      buckets.forEach((bucket, colour) => {
+        if (bucket.length === 0) return
+        ctx.fillStyle = palette[colour]
         ctx.beginPath()
-        ctx.arc(star.x, y, star.r, 0, Math.PI * 2)
+        for (const index of bucket) {
+          const star = stars[index]
+          const drift = scroll * [0.02, 0.05, 0.1][star.depth]
+          const y = (((star.y - drift) % height) + height) % height
+          ctx.moveTo(star.x + star.r, y)
+          ctx.arc(star.x, y, star.r, 0, Math.PI * 2)
+        }
         ctx.fill()
-      }
+      })
 
       if (!reduceMotion && dark && now > nextShooter) {
         const fromLeft = Math.random() < 0.5
@@ -287,6 +312,7 @@ export function Starfield() {
       ref={canvasRef}
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-20 h-full w-full print:hidden"
+      style={{ maskImage: COLUMN_MASK, WebkitMaskImage: COLUMN_MASK }}
     />
   )
 }
