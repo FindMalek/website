@@ -58,7 +58,7 @@ pnpm dev
 It opens on [localhost:3000](http://localhost:3000). `NODE_ENV` is set by `next dev` and `next build`. Every other key in [`.env.example`](.env.example) is optional: without one, the feature behind it (now playing, the chat, the contact form) stays quiet instead of failing. The observability keys are in [`docs/observability.md`](docs/observability.md). Put only the keys you have in `.env.local`.
 
 ```sh
-pnpm lint                          # eslint
+pnpm lint                          # oxlint
 SKIP_ENV_VALIDATION=1 pnpm build   # production build, like CI
 pnpm exec tsc --noEmit             # types
 ```

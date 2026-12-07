@@ -147,6 +147,11 @@ export function Starfield() {
     }
 
     const frame = (now: number) => {
+      // Slow drift; 30fps is plenty, like the galaxy.
+      if (!reduceMotion && now - last < 33) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
       const dt = Math.min(64, now - last)
       last = now
       const scroll = window.scrollY
@@ -232,6 +237,9 @@ export function Starfield() {
         return
       const target = event.target as Element | null
       if (target?.closest(INTERACTIVE)) return
+      // The dock and dialogs sit in the bottom band and over the sky.
+      if (target?.closest("#dock,[role=dialog]")) return
+      if (event.clientY > window.innerHeight - 80) return
       if (window.getSelection()?.toString()) return
       // Only empty sky: skip clicks that land on text or cards.
       if (

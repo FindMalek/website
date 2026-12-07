@@ -1,13 +1,12 @@
+import { z } from "zod/v3"
+
 import { clientIp, rateLimit } from "@/lib/rate-limit"
 
-// Proxies the guesswork landing page's own playground API so the case
-// study terminal ranks with the real model. That API only ever ranks a
-// fixed fake history, so nothing a visitor types is stored anywhere.
+// Proxies guesswork's own playground API, which only ranks a fixed fake history, so nothing typed is stored.
 const UPSTREAM = "https://guesswork.findmalek.com/api/suggest"
 
 export async function POST(request: Request) {
-  // Under the upstream's own limits (30 a minute, 3,000 a day, and every
-  // visitor here shares one upstream IP), so one person can't drain it.
+  // Stays under the upstream's 30/min and 3,000/day, which every visitor here shares through one IP.
   const allowed = rateLimit(
     {
       key: `guesswork:${clientIp(request.headers)}`,
@@ -19,10 +18,10 @@ export async function POST(request: Request) {
   )
   if (!allowed.ok) return Response.json({ ok: false, reason: "rate_limited" })
 
-  const body = (await request.json().catch(() => null)) as {
-    typed?: unknown
-  } | null
-  const typed = typeof body?.typed === "string" ? body.typed.slice(0, 100) : ""
+  const body = z
+    .object({ typed: z.string() })
+    .safeParse(await request.json().catch(() => null))
+  const typed = body.success ? body.data.typed.slice(0, 100) : ""
   if (!typed.trim()) return Response.json({ ok: true, suggestion: null })
 
   try {

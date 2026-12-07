@@ -1,5 +1,4 @@
-// Umami custom events and session data. Calls made before the tracker has
-// loaded are queued for a few seconds, then dropped; tracking never throws.
+// Umami events; calls before the tracker loads queue for a few seconds, then drop. Tracking never throws.
 
 type EventData = Record<string, string | number | boolean>
 
