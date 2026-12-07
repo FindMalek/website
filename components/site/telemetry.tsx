@@ -36,14 +36,10 @@ function reportVital(metric: { name: string; value: number; rating?: string }) {
 export function Telemetry() {
   const pathname = usePathname()
   const { chat } = useChatDock()
-  const chatRef = useRef(chat)
+  const messages = chat?.messages
   const turn = useRef(0)
   const opened = useRef(false)
   const seenTools = useRef(new Set<string>())
-
-  useEffect(() => {
-    chatRef.current = chat
-  })
 
   useReportWebVitals(reportVital)
 
@@ -70,7 +66,7 @@ export function Telemetry() {
         track("chat-open", { page: window.location.pathname })
       }
       if (activity.type === "submit") {
-        const text = chatRef.current.input ?? ""
+        const text = activity.text
         turn.current += 1
         const guess = classify(text)
         const { persona, changed } = mergePersona(guess)
@@ -88,7 +84,7 @@ export function Telemetry() {
 
   // Each tool the bot opens (pricing, email, meeting, CV) counts once.
   useEffect(() => {
-    for (const message of chat.messages) {
+    for (const message of messages ?? []) {
       for (const part of message.parts ?? []) {
         if (!part.type.startsWith("tool-")) continue
         const id =
@@ -106,7 +102,7 @@ export function Telemetry() {
         }
       }
     }
-  }, [chat.messages])
+  }, [messages])
 
   useEffect(() => {
     const reached = new Set<number>()

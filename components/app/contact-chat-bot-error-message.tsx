@@ -1,34 +1,54 @@
-import { Icons } from "@/components/shared/icons"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { AlertCircleIcon, RotateCwIcon } from "lucide-react"
+
+const EMAIL = /([\w.+-]+@[\w-]+\.[\w.-]*\w)/
 
 interface ErrorMessageProps {
-  message?: string
+  message: string
+  /** No action when there's nothing to do but wait or email. */
+  action?: { label: string; onClick: () => void }
 }
 
 export function ContactChatBotErrorMessage({
-  message = "Something went wrong",
+  message,
+  action,
 }: ErrorMessageProps) {
-  const handleReload = () => {
-    window.location.reload()
-  }
-
   return (
-    <Badge
-      variant={"destructive"}
-      className="max-w-full whitespace-normal text-center"
+    <div
+      role="alert"
+      className="glass flex w-full max-w-[640px] items-start gap-2.5 rounded-2xl py-2 pl-3.5 pr-2 text-[0.8125rem]"
     >
-      <Icons.alertCircle className="h-3 w-3" />
-      <span>{message}</span>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="hover:bg-destructive/20 h-5 w-5 rounded-full"
-        onClick={handleReload}
-      >
-        <Icons.refresh className="hover:text-secondary-foreground h-3 w-3" />
-        <span className="sr-only">Reload</span>
-      </Button>
-    </Badge>
+      <AlertCircleIcon
+        className="text-destructive mt-0.5 size-4 shrink-0"
+        aria-hidden
+      />
+      <p className="min-w-0 flex-1 py-px">
+        {message.split(EMAIL).map((part, index) =>
+          index % 2 === 1 ? (
+            <a
+              key={index}
+              href={`mailto:${part}`}
+              className="decoration-foreground/30 hover:decoration-foreground underline underline-offset-4"
+              data-umami-event="contact-click"
+              data-umami-event-target="Email"
+              data-umami-event-from="chat-error"
+            >
+              {part}
+            </a>
+          ) : (
+            part
+          )
+        )}
+      </p>
+      {action && (
+        <button
+          type="button"
+          onClick={action.onClick}
+          className="text-muted-foreground hover:text-foreground hover:bg-foreground/8 -my-1 flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-medium transition-colors"
+        >
+          <RotateCwIcon className="size-3.5" aria-hidden />
+          {action.label}
+        </button>
+      )}
+    </div>
   )
 }

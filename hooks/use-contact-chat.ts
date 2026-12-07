@@ -1,43 +1,27 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import type { ChatEngineValue } from "@/providers/chat-engine"
 import { useChatDock } from "@/providers/chat-provider"
 
-import { MAX_MESSAGES_ALLOWED } from "@/config/consts"
+import { MAX_MESSAGE_LENGTH, MAX_MESSAGES_ALLOWED } from "@/config/consts"
 import { emitChatActivity } from "@/lib/chat-activity"
+import { chatErrorKind, chatErrorMessage } from "@/lib/chat-error"
 
-const FALLBACK_ERROR = "Chat hit a snag. Reach me at hi@findmalek.com."
-
-// The chat transport puts the raw response body in error.message.
-export function chatErrorMessage(error: Error | undefined) {
-  try {
-    const body: unknown = JSON.parse(error?.message ?? "")
-    if (
-      typeof body === "object" &&
-      body &&
-      "error" in body &&
-      typeof body.error === "string"
-    ) {
-      return body.error
-    }
-  } catch {}
-  return FALLBACK_ERROR
-}
+const NO_MESSAGES: ChatEngineValue["messages"] = []
 
 /**
- * Reads the single shared chat instance from ChatProvider instead of
- * calling useChatWithTools() itself. Calling it again here would spin up a
- * second, disconnected useChat instance -- messages sent from this hook's
- * UI would land in a state nobody else (dock-open logic, the tool-result
- * hooks reading getGlobalChatContext()) ever looks at, so the request would
- * succeed but the UI would never visibly update.
+ * Reads the single shared chat from ChatProvider instead of calling
+ * useChatWithTools() itself. A second useChat instance here would hold
+ * messages nobody else (dock-open logic, the tool-result hooks reading
+ * getGlobalChatContext()) ever looks at.
  */
 export function useContactChat() {
-  const { chat: chatContext, dockState } = useChatDock()
-  const { messages, error, input, handleInputChange, isLoading, stop } =
-    chatContext
+  const { chat, engine, dockState, input, setInput, send, queued } =
+    useChatDock()
+  const messages = chat?.messages ?? NO_MESSAGES
+  const isLoading = queued || (chat?.isLoading ?? false)
 
-  const [showSuggestions, setShowSuggestions] = useState(true)
   const [isCancelling, setIsCancelling] = useState(false)
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -62,14 +46,14 @@ export function useContactChat() {
     e.preventDefault()
 
     if (isMessageLimitReached) return
-    if (isCancelling) return
+    if (isCancelling || queued) return
 
     // If we're loading (streaming a response) and user sends a message,
     // interrupt the current stream and cancel any pending tool calls
-    if (isLoading) {
+    if (chat?.isLoading) {
       setIsCancelling(true)
-      stop()
-      chatContext.cancelToolCall()
+      chat.stop()
+      chat.cancelToolCall()
 
       setTimeout(() => {
         setIsCancelling(false)
@@ -80,39 +64,37 @@ export function useContactChat() {
     }
 
     if (input.trim()) {
-      emitChatActivity({ type: "submit" })
-      chatContext.handleSubmit(e)
-      setShowSuggestions(false)
+      send(input)
     }
   }
 
-  const handleTypedInputChange = (
-    e: React.ChangeEvent<HTMLTextAreaElement>
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (e.target.value.length !== input.length) {
       emitChatActivity({ type: "keystroke" })
     }
-    handleInputChange(e)
+    setInput(e.target.value)
   }
 
   const handleSuggestionClick = (suggestion: string) => {
-    handleInputChange({
-      target: { value: suggestion },
-    } as React.ChangeEvent<HTMLTextAreaElement>)
+    setInput(suggestion)
     inputRef.current?.focus()
   }
 
   return {
-    chatContext,
+    chat,
+    engine,
     messages,
-    hasError: !!error,
-    errorMessage: chatErrorMessage(error),
+    hasError: !!chat?.error,
+    errorMessage: chatErrorMessage(chat?.error),
+    errorKind: chatErrorKind(chat?.error),
+    startOver: () => {
+      if (chat) setInput(chat.startOver().slice(0, MAX_MESSAGE_LENGTH))
+    },
     isLoading,
     isCancelling,
-    showSuggestions,
     handleSuggestionClick,
     input,
-    handleInputChange: handleTypedInputChange,
+    handleInputChange,
     inputRef,
     handleFormSubmit,
     isMessageLimitReached,

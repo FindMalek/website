@@ -105,6 +105,7 @@ export function LodesongSearch() {
             value={input}
             onChange={(event) => run(event.target.value, false)}
             placeholder="Search 10,000 songs"
+            aria-label="Search songs"
             aria-describedby={`${inputId}-status`}
             spellCheck={false}
             autoComplete="off"

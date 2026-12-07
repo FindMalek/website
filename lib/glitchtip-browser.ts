@@ -1,4 +1,9 @@
-import { init, type Breadcrumb, type ErrorEvent } from "@sentry/browser"
+import {
+  captureException,
+  init,
+  type Breadcrumb,
+  type ErrorEvent,
+} from "@sentry/browser"
 
 function withoutQuery(url: string) {
   return url.split(/[?#]/)[0]
@@ -33,4 +38,8 @@ export function startGlitchtip(options: Parameters<typeof init>[0]) {
     beforeSend: scrubEvent,
     beforeBreadcrumb: scrubBreadcrumb,
   })
+}
+
+export function captureError(error: unknown, area: string) {
+  captureException(error, { tags: { area } })
 }

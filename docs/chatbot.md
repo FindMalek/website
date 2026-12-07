@@ -83,6 +83,27 @@ tool failures. It does not fabricate research stages or expose hidden reasoning.
 Text streams word by word with a small delay; activity fades respect reduced
 motion and use polite screen-reader announcements.
 
+## Loading and errors
+
+The AI SDK and the transcript renderer are not in any page's first load.
+`ChatProvider` imports `providers/chat-engine.tsx` on the first hover, focus or
+click of "Ask me", or when a draft is seeded. A message sent before it arrives
+waits and goes out once it loads. If the engine chunk fails, the dock shows
+"Couldn't load the chat" with Retry; hover doesn't retry, a click does. If the
+transcript renderer's chunk fails, messages show as plain text.
+
+There is no page reload on errors. A failed request shows the sentence from the
+API's `{ error }` body (anything else gets a generic line) and an action picked
+by its `code`:
+
+- no code (503, 500, network): Retry resends the last message.
+- `rate-limited` (429): no button; retrying would fail the same way.
+- `invalid` (400): Start over clears the history, which the server refused, and
+  puts the last question back in the input.
+
+The input stops at 2,000 characters, with a counter near the limit, and seeded
+drafts are cut to the same length.
+
 ## Cost controls and remaining limits
 
 - At most three model steps per response: up to two tool rounds, then an answer

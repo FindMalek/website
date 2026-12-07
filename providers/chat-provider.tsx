@@ -4,43 +4,42 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
+  type ComponentType,
 } from "react"
 import { usePathname } from "next/navigation"
+import type { ChatEngineProps, ChatEngineValue } from "@/providers/chat-engine"
 
 import { PageContext } from "@/types"
 
+import { HOME_SECTION_IDS, MAX_MESSAGE_LENGTH } from "@/config/consts"
 import { emitChatActivity } from "@/lib/chat-activity"
+import { reportError } from "@/lib/report-error"
 import { useActiveSection } from "@/hooks/use-active-section"
-import {
-  setGlobalChatContext,
-  useChatWithTools,
-} from "@/hooks/use-chat-with-tools"
 
 type DockState = "idle" | "docked"
 
-type ChatMessage = ReturnType<typeof useChatWithTools>["messages"][number]
-
-const REPLY_CHUNK_INTERVAL = 60
-
-function replyTextLength(message: ChatMessage | undefined): number {
-  if (message?.role !== "assistant") return 0
-  return message.parts.reduce(
-    (total, part) => total + (part.type === "text" ? part.text.length : 0),
-    0
-  )
-}
+export type ChatEngineStatus = "idle" | "loading" | "ready" | "failed"
 
 interface ChatDockContextValue {
-  chat: ReturnType<typeof useChatWithTools>
+  /** Null until the chat engine has loaded. */
+  chat: ChatEngineValue | null
+  engine: ChatEngineStatus
+  /** Starts loading the chat engine; safe to call on every hover. */
+  loadEngine: () => void
   dockState: DockState
   openChat: () => void
   closeChat: () => void
   /** Pre-fills the input as a draft without sending it. */
   seedInput: (text: string) => void
+  input: string
+  setInput: (text: string) => void
+  /** Sends now, or once the engine has loaded. */
+  send: (text: string) => void
+  /** A send is waiting for the engine. */
+  queued: boolean
 }
 
 const ChatDockContext = createContext<ChatDockContextValue | null>(null)
@@ -53,15 +52,22 @@ export function useChatDock() {
   return ctx
 }
 
+let enginePromise: Promise<ComponentType<ChatEngineProps>> | null = null
+
+function importEngine() {
+  enginePromise ??= import("@/providers/chat-engine").then(
+    (m) => m.ChatEngine,
+    (error) => {
+      enginePromise = null
+      throw error
+    }
+  )
+  return enginePromise
+}
+
 export function ChatProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const activeSection = useActiveSection([
-    "work",
-    "education",
-    "projects",
-    "stack",
-    "about",
-  ])
+  const activeSection = useActiveSection(HOME_SECTION_IDS)
 
   const pageContext = useMemo<PageContext>(() => {
     const slugMatch = pathname.match(/^\/(?:work|projects|blog)\/(.+)$/)
@@ -72,83 +78,122 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     }
   }, [pathname, activeSection])
 
-  const chat = useChatWithTools(pageContext)
+  const [Engine, setEngine] = useState<ComponentType<ChatEngineProps> | null>(
+    null
+  )
+  const [chat, setChat] = useState<ChatEngineValue | null>(null)
+  const [requested, setRequested] = useState(false)
+  const [loadFailed, setLoadFailed] = useState(false)
   const [dockState, setDockState] = useState<DockState>("idle")
-  const previousMessageCount = useRef(chat.messages.length)
+  const [input, setInput] = useState("")
+  const [queued, setQueued] = useState(false)
+  const queuedText = useRef<string | null>(null)
+  const loading = useRef(false)
 
-  useEffect(() => {
-    setGlobalChatContext(chat)
-  }, [chat])
+  const engine: ChatEngineStatus = chat
+    ? "ready"
+    : loadFailed
+      ? "failed"
+      : requested
+        ? "loading"
+        : "idle"
 
-  // Dock whenever a genuinely new message gets added (length increases) --
-  // not just the first time. Reacting to an *increase* rather than to
-  // "count > 1 and currently idle" means this only ever fires from an actual
-  // send, never from closeChat() itself (which doesn't touch messages.length),
-  // so closing the chat sticks -- but sending again after closing correctly
-  // reopens it, with the full existing history intact since messages state
-  // lives in the one shared chat instance and is never cleared on close.
-  useEffect(() => {
-    if (chat.messages.length > previousMessageCount.current) {
-      setDockState("docked")
-    }
-    previousMessageCount.current = chat.messages.length
-  }, [chat.messages.length])
-
-  const replyRef = useRef({
-    id: "",
-    length: 0,
-    streaming: false,
-    loading: false,
-    lastChunkAt: 0,
-  })
-
-  useEffect(() => {
-    const reply = replyRef.current
-    const lastMessage = chat.messages[chat.messages.length - 1]
-    const length = replyTextLength(lastMessage)
-    if (lastMessage && lastMessage.id !== reply.id) {
-      reply.id = lastMessage.id
-      reply.length = 0
-    }
-
-    if (chat.isLoading && length > reply.length) {
-      if (!reply.streaming) {
-        reply.streaming = true
-        emitChatActivity({ type: "reply-start" })
+  const loadEngine = useCallback(() => {
+    if (loading.current) return
+    loading.current = true
+    setRequested(true)
+    setLoadFailed(false)
+    importEngine().then(
+      (component) => setEngine(() => component),
+      (error) => {
+        loading.current = false
+        setRequested(false)
+        queuedText.current = null
+        setQueued(false)
+        setLoadFailed(true)
+        reportError(error, "chat-engine-load")
       }
-      const now = performance.now()
-      if (now - reply.lastChunkAt >= REPLY_CHUNK_INTERVAL) {
-        reply.lastChunkAt = now
-        emitChatActivity({ type: "reply-chunk" })
+    )
+  }, [])
+
+  const send = useCallback(
+    (text: string) => {
+      if (chat) {
+        emitChatActivity({ type: "submit", text })
+        chat.send(text)
+        setInput("")
+        return
       }
-    }
-    if (reply.loading && !chat.isLoading) {
-      reply.streaming = false
-      emitChatActivity({ type: "reply-end" })
-    }
+      queuedText.current = text
+      setQueued(true)
+      loadEngine()
+    },
+    [chat, loadEngine]
+  )
 
-    reply.length = length
-    reply.loading = chat.isLoading
-  }, [chat.messages, chat.isLoading])
+  const takeQueued = useCallback(() => {
+    const text = queuedText.current
+    queuedText.current = null
+    if (text !== null) {
+      setInput("")
+      setQueued(false)
+    }
+    return text
+  }, [])
 
-  const openChat = useCallback(() => setDockState("docked"), [])
+  const openChat = useCallback(() => {
+    loadEngine()
+    setDockState("docked")
+  }, [loadEngine])
   const closeChat = useCallback(() => setDockState("idle"), [])
 
   const seedInput = useCallback(
     (text: string) => {
-      chat.handleInputChange({
-        target: { value: text },
-      } as React.ChangeEvent<HTMLTextAreaElement>)
-      setDockState("docked")
+      setInput(text.slice(0, MAX_MESSAGE_LENGTH))
+      openChat()
     },
-    [chat]
+    [openChat]
+  )
+
+  const value = useMemo<ChatDockContextValue>(
+    () => ({
+      chat,
+      engine,
+      loadEngine,
+      dockState,
+      openChat,
+      closeChat,
+      seedInput,
+      input,
+      setInput,
+      send,
+      queued,
+    }),
+    [
+      chat,
+      engine,
+      loadEngine,
+      dockState,
+      openChat,
+      closeChat,
+      seedInput,
+      input,
+      send,
+      queued,
+    ]
   )
 
   return (
-    <ChatDockContext.Provider
-      value={{ chat, dockState, openChat, closeChat, seedInput }}
-    >
+    <ChatDockContext.Provider value={value}>
       {children}
+      {Engine && (
+        <Engine
+          pageContext={pageContext}
+          onChange={setChat}
+          onMessageAdded={openChat}
+          takeQueued={takeQueued}
+        />
+      )}
     </ChatDockContext.Provider>
   )
 }
