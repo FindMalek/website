@@ -21,6 +21,14 @@ type Work = (typeof allWorks)[number]
 type SkillItem = { name: string; keywords: string[] }
 type LanguageItem = { language: string; fluency: string }
 
+const SECTION_LABELS: Record<NonNullable<PageContext["section"]>, string> = {
+  intro: "Intro",
+  work: "Case studies",
+  trajectory: "Experience",
+  writing: "Writing",
+  "open-source": "Open source",
+}
+
 export function stripHtml(html: string): string {
   return html
     .replace(/<[^>]*>/g, "")
@@ -215,7 +223,7 @@ export function describePageContext(
   }
 
   if (pageContext.section) {
-    return `The visitor is currently viewing the "${pageContext.section}" section of the homepage.`
+    return `The visitor is currently viewing the "${SECTION_LABELS[pageContext.section]}" section of the homepage.`
   }
 
   return "The visitor is currently viewing the top of the homepage (hero section)."
@@ -243,6 +251,12 @@ export async function generateChatbotContext() {
         location: role.location,
       })),
       languages: getLanguagesData(resumeData),
+      education: getEducationData(resumeData).map((edu) => ({
+        school: edu.school,
+        degree: edu.degree,
+        period: edu.period,
+        grade: edu.grade,
+      })),
     },
     workExperience: getWorkExperienceData().map((work) => ({
       ...work,
@@ -378,7 +392,7 @@ export async function searchPortfolio(
   }
   if (topics.includes("stack")) {
     for (const section of getTechStackData()) {
-      add(`Tech stack: ${section.section}`, `${siteConfig.url}/#stack`, section)
+      add(`Tech stack: ${section.section}`, siteConfig.links.resume, section)
     }
   }
   if (topics.includes("contributions")) {

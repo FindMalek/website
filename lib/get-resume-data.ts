@@ -19,9 +19,11 @@ function isValidResumeData(data: unknown): data is ResumeData {
   const candidate = data as Partial<ResumeData>
   return (
     typeof candidate.basics?.name === "string" &&
+    typeof candidate.basics.location === "string" &&
     typeof candidate.summary?.content === "string" &&
     typeof candidate.sections === "object" &&
-    candidate.sections !== null
+    candidate.sections !== null &&
+    Array.isArray(candidate.sections.education?.items)
   )
 }
 
