@@ -48,7 +48,7 @@ function WorkCard({
         className={cn(
           "ring-glass-border relative overflow-hidden ring-1",
           featured
-            ? "aspect-[2/1] rounded-[18px]"
+            ? "aspect-[16/10] rounded-[18px] sm:aspect-[2/1]"
             : "aspect-[16/10] rounded-[14px]"
         )}
       >
