@@ -57,6 +57,25 @@ test("rejects oversized request bodies including hidden tool data", async () => 
   )
 })
 
+test("stops reading an oversized body instead of buffering all of it", async () => {
+  let pulls = 0
+  const body = new ReadableStream({
+    pull(controller) {
+      pulls++
+      if (pulls > 1000) controller.close()
+      else controller.enqueue(new Uint8Array(10_000))
+    },
+  })
+  const init: RequestInit & { duplex: "half" } = {
+    method: "POST",
+    body,
+    duplex: "half",
+  }
+  const req = new Request("http://localhost/api/chat", init)
+  await assert.rejects(parseChatRequest(req), /shorter message/)
+  assert.ok(pulls < 10, `read ${pulls} chunks`)
+})
+
 test("rejects image uploads rather than paying for vision input", async () => {
   await assert.rejects(
     parseChatRequest(
@@ -103,4 +122,33 @@ test("rate limits one visitor after 10 messages a minute", () => {
   for (let sent = 0; sent < 10; sent++) assert.ok(allowChat(headers))
   assert.equal(allowChat(headers), false)
   assert.ok(allowChat(new Headers({ "x-forwarded-for": "203.0.113.8" })))
+})
+
+test("caps one visitor at 80 messages a day", (t) => {
+  let now = Date.now()
+  t.mock.method(Date, "now", () => now)
+  const headers = new Headers({ "x-forwarded-for": "203.0.113.20" })
+  for (let sent = 0; sent < 80; sent++) {
+    if (sent % 10 === 0) now += 61_000
+    assert.ok(allowChat(headers))
+  }
+  now += 61_000
+  assert.equal(allowChat(headers), false)
+})
+
+test("lets the eval token past the limit, and nothing else", () => {
+  process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN = "eval-token-1234567890"
+  try {
+    const ip = { "x-forwarded-for": "203.0.113.30" }
+    const withToken = new Headers({
+      ...ip,
+      "x-chat-bypass": "eval-token-1234567890",
+    })
+    for (let sent = 0; sent < 12; sent++) assert.ok(allowChat(withToken))
+    const wrong = new Headers({ ...ip, "x-chat-bypass": "guess" })
+    for (let sent = 0; sent < 10; sent++) allowChat(wrong)
+    assert.equal(allowChat(wrong), false)
+  } finally {
+    delete process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+  }
 })

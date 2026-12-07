@@ -23,6 +23,22 @@ test("keeps numeric ranges, year lists and IPs that are not phones", () => {
   assert.equal(maskContact("call 06-12345678"), "call [phone]")
 })
 
+test("masks dashed phones that look like ranges", () => {
+  assert.equal(
+    maskContact("20-123456, 71-123456 or 1234-5678"),
+    "[phone], [phone] or [phone]"
+  )
+  assert.equal(maskContact("10000-20000"), "10000-20000")
+})
+
+test("masks phones written with Unicode dashes but keeps year ranges", () => {
+  assert.equal(
+    maskContact("+216 20\u2011123\u2011456 or 415\u2013555\u20130134"),
+    "[phone] or [phone]"
+  )
+  assert.equal(maskContact("2019\u20132023"), "2019\u20132023")
+})
+
 test("masks a 2,000 char run without @ in under 5ms", () => {
   for (const run of [
     "a".repeat(2000),
@@ -44,11 +60,18 @@ test("sends GlitchTip the error type and frames, never the message", () => {
   const safe = scrub({ kind: "tool", tool: "searchPortfolio", error })
   assert.equal(safe.name, "InvalidToolInputError")
   assert.equal(safe.message, "searchPortfolio tool failed")
+  const named = scrub({
+    kind: "tool",
+    tool: `mail jane@acme.co ${"z".repeat(99)}`,
+    error,
+  })
+  assert.doesNotMatch(named.message, /jane/)
+  assert.ok(named.message.length <= 64 + " tool failed".length)
   assert.doesNotMatch(safe.stack ?? "", /jane|query/)
   assert.match(safe.stack ?? "", /\n\s+at /)
 })
 
-test("drops a page or locale that is not a path or a language tag", async () => {
+test("drops bad page and locale, masks topics and caps the error", async () => {
   process.env.OTEL_EXPORTER_OTLP_ENDPOINT = "https://o2.test/api/org"
   process.env.OTEL_EXPORTER_OTLP_HEADERS = "Authorization=Basic%20x"
   const bodies: string[] = []
@@ -77,6 +100,26 @@ test("drops a page or locale that is not a path or a language tag", async () => 
     const bad = await log(`/${"x".repeat(300)}`, "x".repeat(200))
     assert.equal(bad.page, undefined)
     assert.equal(bad.locale, undefined)
+
+    const turn = startChatTurn({
+      conversationId: "abcdefgh",
+      turn: 1,
+      page: "/",
+      persona: undefined,
+      locale: "en",
+      message: "hi",
+    })
+    turn.onChunk({
+      type: "tool-call",
+      toolName: "searchPortfolio",
+      input: { query: "x", topics: ["call me 22123456"] },
+    })
+    turn.fail(new Error(`jane@acme.co ${"y".repeat(900)}`))
+    await turn.flush()
+    const record = JSON.parse(bodies.at(-1) ?? "[]")[0]
+    assert.equal(JSON.parse(record.tool_calls)[0].topics, "call me [phone]")
+    assert.ok(record.error.length <= 500)
+    assert.doesNotMatch(record.error, /jane/)
   } finally {
     globalThis.fetch = realFetch
     delete process.env.OTEL_EXPORTER_OTLP_ENDPOINT
