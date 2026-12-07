@@ -530,7 +530,7 @@ export function Dock() {
               !tucked && "pointer-events-auto",
               mode === "links"
                 ? "gap-1 p-1.5"
-                : "focus-within:ring-signal/40 w-full max-w-[640px] gap-2 p-1.5 focus-within:ring-2"
+                : "has-[textarea:focus-visible]:outline-ring w-full max-w-[640px] gap-2 p-1.5 has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2"
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>

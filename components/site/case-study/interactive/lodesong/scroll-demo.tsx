@@ -115,7 +115,7 @@ export function LodesongScroll() {
           cancelAnimationFrame(frame.current)
           frame.current = requestAnimationFrame(() => setScrollTop(top))
         }}
-        className="focus-visible:ring-signal/60 relative h-[20rem] overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset sm:h-[22.5rem]"
+        className="relative h-[20rem] overflow-y-auto overscroll-contain focus-visible:-outline-offset-2 sm:h-[22.5rem]"
       >
         <div
           ref={list}
