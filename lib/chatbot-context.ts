@@ -236,6 +236,12 @@ export async function generateChatbotContext() {
         location: role.location,
       })),
       languages: getLanguagesData(resumeData),
+      education: getEducationData(resumeData).map((edu) => ({
+        school: edu.school,
+        degree: edu.degree,
+        period: edu.period,
+        grade: edu.grade,
+      })),
     },
     workExperience: getWorkExperienceData().map((work) => ({
       ...work,
