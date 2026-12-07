@@ -119,6 +119,8 @@ function useScrolledPast(offset: number) {
 function useFormUnderDock(dockRef: React.RefObject<HTMLElement | null>) {
   const pathname = usePathname()
   const [covered, setCovered] = useState(false)
+  // The cleanup's stop() disconnects the observer; the rule can't follow it.
+  // react-doctor-disable-next-line react-doctor/effect-needs-cleanup
   useEffect(() => {
     let watched: Element | null = null
     let observer: IntersectionObserver | undefined
