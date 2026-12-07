@@ -1,6 +1,10 @@
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MDXContent } from "@content-collections/mdx/react"
 import { allProjects } from "content-collections"
+import { ArrowLeftIcon } from "lucide-react"
+
+import { ARCHIVE } from "@/config/archive"
 
 import { ArticleContent } from "@/components/app/article-content"
 import {
@@ -61,6 +65,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound()
   }
 
+  const archived = ARCHIVE.find((entry) => entry.name === project.name)
+
   const timeline =
     project.timeline ??
     (project.startDate
@@ -68,8 +74,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       : undefined)
 
   const meta: CaseMeta[] = [
+    archived && { label: "Status", value: archived.state },
     project.role && { label: "Role", value: project.role },
     timeline && { label: "Timeline", value: timeline },
+    !timeline &&
+      archived?.year && { label: "Started", value: String(archived.year) },
     project.platform && { label: "Platform", value: project.platform },
   ].filter((item): item is CaseMeta => Boolean(item))
 
@@ -102,6 +111,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       )}
 
       <CaseNext href={project.href} />
+
+      {archived && (
+        <Link
+          href="/archive"
+          className="text-muted-foreground hover:text-foreground group mt-20 inline-flex items-center gap-2 text-[0.9375rem] transition-colors"
+        >
+          <ArrowLeftIcon className="size-4 transition-transform group-hover:-translate-x-0.5" />
+          Back to the archive
+        </Link>
+      )}
     </article>
   )
 }
