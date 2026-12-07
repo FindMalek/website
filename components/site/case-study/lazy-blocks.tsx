@@ -63,3 +63,6 @@ export const OrderToTelegram = dynamic(() =>
 export const PreviewStack = dynamic(() =>
   import("./interactive/dukkani/preview-stack").then((m) => m.PreviewStack)
 )
+export const ServiceMap = dynamic(() =>
+  import("./interactive/homelab/service-map").then((m) => m.ServiceMap)
+)
