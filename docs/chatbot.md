@@ -83,12 +83,36 @@ tool failures. It does not fabricate research stages or expose hidden reasoning.
 Text streams word by word with a small delay; activity fades respect reduced
 motion and use polite screen-reader announcements.
 
+## Loading and errors
+
+The AI SDK and the transcript renderer are not in any page's first load.
+`ChatProvider` imports `providers/chat-engine.tsx` on the first hover, focus or
+click of "Ask me", or when a draft is seeded. A message sent before it arrives
+waits and goes out once it loads. If the engine chunk fails, the dock shows
+"Couldn't load the chat" with Retry; hover doesn't retry, a click does. If the
+transcript renderer's chunk fails, messages show as plain text.
+
+There is no page reload on errors. A failed request shows the sentence from the
+API's `{ error }` body (anything else gets a generic line) and an action picked
+by its `code`:
+
+- no code (503, 500, network): Retry resends the last message.
+- `rate-limited` (429): no button; retrying would fail the same way.
+- `invalid` (400): Start over clears the history, which the server refused, and
+  puts the last question back in the input.
+
+The input stops at 2,000 characters, with a counter near the limit, and seeded
+drafts are cut to the same length.
+
 ## Cost controls and remaining limits
 
 - At most three model steps per response: up to two tool rounds, then an answer
   with tool calling disabled on the final step.
 - At most 600 output tokens per step, including tool arguments and any reasoning.
 - No automatic model-request retries.
+- In-memory rate limit (`allowChat` in `lib/chatbot-request.ts`): 10 messages a
+  minute and 80 a day per IP, 30 a minute and 500 a day across everyone, then
+  a 429.
 - Twelve recent messages; old retrieval payloads are reduced before transmission.
 - Text-only visitor input, up to 2,000 characters per message and a 48 KB request.
 - Request cancellation propagates to the model. The route has a 30-second
@@ -112,7 +136,7 @@ controls are configured by these code changes. Check the grant's expiry date too
 The local request/retrieval/activity tests run without paid model calls:
 
 ```sh
-pnpm dlx esbuild evals/*.test.ts --bundle --platform=node --jsx=automatic --alias:next/headers=./evals/fakes/next-headers.ts --alias:server-only=next/dist/compiled/server-only/empty.js --outdir=.next/tests
+pnpm dlx esbuild@0.28.1 evals/*.test.ts --bundle --platform=node --jsx=automatic --alias:next/headers=./evals/fakes/next-headers.ts --alias:server-only=next/dist/compiled/server-only/empty.js --outdir=.next/tests
 SKIP_ENV_VALIDATION=1 node --test .next/tests/*.js
 ```
 
@@ -120,6 +144,9 @@ That also runs the server tests: rate limits, the contact email, now playing,
 GlitchTip scrubbing and the site URL.
 
 After configuring a real key, start the site and run `pnpm eval:chat` to check
-factual answers and contact tools. This uses the selected provider and spends
+factual answers and contact tools. Against a deployed site (`EVAL_BASE_URL`), set the
+same `CHAT_RATE_LIMIT_BYPASS_TOKEN` on the server and in your shell, or the
+rate limit answers 429 after 10 questions. The eval sends it as
+`x-chat-bypass`; leave the variable unset in production otherwise. This uses the selected provider and spends
 API credits. Also manually check multi-turn follow-ups, activity indicators,
 tool errors, cancellation, French/Arabic responses, and mobile/reduced-motion UI.
