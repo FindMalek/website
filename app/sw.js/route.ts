@@ -1,11 +1,25 @@
 // The service worker, served from the root so it controls every page.
 // Prerendered at build, so VERSION changes with every deploy and the new
-// worker drops the old build's pages on activate. Hashed /_next/static files
-// keep their cache across deploys: a stale page served offline still finds
-// the chunks it was built with.
+// worker drops the old build's pages on activate: an offline copy never
+// outlives the deploy it came from, so old HTML can't meet a new server.
+// Hashed /_next/static files keep their cache across deploys. Kill switch:
+// docs/deploy.md.
 export const dynamic = "force-static"
 
 const VERSION = Date.now().toString(36)
+
+// Removes itself and everything it cached. No reload: open tabs keep
+// working and simply stop being controlled.
+const KILL_SCRIPT = `self.addEventListener("install", () => self.skipWaiting())
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+      .then(() => self.registration.unregister())
+  )
+})
+`
 
 const SCRIPT = `const VERSION = "${VERSION}"
 const PAGES = \`pages-\${VERSION}\`
@@ -13,7 +27,7 @@ const PAGES = \`pages-\${VERSION}\`
 const STATIC = "static-v1"
 const IMAGES = "images-v1"
 const OFFLINE = "/offline"
-const NETWORK_TIMEOUT_MS = 3000
+const NETWORK_TIMEOUT_MS = 1500
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -30,10 +44,17 @@ self.addEventListener("install", (event) => {
           .filter((url) => url.origin === self.location.origin)
           .map((url) => url.pathname + url.search)
         await cache.add(OFFLINE)
+        // On a slow or metered link, don't download the page a second time.
+        const connection = self.navigator.connection
+        if (
+          connection &&
+          (connection.saveData ||
+            ["slow-2g", "2g", "3g"].includes(connection.effectiveType))
+        ) {
+          return
+        }
         await Promise.all(
-          [...new Set(["/", ...here])].map((url) =>
-            cache.add(url).catch(() => {})
-          )
+          [...new Set(here)].map((url) => cache.add(url).catch(() => {}))
         )
       })
       .then(() => self.skipWaiting())
@@ -51,6 +72,7 @@ self.addEventListener("activate", (event) => {
             .map((key) => caches.delete(key))
         )
       )
+      .then(() => self.registration.navigationPreload?.enable())
       .then(() => self.clients.claim())
   )
 })
@@ -75,6 +97,12 @@ function cacheable(response) {
 
 async function put(name, request, response, max) {
   if (!cacheable(response)) return
+  if (
+    name === PAGES &&
+    !(response.headers.get("Content-Type") || "").startsWith("text/html")
+  ) {
+    return
+  }
   const cache = await caches.open(name)
   await cache.put(request, response)
   await trim(name, max)
@@ -104,10 +132,12 @@ async function staleWhileRevalidate(event) {
 // Fresh HTML when the network answers in time; the copy from the last visit
 // when it doesn't (or is offline); the offline page when there is no copy.
 async function page(event) {
-  const network = fetch(event.request).then((response) => {
-    event.waitUntil(put(PAGES, event.request, response.clone(), 60))
-    return response
-  })
+  const network = Promise.resolve(event.preloadResponse)
+    .then((preloaded) => preloaded || fetch(event.request))
+    .then((response) => {
+      event.waitUntil(put(PAGES, event.request, response.clone(), 60))
+      return response
+    })
   const cached = await caches.match(event.request, { cacheName: PAGES })
   if (cached) {
     event.waitUntil(network.catch(() => {}))
@@ -149,7 +179,8 @@ self.addEventListener("fetch", (event) => {
 `
 
 export function GET() {
-  return new Response(SCRIPT, {
+  const kill = process.env.NEXT_PUBLIC_SW_KILL_SWITCH === "1"
+  return new Response(kill ? KILL_SCRIPT : SCRIPT, {
     headers: {
       "Content-Type": "application/javascript; charset=utf-8",
       "Cache-Control": "no-cache",
