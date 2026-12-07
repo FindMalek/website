@@ -58,7 +58,7 @@ const CHANNELS = [
 
 export function RitornoCover() {
   return (
-    <CoverFrame label="scan, then say yes per channel" field="ritorno">
+    <CoverFrame label="demo hotel · consent per channel" field="ritorno">
       <div
         aria-hidden
         className="bg-background absolute left-[6cqw] top-[18%] rounded-[2.4cqw] p-[2.2cqw] shadow-[0_20px_40px_-24px_rgb(0_0_0/0.5)]"

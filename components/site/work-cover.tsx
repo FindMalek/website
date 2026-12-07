@@ -3,20 +3,14 @@ import type { SelectedWork } from "@/config/selected-work"
 import { CeraghitCover } from "@/components/site/covers/ceraghit-cover"
 import { DukkaniCover } from "@/components/site/covers/dukkani-cover"
 import { GuessworkCover } from "@/components/site/covers/guesswork-cover"
-import { JobflowCover } from "@/components/site/covers/jobflow-cover"
+import { JobflowWorkCover } from "@/components/site/covers/jobflow-cover"
 import { LodesongCover } from "@/components/site/covers/lodesong-cover"
 import { RitornoCover } from "@/components/site/covers/ritorno-cover"
 
-export function WorkCover({
-  cover,
-  priority = false,
-}: {
-  cover: SelectedWork["cover"]
-  priority?: boolean
-}) {
+export function WorkCover({ cover }: { cover: SelectedWork["cover"] }) {
   switch (cover) {
     case "jobflow":
-      return <JobflowCover priority={priority} />
+      return <JobflowWorkCover />
     case "ceraghit":
       return <CeraghitCover />
     case "lodesong":

@@ -23,10 +23,12 @@ export function DukkaniCover() {
           )}
         >
           <p className="text-faint-foreground mb-[1cqw] font-mono text-[max(1.8cqw,9px)] leading-none">
-            telegram
+            telegram · demo order
           </p>
           <p className="font-semibold">New Order #DEM-k3p9x2qa</p>
           <p className="mt-[1cqw]">
+            <b>Store:</b> Demo Store
+            <br />
             <b>Customer:</b> Amel
             <br />
             <b>Items:</b> Demo Plant Pot (x1)

@@ -7,7 +7,7 @@ import { CoverFrame, LIFT } from "@/components/site/covers/cover-frame"
 // The recruiter's real message on the left, the pipeline as a stream, and
 // the real iOS task it became (a preview with anonymized data), cropped to
 // the task. Positions are in cqw so they line up with the jobflow field.
-export function JobflowCover({ priority }: { priority: boolean }) {
+export function JobflowWorkCover() {
   return (
     <CoverFrame label="recruiter message → task" field="jobflow">
       <div
@@ -32,8 +32,7 @@ export function JobflowCover({ priority }: { priority: boolean }) {
           alt="Jobflow iOS app: a task the AI created from the recruiter's message"
           width={804}
           height={1748}
-          priority={priority}
-          sizes="(min-width: 680px) 220px, 34vw"
+          sizes="(min-width: 680px) 218px, calc((100vw - 40px) * 0.34)"
           className="absolute bottom-0 h-auto w-full"
         />
       </div>

@@ -49,8 +49,9 @@ function loadSampler(src: string) {
   })
 }
 
-// Painted once, then again only on resize or a theme switch: no loop, so
-// there is nothing to pause offscreen or under reduced motion.
+// Painted once when near the viewport, then again only on resize or a theme
+// switch: no loop, so there is nothing to pause offscreen or under reduced
+// motion.
 export function DitherCanvas({
   field,
   className,
@@ -120,9 +121,13 @@ export function DitherCanvas({
       ctx.globalAlpha = 1
       ctx.fillStyle = style.getPropertyValue("--signal").trim() || style.color
       ctx.fill(accentPath)
+      canvas.dataset.painted = ""
     }
 
-    if (image) {
+    let started = false
+    const start = () => {
+      started = true
+      if (!image) return draw()
       loadSampler(image)
         .then((sampler) => {
           if (cancelled) return
@@ -130,32 +135,52 @@ export function DitherCanvas({
           draw()
         })
         .catch(() => {})
-    } else {
-      draw()
     }
 
-    const resize = new ResizeObserver(() => draw())
+    // Nothing is painted, and no photo fetched, until the cover is near.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        near.disconnect()
+        start()
+      },
+      { rootMargin: "400px" }
+    )
+    near.observe(canvas)
+    const redraw = () => {
+      if (started) draw()
+    }
+    const resize = new ResizeObserver(redraw)
     resize.observe(canvas)
-    const theme = new MutationObserver(() => draw())
+    const theme = new MutationObserver(redraw)
     theme.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
     })
     return () => {
       cancelled = true
+      near.disconnect()
       resize.disconnect()
       theme.disconnect()
     }
   }, [field])
 
+  // Until the canvas paints (or without JS) a flat dotted tone stands in,
+  // so the cover never looks empty.
   return (
-    <canvas
-      ref={ref}
-      aria-hidden
-      className={cn(
-        "pointer-events-none absolute inset-0 h-full w-full [image-rendering:pixelated]",
-        className
-      )}
-    />
+    <>
+      <canvas
+        ref={ref}
+        aria-hidden
+        className={cn(
+          "peer pointer-events-none absolute inset-0 h-full w-full [image-rendering:pixelated]",
+          className
+        )}
+      />
+      <div
+        aria-hidden
+        className="bg-foreground/10 dither-25 pointer-events-none absolute inset-0 peer-data-[painted]:hidden"
+      />
+    </>
   )
 }

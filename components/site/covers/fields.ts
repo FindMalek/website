@@ -204,25 +204,30 @@ const ritorno: Field = {
   },
 }
 
-// The history guesswork ranks: a dithered bar beside each candidate row of
-// the cover, longest for the pick, which is the only one in blue.
+// The gate guesswork puts each suggestion through: the top score for "gst"
+// from the live model (0.96, as cited on the case study's gate demo) against
+// the 0.9 line where a strong pick shows on its own.
 const guesswork: Field = {
-  paint(input) {
-    const { cols, rows, ink, accent } = input
+  paint({ cols, rows, ink, accent }) {
     const aspect = cols / rows
-    const left = 0.64 * aspect
-    const lengths = [0.3, 0.2, 0.11]
-    lengths.forEach((length, k) => {
-      const top = 0.54 + k * 0.12
-      const r1 = Math.min(rows, Math.ceil((top + 0.045) * rows))
-      const c1 = Math.min(cols, Math.ceil((left + length * aspect) * rows))
-      for (let r = Math.floor(top * rows); r < r1; r++) {
-        for (let c = Math.floor(left * rows); c < c1; c++) {
-          if (k === 0) accent[r * cols + c] = 0.85
-          else ink[r * cols + c] = 0.75 - k * 0.2
-        }
+    const left = 0.06 * aspect
+    const width = 0.88 * aspect
+    const top = 0.76
+    const r1 = Math.min(rows, Math.ceil((top + 0.05) * rows))
+    const c1 = Math.min(cols, Math.ceil((left + width) * rows))
+    const fill = left + width * 0.96
+    const strong = Math.round((left + width * 0.9) * rows)
+    for (let r = Math.floor(top * rows); r < r1; r++) {
+      for (let c = Math.floor(left * rows); c < c1; c++) {
+        const i = r * cols + c
+        if (c / rows < fill) accent[i] = 0.85
+        else ink[i] = 0.3
       }
-    })
+    }
+    for (let r = Math.floor((top - 0.03) * rows); r < r1 + 2 && r < rows; r++) {
+      ink[r * cols + strong] = 1
+      accent[r * cols + strong] = 0
+    }
   },
 }
 

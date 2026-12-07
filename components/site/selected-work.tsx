@@ -52,7 +52,7 @@ function WorkCard({
             : "aspect-[16/10] rounded-[14px]"
         )}
       >
-        <WorkCover cover={work.cover} priority={featured} />
+        <WorkCover cover={work.cover} />
       </div>
       <div className={cn("px-1", featured ? "mt-4" : "mt-2.5")}>
         <h3
