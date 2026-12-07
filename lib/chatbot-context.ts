@@ -164,12 +164,12 @@ function getPersonalData() {
       card.type === "text" ? `${card.text} (${card.subtext})` : card.story
     ).filter(Boolean),
     readingList: {
-      description: `The "Reading list" section at the bottom of my site shows ${BOOKS.length} books. That's the count to give when asked how many books I've read or am reading`,
+      description: `The "Reading" section near the end of my homepage lists ${BOOKS.length} books. That's the count to give when asked how many books I've read or am reading`,
       count: BOOKS.length,
       books: BOOKS.map((book) => ({
         title: book.title,
         author: book.author,
-        link: book.link,
+        note: book.note || undefined,
       })),
     },
     companiesIveWorkedWith: CLIENTS.map((client) =>
@@ -302,7 +302,8 @@ export async function searchPortfolio(
   topics: (typeof KNOWLEDGE_TOPICS)[number][]
 ) {
   const documents: KnowledgeDocument[] = []
-  const add = (title: string, url: string, data: unknown) => {
+  // No url when no public page shows the passage, so the bot can't cite one.
+  const add = (title: string, url: string | undefined, data: unknown) => {
     documents.push({ title, url, content: llml(data) })
   }
 
@@ -344,7 +345,7 @@ export async function searchPortfolio(
   if (topics.includes("about")) {
     add(
       "About Malek: biography, companies, photos and stories",
-      `${siteConfig.url}/#about`,
+      `${siteConfig.url}/#intro`,
       {
         bio: personal.bio,
         facts: personal.facts,
@@ -356,7 +357,7 @@ export async function searchPortfolio(
   if (topics.includes("books")) {
     add(
       "Books and reading list",
-      `${siteConfig.url}/#about`,
+      `${siteConfig.url}/#reading`,
       personal.readingList
     )
   }
