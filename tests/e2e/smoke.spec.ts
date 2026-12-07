@@ -33,5 +33,7 @@ test("the archive lists projects", async ({ page }) => {
 test("an unknown route is a 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist")
   expect(response?.status()).toBe(404)
-  await expect(page.getByText(/could not be found/i)).toBeVisible()
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Nothing here" })
+  ).toBeVisible()
 })
