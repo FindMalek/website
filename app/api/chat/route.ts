@@ -26,13 +26,17 @@ import { sanitizeMessages } from "@/lib/utils"
 export const maxDuration = 30
 
 export async function POST(req: Request) {
-  if (!allowChat(req.headers)) {
+  const allowed = allowChat(req.headers)
+  if (!allowed.ok) {
     return Response.json(
       {
         error: "Too many messages. Try later or reach me at hi@findmalek.com.",
         code: "rate-limited",
       },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { "Retry-After": String(allowed.retryAfterSeconds) },
+      }
     )
   }
 

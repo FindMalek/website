@@ -22,7 +22,7 @@ function hasBypass(headers: Headers) {
 
 // Caps model spend: a turn costs real money and holds an after() task for up to 12s.
 export function allowChat(headers: Headers) {
-  if (hasBypass(headers)) return true
+  if (hasBypass(headers)) return { ok: true as const }
   return rateLimit(
     { key: `chat:${clientIp(headers)}`, limit: 10, windowMs: MINUTE },
     {
@@ -32,7 +32,7 @@ export function allowChat(headers: Headers) {
     },
     { key: "chat:all", limit: 30, windowMs: MINUTE },
     { key: "chat:day", limit: 500, windowMs: 1440 * MINUTE }
-  ).ok
+  )
 }
 
 const requestSchema = z.object({
