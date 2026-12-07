@@ -81,9 +81,14 @@ export function RateWindow() {
     if (touched || reduceMotion || !inView) return
     let raf = 0
     const t0 = performance.now()
+    let drawn = 0
     const tick = (now: number) => {
-      const phase = ((now - t0) / 7000) % 2
-      setStart(WINDOW * (phase < 1 ? phase : 2 - phase))
+      // A slow sweep reads fine at 20 renders a second.
+      if (now - drawn >= 50) {
+        drawn = now
+        const phase = ((now - t0) / 7000) % 2
+        setStart(WINDOW * (phase < 1 ? phase : 2 - phase))
+      }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
