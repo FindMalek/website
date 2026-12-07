@@ -32,6 +32,17 @@ test("bounds history without forwarding visitor-supplied system instructions", a
   assert.equal(result.pageContext?.slug, "example")
 })
 
+test("keeps a current home section and drops a stale one", async () => {
+  const current = await parseChatRequest(
+    request([message(1)], { route: "/", section: "trajectory" })
+  )
+  assert.equal(current.pageContext?.section, "trajectory")
+  const stale = await parseChatRequest(
+    request([message(1)], { route: "/", section: "stack" })
+  )
+  assert.equal(stale.pageContext?.section, null)
+})
+
 test("rejects oversized messages before any model request", async () => {
   await assert.rejects(
     parseChatRequest(request([message(1, "user", "x".repeat(2001))])),

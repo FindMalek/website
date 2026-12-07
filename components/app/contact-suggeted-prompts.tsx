@@ -1,6 +1,4 @@
-"use client"
-
-import { Button } from "@/components/ui/button"
+import { CHAT_SUGGESTIONS } from "@/config/consts"
 
 interface SuggestedPromptsProps {
   onSuggestionClick: (suggestion: string) => void
@@ -9,29 +7,21 @@ interface SuggestedPromptsProps {
 export function ContactSuggestedPrompts({
   onSuggestionClick,
 }: SuggestedPromptsProps) {
-  const suggestions = [
-    "What are you working on?",
-    "What's your stack?",
-    "How much would my project cost?",
-    "Can we hop on a call?",
-    "Send me your CV",
-    "I want to reach you",
-  ]
-
   return (
-    <div className="border-t p-4">
-      <div className="flex flex-wrap justify-center gap-2">
-        {suggestions.map((suggestion, index) => (
-          <Button
-            key={index}
-            variant="outline"
-            className="rounded-full text-sm"
+    <ul aria-label="Suggested questions" className="flex flex-wrap gap-2">
+      {CHAT_SUGGESTIONS.map((suggestion) => (
+        <li key={suggestion}>
+          <button
+            type="button"
             onClick={() => onSuggestionClick(suggestion)}
+            data-umami-event="chat-suggestion"
+            data-umami-event-text={suggestion}
+            className="border-glass-border text-muted-foreground hover:text-foreground hover:bg-foreground/8 rounded-full border px-3 py-1.5 text-left text-[0.8125rem] transition-colors"
           >
             {suggestion}
-          </Button>
-        ))}
-      </div>
-    </div>
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
