@@ -1,7 +1,6 @@
 import { createRenderer } from "@/components/site/night-sky/renderer"
 
-// The moment the reduced-motion still and the fallback image show: hand
-// down, a thread of smoke going up.
+// Hand down with a thread of smoke going up: the frame the stills show.
 export const STILL_T = 3
 
 const FRAME_MS = 1000 / 30
@@ -18,19 +17,13 @@ function readGround(): [number, number, number] {
   return [r / 255, g / 255, b / 255]
 }
 
-/**
- * Runs the footer scene in `canvas` until the returned stop function is
- * called. Draws only while `root` is on screen and the tab is visible; under
- * reduced motion it draws one still frame and redraws it only when the
- * theme, the size or the now-playing state changes.
- */
 export function startNightSky(
   canvas: HTMLCanvasElement,
   root: HTMLElement,
   onReady: () => void,
   onFail: () => void
 ): () => void {
-  const renderer = createRenderer(canvas)
+  let renderer = createRenderer(canvas)
   if (!renderer) {
     onFail()
     return () => {}
@@ -55,6 +48,7 @@ export function startNightSky(
   }
 
   const draw = () => {
+    if (!renderer) return
     renderer.draw({
       t: motion.matches ? STILL_T : t,
       rise: motion.matches ? 1 : rise(),
@@ -80,6 +74,7 @@ export function startNightSky(
   }
 
   const wake = () => {
+    if (!renderer) return
     if (motion.matches) {
       draw()
       return
@@ -115,17 +110,28 @@ export function startNightSky(
   if (nowPlaying) noteObserver.observe(nowPlaying, { childList: true })
 
   const sizeObserver = new ResizeObserver(() => {
-    renderer.resize()
+    renderer?.resize()
     draw()
   })
   sizeObserver.observe(canvas)
 
   const onLost = (event: Event) => {
+    // Without preventDefault the browser never fires webglcontextrestored.
     event.preventDefault()
-    stop()
+    cancelAnimationFrame(raf)
+    raf = 0
+    renderer = null
+    ready = false
     onFail()
   }
+  const onRestored = () => {
+    renderer = createRenderer(canvas)
+    if (!renderer) return
+    draw()
+    wake()
+  }
   canvas.addEventListener("webglcontextlost", onLost)
+  canvas.addEventListener("webglcontextrestored", onRestored)
   document.addEventListener("visibilitychange", wake)
   motion.addEventListener("change", wake)
 
@@ -139,9 +145,11 @@ export function startNightSky(
     noteObserver.disconnect()
     sizeObserver.disconnect()
     canvas.removeEventListener("webglcontextlost", onLost)
+    canvas.removeEventListener("webglcontextrestored", onRestored)
     document.removeEventListener("visibilitychange", wake)
     motion.removeEventListener("change", wake)
     renderer?.destroy()
+    renderer = null
   }
 
   return stop

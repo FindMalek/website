@@ -8,9 +8,6 @@ import { cn } from "@/lib/utils"
 
 type Mode = "waiting" | "live" | "fallback"
 
-// Me on the grass with a cigarette and earphones in, a tree in the wind and a
-// big radio dish, all in the galaxy banner's dots. The scene's code loads
-// only when the footer comes near, and draws only while it is on screen.
 export function NightSky() {
   const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -22,6 +19,15 @@ export function NightSky() {
     if (!root || !canvas) return
     let stop: (() => void) | undefined
     let cancelled = false
+
+    // 100vw counts a classic scrollbar, so the full-bleed margin takes it back off.
+    const measure = () =>
+      root.style.setProperty(
+        "--scrollbar",
+        `${window.innerWidth - document.documentElement.clientWidth}px`
+      )
+    measure()
+    window.addEventListener("resize", measure)
 
     const near = new IntersectionObserver(
       ([entry]) => {
@@ -47,6 +53,7 @@ export function NightSky() {
 
     return () => {
       cancelled = true
+      window.removeEventListener("resize", measure)
       near.disconnect()
       stop?.()
     }
@@ -66,8 +73,7 @@ export function NightSky() {
   )
 }
 
-// The same scene drawn once by scripts/night-sky-still.mjs, for browsers
-// without WebGL or with scripts off.
+// Both themes load eagerly so a theme toggle never shows a blank still.
 function StillPair() {
   return (
     <>
@@ -86,7 +92,6 @@ function StillPair() {
           <img
             src={`/footer/night-sky-wide-${theme}.png`}
             alt=""
-            loading="lazy"
             decoding="async"
           />
         </picture>

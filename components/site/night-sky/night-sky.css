@@ -2,7 +2,7 @@
   position: relative;
   height: 340px;
   margin-top: 1rem;
-  margin-inline: calc(50% - 50vw);
+  margin-inline: calc(50% - 50vw + var(--scrollbar, 0px) / 2);
   pointer-events: none;
   user-select: none;
 }

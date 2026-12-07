@@ -5,12 +5,7 @@ void main() {
 }
 `
 
-// The scene arrives as a small texture drawn on a 2D canvas, one texel per
-// 2px dither cell: red is light, green is depth (0 for sky, nearer things
-// higher), blue is heat (the ember, the white-hot core of the galaxy).
-// Everything below turns it into the galaxy banner's dots: the same 8x8
-// Bayer threshold, the same four tones in dark and one ink tone in light,
-// the same blue to white ramp and blue to navy ink.
+// Dithers the scene's tone map into the galaxy banner's dots, palette and Bayer matrix.
 export const FRAGMENT = `#version 300 es
 precision highp float;
 
@@ -83,8 +78,7 @@ void main() {
     return;
   }
 
-  // Light comes from the sky above. A thin rim on edges that face it, and
-  // a wider falloff below them, give things volume instead of outlines.
+  // A rim on sky-facing edges plus a falloff below gives volume without outlines.
   float rim = 0.0;
   float bevel = 0.0;
   float edge = 0.0;
@@ -101,8 +95,7 @@ void main() {
     for (int i = 1; i <= 16; i++) {
       if (texel(p + ivec2(i / 3, -i)).g < depth - 0.04) { d = float(i); break; }
     }
-    // The figure gets a broad lit top plane, the way 1-bit shading bands a
-    // form; everything else just a soft falloff under its edge.
+    // Only the figure gets a broad lit top plane, like 1-bit banded shading.
     bevel = depth > 0.58
       ? pow(1.0 - d / 16.0, 1.3) * 0.38
       : pow(1.0 - d / 16.0, 2.2) * 0.42;
@@ -111,22 +104,18 @@ void main() {
     rim *= shade;
     bevel *= shade;
   }
-  // No outline: edges facing the sky get only a little more light than the
-  // falloff under them, so form comes from dot density, as in the banner.
+  // Edges get only a little more light than the falloff, so form comes from dot density.
   float lit = light + rim * 0.12 + bevel;
   float density = lit;
   // The brightest lit edges go white, like the banner's core.
   heat = max(heat, smoothstep(0.7, 1.05, lit) * uDark);
 
-  // Light mode prints: the figure, the dish and the tree are solid ink and
-  // their light is paper showing through; the ground stays sparse.
+  // Light mode prints: solid ink shapes with paper showing through where lit.
   float solidInk = depth > 0.06 ? 1.0 - uDark : 0.0;
-  // Printed: a one-cell ink contour around every shape, and a halftone
-  // inside that opens up where the light falls, like a two-colour print.
+  // One-cell ink contour plus a halftone that opens where the light falls.
   if (solidInk > 0.0) density = edge > 0.0 ? 0.8 : 0.62 - light * 1.1 - bevel * 0.35;
 
-  // Open sky: the Milky Way and a far galaxy, the banner's own galaxy seen
-  // from the ground, with the same arms, haze and core.
+  // Open sky reuses the banner's galaxy: same arms, haze and core.
   if (depth <= 0.02) {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
     float top = gl_FragCoord.y / uRes.y;

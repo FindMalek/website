@@ -1,12 +1,4 @@
-// Renders the footer scene (components/site/night-sky) once, as the reduced-
-// motion still, and saves it for browsers without WebGL or with scripts off.
-// It reads the canvas back at its real size, one pixel per 2px dither cell,
-// so the PNGs stay small and are drawn back up with image-rendering: pixelated.
-//
-//   pnpm dev -p 3000
-//   PLAYWRIGHT=/path/to/node_modules/playwright node scripts/night-sky-still.mjs [http://localhost:3000]
-//
-// Writes public/footer/night-sky-{wide,narrow}-{dark,light}.png.
+// Usage: pnpm dev, then PLAYWRIGHT=<path to playwright> node scripts/night-sky-still.mjs [base url]
 
 import { mkdirSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
@@ -33,7 +25,10 @@ for (const theme of ["dark", "light"]) {
       colorScheme: theme,
       reducedMotion: "reduce",
     })
-    await context.addInitScript((t) => localStorage.setItem("theme", t), theme)
+    await context.addInitScript((t) => {
+      localStorage.setItem("theme", t)
+      window.nightSkyStill = true
+    }, theme)
     const page = await context.newPage()
     await page.goto(base, { waitUntil: "networkidle" })
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))

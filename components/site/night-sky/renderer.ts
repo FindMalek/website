@@ -3,6 +3,13 @@ import { FRAGMENT, VERTEX } from "@/components/site/night-sky/shader"
 
 export const CELL_CSS_PX = 2
 
+declare global {
+  interface Window {
+    // Set only by scripts/night-sky-still.mjs, which reads the canvas back.
+    nightSkyStill?: boolean
+  }
+}
+
 function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   const shader = gl.createShader(type)
   if (!shader) return null
@@ -31,11 +38,6 @@ export type NightSkyRenderer = {
   destroy(): void
 }
 
-/**
- * The scene's tone map is drawn on a small 2D canvas, uploaded as a
- * texture, and dithered by the shader into the visible canvas, which is
- * sized at one pixel per 2px cell and scaled up without smoothing.
- */
 export function createRenderer(
   canvas: HTMLCanvasElement
 ): NightSkyRenderer | null {
@@ -43,8 +45,7 @@ export function createRenderer(
     premultipliedAlpha: true,
     antialias: false,
     alpha: true,
-    // Lets scripts/night-sky-still.mjs read the still frame back.
-    preserveDrawingBuffer: true,
+    preserveDrawingBuffer: window.nightSkyStill === true,
   })
   const source = document.createElement("canvas")
   const ctx = source.getContext("2d", { alpha: false })
@@ -89,19 +90,28 @@ export function createRenderer(
   }
   gl.uniform1i(u.scene, 0)
 
+  // Same breakpoint as night-sky.css, so the layout and the height switch together.
+  const narrowQuery = window.matchMedia("(max-width: 639px)")
   let scene: NightSkyScene | null = null
 
   const resize = () => {
     const { width, height } = canvas.getBoundingClientRect()
     const cols = Math.max(1, Math.round(width / CELL_CSS_PX))
     const rows = Math.max(1, Math.round(height / CELL_CSS_PX))
-    if (scene && scene.cols === cols && scene.rows === rows) return
+    const narrow = narrowQuery.matches
+    if (
+      scene &&
+      scene.cols === cols &&
+      scene.rows === rows &&
+      scene.narrow === narrow
+    )
+      return
     canvas.width = cols
     canvas.height = rows
     source.width = cols
     source.height = rows
     gl.viewport(0, 0, cols, rows)
-    scene = new NightSkyScene(cols, rows)
+    scene = new NightSkyScene(cols, rows, narrow)
   }
   resize()
 

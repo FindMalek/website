@@ -1,7 +1,4 @@
-// The footer scene as a tone map, drawn on a 2D canvas at one texel per
-// dither cell. Red is light, green is depth (0 is open sky, nearer things
-// are higher), blue is heat. The shader turns it into dots. Everything is a
-// pure function of time, so any moment can be drawn again exactly.
+// Tone map for the shader: red is light, green is depth (0 = open sky), blue is heat.
 
 type Vec = { x: number; y: number }
 type V3 = [number, number, number]
@@ -91,10 +88,7 @@ export function wind(t: number) {
   return 0.25 + 0.45 * swell + 0.5 * gust
 }
 
-/**
- * The smoking loop. He lies looking up with the cigarette down in the grass,
- * brings it up for a drag, puts it back down, then breathes the smoke out.
- */
+// Smoking loop: hand down in the grass, up for a drag, down, then the exhale.
 export const LOOP = 20
 function smokeCycle(t: number) {
   const c = ((t % LOOP) + LOOP) % LOOP
@@ -136,6 +130,7 @@ type Leaf = {
 export class NightSkyScene {
   readonly cols: number
   readonly rows: number
+  readonly narrow: boolean
   private k: number
   private ox: number
   private units: number
@@ -144,10 +139,11 @@ export class NightSkyScene {
   private leaves: Leaf[] = []
   private stars: { x: number; y: number; m: number; phase: number }[] = []
 
-  constructor(cols: number, rows: number) {
+  constructor(cols: number, rows: number, narrow: boolean) {
     this.cols = cols
     this.rows = rows
-    this.layout = cols < 320 ? NARROW : WIDE
+    this.narrow = narrow
+    this.layout = narrow ? NARROW : WIDE
     this.k = Math.min(rows / this.layout.height, cols / this.layout.width)
     this.units = cols / this.k
     this.ox = (this.units - this.layout.width) / 2
@@ -223,10 +219,7 @@ export class NightSkyScene {
     return horizon + radius - Math.sqrt(radius * radius - d * d)
   }
 
-  /**
-   * Draw one frame. `rise` is 0 when the footer first peeks in and 1 at the
-   * bottom of the page; the earth comes up with it, the sky stays put.
-   */
+  // `rise` goes 0 to 1 as the footer scrolls in; the earth rises, the sky stays put.
   draw(
     ctx: CanvasRenderingContext2D,
     t: number,
@@ -267,8 +260,7 @@ export class NightSkyScene {
     const { width, horizon, radius } = this.layout
     const cx = width / 2
     const cy = horizon + radius
-    // The thin bright layer of air along the limb, fading up into the sky.
-    // Above it, the night sky itself brightens toward the horizon.
+    // Bright air along the limb, then the sky brightening toward the horizon.
     const sky = ctx.createRadialGradient(cx, cy, radius, cx, cy, radius + 120)
     sky.addColorStop(0, tone(0.16, 0))
     sky.addColorStop(0.5, tone(0.06, 0))
@@ -388,8 +380,7 @@ export class NightSkyScene {
     }
     ctx.stroke()
 
-    // The bowl, a real paraboloid in 3D, tracking slowly.
-    // Aimed at the far galaxy, with the small slow corrections of tracking.
+    // A real paraboloid aimed at the far galaxy, with small tracking corrections.
     const [gx, gy] = this.layout.galaxy
     const aim =
       Math.atan2(-(gy - (by - 20 * s)), gx - bx) + 0.05 * Math.sin(t * 0.21)
@@ -450,8 +441,7 @@ export class NightSkyScene {
         ])
         const z = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4
         if (inner[2] > 0) {
-          // Lit from the sky above: the lower inside of the bowl faces up
-          // and catches it, the wall under the far rim stays in shadow.
+          // Lit from above: the lower inside catches the sky, the far wall stays in shadow.
           const ring = (i + 0.5) / RINGS
           const rib = j % 11 === 0 ? 0.75 : 1
           const lambert = Math.max(0, dot(inner, sky))
@@ -468,8 +458,7 @@ export class NightSkyScene {
       }
     }
     quads.sort((p, q) => p.z - q.z)
-    // A wide stroke in each quad's own tone closes the anti-aliased seams,
-    // which would otherwise read as edges and light up as a mesh.
+    // Wide strokes close the anti-aliased seams, which would otherwise light up as a mesh.
     ctx.lineWidth = 1.2
     ctx.lineJoin = "round"
     for (const q of quads) {
@@ -588,8 +577,7 @@ export class NightSkyScene {
   }
 
   private drawGrass(ctx: CanvasRenderingContext2D, t: number) {
-    // Blades along the crest, bent by the same wind as the tree, a beat later
-    // the further right they grow.
+    // Grass lags the tree's wind a beat further right, so the gust travels.
     const x0 = -this.ox - 4
     const x1 = this.units - this.ox + 4
     ctx.strokeStyle = tone(0.06, DEPTH.earth)
@@ -630,8 +618,7 @@ export class NightSkyScene {
       nearArm: 0.83,
       lit: 0.87,
     }
-    // Moonlight from the upper right: every part is a gradient from lit top
-    // planes to a dark underside, which the dither turns into shading.
+    // Every part grades from lit top to dark underside so the dither reads as shading.
     const part = (d: number, top = 0.5, bottom = 0.03) => {
       top *= 0.4
       const grad = ctx.createLinearGradient(6, -30, -4, 1)
@@ -730,8 +717,7 @@ export class NightSkyScene {
       part(D.torso)
     )
 
-    // Head on his hands, face to the sky: back of the head, then forehead,
-    // one nose, lips, and a short beard down to the neck.
+    // Head on his hands, face to the sky.
     blob(head.x - 0.8, head.y + 0.4, 6, 5.6, 0, part(D.head, 0.34))
     poly(
       [
@@ -782,8 +768,7 @@ export class NightSkyScene {
       part(D.nearLeg, 0.42)
     )
 
-    // Smoking arm: down by his side with the cigarette in the grass, up to
-    // the lips for a drag, and back down.
+    // Smoking arm: down in the grass, up to the lips for a drag, and back.
     const mouth = f(5.4, -6.2)
     const e = smooth(lift)
     const dirAt = (a: number) => ({ x: Math.cos(a), y: Math.sin(a) })
@@ -809,8 +794,7 @@ export class NightSkyScene {
     const tip = { x: filter.x + dir.x * 5.4, y: filter.y + dir.y * 5.4 }
     limb([filter, tip], 1.4, tone(1, D.lit))
 
-    // Wired earphones: a bud in the ear, the cable down his neck to the
-    // hoodie pocket.
+    // Wired earphones: bud in the ear, cable down to the hoodie pocket.
     const ear = f(-0.8, 0.4)
     ctx.strokeStyle = tone(0.55, D.lit)
     ctx.lineWidth = Math.max(0.6, 1 / (this.k * sc))
@@ -821,8 +805,7 @@ export class NightSkyScene {
     ctx.stroke()
     blob(ear.x, ear.y, 1.4, 1.4, 0, tone(1, D.lit))
 
-    // The ember: the only warm thing in the picture. It glows a little all
-    // the time and flares on the drag. Green 255 marks it for the shader.
+    // Green 255 marks the ember as the one warm cell for the shader.
     const ember = 0.55 + 0.45 * drag + 0.12 * Math.sin(t * 1.7)
     const cell = 1 / (this.k * sc)
     ctx.globalCompositeOperation = "lighter"
