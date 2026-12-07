@@ -659,6 +659,8 @@ export function Dock() {
                           !e.nativeEvent.isComposing
                         ) {
                           e.preventDefault()
+                          // Only the Stop button interrupts a reply.
+                          if (isLoading || isCancelling) return
                           e.currentTarget.form?.requestSubmit()
                         }
                       }}
