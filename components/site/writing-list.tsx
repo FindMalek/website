@@ -51,7 +51,6 @@ export function WritingList({
           <li key={post.href}>
             <Link
               href={post.href}
-              data-cursor="Read"
               data-umami-event="post-click"
               data-umami-event-post={post.href}
               onPointerEnter={(event) => {
