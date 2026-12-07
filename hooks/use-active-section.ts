@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 
-export type SectionId = "work" | "education" | "projects" | "stack" | "about"
+import { HOME_SECTION_IDS } from "@/config/consts"
+
+export type SectionId = (typeof HOME_SECTION_IDS)[number]
 export type ActiveSection = SectionId | null
 
 /**
@@ -11,7 +13,9 @@ export type ActiveSection = SectionId | null
  * on /work/[slug] and /projects/[slug] there's nothing to spy on, so this
  * returns null without ever creating an IntersectionObserver.
  */
-export function useActiveSection(sectionIds: SectionId[]): ActiveSection {
+export function useActiveSection(
+  sectionIds: readonly SectionId[]
+): ActiveSection {
   const pathname = usePathname()
   const [activeSection, setActiveSection] = useState<ActiveSection>(null)
 
