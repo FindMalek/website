@@ -6,9 +6,9 @@
 # every lane passed (a skipped or cancelled lane counts as a failure).
 #
 # The build needs no secrets: Spotify, GitHub, Resend, chat and logo.dev all
-# degrade when their keys are missing (docs/deploy.md). The ones passed below
-# only make the prerendered homepage richer. Turborepo's remote cache is used
-# when TURBO_TOKEN and TURBO_TEAM are set, local-only otherwise.
+# degrade when their keys are missing (see docs/deploy.md), same as the
+# Docker build. Turborepo's remote cache is used when TURBO_TOKEN and
+# TURBO_TEAM are set, local-only otherwise.
 
 name: ci
 
@@ -31,9 +31,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # React Doctor needs the merge base with the PR base branch to report
+      # only the issues a PR introduces. blob:none keeps the full history cheap.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: ./.github/actions/setup
       - run: pnpm lint
+      # Fails only on new error-level issues. The doctor script passes
+      # --no-score and --no-supply-chain, so the run stays offline.
+      - name: React Doctor
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: pnpm run doctor --blocking error --scope changed --base "origin/$BASE_REF"
 
   typecheck:
     name: typecheck
@@ -69,12 +81,6 @@ jobs:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
       NEXT_PUBLIC_LOGO_DEV_TOKEN: ${{ secrets.NEXT_PUBLIC_LOGO_DEV_TOKEN }}
-      SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-      SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-      SPOTIFY_USER_ID: ${{ secrets.SPOTIFY_USER_ID }}
-      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup

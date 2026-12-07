@@ -2,7 +2,7 @@
 
 The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 `Dockerfile` (Next.js `output: "standalone"`, Node 24 alpine, non-root, port
-3000, `HEALTHCHECK` on `/api/health`). Vercel is no longer the host.
+3000, `HEALTHCHECK` on `/api/health`). Vercel stops being the host after the DNS cutover.
 
 ## Production
 
@@ -20,13 +20,13 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every PR and every push to `main`. Each
+`.github/workflows/ci.yml` runs on every PR and every push to `main` or `staging`. Each
 lane is its own job on its own runner, in parallel, with the pnpm store cached
 (`.github/actions/setup`). A newer push to a PR cancels the older run.
 
 | Job | What it runs | Locally |
 | --- | --- | --- |
-| `lint` | ESLint | `pnpm lint` |
+| `lint` | oxlint, then React Doctor on PRs (new error-level issues only) | `pnpm lint`, `pnpm run doctor --blocking error --scope changed --base origin/<base>` |
 | `typecheck` | content-collections output, `next typegen`, `tsc --noEmit` | `pnpm typecheck` |
 | `unit tests` | Vitest (`tests/unit`) and the preview comment scripts (`node --test .github/scripts/*.test.mjs`) | `pnpm content && pnpm test` |
 | `build` | `next build` through Turborepo (remote cache when `TURBO_TOKEN`/`TURBO_TEAM` are set), Next's `.next/cache` restored | `SKIP_ENV_VALIDATION=1 pnpm build` |
@@ -42,6 +42,17 @@ error or a `console.error` from the site (hydration mismatches included).
 `E2E_BASE_URL=https://pr-<N>-website.<domain> pnpm test:e2e` runs the same
 specs against a live preview without starting a server. A failed run uploads
 the Playwright report and traces as the `playwright-report` artifact.
+
+## Staging
+
+- Dokploy app `website-staging`, branch `staging`, Dockerfile build, domain
+  `staging.website.findmalek.engineer` (`certResolver: vercel`).
+- Build args: `NEXT_PUBLIC_APP_URL=https://staging.website.findmalek.engineer`
+  (canonical and `og:url` follow it) and `SITE_NOINDEX=1`.
+- Runtime: `OBS_ENVIRONMENT=staging`. Browser errors are tagged `staging` from
+  the hostname.
+- Public DNS for that name still falls through to the Vercel wildcard, so it
+  is not reachable from outside until a record points it at the box.
 
 ## PR previews
 
@@ -149,8 +160,9 @@ Without `DOKPLOY_URL`/`DOKPLOY_TOKEN` the preview job exits green with a note.
 
 ## Environment
 
-`env.ts` validates everything below; every secret is optional and the feature
-behind it degrades instead of failing the build or the container.
+`env.ts` validates the app's own variables; the music and observability ones
+below are read from `process.env` directly. Every secret is optional and the
+feature behind it degrades instead of failing the build or the container.
 
 | Variable | When | Without it |
 | --- | --- | --- |
@@ -164,10 +176,15 @@ behind it degrades instead of failing the build or the container.
 | `AI_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 |
 | `RXRESUME_API_KEY` | runtime | `/cv.pdf` redirects to the public Reactive Resume page |
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
+| `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`, `NAVIDROME_LISTENER` | runtime | no "listening now" pill or covers |
+| `NEXT_PUBLIC_GLITCHTIP_DSN` | build | no browser error reports |
+| `GLITCHTIP_DSN`, `APP_RELEASE` | runtime | no server error reports / no release tag on them |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces |
+| `OBS_ENVIRONMENT` | runtime | errors and traces are tagged with `NODE_ENV` |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
-revalidates every 5 minutes, so runtime secrets added later show up without a
+revalidates every hour, so runtime secrets added later show up without a
 rebuild.
 
 ## Cutting malekgarahellal.com over from Vercel
@@ -204,6 +221,11 @@ Order:
    (today it falls through to the Vercel wildcard).
 3. Wait for `dig +short www.malekgarahellal.com` to return the home IP, then
    check `https://www.malekgarahellal.com/api/health` and `/sitemap.xml`.
-4. Disable Vercel git deploys (Project → Settings → Git → disconnect, or
-   `git.deploymentEnabled: false`) so pushes stop building on Vercel. Keep the
+4. Before or with the flip, check `website-production`'s build arg
+   `NEXT_PUBLIC_APP_URL` is `https://www.malekgarahellal.com` (or unset):
+   `config/site.ts` builds canonical URLs, the sitemap and OG URLs from it,
+   so `website.findmalek.engineer` there would make that the canonical host.
+5. Disable Vercel git deploys (Project → Settings → Git → disconnect, or
+   `git.deploymentEnabled: false`, already in `vercel.json` but only read once
+   it reaches `main`) so pushes stop building on Vercel. Keep the
    Vercel project until the homelab has served traffic for a while.

@@ -37,6 +37,7 @@ if (!env.DOKPLOY_URL || !env.DOKPLOY_TOKEN) {
 const vars = [
   `NEXT_PUBLIC_APP_URL=${url}`,
   "SITE_NOINDEX=1",
+  "OBS_ENVIRONMENT=preview",
   env.PREVIEW_ENV ?? "",
 ]
   .join("\n")
