@@ -4,7 +4,7 @@ Three self-hosted tools on the home lab, each off until its env vars are set.
 
 | Tool | What it gets | Env |
 |---|---|---|
-| GlitchTip | Browser errors (`instrumentation-client.ts`, loaded when idle) and server errors (`onRequestError` in `instrumentation.ts`). Environment is `production`, `preview` or `development`. | `NEXT_PUBLIC_GLITCHTIP_DSN` (build arg), `GLITCHTIP_DSN`, `OBS_ENVIRONMENT` |
+| GlitchTip | Browser errors (`instrumentation-client.ts`, loaded when idle) and server errors (`onRequestError` in `instrumentation.ts`). Environment is `production`, `staging`, `preview` or `development`. | `NEXT_PUBLIC_GLITCHTIP_DSN` (build arg), `GLITCHTIP_DSN`, `OBS_ENVIRONMENT` |
 | OpenObserve | OpenTelemetry traces from the server: Next.js request spans and AI SDK spans per chat model call and tool step (`functionId: portfolio-chat`, through `@ai-sdk/otel` registered in `instrumentation.node.ts`). Prompts and outputs are not recorded. The endpoint is OpenObserve's `/api/<org>` base; the exporter appends `/v1/traces`. | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` |
 | Umami | Page views and the custom events below, counted only on the host the build is for (`data-domains` from `NEXT_PUBLIC_APP_URL`). Query strings are excluded (`data-exclude-search`), so blog searches and UTM tags never become page views. Previews report to a separate Umami site (`website preview`), production to `website`. | `NEXT_PUBLIC_UMAMI_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID` (build args) |
 
