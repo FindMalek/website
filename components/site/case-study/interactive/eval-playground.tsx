@@ -208,7 +208,7 @@ export function EvalPlayground() {
             !finished
               ? "bg-foreground/[0.04] text-muted-foreground"
               : failures
-                ? "bg-destructive/10 text-destructive"
+                ? "bg-destructive/10 text-destructive-text"
                 : "bg-signal-soft text-signal-text"
           )}
         >
