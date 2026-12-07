@@ -1,7 +1,7 @@
 import { llml } from "@zenbase/llml"
 import { allProjects, allWorks } from "content-collections"
 
-import { PageContext } from "@/types"
+import { ContributionPullRequest, PageContext } from "@/types"
 
 import { ABOUT_BIO, aboutSegmentsToText } from "@/config/about"
 import { BOOKS, CLIENTS, CONTRIBUTIONS, OVERVIEW_CARDS } from "@/config/consts"
@@ -13,6 +13,7 @@ import {
   type KnowledgeDocument,
 } from "@/lib/chatbot-search"
 import { getResumeData, type ResumeData } from "@/lib/get-resume-data"
+import { getContributionCounts } from "@/lib/github"
 import { getUserPlaylists } from "@/lib/spotify"
 
 type Project = (typeof allProjects)[number]
@@ -113,18 +114,32 @@ function getProjectsData() {
     }))
 }
 
-function getOpenSourceContributionsData() {
-  return CONTRIBUTIONS.filter(
-    (contribution) => contribution.pullRequests.length > 0
-  ).map((contribution) => ({
-    repository: contribution.repo,
-    mergedPullRequests: contribution.pullRequests.map((pullRequest) => ({
+async function getOpenSourceContributionsData() {
+  const countsFor = await getContributionCounts(CONTRIBUTIONS)
+  return CONTRIBUTIONS.map((contribution) => {
+    const describe = (pullRequest: ContributionPullRequest) => ({
       title: pullRequest.title,
       url: pullRequest.url ?? `${contribution.repo}/pull/${pullRequest.number}`,
       writeUp: pullRequest.post,
-    })),
-    note: contribution.archive?.note,
-  }))
+    })
+    const { merged, open } = countsFor(contribution)
+    return {
+      repository: contribution.repo,
+      mergedPullRequestCount: merged,
+      openPullRequestCount: open,
+      mergedPullRequests: contribution.pullRequests
+        .filter((pullRequest) => !pullRequest.open)
+        .map(describe),
+      openPullRequests: contribution.pullRequests
+        .filter((pullRequest) => pullRequest.open)
+        .map(describe),
+      note: contribution.archive?.note,
+    }
+  }).filter(
+    (contribution) =>
+      contribution.mergedPullRequests.length > 0 ||
+      contribution.openPullRequests.length > 0
+  )
 }
 
 function getPersonalData() {
@@ -149,12 +164,12 @@ function getPersonalData() {
       card.type === "text" ? `${card.text} (${card.subtext})` : card.story
     ).filter(Boolean),
     readingList: {
-      description: `The "Reading list" section at the bottom of my site shows ${BOOKS.length} books. That's the count to give when asked how many books I've read or am reading`,
+      description: `The "Reading" section near the end of my homepage lists ${BOOKS.length} books. That's the count to give when asked how many books I've read or am reading`,
       count: BOOKS.length,
       books: BOOKS.map((book) => ({
         title: book.title,
         author: book.author,
-        link: book.link,
+        note: book.note || undefined,
       })),
     },
     companiesIveWorkedWith: CLIENTS.map((client) =>
@@ -287,7 +302,8 @@ export async function searchPortfolio(
   topics: (typeof KNOWLEDGE_TOPICS)[number][]
 ) {
   const documents: KnowledgeDocument[] = []
-  const add = (title: string, url: string, data: unknown) => {
+  // No url when no public page shows the passage, so the bot can't cite one.
+  const add = (title: string, url: string | undefined, data: unknown) => {
     documents.push({ title, url, content: llml(data) })
   }
 
@@ -329,7 +345,7 @@ export async function searchPortfolio(
   if (topics.includes("about")) {
     add(
       "About Malek: biography, companies, photos and stories",
-      `${siteConfig.url}/#about`,
+      `${siteConfig.url}/#intro`,
       {
         bio: personal.bio,
         facts: personal.facts,
@@ -341,7 +357,7 @@ export async function searchPortfolio(
   if (topics.includes("books")) {
     add(
       "Books and reading list",
-      `${siteConfig.url}/#about`,
+      `${siteConfig.url}/#reading`,
       personal.readingList
     )
   }
@@ -381,7 +397,7 @@ export async function searchPortfolio(
     }
   }
   if (topics.includes("contributions")) {
-    for (const contribution of getOpenSourceContributionsData()) {
+    for (const contribution of await getOpenSourceContributionsData()) {
       add(
         `Open source contributions: ${contribution.repository}`,
         contribution.repository,
