@@ -53,6 +53,8 @@ export function GateLab() {
   const [note, setNote] = useState(PRESETS[0].note)
   const ref = useRef<HTMLDivElement>(null)
   const dragged = useRef(false)
+  const handleRef = useRef<HTMLSpanElement>(null)
+  const grab = useRef({ x: 0, y: 0 })
 
   const moveTo = (clientX: number, clientY: number) => {
     const rect = ref.current?.getBoundingClientRect()
@@ -95,11 +97,25 @@ export function GateLab() {
             data-cursor="Drag"
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId)
+              const handle = handleRef.current
+              if (handle?.contains(event.target as Node)) {
+                // Keep the finger where it grabbed the handle, no jump.
+                const r = handle.getBoundingClientRect()
+                grab.current = {
+                  x: event.clientX - (r.left + r.width / 2),
+                  y: event.clientY - (r.top + r.height / 2),
+                }
+                return
+              }
+              grab.current = { x: 0, y: 0 }
               moveTo(event.clientX, event.clientY)
             }}
             onPointerMove={(event) => {
               if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-                moveTo(event.clientX, event.clientY)
+                moveTo(
+                  event.clientX - grab.current.x,
+                  event.clientY - grab.current.y
+                )
               }
             }}
             onKeyDown={(event) => {
@@ -112,56 +128,75 @@ export function GateLab() {
               if (event.key === "ArrowDown")
                 setNoul((v) => Math.max(0, v - step))
             }}
-            className="border-glass-border focus-visible:ring-signal/40 relative aspect-square w-full touch-pan-y select-none overflow-hidden rounded-xl border outline-none focus-visible:ring-2 sm:aspect-[4/3]"
+            // The pad lets vertical swipes scroll the page on phones; the
+            // handle below is touch-none so it drags on both axes.
+            className="focus-visible:ring-signal/40 relative aspect-square w-full touch-pan-y select-none rounded-xl outline-none focus-visible:ring-2 sm:aspect-[4/3]"
           >
-            {/* Shown region: score >= 0.3 and (noul >= 0.5 or score >= 0.9). */}
-            <div
-              className="bg-signal-soft absolute"
-              style={{
-                left: `${MIN_SCORE * 100}%`,
-                right: 0,
-                top: 0,
-                bottom: `${THRESHOLD * 100}%`,
-              }}
-            />
-            <div
-              className="bg-signal-soft absolute"
-              style={{
-                left: `${STRONG * 100}%`,
-                right: 0,
-                top: `${(1 - THRESHOLD) * 100}%`,
-                bottom: 0,
-              }}
-            />
+            <div className="border-glass-border absolute inset-0 overflow-hidden rounded-xl border">
+              {/* Shown region: score >= 0.3 and (noul >= 0.5 or score >= 0.9). */}
+              <div
+                className="bg-signal-soft absolute"
+                style={{
+                  left: `${MIN_SCORE * 100}%`,
+                  right: 0,
+                  top: 0,
+                  bottom: `${THRESHOLD * 100}%`,
+                }}
+              />
+              <div
+                className="bg-signal-soft absolute"
+                style={{
+                  left: `${STRONG * 100}%`,
+                  right: 0,
+                  top: `${(1 - THRESHOLD) * 100}%`,
+                  bottom: 0,
+                }}
+              />
+              <span
+                className="border-signal/40 absolute inset-y-0 border-l border-dashed"
+                style={{ left: `${MIN_SCORE * 100}%` }}
+              />
+              <span
+                className="border-signal/40 absolute inset-y-0 border-l border-dashed"
+                style={{ left: `${STRONG * 100}%` }}
+              />
+              <span
+                className="border-signal/40 absolute inset-x-0 border-t border-dashed"
+                style={{ top: `${(1 - THRESHOLD) * 100}%` }}
+              />
+              <span className="text-faint-foreground absolute bottom-1.5 right-2 font-mono text-[0.625rem]">
+                top score →
+              </span>
+              <span className="text-faint-foreground absolute left-2 top-1.5 font-mono text-[0.625rem]">
+                ↑ match confidence
+              </span>
+            </div>
+            {/* Outside the clipped layer so the 44px hit area survives at the edges. */}
             <span
-              className="border-signal/40 absolute inset-y-0 border-l border-dashed"
-              style={{ left: `${MIN_SCORE * 100}%` }}
-            />
-            <span
-              className="border-signal/40 absolute inset-y-0 border-l border-dashed"
-              style={{ left: `${STRONG * 100}%` }}
-            />
-            <span
-              className="border-signal/40 absolute inset-x-0 border-t border-dashed"
-              style={{ top: `${(1 - THRESHOLD) * 100}%` }}
-            />
-            <span className="text-faint-foreground absolute bottom-1.5 right-2 font-mono text-[0.625rem]">
-              top score →
-            </span>
-            <span className="text-faint-foreground absolute left-2 top-1.5 font-mono text-[0.625rem]">
-              ↑ match confidence
-            </span>
-            <span
-              className={cn(
-                "absolute size-4 -translate-x-1/2 translate-y-1/2 rounded-full border-2 shadow-lg transition-colors",
-                visible
-                  ? "bg-signal border-background"
-                  : "bg-background border-foreground/50"
-              )}
+              ref={handleRef}
+              data-gate-handle=""
+              className="absolute flex size-11 -translate-x-1/2 translate-y-1/2 cursor-grab touch-none items-center justify-center rounded-full active:cursor-grabbing"
               style={{ left: `${score * 100}%`, bottom: `${noul * 100}%` }}
-            />
+            >
+              <span
+                className={cn(
+                  "absolute inset-1.5 rounded-full border transition-colors",
+                  visible
+                    ? "border-signal/50 bg-signal/10"
+                    : "border-foreground/25 bg-foreground/5"
+                )}
+              />
+              <span
+                className={cn(
+                  "relative size-4 rounded-full border-2 shadow-lg transition-colors",
+                  visible
+                    ? "bg-signal border-background"
+                    : "bg-background border-foreground/50"
+                )}
+              />
+            </span>
           </div>
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-6 flex flex-wrap gap-1.5">
             {PRESETS.map((preset) => (
               <button
                 key={preset.label}
