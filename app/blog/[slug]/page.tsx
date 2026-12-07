@@ -19,7 +19,6 @@ import { formatPostDate } from "@/lib/format-post-date"
 
 import { ArticleContent } from "@/components/app/article-content"
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
-import { PostCover } from "@/components/blog/post-cover"
 import { PostPager } from "@/components/blog/post-pager"
 import { PostToolbar } from "@/components/blog/post-toolbar"
 import { Badge } from "@/components/ui/badge"
@@ -93,7 +92,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     updatedAt,
     tags,
     status,
-    image,
     readingTimeMinutes,
     html,
   } = post
@@ -190,23 +188,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </ul>
           )}
         </div>
-
-        {image && (
-          <div className="relative mt-10 overflow-hidden rounded-[22px] p-2.5 sm:p-3">
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,var(--signal-soft),transparent_60%),linear-gradient(to_bottom,color-mix(in_oklch,var(--foreground)_6%,transparent),color-mix(in_oklch,var(--foreground)_2%,transparent))]"
-            />
-            <div className="relative">
-              <PostCover
-                post={post}
-                priority
-                sizes="(min-width: 680px) 640px, 100vw"
-                className="rounded-[14px]"
-              />
-            </div>
-          </div>
-        )}
 
         <ArticleContent className="blog-prose prose prose-gray mt-12 max-w-none pb-12">
           <MDXContent code={html} components={POST_MDX_COMPONENTS} />
