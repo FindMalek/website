@@ -1,6 +1,6 @@
 ---
 id: 16
-image: "/project/ceraghit.webp"
+image: "/project/ceraghit.jpg"
 name: "Ceraghit"
 overview: "An online shop I built as a freelancer for Ceraghit Creation, a ceramics studio in Tunisia. A storefront in French, English and Arabic, an owner dashboard made for a phone, an api with a REST mirror, and a full preview environment for every pull request."
 status: "published"
@@ -21,7 +21,7 @@ chips: ["3 languages", "Dinar and euro prices", "Phone-first dashboard", "Previe
 
 Ceraghit Creation is the ceramics studio of Sabri Ghit in Tunisia: terracotta sculptures and objects modelled by hand, curda seca tiles, votive lamps, bas-reliefs, unique pieces. He sells to people in Tunisia and to people abroad, and he runs everything from his phone.
 
-So the repo is three apps. A storefront in French, English and Arabic. An owner dashboard that works on a phone. An api behind both. The code is public on [GitHub](https://github.com/FindMalek/ceraghit), the shop is at [ceraghit.com](https://ceraghit.com), and a copy with demo data runs on my home lab at [ceraghit.findmalek.engineer](https://ceraghit.findmalek.engineer). Every screenshot here comes from that demo copy or a local run with the demo seed. No real customer is in any of them.
+So the repo is three apps. A storefront in French, English and Arabic. An owner dashboard that works on a phone. An api behind both. The code is public on [GitHub](https://github.com/FindMalek/ceraghit), the shop was deployed at [ceraghit.com](https://ceraghit.com), and a copy with demo data runs on my home lab at [ceraghit.findmalek.engineer](https://ceraghit.findmalek.engineer). Every screenshot here comes from that demo copy or a local run with the demo seed. No real customer is in any of them.
 
 ## My role
 
@@ -45,42 +45,60 @@ So the repo is three apps. A storefront in French, English and Arabic. An owner 
 
 <ShotSwitch
   options={[
-    { label: "From Tunisia · DT", src: "/project/ceraghit/product.webp", alt: "The Medusa bas-relief product page on desktop, priced 410 DT, with a photo gallery on the left and material, technique and dimensions on the right.", note: "From Tunisia: the price in dinars." },
-    { label: "From abroad · €", src: "/project/ceraghit/product-eur.webp", alt: "The same Medusa product page in English, priced 120 euros.", note: "From abroad: the second price the owner typed, not a conversion." },
+    { label: "Tunisia", src: "/project/ceraghit/product-tn-desktop.webp", alt: "The Medusa bas-relief product page on desktop, priced 410 DT.", note: "From Tunisia: 410 DT." },
+    { label: "France", src: "/project/ceraghit/product-abroad-desktop.webp", alt: "The same Medusa product page, priced 120 euros.", note: "From France: 120 €, the second price the owner typed." },
   ]}
 />
 
 **Every page has its own social card.** Each page gets a generated 1200x630 Open Graph image in all three languages ([#89](https://github.com/FindMalek/ceraghit/pull/89)). Arabic cards use Tajawal, because the renderer can't read the shaping tables of Amiri, the font the site uses.
 
-
-
 ## Checkout and the dashboard
 
-<OrderJourney />
+Tunisia pays cash on delivery, in dinars. Abroad pays by bank transfer, in euros.
 
-Tunisia pays cash on delivery, in dinars only. Other countries pay by bank transfer: the account is on the order page and in the confirmation email, and the owner marks the order paid when the money arrives. The owner turns each method on or off in the dashboard ([#204](https://github.com/FindMalek/ceraghit/pull/204)), and the page refuses a save that leaves Tunisia or abroad with no way to pay.
-
-
-The owner is not a developer and he's on his phone. The dashboard is phone first, with a tab bar and badges ([#86](https://github.com/FindMalek/ceraghit/pull/86)), call and WhatsApp buttons on every order ([#88](https://github.com/FindMalek/ceraghit/pull/88)), sales per currency, a media library, invoices ([#242](https://github.com/FindMalek/ceraghit/pull/242)), an onboarding wizard and tutorial videos. All of it is in French.
-
-<Gallery
-  title="From cart to paid"
-  items={[
-    { src: "/project/ceraghit/add-to-cart.gif", alt: "Adding the Medusa bas-relief to the cart: the button is clicked and a cart drawer slides in with the piece and the subtotal.", caption: "Add to cart, local run with the demo seed.", aspect: 1.47 },
-    { src: "/project/ceraghit/checkout-transfer.webp", alt: "The checkout page from France, in euros: the delivery address form, a summary with a total of 286.5 euros, and bank transfer as the only payment method.", caption: "Checkout from France. Bank transfer is the only option abroad.", aspect: 1.6 },
-    { src: "/project/ceraghit/dashboard-mark-paid.gif", alt: "On a phone, the owner opens a pending transfer order, taps Mark paid, picks the method in a confirmation sheet and confirms. The order moves to paid.", caption: "The owner confirms a transfer by hand, audited (#250).", aspect: 0.72 },
-    { src: "/project/ceraghit/dashboard-phones.webp", alt: "The owner dashboard on two phones.", caption: "The dashboard is phone first, in French.", aspect: 1.6 },
-    { src: "/project/ceraghit/phones-ar.webp", alt: "The storefront in Arabic on phones.", caption: "The storefront in Arabic on a phone.", aspect: 1.6 },
+<PhonePair
+  label="Checkout"
+  screens={[
+    { src: "/project/ceraghit/checkout-tn-phone.webp", alt: "The checkout on a phone from Tunisia: cash on delivery is the only payment method, total 410 DT with free delivery.", title: "From Tunisia", caption: "Cash on delivery, in dinars." },
+    { src: "/project/ceraghit/checkout-abroad-phone.webp", alt: "The checkout on a phone from France: bank transfer is the only payment method, total 286.5 euros with delivery.", title: "From France", caption: "Bank transfer, in euros." },
   ]}
 />
 
+<PhoneClip
+  src="/project/ceraghit/cart-to-checkout.mp4"
+  poster="/project/ceraghit/cart-to-checkout.webp"
+  label="On a phone, the Medusa piece is added to the cart, the cart drawer opens, then the checkout picks France and offers bank transfer."
+  title="Add to cart, then checkout"
+  caption="From France, local run with the demo seed."
+/>
+
+The owner runs the shop from his phone, in French ([#86](https://github.com/FindMalek/ceraghit/pull/86), [#88](https://github.com/FindMalek/ceraghit/pull/88)). Invoices ([#242](https://github.com/FindMalek/ceraghit/pull/242)), a media library and tutorial videos are there too.
+
+<PhonePair
+  label="The owner's phone"
+  screens={[
+    { src: "/project/ceraghit/dash-orders.webp", alt: "The dashboard orders list on a phone: a pending transfer order on top, a tab bar with badges at the bottom.", title: "Orders", caption: "Badges in the tab bar." },
+    { src: "/project/ceraghit/dash-order.webp", alt: "An order opened on a phone, with Call, WhatsApp and Write buttons under the buyer, and Mark paid at the bottom.", title: "One order", caption: "Call or WhatsApp the buyer." },
+  ]}
+/>
+
+<PhonePair
+  label="A bank transfer"
+  screens={[
+    { src: "/project/ceraghit/order-abroad-phone.webp", alt: "The buyer's order page from France: order reserved, pay before a date, and the demo bank details.", title: "The buyer", caption: "Bank details and the reference." },
+    { src: "/project/ceraghit/dash-mark-paid.webp", alt: "The owner's confirmation sheet on a phone: confirm the payment received, 286.5 euros, received by bank transfer.", title: "The owner", caption: "Confirms the money arrived." },
+  ]}
+/>
+
+<PhoneClip
+  src="/project/ceraghit/mark-paid.mp4"
+  poster="/project/ceraghit/mark-paid.webp"
+  label="On a phone, the owner opens the pending transfer order, taps Mark paid, confirms, and the order shows as paid in the list."
+  title="Marking a transfer paid"
+  caption="By hand, and audited (#250)."
+/>
+
 ## Key decisions
-
-Two of them shape every order, so here they are as one small machine. Pick a country, then try to switch a payment method off:
-
-<CheckoutSimulator />
-
-<Decisions>
 
 <Decision
   n={1}
@@ -91,6 +109,14 @@ Two of them shape every order, so here they are as one small machine. Pick a cou
   tradeoff="The owner types two prices per piece. Production ignores the currency cookie. Local runs and previews read it, so I can test both."
 />
 
+<PhonePair
+  label="Two prices"
+  screens={[
+    { src: "/project/ceraghit/dash-prices.webp", alt: "The Medusa product in the dashboard: a required price in dinars, 410, and a required price in euros, 120.", title: "Two required prices", caption: "Typed by the owner." },
+    { src: "/project/ceraghit/dash-overview.webp", alt: "The dashboard overview on a phone, with demo data: sales in dinars and sales in euros in separate tiles.", title: "Never added up", caption: "Sales per currency, demo data." },
+  ]}
+/>
+
 <Decision
   n={2}
   title="No card payment in production"
@@ -99,6 +125,16 @@ Two of them shape every order, so here they are as one small machine. Pick a cou
   chose="Cash on delivery in Tunisia and bank transfer abroad, confirmed by the owner. I removed Konnect in #506, and the api now refuses to boot in production with online payments on."
   tradeoff="Transfers are confirmed by hand. A paid status only comes from the gateway, which the api re-asks, or from the owner through an audited action."
 />
+
+<PhonePair
+  label="Payment methods"
+  screens={[
+    { src: "/project/ceraghit/payments-off.webp", alt: "The payments settings on a phone: card and Payoneer off, cash on delivery on, bank transfer switched off.", title: "Transfer switched off", caption: "Nothing left for abroad." },
+    { src: "/project/ceraghit/payments-refused.webp", alt: "The same page after tapping Save: an error says at least one payment method must stay on for abroad.", title: "Save refused", caption: "Abroad needs a way to pay (#204)." },
+  ]}
+/>
+
+<Decisions>
 
 <Decision
   n={3}

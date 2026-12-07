@@ -1,7 +1,7 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { PhonePair } from "@/components/site/case-study/interactive/phone-pair"
 import {
   CaseVideo,
-  CheckoutSimulator,
   Compare,
   EvalPlayground,
   Gallery,
@@ -9,7 +9,6 @@ import {
   GuessTerminal,
   LiveEmbed,
   LocationRace,
-  OrderJourney,
   ProviderSwitch,
   ShotSwitch,
   TraceExplorer,
@@ -168,9 +167,8 @@ export const CASE_MDX_COMPONENTS = {
   CaseVideo,
   GateLab,
   ProviderSwitch,
-  CheckoutSimulator,
-  OrderJourney,
   ShotSwitch,
+  PhonePair,
   Gallery,
   GuessTerminal,
   EvalPlayground,
