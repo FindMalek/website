@@ -175,7 +175,7 @@ export function CheckoutSimulator() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.35 }}
                 role="alert"
-                className="bg-destructive/10 text-destructive mt-3 rounded-lg px-3 py-2 text-[0.75rem] leading-snug"
+                className="bg-destructive/10 text-destructive-text mt-3 rounded-lg px-3 py-2 text-[0.75rem] leading-snug"
               >
                 {refused}
               </motion.p>
