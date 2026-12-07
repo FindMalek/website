@@ -215,6 +215,8 @@ const DraftInput = memo(function DraftInput({
       onKeyDown={(e) => {
         if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
           e.preventDefault()
+          // Only the Stop button interrupts a reply.
+          if (readOnly) return
           e.currentTarget.form?.requestSubmit()
         }
       }}
@@ -299,6 +301,7 @@ export function Dock() {
   const startOver = () => {
     const chat = session.get()
     if (chat) draft.set(chat.startOver().slice(0, MAX_MESSAGE_LENGTH))
+    inputRef.current?.focus()
   }
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -501,7 +504,10 @@ export function Dock() {
                     chatErrorKind(error) === "retry"
                       ? {
                           label: "Retry",
-                          onClick: () => session.get()?.retry(),
+                          onClick: () => {
+                            session.get()?.retry()
+                            inputRef.current?.focus()
+                          },
                         }
                       : chatErrorKind(error) === "invalid"
                         ? { label: "Start over", onClick: startOver }
