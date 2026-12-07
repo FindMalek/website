@@ -23,19 +23,48 @@ skills:
     "TurboRepo",
     "pnpm",
   ]
+eyebrow: "Jobflow GmbH · Full-time"
+role: "Senior full-stack engineer, AI systems"
+timeline: "September 2024 to now"
+chips: ["AI pipelines", "Braintrust evals", "Feature-flag rollout", "PostGIS", "332 merged PRs"]
 ---
 
-### Jobflow: AI pipelines for recruiting
+## Overview
 
 Jobflow is a recruiting platform. I work on the AI side: the pipelines that read recruiter and candidate conversations and turn them into actions on the platform. Most of this is in one large monorepo, so I describe the work at the level of what it does, not how the company's systems are named.
 
+## My role
+
+<RoleTable
+  owned="The interview analyzer refactor, the task extractor, the no-show detector, the Braintrust eval and tracing setup, the location search fix and the CV and cover letter smoke tests."
+  workedWith="Other contributors to the same monorepo, 47 by commit count, me included."
+/>
+
 ## Interview confirmation and task extraction
+
+Here it is in the real app. A recruiter writes "let's meet at my office tomorrow at 9am", and a moment later the candidate's iPhone shows a confirmed interview and a task, both created by the pipeline:
+
+<CaseVideo
+  src="/work/jobflow/ai-tasks.mp4"
+  webm="/work/jobflow/ai-tasks.webm"
+  poster="/work/jobflow/ai-tasks-poster.webp"
+  label="Jobflow: a recruiter message becomes an interview and a task in the iOS app"
+  caption="Recorded on a Jobflow preview environment with anonymized data, shared with Jobflow's permission."
+/>
+
+<PhonePair
+  label="On the candidate's iPhone"
+  screens={[
+    { src: "/work/jobflow/ios-task.webp", alt: "The candidate's chat in the Jobflow iOS app with the task the AI created and a button to accept the interview.", title: "The task", caption: "Created from the recruiter's message, with a deadline." },
+    { src: "/work/jobflow/ios-calendar.webp", alt: "The interview detail sheet in the Jobflow iOS app: confirmed, 09:00 to 10:00, at the recruiter's office, bring CV and ID.", title: "The interview", caption: "Confirmed, timed, and with what to bring." },
+  ]}
+/>
+
+![High-level flow of the message analysis: a recruiter and candidate conversation goes into an interview analyzer and a task extractor. The interview analyzer drives interviews, calendar entries and notifications. The task extractor drives tasks with reminders. Evals and traces cover both analyzers.](/work/jobflow/message-analysis-flow.svg)
 
 The interview analyzer reads a conversation and decides whether an interview was confirmed, moved or missed. When it is confirmed, the platform creates the interview, updates the calendar and sends the notifications. I refactored the analyzer into a pure workflow step and built OCR evals for interview PDFs. I also built the no-show detector and later hardened it with scheduling validation.
 
 The task extractor turns recruiter messages into structured tasks with reminders, and marks a task finished when a later message resolves it. It was built eval first: the PR that introduced the full task shape also introduced the scoring for it.
-
-![High-level flow of the message analysis: a recruiter and candidate conversation goes into an interview analyzer and a task extractor. The interview analyzer drives interviews, calendar entries and notifications. The task extractor drives tasks with reminders. Evals and traces cover both analyzers.](/work/jobflow/message-analysis-flow.svg)
 
 Both pipelines were rolled out behind a feature flag. After the rollout I deleted the retired v1 to v3 code, about 16,000 lines, so there is one pipeline to maintain.
 
@@ -43,11 +72,21 @@ Both pipelines were rolled out behind a feature flag. After the rollout I delete
 
 The AI services have fixture datasets and run in Braintrust. I set up the project layout, the shared sampling, nested trace spans so one conversation reads as one tree, and an end-to-end chain eval scored by an LLM judge. The same evals were used to decide a model change: non-sensitive prompts moved to a cheaper model after the evals.
 
+Here is the idea in miniature. Pick the candidate prompt and run it: it reads most messages right, but the gate still blocks it.
+
+<EvalPlayground />
+
+And this is the shape of one run as a trace, with illustrative timings, one span per step:
+
+<TraceExplorer />
+
 I also wrote the prompts and eval datasets for scraping and importing job data, using realistic page noise, and extended the extraction for scraped companies.
 
 ## Search that stopped being slow
 
 The admin tool that estimates how many users and teams are within a distance of a job location was slow. I measured it with a benchmark script on a near-production clone, then replaced the per-row distance calculation with a PostGIS geography column and a partial GIST index. On that data the estimate went from about 90 seconds to about 100 milliseconds. The change also added input validation for coordinates, smaller responses and integration tests.
+
+<LocationRace />
 
 ## CV and cover letter rendering
 
@@ -55,6 +94,15 @@ CV and cover letter PDFs had a stretch of about ten rendering fixes in three mon
 
 ## By the numbers
 
-- 332 merged pull requests, 315 pull requests reviewed.
-- Top 10 of 47 contributors by commit count.
-- Numbers are from the git and GitHub history of the monorepo.
+<Stats
+  items={[
+    { value: "332", label: "merged pull requests", detail: "From the monorepo's GitHub history." },
+    { value: "315", label: "pull requests reviewed", detail: "Reviews matter as much as my own PRs on a 47-person repo." },
+    { value: "~16k", label: "lines of retired pipeline code deleted", detail: "The v1 to v3 pipelines, removed after the flagged rollout." },
+    { value: "~100 ms", label: "location estimate, down from about 90 s", detail: "PostGIS geography column plus a partial GIST index." },
+  ]}
+/>
+
+Top 10 of 47 contributors by commit count. Numbers are from the git and GitHub history of the monorepo.
+
+Details beyond this are private.

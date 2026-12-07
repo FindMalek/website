@@ -1,5 +1,6 @@
 import { allProjects, allWorks } from "content-collections"
 
+import { siteConfig } from "@/config/site"
 import { getVisiblePosts } from "@/lib/blog"
 
 export default async function sitemap() {
@@ -8,22 +9,28 @@ export default async function sitemap() {
 
     const baseUrls = [
       {
-        url: "https://www.findmalek.com/",
+        url: `${siteConfig.url}/`,
         lastModified: currentDate,
         changeFrequency: "weekly",
         priority: 1,
       },
+      {
+        url: `${siteConfig.url}/archive`,
+        lastModified: currentDate,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      },
     ]
 
     const workUrls = allWorks.map((work) => ({
-      url: `https://www.findmalek.com${work.href}`,
+      url: `${siteConfig.url}${work.href}`,
       lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.7,
     }))
 
     const projectUrls = allProjects.map((project) => ({
-      url: `https://www.findmalek.com${project.href}`,
+      url: `${siteConfig.url}${project.href}`,
       lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.7,
@@ -31,13 +38,13 @@ export default async function sitemap() {
 
     const blogUrls = [
       {
-        url: "https://www.findmalek.com/blog",
+        url: `${siteConfig.url}/blog`,
         lastModified: currentDate,
         changeFrequency: "weekly",
         priority: 0.8,
       },
       ...getVisiblePosts().map((post) => ({
-        url: `https://www.findmalek.com${post.href}`,
+        url: `${siteConfig.url}${post.href}`,
         lastModified: post.updatedAt ?? post.publishedAt,
         changeFrequency: "monthly",
         priority: 0.7,

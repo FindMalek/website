@@ -143,48 +143,8 @@ export const CLIENTS: Client[] = [
     logo: "/clients/real-reach.png",
   },
   {
-    name: "OpenStatus",
-    logo: "/clients/open-status.png",
-    href: "https://www.openstatus.dev",
-  },
-  {
-    name: "Ultrabeam",
-    logo: "/clients/ultabeam.png",
-    href: "https://www.ultrabeam.app",
-  },
-  {
-    name: "Lead Insight",
-    logo: "/clients/leadinsight.svg",
-    href: "https://lead-insight.vercel.app",
-  },
-  {
-    name: "Waste Not",
-    href: "https://waste-not.findmalek.com/",
-  },
-  {
     name: "Thryve",
     logo: "/clients/thryve.png",
-  },
-  {
-    name: "Magic UI",
-    logo: "/clients/magic-ui.png",
-    href: "https://magicui.design",
-  },
-  {
-    name: "Karhba Go",
-    logo: "/clients/karhba-go.ico",
-  },
-  {
-    name: "StageUp",
-    logo: "/clients/stageup.ico",
-    href: "https://stage-up.vercel.app/",
-  },
-  {
-    name: "Luna",
-  },
-  {
-    name: "MotionEMR",
-    href: "https://motionemr.com",
   },
   {
     name: "Kachouri",
@@ -195,11 +155,6 @@ export const CLIENTS: Client[] = [
     name: "Sa7abox",
     href: "https://www.sa7abox.com",
     logo: "/clients/sa7abox.svg",
-  },
-  {
-    name: "Glance",
-    logo: "/clients/glance.png",
-    href: "https://tryglance.app",
   },
 ]
 
@@ -231,6 +186,21 @@ export const REPOSITORIES = [
 // Merged upstream PRs only, ordered by how substantial the work was. A repo
 // with no listed PRs stays hidden until one lands.
 export const CONTRIBUTIONS: Contribution[] = [
+  {
+    repo: "https://github.com/hamzaamry/hevier",
+    pullRequests: [
+      { number: 25, title: "chore(repo): move to pnpm and turborepo" },
+      { number: 34, title: "fix(sync): swap restore safely" },
+      { number: 30, title: "fix(sync): lock sync and restore" },
+      { number: 29, title: "fix(sync): confirm pairing host" },
+      { number: 33, title: "perf(stats): skip old sets" },
+      { number: 20, title: "fix(db): make migrations atomic" },
+      { number: 21, title: "fix(backup): recover interrupted commit" },
+      { number: 24, title: "fix(import): handle lbs and bad rows" },
+      { number: 23, title: "fix(records): exclude warm-up sets" },
+      { number: 22, title: "fix(stats): guard chart scale NaN" },
+    ],
+  },
   {
     // Databuddy went closed source in 2026, so the upstream repo and its PR
     // pages return 404. `repo` is my public fork and each PR links to its
@@ -284,10 +254,6 @@ export const CONTRIBUTIONS: Contribution[] = [
       { number: 20, title: "Feat/submission" },
       { number: 19, title: "Chore/secure api" },
     ],
-  },
-  {
-    repo: "https://github.com/midday-ai/midday",
-    pullRequests: [{ number: 39, title: "Typesafe theme-switch" }],
   },
   {
     repo: "https://github.com/withtally/tally-zero",

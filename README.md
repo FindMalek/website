@@ -1,4 +1,4 @@
-![](/public/og.png)
+![](assets/og/galaxy-readme.png)
 
 # 💫 [Malek Gara-Hellal](https://www.findmalek.com)
 

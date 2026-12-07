@@ -73,18 +73,26 @@ export function getPostMarkdownUrl(post: Pick<Post, "href">) {
   return `${getPostUrl(post)}.md`
 }
 
-export function getPostImageUrl(post: Pick<Post, "image">) {
+// Posts without a hand-made cover get the generated card from
+// app/blog/[slug]/og/route.tsx.
+export function getPostImageUrl(post: Pick<Post, "image" | "href">) {
   return post.image
     ? `${siteConfig.url}${post.image}`
-    : siteConfig.images.default
+    : `${getPostUrl(post)}/og`
 }
 
 // Root-relative links and images are made absolute so the markdown still
 // resolves when it's pasted into a chat or fetched by an agent. MDX comments
-// ({/* TODO(...) */}) are author notes, so they never reach that markdown.
+// ({/* TODO(...) */}) are author notes, and interactive blocks
+// (<SpecSlicer />, <Frame>...</Frame>) only make sense on the page, so
+// neither reaches that markdown.
 export function getPostMarkdown(post: Post) {
   const body = post.content
     .replace(/\{\/\*[\s\S]*?\*\/\}\n*/g, "")
+    // A sentence ending in ":" right before a block only introduces it.
+    .replace(/^[^\n]*:[ \t]*\n\n(?=<[A-Z])/gm, "")
+    .replace(/^<([A-Z][A-Za-z0-9]*)\b[^]*?<\/\1>\n*/gm, "")
+    .replace(/^<[A-Z][A-Za-z0-9]*\b[^]*?\/>\n*/gm, "")
     .trim()
     .replace(/(\]\()\/(?!\/)/g, `$1${siteConfig.url}/`)
 

@@ -7,19 +7,13 @@
 # Runs on every push to main and every PR: install once, then lint and build
 # in parallel jobs so a lint failure doesn't hide a build failure.
 #
-# build uses Turborepo's remote cache (Vercel-backed) when TURBO_TOKEN is set,
-# so a build with no relevant source changes skips re-building entirely.
-# Requires:
-#   - repo secret TURBO_TOKEN: a Vercel access token (vercel.com/account/tokens)
-#   - repo variable TURBO_TEAM: findmalek-team
-# Without them, turbo silently falls back to local-only caching.
+# build uses Turborepo's remote cache when TURBO_TOKEN and TURBO_TEAM are set
+# (any Turborepo remote cache works, e.g. a self-hosted one on the-keep);
+# without them turbo silently falls back to local-only caching.
 #
-# SKIP_ENV_VALIDATION only skips this app's zod env schema check — the
-# homepage still makes live calls at build time (Spotify playlists via
-# actions/spotify.ts, GitHub contributions) during static generation, which
-# throw and fail the build if those credentials aren't real. So the build job
-# also needs the actual server secrets below (read-only tokens are enough)
-# for `next build` to successfully prerender "/".
+# The build needs no secrets: Spotify, GitHub, Resend, chat and logo.dev all
+# degrade when their keys are missing (see docs/deploy.md), same as the
+# Docker build.
 
 name: CI
 
@@ -28,12 +22,20 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
     steps:
+      # React Doctor needs the merge base with the PR base branch to report
+      # only the issues a PR introduces. blob:none keeps the full history cheap.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -41,14 +43,22 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: pnpm exec turbo run lint --filter=@findmalek/website
+        run: pnpm lint
+
+      # Fails only on new error-level issues. The doctor script passes
+      # --no-score and --no-supply-chain, so the run stays offline.
+      - name: React Doctor
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: pnpm run doctor --blocking error --scope changed --base "origin/$BASE_REF"
 
   build:
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
@@ -59,12 +69,6 @@ jobs:
       NODE_ENV: production
       NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
       NEXT_PUBLIC_LOGO_DEV_TOKEN: ${{ secrets.NEXT_PUBLIC_LOGO_DEV_TOKEN }}
-      SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-      SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-      SPOTIFY_USER_ID: ${{ secrets.SPOTIFY_USER_ID }}
-      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -75,7 +79,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install dependencies

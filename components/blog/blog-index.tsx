@@ -5,13 +5,17 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 
 import type { PostSummary } from "@/lib/blog"
-import { cn } from "@/lib/utils"
 
-import { PostCard } from "@/components/blog/post-card"
 import { Icons } from "@/components/shared/icons"
+import { WritingList } from "@/components/site/writing-list"
 import { Button } from "@/components/ui/button"
 
-const PAGE_SIZE = 8
+const PAGE_SIZE = 12
+const dateFormat = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+})
 const SEARCH_PARAM = "q"
 
 interface BlogIndexProps {
@@ -46,7 +50,15 @@ function matchesQuery(post: PostSummary, terms: string[]) {
   return terms.every((term) => haystack.includes(term))
 }
 
+let syncTimer: ReturnType<typeof setTimeout> | undefined
+
+// Debounced so typing doesn't rewrite the URL on every keystroke.
 function syncQueryToUrl(query: string) {
+  clearTimeout(syncTimer)
+  syncTimer = setTimeout(() => writeQueryToUrl(query), 500)
+}
+
+function writeQueryToUrl(query: string) {
   const url = new URL(window.location.href)
   if (query) {
     url.searchParams.set(SEARCH_PARAM, query)
@@ -133,14 +145,14 @@ function BlogIndexView({
 
   return (
     <>
-      <div role="search" className="screen-line-bottom p-2">
+      <div role="search" className="mb-6">
         <label htmlFor="blog-search" className="sr-only">
           Search posts
         </label>
         <div className="relative">
           <Icons.search
             aria-hidden
-            className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2"
+            className="text-muted-foreground pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2"
           />
           <input
             ref={inputRef}
@@ -161,7 +173,7 @@ function BlogIndexView({
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="search"
-            className="border-input bg-background placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-10 w-full rounded-lg border pl-9 pr-10 text-base outline-none transition-[border-color,box-shadow] focus-visible:ring-[3px] sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+            className="glass placeholder:text-faint-foreground focus-visible:ring-signal/40 h-11 w-full rounded-full pl-10 pr-10 text-base outline-none transition-[box-shadow] focus-visible:ring-2 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -219,26 +231,24 @@ function BlogIndexView({
           )}
         </div>
       ) : (
-        <ul className="grid sm:grid-cols-2">
-          {visiblePosts.map((post, index) => (
-            <li
-              key={post.href}
-              className={cn(
-                "border-line p-2 sm:odd:border-r",
-                "max-sm:[&:not(:first-child)]:screen-line-top sm:[&:nth-child(2n+3)]:screen-line-top"
-              )}
-            >
-              <PostCard post={post} priority={index < 2} />
-            </li>
-          ))}
-        </ul>
+        <WritingList
+          showExcerpt
+          posts={visiblePosts.map((post) => ({
+            href: post.href,
+            title:
+              post.status === "draft" ? `${post.title} (draft)` : post.title,
+            date: post.publishedAt,
+            dateLabel: dateFormat.format(new Date(post.publishedAt)),
+            excerpt: post.excerpt,
+            image: post.image,
+            imageAlt: post.imageAlt,
+            meta: `${post.readingTimeMinutes} min`,
+          }))}
+        />
       )}
 
       {hasMore && (
-        <div
-          ref={sentinelRef}
-          className="screen-line-top flex justify-center p-4"
-        >
+        <div ref={sentinelRef} className="flex justify-center p-4">
           <Button variant="outline" size="sm" onClick={showMore}>
             Show more posts
           </Button>
@@ -247,7 +257,7 @@ function BlogIndexView({
 
       {!trimmedQuery && posts.length > PAGE_SIZE && (
         <noscript>
-          <ul className="screen-line-top flex flex-col gap-2 p-4 text-sm">
+          <ul className="flex flex-col gap-2 p-4 text-sm">
             {posts.slice(PAGE_SIZE).map((post) => (
               <li key={post.href}>
                 <Link href={post.href} className="link-underline">

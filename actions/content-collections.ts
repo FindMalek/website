@@ -26,6 +26,11 @@ const workFrontmatterSchema = z.object({
   link: z.url().optional(),
   href: z.string(),
   skills: z.array(z.string()).optional(),
+  eyebrow: z.string().optional(),
+  role: z.string().optional(),
+  timeline: z.string().optional(),
+  platform: z.string().optional(),
+  chips: z.array(z.string()).optional(),
 })
 
 const projectFrontmatterSchema = z.object({
@@ -40,6 +45,11 @@ const projectFrontmatterSchema = z.object({
   tags: z.array(z.string()).optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
+  eyebrow: z.string().optional(),
+  role: z.string().optional(),
+  timeline: z.string().optional(),
+  platform: z.string().optional(),
+  chips: z.array(z.string()).optional(),
 })
 
 const postFrontmatterSchema = z.object({

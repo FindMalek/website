@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <div className="w-full pt-20 md:pt-12">
+    <div className="w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -123,17 +123,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }}
       />
 
-      <article className="border-line border-x">
-        <div className="screen-line-top screen-line-bottom flex items-center justify-between gap-2 px-2 py-2">
+      <article className="pt-28">
+        <div className="flex items-center justify-between gap-2">
           <Link
             href="/blog"
-            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 group flex h-8 items-center gap-1.5 rounded-md px-2 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px]"
+            className="text-muted-foreground hover:text-foreground group flex h-8 items-center gap-1.5 rounded-full text-sm transition-colors"
           >
             <ArrowLeft
               className="size-4 transition-transform group-hover:-translate-x-0.5"
               aria-hidden
             />
-            Blog
+            All posts
           </Link>
 
           <PostToolbar
@@ -148,32 +148,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           />
         </div>
 
-        <header className="screen-line-top screen-line-bottom mt-4 px-4 pb-6 pt-5">
-          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+        <div className="mt-10">
+          <p className="eyebrow text-signal">
+            <time dateTime={publishedAt}>{formatPostDate(publishedAt)}</time>
+            {" · "}
+            {readingTimeMinutes} min read
+            {updatedAt && (
+              <>
+                {" · Updated "}
+                <time dateTime={updatedAt}>{formatPostDate(updatedAt)}</time>
+              </>
+            )}
+          </p>
+          <h1 className="font-display mt-4 text-balance text-[2.5rem] leading-[1.02] tracking-[-0.015em] sm:text-[3rem]">
             {title}
           </h1>
-
-          <p className="text-muted-foreground mt-4 text-pretty text-base leading-relaxed sm:text-lg">
+          <p className="text-muted-foreground mt-5 text-pretty text-[1.0625rem] leading-[1.7]">
             {excerpt}
           </p>
 
-          <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-            <time dateTime={publishedAt}>{formatPostDate(publishedAt)}</time>
-            {updatedAt && (
-              <>
-                <span aria-hidden>·</span>
-                <span>
-                  Updated{" "}
-                  <time dateTime={updatedAt}>{formatPostDate(updatedAt)}</time>
-                </span>
-              </>
-            )}
-            <span aria-hidden>·</span>
-            <span>{readingTimeMinutes} min read</span>
-          </div>
-
           {(status === "draft" || (tags && tags.length > 0)) && (
-            <ul className="mt-4 flex flex-wrap items-center gap-1.5">
+            <ul className="mt-6 flex flex-wrap items-center gap-1.5">
               {status === "draft" && (
                 <li>
                   <Badge variant="outline" className="text-xs">
@@ -183,39 +178,44 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               )}
               {tags?.map((tag) => (
                 <li key={tag}>
-                  <Badge variant="secondary" className="text-xs" asChild>
-                    <Link href={`/blog?q=${encodeURIComponent(tag)}`}>
-                      {tag}
-                    </Link>
-                  </Badge>
+                  <Link
+                    href={`/blog?q=${encodeURIComponent(tag)}`}
+                    className="border-glass-border text-muted-foreground hover:text-foreground hover:border-signal/40 rounded-full border px-2.5 py-1 text-[0.75rem] transition-colors"
+                  >
+                    {tag}
+                  </Link>
                 </li>
               ))}
             </ul>
           )}
-        </header>
+        </div>
 
         {image && (
-          <div className="screen-line-bottom p-2">
-            <PostCover
-              post={post}
-              priority
-              sizes="(min-width: 1280px) 752px, (min-width: 768px) 656px, (min-width: 640px) 496px, 100vw"
+          <div className="relative mt-10 overflow-hidden rounded-[22px] p-2.5 sm:p-3">
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,var(--signal-soft),transparent_60%),linear-gradient(to_bottom,color-mix(in_oklch,var(--foreground)_6%,transparent),color-mix(in_oklch,var(--foreground)_2%,transparent))]"
             />
+            <div className="relative">
+              <PostCover
+                post={post}
+                priority
+                sizes="(min-width: 680px) 640px, 100vw"
+                className="rounded-[14px]"
+              />
+            </div>
           </div>
         )}
 
-        <ArticleContent className="blog-prose prose prose-gray max-w-none px-4 pb-12 pt-8">
+        <ArticleContent className="blog-prose prose prose-gray mt-12 max-w-none pb-12">
           <MDXContent code={html} components={POST_MDX_COMPONENTS} />
         </ArticleContent>
       </article>
 
       {(previous || next) && (
-        <>
-          <div className="stripe-divider" />
-          <div className="screen-line-top screen-line-bottom border-line border-x">
-            <PostPager previous={previous} next={next} />
-          </div>
-        </>
+        <div className="mt-6">
+          <PostPager previous={previous} next={next} />
+        </div>
       )}
     </div>
   )

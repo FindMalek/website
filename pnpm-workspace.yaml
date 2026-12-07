@@ -4,4 +4,5 @@ packages:
 allowBuilds:
   braintrust: false
   esbuild: false
+  protobufjs: false
   sharp: false

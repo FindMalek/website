@@ -38,7 +38,7 @@ export function ContactToolEmailForm({ toolCall }: EmailFormProps) {
         </div>
         <p className="text-muted-foreground text-sm">
           Thank you for reaching out. I&apos;ll get back to you as soon as
-          possible. A confirmation has been sent to your email.
+          possible.
         </p>
       </div>
     )
@@ -51,6 +51,14 @@ export function ContactToolEmailForm({ toolCall }: EmailFormProps) {
       {state.askingDetails && (
         <Form {...form}>
           <form className="space-y-4">
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="hidden"
+              {...form.register("website")}
+            />
             <FormField
               control={form.control}
               name="name"

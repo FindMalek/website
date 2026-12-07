@@ -32,7 +32,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p>Senior full-stack engineer with 5+ years shipping production software, specialising in LLM systems. At Jobflow I build the interview and task AI pipelines, scored by evals and traced in production. Before that: RAG and multi-agent pipelines as CTO of QTech AI (now Qorelo), and a streaming AI chat flow at 8Returns. Co-founded Undrstnd Labs and built Dukkani and Sonaraem. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://gitista.com/search/?country=TN&handle=FindMalek\">#1 open-source contributor in Tunisia on Gitista</a>.</p>"
+    "content": "<p>Senior full-stack engineer specialising in LLM systems, shipping production software since 2021 and full-time since 2024. At Jobflow I build the interview and task AI pipelines, scored by evals and traced in production. Before that: RAG pipelines as founding engineer at QTech AI (now Qorelo), and a streaming AI chat flow at 8Returns. Co-founded Undrstnd Labs and built Dukkani and Sonaraem.</p>"
   },
   "sections": {
     "profiles": {
@@ -165,7 +165,7 @@
           "id": "8c3f75a7-28e6-448a-9c3f-1246ec9e985d",
           "hidden": false,
           "company": "QTech AI (now Qorelo)",
-          "position": "Chief Technology Officer (Self-employed)",
+          "position": "Founding Engineer",
           "location": "Germany (Remote)",
           "period": "April 2025 – July 2025",
           "dates": {
@@ -178,7 +178,7 @@
             "label": "qorelo.com",
             "inlineLink": true
           },
-          "description": "<ul><li><p>Built RAG document-processing systems for enterprise clients, and the company's <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/FindMalek/qtech-www\">marketing website</a>.</p></li><li><p>Built a support chatbot that parses uploaded PDFs and uses a router agent to pick the knowledge source for each question.</p></li><li><p>Designed a multi-agent pipeline that retrieves and improves its own context from user questions.</p></li></ul>",
+          "description": "<ul><li><p>Built the first RAG document pipeline for enterprise pilot clients, and the company's <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/FindMalek/qtech-www\">marketing website</a>.</p></li><li><p>Built a support chatbot that parses uploaded PDFs and uses a router agent to pick the knowledge source for each question.</p></li><li><p>Designed a multi-agent pipeline that retrieves and improves its own context from user questions.</p></li></ul>",
           "roles": []
         },
         {
@@ -390,7 +390,7 @@
             "label": "github.com/FindMalek/ritorno",
             "inlineLink": true
           },
-          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/ritorno\">Loyalty and guest relationships for hotels</a> in Tunisia. A guest scans a QR code, gives consent per channel, and the hotel reaches them over WhatsApp and email in French, Arabic or English.</p></li><li><p>Consent lives in an append-only log, every message has an unsubscribe. Every merge deploys staging, every PR gets a preview. 167 merged PRs.</p></li></ul>"
+          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/ritorno\">Loyalty and guest relationships for hotels</a> in Tunisia. A guest scans a QR code, and gives consent per channel, in French, Arabic or English. Email is wired; WhatsApp waits on Meta's template approval.</p></li><li><p>Consent lives in an append-only log, every message has an unsubscribe. Every merge deploys staging, every PR gets a preview. 167 merged PRs.</p></li></ul>"
         },
         {
           "id": "2468c418-3a93-4dc8-b3fb-2926d0cb70c0",
@@ -690,7 +690,7 @@
             "label": "",
             "inlineLink": false
           },
-          "description": "<p>Top position in the global programming competition.</p>"
+          "description": "<p>Team ranked 8th in Tunisia, #464 of 4,231 teams worldwide.</p>"
         }
       ]
     },
