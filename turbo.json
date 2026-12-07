@@ -3,15 +3,7 @@
   "tasks": {
     "build": {
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["SKIP_ENV_VALIDATION"],
-      "passThroughEnv": [
-        "SPOTIFY_CLIENT_ID",
-        "SPOTIFY_CLIENT_SECRET",
-        "SPOTIFY_USER_ID",
-        "GITHUB_TOKEN",
-        "GROQ_API_KEY",
-        "RESEND_API_KEY"
-      ]
+      "env": ["SKIP_ENV_VALIDATION"]
     },
     "dev": {
       "cache": false,
