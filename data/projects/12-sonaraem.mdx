@@ -11,17 +11,15 @@ updatedAt: "2026-10-19"
 tags: ["AI/LLM", "Music", "Data Pipeline", "Spotify"]
 ---
 
-# 🎧 Sonaraem — Turning a Spotify Library Into Something That Understands Itself
-
 ## Overview
 
 **Sonaraem** is a personal music intelligence system: it pulls your entire Spotify library, runs every track through an LLM to understand what it actually *is* (mood, theme, energy, era, genre — not just the genre tag Spotify gives you), clusters similar tracks together, and generates named playlists it pushes back to your account.
 
-It's a solo-built monorepo with four [apps](https://github.com/FindMalek/sonaraem/tree/7335f2b/apps) — `api`, `dashboard`, `web` (the public waitlist/marketing site), and `admin` (waitlist approval) — sharing packages for auth, database, schemas, logging, and tracing. Access is invite-only right now: signup → email confirmation → admin approval → invite → Spotify OAuth → onboarding.
+It's a solo-built monorepo with four [apps](https://github.com/FindMalek/sonaraem/tree/7335f2b/apps) — `api`, `dashboard`, `web` (the public waitlist/marketing site), and `admin` (waitlist approval) — sharing packages for auth, database, schemas, logging, and tracing. Access was invite-only: signup → email confirmation → admin approval → invite → Spotify OAuth → onboarding.
 
 ---
 
-## 🌟 The Problem
+## The problem
 
 Spotify's own recommendation and "Discover Weekly" logic works on your *listening behavior*, not on what's already sitting in your library. If you've saved thousands of tracks over a decade, most of them are unsorted — a flat "Liked Songs" pile with no structure. Making a mood-specific playlist means remembering hundreds of songs by hand.
 
@@ -29,12 +27,12 @@ I wanted the equivalent of a friend who's heard your whole collection and can sa
 
 ---
 
-## 🧠 The Pipeline
+## The pipeline
 
 Sonaraem is built as an eight-stage pipeline, each stage a discrete, resumable [Trigger.dev job](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/trigger/tasks/organize.ts#L45-L143) rather than one monolithic function. Only two of them ever talk to Spotify:
 
 <div style={{ overflowX: "auto" }}>
-<svg width="100%" height="auto" viewBox="0 0 860 460" role="img" ariaLabelledby="sonaraem-pipeline-inline-title">
+<svg viewBox="0 0 860 460" style={{ width: "100%", height: "auto" }} role="img" aria-labelledby="sonaraem-pipeline-inline-title">
 <title id="sonaraem-pipeline-inline-title">Sonaraem eight-stage pipeline: sync, lyrics, classify, embed, cluster, generate, match, export — only sync and export call the Spotify API</title>
 <defs>
 <marker id="pipelineArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -148,7 +146,7 @@ The pipeline runs as background jobs on [Trigger.dev v4](https://github.com/Find
 
 ---
 
-## 🛠️ Stack
+## Stack
 
 | Layer | Technology |
 |---|---|
@@ -165,7 +163,7 @@ The pipeline runs as background jobs on [Trigger.dev v4](https://github.com/Find
 
 ---
 
-## 🔁 CI & Background Jobs
+## CI and background jobs
 
 Every push and PR runs through GitHub Actions as parallel jobs — [lint (Biome)](https://github.com/FindMalek/sonaraem/blob/7335f2b/.github/workflows/ci.yml#L19-L44), a typecheck+build job, tests, and a separate [commit-lint check](https://github.com/FindMalek/sonaraem/blob/7335f2b/.github/workflows/commit-lint.yml) enforcing conventional commits — so one failing check doesn't block visibility into the others. Trigger.dev tasks [deploy to production automatically](https://github.com/FindMalek/sonaraem/blob/7335f2b/.github/workflows/trigger-deploy.yml#L14-L20) on merge to main.
 
@@ -173,7 +171,7 @@ Beyond the on-demand pipeline a user triggers by reconnecting or asking for a re
 
 ---
 
-## ⚙️ Engineering Challenges (the honest part)
+## Engineering challenges
 
 A few things that didn't work on the first attempt — the actual interesting part of building an LLM-in-the-loop data pipeline rather than a CRUD app. Each one below is a real bug, filed, diagnosed, and fixed against a real library:
 
@@ -188,11 +186,11 @@ A few things that didn't work on the first attempt — the actual interesting pa
 
 Beyond these fixes, a few PRs reflect the kind of infrastructure work a pipeline like this actually needs once it's past the demo stage: moving Spotify sync off the request path into a durable background job ([#303](https://github.com/FindMalek/sonaraem/pull/303)), normalizing LLM classification output into its own [`track_analysis` table](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/db/src/schema/track-analysis.ts#L11-L39) instead of loose JSON ([#278](https://github.com/FindMalek/sonaraem/pull/278)), instrumenting every external API call — Spotify, LRCLib, OpenAI, Groq — for observability ([#249](https://github.com/FindMalek/sonaraem/pull/249)), auto-deploying Trigger.dev tasks on merge to main ([#276](https://github.com/FindMalek/sonaraem/pull/276)), and most recently, extracting a swappable [`packages/ai-provider`](https://github.com/FindMalek/sonaraem/tree/7335f2b/packages/ai-provider) so the LLM client isn't hardcoded to one provider ([#316](https://github.com/FindMalek/sonaraem/pull/316)).
 
-One limitation I haven't fixed yet, in the interest of being honest about it: rate limiting is currently [in-memory per API process](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/orpc/src/utils/rate-limiter.ts#L1-L5), which means it stops being correct the moment this runs on more than one instance. Fine solo, on the list before it needs to scale.
+One limitation I didn't fix, in the interest of being honest about it: rate limiting was [in-memory per API process](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/orpc/src/utils/rate-limiter.ts#L1-L5), which meant it would stop being correct the moment this ran on more than one instance. Fine solo, on the list before it needed to scale.
 
 ---
 
-## 🔒 Hitting Spotify's Platform Ceiling
+## Hitting Spotify's platform ceiling
 
 The engineering challenges above are the kind you fix and move past. This one I designed around, tested, and then reversed — which is its own kind of engineering decision, and worth writing up honestly rather than quietly editing out of the story.
 
@@ -217,7 +215,7 @@ That's a materially different ceiling than the one the rotation design assumed. 
 ### The pivot
 
 <div style={{ overflowX: "auto" }}>
-<svg width="100%" height="auto" viewBox="0 0 860 470" role="img" ariaLabelledby="sonaraem-allowlist-model-title">
+<svg viewBox="0 0 860 470" style={{ width: "100%", height: "auto" }} role="img" aria-labelledby="sonaraem-allowlist-model-title">
 <title id="sonaraem-allowlist-model-title">Before and after: a rotating five-slot allowlist queue versus a fixed, permanent four-user allowlist plus one reserved admin seat</title>
 <defs>
 <marker id="modelArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -298,23 +296,22 @@ That's a materially different ceiling than the one the rotation design assumed. 
 </svg>
 </div>
 
-Rather than keep patching a design built on a wrong assumption about Spotify's actual limits, I made the call to reverse course: freeze the allowlist at a [**fixed, permanent 4 real users, plus 1 reserved admin seat**](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/constants/spotify-allowlist.ts#L8-L9) — that reservation exists so the admin account can always sign in to debug, even at capacity — and delete the churn entirely. The spec: no release after login, no rotation pool, no priority queue, no reclaim sweep. Once an email is added, it stays added, and a 5th sign-up attempt gets a [clear "at capacity" message](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/auth/src/index.ts#L243-L248) before it ever reaches Spotify's own rejection. [sonaraem#392](https://github.com/FindMalek/sonaraem/issues/392) is that decision, currently what I'm building against; the rotation implementation from #385 is closed unmerged rather than deleted outright, on purpose — it's a working reference worth resurrecting if Spotify ever grants Extended Quota Mode, or if the 24h throttle turns out not to be as fixed as it looked.
+Rather than keep patching a design built on a wrong assumption about Spotify's actual limits, I made the call to reverse course: freeze the allowlist at a [**fixed, permanent 4 real users, plus 1 reserved admin seat**](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/constants/spotify-allowlist.ts#L8-L9) — that reservation exists so the admin account can always sign in to debug, even at capacity — and delete the churn entirely. The spec: no release after login, no rotation pool, no priority queue, no reclaim sweep. Once an email is added, it stays added, and a 5th sign-up attempt gets a [clear "at capacity" message](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/auth/src/index.ts#L243-L248) before it ever reaches Spotify's own rejection. [sonaraem#392](https://github.com/FindMalek/sonaraem/issues/392) was that decision, and what I built against at the time; the rotation implementation from #385 is closed unmerged rather than deleted outright, on purpose — it's a working reference worth resurrecting if Spotify ever grants Extended Quota Mode, or if the 24h throttle turns out not to be as fixed as it looked.
 
-That leaves growth to happen the other way. Instead of one instance trying to automate its way past a platform-imposed ceiling, the plan going forward is to make Sonaraem easy enough to self-host that someone can point it at their own Spotify developer app and run it for themselves and their own friends — hitting the same 5-user Dev Mode limit, but on their own infrastructure, for their own circle. It's a smaller ambition than scaling one instance past Spotify's limits, but a more honest one: I measured the actual constraint before designing around it, and the second time, I didn't keep pushing on a wall that had already told me its exact dimensions.
+That leaves growth to happen the other way. Instead of one instance trying to automate its way past a platform-imposed ceiling, the plan became to make Sonaraem easy enough to self-host that someone can point it at their own Spotify developer app and run it for themselves and their own friends — hitting the same 5-user Dev Mode limit, but on their own infrastructure, for their own circle. It's a smaller ambition than scaling one instance past Spotify's limits, but a more honest one: I measured the actual constraint before designing around it, and the second time, I didn't keep pushing on a wall that had already told me its exact dimensions.
 
-**Update:** the fixed allowlist filled up, and more friends wanted in, so I went back to rotation. This time it's designed around the measured throttle instead of against it: a rolling 24h ledger that only spends 4 adds and 4 removes a day, one add-work-remove visit per user, and the same locked seat count for sign-ins and the scheduler. It's in review as [sonaraem#414](https://github.com/FindMalek/sonaraem/pull/414), not live yet. The whole design, and the bugs it hit along the way, is in [Five seats, five adds a day](/blog/spotify-allowlist-rotation).
-
----
-
-## 📊 Status
-
-Pre-launch and invite-only. Production runs on a [fixed cap of 4 real users plus 1 reserved admin seat](https://github.com/FindMalek/sonaraem/blob/7335f2b/packages/common/src/constants/spotify-allowlist.ts#L8-L9), and a throttle-aware rotation (sonaraem#414) is in review to let a few more friends share those seats. The full pipeline — sync → lyrics → classify → embed → cluster → generate → match → export — works end-to-end against real libraries, including the failure modes above. What's left before it's worth pointing more people at is landing the rotation, data-quality tuning (dedup, further clustering refinement, naming variety), and a UI pass — the dashboard is being rebuilt on a new design system, which is also what's blocking real product screenshots for this very case study. The [self-hosting guide](https://github.com/FindMalek/sonaraem/pull/395) ([`SELFHOST.md`](https://github.com/FindMalek/sonaraem/blob/7335f2b/SELFHOST.md)) is written, for anyone who'd rather run their own copy.
-
-Built and maintained solo: 194 commits, 170 pull requests, 220 issues opened over the project's life — small, reviewable PRs rather than large batched commits, which is deliberate; it's the same discipline the fixes above came out of.
+**Update:** the fixed allowlist filled up, and more friends wanted in, so I went back to rotation. This time it's designed around the measured throttle instead of against it: a rolling 24h ledger that only spends 4 adds and 4 removes a day, one add-work-remove visit per user, and the same locked seat count for sign-ins and the scheduler. It is still an open pull request, [sonaraem#414](https://github.com/FindMalek/sonaraem/pull/414). The whole design, and the bugs it hit along the way, is in [Five seats, five adds a day](/blog/spotify-allowlist-rotation).
 
 ---
 
-## 🔗 Links
+## Status
+
+Paused. The [self-hosting guide](https://github.com/FindMalek/sonaraem/pull/395) ([`SELFHOST.md`](https://github.com/FindMalek/sonaraem/blob/7335f2b/SELFHOST.md)) is still in the repo for anyone who wants to run a copy against their own Spotify developer app.
+
+Built and maintained solo: 201 commits, 175 pull requests and 234 issues of mine as of December 2026 — small, reviewable PRs rather than large batched commits, which is deliberate; it's the same discipline the fixes above came out of.
+
+---
+
+## Links
 
 - Repo: [github.com/FindMalek/sonaraem](https://github.com/FindMalek/sonaraem)
-- Live (waitlist): [web.sonaraem.com](https://web.sonaraem.com)

@@ -9,6 +9,7 @@ link: "https://guesswork.findmalek.com"
 href: "/projects/guesswork"
 publishedAt: "2026-09-20"
 updatedAt: "2026-12-01"
+headline: "Type gst, get git status"
 tags: ["Zsh", "TypeScript", "CLI", "AI", "Terminal", "Open Source"]
 eyebrow: "Personal project · Open source"
 role: "Solo: providers, setup wizard, installer, landing page"
@@ -55,7 +56,7 @@ On the zsh side, the plugin [hooks the line editor's redraw](https://github.com/
 
 ## The landing page
 
-[guesswork.findmalek.com](https://guesswork.findmalek.com) has a real terminal playground in the hero. It calls the [same ranking backend](https://github.com/FindMalek/guesswork/blob/2b79a31/site/src/app/api/suggest/route.ts#L25-L61) as the plugin, [rate-limited per IP and globally](https://github.com/FindMalek/guesswork/blob/2b79a31/site/src/lib/rate-limiter.ts#L100-L110), so you can try it without an API key ([#24](https://github.com/FindMalek/guesswork/pull/24)). The site takes its palette from the plugin's own terminal colors, so the README GIF, the site and the plugin look like one product.
+The landing page I deployed at [guesswork.findmalek.com](https://guesswork.findmalek.com) had a real terminal playground in the hero. It called the [same ranking backend](https://github.com/FindMalek/guesswork/blob/2b79a31/site/src/app/api/suggest/route.ts#L25-L61) as the plugin, [rate-limited per IP and globally](https://github.com/FindMalek/guesswork/blob/2b79a31/site/src/lib/rate-limiter.ts#L100-L110), so you could try it without an API key ([#24](https://github.com/FindMalek/guesswork/pull/24)). The site took its palette from the plugin's own terminal colors, so the README GIF, the site and the plugin look like one product.
 
 Setup is a wizard built on `@clack/prompts`: pick a provider with the arrow keys, paste a key into a masked field, and it [checks the key live](https://github.com/FindMalek/guesswork/blob/2b79a31/src/setup.ts#L321-L342) before it writes any config.
 

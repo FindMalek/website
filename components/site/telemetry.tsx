@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { useReportWebVitals } from "next/web-vitals"
-import { useChatDock } from "@/providers/chat-provider"
+import { useChatActions } from "@/providers/chat-provider"
 
 import { subscribeChatActivity } from "@/lib/chat-activity"
 import { classify, mergePersona } from "@/lib/persona"
@@ -35,15 +35,10 @@ function reportVital(metric: { name: string; value: number; rating?: string }) {
 // scroll depth per page and Core Web Vitals.
 export function Telemetry() {
   const pathname = usePathname()
-  const { chat } = useChatDock()
-  const chatRef = useRef(chat)
+  const { session } = useChatActions()
   const turn = useRef(0)
   const opened = useRef(false)
   const seenTools = useRef(new Set<string>())
-
-  useEffect(() => {
-    chatRef.current = chat
-  })
 
   useReportWebVitals(reportVital)
 
@@ -70,7 +65,7 @@ export function Telemetry() {
         track("chat-open", { page: window.location.pathname })
       }
       if (activity.type === "submit") {
-        const text = chatRef.current.input ?? ""
+        const text = activity.text
         turn.current += 1
         const guess = classify(text)
         const { persona, changed } = mergePersona(guess)
@@ -87,26 +82,31 @@ export function Telemetry() {
   }, [])
 
   // Each tool the bot opens (pricing, email, meeting, CV) counts once.
+  // Read from the store directly, so streamed tokens never render this.
   useEffect(() => {
-    for (const message of chat.messages) {
-      for (const part of message.parts ?? []) {
-        if (!part.type.startsWith("tool-")) continue
-        const id =
-          "toolCallId" in part
-            ? String(part.toolCallId)
-            : `${message.id}:${part.type}`
-        if (seenTools.current.has(id)) continue
-        seenTools.current.add(id)
-        const tool = part.type.slice("tool-".length)
-        track("chat-tool", { tool })
-        if (tool.toLowerCase().includes("pricing")) {
-          const { changed } = mergePersona("client")
-          if (changed)
-            identify({ persona: "client", persona_source: "chat-tool" })
+    const scan = () => {
+      for (const message of session.get()?.messages ?? []) {
+        for (const part of message.parts ?? []) {
+          if (!part.type.startsWith("tool-")) continue
+          const id =
+            "toolCallId" in part
+              ? String(part.toolCallId)
+              : `${message.id}:${part.type}`
+          if (seenTools.current.has(id)) continue
+          seenTools.current.add(id)
+          const tool = part.type.slice("tool-".length)
+          track("chat-tool", { tool })
+          if (tool.toLowerCase().includes("pricing")) {
+            const { changed } = mergePersona("client")
+            if (changed)
+              identify({ persona: "client", persona_source: "chat-tool" })
+          }
         }
       }
     }
-  }, [chat.messages])
+    scan()
+    return session.subscribe(scan)
+  }, [session])
 
   useEffect(() => {
     const reached = new Set<number>()

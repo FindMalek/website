@@ -17,7 +17,10 @@ function WorkFrame({
   priority: boolean
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[22px] p-2.5 sm:p-3">
+    <div
+      data-cursor="Open case study"
+      className="relative overflow-hidden rounded-[22px] p-2.5 sm:p-3"
+    >
       <div aria-hidden className="bg-foreground/[0.035] absolute inset-0" />
       <div className="ring-glass-border bg-background relative aspect-[16/10] overflow-hidden rounded-[14px] ring-1">
         {work.image ? (
@@ -47,7 +50,6 @@ export function SelectedWorkSection() {
           <Reveal as="li" key={work.href}>
             <Link
               href={work.href}
-              data-cursor="Open case study"
               data-umami-event="work-card"
               data-umami-event-project={work.title}
               className="group block"

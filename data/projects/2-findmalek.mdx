@@ -2,7 +2,7 @@
 id: 2
 image: "/project/findmalek.png"
 name: "FindMalek"
-overview: "Where I turned ideas into a fully polished, interactive website that reflects my personality, experience, and creative workflow."
+overview: "The first two versions of this site, from 2023 on. Every version since was rebuilt on the same repo."
 status: "published"
 link: "https://www.findmalek.com"
 href: "/projects/findmalek"
@@ -11,185 +11,29 @@ updatedAt: "2026-12-07"
 tags: ["Next.js", "Portfolio", "AI Chatbot"]
 ---
 
-# 🎨 FindMalek — Building My Digital Identity
+Notes on the first two versions of this site. Every version since, this one included, was rebuilt on the [same repo](https://github.com/FindMalek/website).
 
-Welcome to the story behind **[FindMalek](https://www.findmalek.com)** — a living, evolving digital space where I showcase not just my work, but my creative workflow, values, and personal growth as a builder.
+## Version 1
 
-This is my journey from concept sketches to launching **two full iterations** of this portfolio.
+I built the first version in 2023. I was mostly a UX designer and graphic artist then, just starting with Next.js and React. I sketched the layout on paper, redrew it in [Excalidraw](https://excalidraw.com) and designed it in [Figma](https://www.figma.com/design/3bowVHzPN7MWZYvqmaNlCh/FindMalek---Personal-Portfolio?node-id=302-4&p=f&t=ykkwbqp3uMHyYroh-0): a glossy header, faint background text behind each page hinting at what it held, and a large photo of me. Four pages, landing, about, projects and contact, with a [`NextPage`](https://github.com/FindMalek/website/blob/a0b8903/components/shared/next-page.tsx#L12) teaser leading from one to the next. The about page had my ventures, a playlist and the books I'd read. Projects opened in a sheet.
 
----
+![Hero section of the first version](/project/findmalek-hero-section.png)
 
-## 🌱 Version 1.0 — Humble Beginnings
+## Version 2
 
-The first iteration was built out of necessity. I needed a space to introduce myself to the world — fast, clean, and simple.
+About two years later I redesigned it on the same code instead of starting over. The [plan](https://excalidraw.com/#json=X4XHEVX32Gi_TsasX9L6b,PNCkLrUjraPiB95dWlfuMA) was in Excalidraw again.
 
-**My vision:**
-
-> _Minimalist. Glossy. Easy to navigate. Fast._
-
-The initial structure:
-
-- **Landing Page**
-- **About Me**
-- **Projects**
-- **Contact**
-
-I started by browsing other portfolios, but nothing quite clicked. I wasn't a full-fledged dev yet — mostly a **UX designer and graphic artist** just starting to pick up **Next.js**, **React**, and experimenting with **[ChatGPT](https://chat.openai.com)** when it was still in early beta.
-
-### 📖 From Paper to Excalidraw
-
-I went back to basics with paper sketches, then digitized them in **[Excalidraw](https://excalidraw.com)**. Unfortunately, my very first layout file is lost, but that was the spark.
-
-**Planned layout flow:**  
-**Introduction → About Me → Projects → Contact**
-
-### 🎨 Designing the First UI in Figma
-
-I spent hours in **[Figma](https://www.figma.com/)**, laying out clean, modern sections. I discovered a **Tailwind UI SVG background** that felt perfect:
-
-![Tailwind UI background](/project/findmalek-tailwind-ui-background.png)
-
-Key design elements:
-
-- **Glossy header navigation**
-- **Background text** hinting at each page's content — subtle but intentional
-- **Large hero image of myself** (because… why not?)
-
-![Header section](/project/findmalek-header.png)
-![Hero section](/project/findmalek-hero-section.png)
-
-### 👉 Introducing the `NextPage` Component
-
-To improve flow between sections, I created a **NextPage teaser component** ([`NextPage`](https://github.com/FindMalek/website/blob/a0b8903/components/shared/next-page.tsx#L12), as it stood when v2 shipped):
-
-> "Learn more about me →"
-
-This gentle CTA bridged pages seamlessly.
-
-### 📖 About Me
-
-The page broke down:
-
-- **Profile overview**
-- **Ventures & Playlist** (because music fuels me)
-- **Books I've read**
-
-![About Me section](/project/findmalek-about-me.png)
-
-### 💼 Projects Page
-
-I added **interactive hover effects** for projects. On click, a **sheet opened with full details**.
-
-![Project hover animation](/project/findmalek-project-hover.gif)
-
-### 🔗 [Original FindMalek v1](https://findmalek-52on673em-findmalek-team.vercel.app/)
-
-I've kept this version online — a nostalgic, raw look at where it began.
-
----
-
-## 🚀 Version 2.0 — Rethinking Everything
-
-After two years of growing my skills and building client projects, it was time for a **serious glow-up**.  
-I debated starting from scratch but chose to **refactor, redesign, and evolve**.
-
-[🔗 Live: FindMalek 2.0](https://www.findmalek.com)
-
-### ✏️ Planning the Revamp
-
-I reopened **Excalidraw** to map a new information architecture.  
-**Key upgrades:**
-
-- Slimmed down layout containers from `max-w-lg` to `max-w-md` for an editorial, article-like feel
-- Moved the **theme switcher** to the footer for a cleaner header ([`ModeToggle` in `footer.tsx`](https://github.com/FindMalek/website/blob/027a92e/components/layout/footer.tsx#L38-L40))
-
-![Excalidraw V2 Layout](/project/findmalek-excalidraw-v2.png)
-
-### 🔥 Major Page Improvements
-
-**Home:**
-
-- Cleaner, sharper hero
-- A polished narrative
-
-**Overview Cards:**
-
-- Designed animated cards to showcase key sections ([`AboutOverviewCardsStack`](https://github.com/FindMalek/website/blob/027a92e/components/app/about-overview-cards-stack.tsx#L15-L51), landed in [#21](https://github.com/FindMalek/website/pull/21))
-- Smooth transitions and hover effects for better engagement
-
-![Overview Card Animation](/project/findmalek-overview-card.gif)
-
-**About:**
-
-- Removed filler text
-- Refined copy and layout
-
-**Projects:**
-
-- Split into **Projects (personal ventures)** and **Work (professional experience)**
-- Each project now gets its own individual page (instead of sheets): [`projects/[slug]`](https://github.com/FindMalek/website/blob/027a92e/app/projects/%5Bslug%5D/page.tsx#L47) and [`work/[slug]`](https://github.com/FindMalek/website/blob/027a92e/app/work/%5Bslug%5D/page.tsx#L41)
-
-![Work page hover animation](/project/findmalek-work-hover.gif)
-
-**New Sections:**
-
-- **Experience**: Individual job/role pages ([`WorkPageById`](https://github.com/FindMalek/website/blob/027a92e/app/work/%5Bslug%5D/page.tsx#L41), content in [`data/work`](https://github.com/FindMalek/website/blob/027a92e/data/work/1-jobflow-gmbh.mdx))
-- **Clients**: My freelance and agency collaborations ([`ClientsMarquee`](https://github.com/FindMalek/website/blob/027a92e/components/app/clients-marquee.tsx#L63))
-- **[Stack](https://www.findmalek.com/stack)**: Tools & technologies I work with daily
-
-### 🧠 The Contact Page Revolution
-
-I hated basic forms.  
-So I built an **AI-powered chatbot** using **[Vercel AI SDK](https://vercel.com/blog/vercel-ai-sdk)** with **tool calling** ([`streamText` and the tool definitions](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L70-L154), first shipped in [#16](https://github.com/FindMalek/website/pull/16)). It can:
-
-- Send emails via **[Resend MCP](https://resend.com)** ([`saveEmail` tool](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L78-L83), [`sendContactEmailIntroduction`](https://github.com/FindMalek/website/blob/027a92e/actions/resend.tsx#L14-L30))
-- Book meetings using **[Cal.com](https://cal.com)** ([`scheduleMeeting` tool](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L84-L94), [calendar card](https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-meeting-scheduler.tsx))
-- Share my resume ([`getResume` tool](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L137-L154), [resume card](https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-resume-generator.tsx))
-- Act like me, powered by my bio and details ([`generateChatbotContext`](https://github.com/FindMalek/website/blob/027a92e/lib/chatbot-context.ts#L218))
-- Help estimate project prices (fun to build!) ([`generatePricing` tool](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L95-L118), [`usePricingEstimator`](https://github.com/FindMalek/website/blob/027a92e/hooks/use-pricing-estimator.ts#L19))
+- Narrower containers, from `max-w-lg` to `max-w-md`, so pages read like articles.
+- The theme switch moved to the [footer](https://github.com/FindMalek/website/blob/027a92e/components/layout/footer.tsx#L38-L40).
+- [Animated overview cards](https://github.com/FindMalek/website/blob/027a92e/components/app/about-overview-cards-stack.tsx#L15-L51) ([#21](https://github.com/FindMalek/website/pull/21)).
+- One page per project and per job ([`projects/[slug]`](https://github.com/FindMalek/website/blob/027a92e/app/projects/%5Bslug%5D/page.tsx#L47), [`work/[slug]`](https://github.com/FindMalek/website/blob/027a92e/app/work/%5Bslug%5D/page.tsx#L41)) instead of sheets, and a [clients marquee](https://github.com/FindMalek/website/blob/027a92e/components/app/clients-marquee.tsx#L63).
+- The contact form became a chat on the Vercel AI SDK with [tool calls](https://github.com/FindMalek/website/blob/027a92e/app/api/chat/route.ts#L70-L154) ([#16](https://github.com/FindMalek/website/pull/16)). It could [send me an email](https://github.com/FindMalek/website/blob/027a92e/actions/resend.tsx#L14-L30) through Resend, [book a meeting](https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-meeting-scheduler.tsx) on Cal.com, [share my resume](https://github.com/FindMalek/website/blob/027a92e/components/app/contact-tool-resume-generator.tsx), answer as me from [my bio](https://github.com/FindMalek/website/blob/027a92e/lib/chatbot-context.ts#L218), and [estimate a project price](https://github.com/FindMalek/website/blob/027a92e/hooks/use-pricing-estimator.ts#L19).
 
 <CaseVideo
   src="/project/findmalek-pricing-estimator.mp4"
   webm="/project/findmalek-pricing-estimator.webm"
   poster="/project/findmalek-pricing-estimator-poster.webp"
-  label="Pricing estimator in the portfolio chat"
+  label="The price estimator in the version 2 chat"
 />
 
----
-
-## ⚙️ Tech Stack
-
-- **Next.js 15** ([`package.json` at the v2 release](https://github.com/FindMalek/website/blob/a0b8903/package.json#L58))
-- **React 19** ([`package.json`](https://github.com/FindMalek/website/blob/a0b8903/package.json#L60))
-- **TailwindCSS** ([`package.json`](https://github.com/FindMalek/website/blob/a0b8903/package.json#L95))
-- **Vercel** for deployment
-
-**Open Source:**
-
-- [🔗 GitHub Repository](https://github.com/FindMalek/website)
-- [🔗 Pull Request Breakdown](https://github.com/FindMalek/website/pull/16)
-- [🔗 Figma Design File](https://www.figma.com/design/3bowVHzPN7MWZYvqmaNlCh/FindMalek---Personal-Portfolio?node-id=302-4&p=f&t=ykkwbqp3uMHyYroh-0)
-- [🔗 Excalidraw V2 Plan](https://excalidraw.com/#json=X4XHEVX32Gi_TsasX9L6b,PNCkLrUjraPiB95dWlfuMA)
-
----
-
-## 📚 Lessons & Reflections
-
-- **Version 1**: It's okay to start rough. Your first portfolio doesn't need to be revolutionary.
-- **Version 2**: Focus on incremental, thoughtful changes — small UX wins stack up.
-- **AI tooling accelerates execution**.  
-  [ChatGPT](https://chat.openai.com), [Figma plugins](https://www.figma.com/community/plugins), and **Vercel AI SDK** saved me countless hours.
-- Personal projects **matter more than you think** — they sharpen your design, dev, and problem-solving skills.
-
----
-
-## 📌 Conclusion
-
-**[FindMalek 2.0](https://www.findmalek.com)** is now more than a portfolio.  
-It's a real-time, living archive of my growth, mindset, and digital craftsmanship.
-
-👉 [Check it out](https://www.findmalek.com)  
-👉 [Find me on GitHub](https://go.findmalek.com/gh)  
-👉 [Let's connect on LinkedIn](https://go.findmalek.com/li)
-
-> "_Your portfolio isn't just your work. It's your narrative. Make it personal._"
+It ran on [Next.js 15](https://github.com/FindMalek/website/blob/a0b8903/package.json#L58), [React 19](https://github.com/FindMalek/website/blob/a0b8903/package.json#L60) and [Tailwind CSS](https://github.com/FindMalek/website/blob/a0b8903/package.json#L95), on Vercel.

@@ -1,3 +1,4 @@
+import { after } from "next/server"
 import { llml } from "@zenbase/llml"
 import {
   convertToModelMessages,
@@ -9,6 +10,7 @@ import { z } from "zod/v3"
 
 import { siteConfig } from "@/config/site"
 import { getChatModel } from "@/lib/ai-model"
+import { startChatTurn } from "@/lib/chat-telemetry"
 import {
   describePageContext,
   generateChatbotContext,
@@ -17,27 +19,56 @@ import {
   stripHtml,
 } from "@/lib/chatbot-context"
 import { buildChatPrompt } from "@/lib/chatbot-prompt"
-import { parseChatRequest } from "@/lib/chatbot-request"
+import { allowChat, parseChatRequest } from "@/lib/chatbot-request"
 import { getResumeData } from "@/lib/get-resume-data"
 import { sanitizeMessages } from "@/lib/utils"
 
 export const maxDuration = 30
 
 export async function POST(req: Request) {
+  if (!allowChat(req.headers)) {
+    return Response.json(
+      {
+        error: "Too many messages. Try later or reach me at hi@findmalek.com.",
+        code: "rate-limited",
+      },
+      { status: 429 }
+    )
+  }
+
   let request: Awaited<ReturnType<typeof parseChatRequest>>
   try {
     request = await parseChatRequest(req)
   } catch {
     return Response.json(
-      { error: "Please send a text message under 2,000 characters." },
+      {
+        error: "Please send a text message under 2,000 characters.",
+        code: "invalid",
+      },
       { status: 400 }
     )
   }
 
+  const conversationId = request.conversationId ?? crypto.randomUUID()
+  const persona = request.persona ?? "visitor"
+  const turn = startChatTurn({
+    conversationId,
+    turn: request.turn,
+    persona,
+    page: request.pageContext?.route,
+    locale: req.headers.get("accept-language")?.split(/[,;]/)[0]?.trim(),
+    message: (request.messages.at(-1)?.parts ?? [])
+      .map((part) => (part.type === "text" ? part.text : ""))
+      .join(""),
+  })
+  after(() => turn.flush())
+
   let selected: ReturnType<typeof getChatModel>
   try {
     selected = getChatModel()
+    turn.setModel(selected.id)
   } catch (error) {
+    turn.fail(error)
     console.error(
       "Chat model configuration:",
       error instanceof Error ? error.message : "Invalid configuration"
@@ -115,12 +146,14 @@ export async function POST(req: Request) {
       maxOutputTokens: 600,
       // Spans for every model call and tool step, exported to OpenObserve
       // when OTEL_EXPORTER_OTLP_ENDPOINT is set. Prompts and outputs stay
-      // out of the traces.
+      // out of the traces; the text goes to the chat log instead.
+      runtimeContext: { conversationId, persona },
       experimental_telemetry: {
         isEnabled: true,
         functionId: "portfolio-chat",
         recordInputs: false,
         recordOutputs: false,
+        includeRuntimeContext: { conversationId: true, persona: true },
       },
       maxRetries: 0,
       abortSignal: req.signal,
@@ -132,15 +165,11 @@ export async function POST(req: Request) {
           }
         : {}),
       experimental_transform: smoothStream({ chunking: "word", delayInMs: 12 }),
-      onEnd: ({ usage }) => {
-        console.info("chat.usage", {
-          model: selected.id,
-          inputTokens: usage.inputTokens,
-          outputTokens: usage.outputTokens,
-          cacheReadTokens: usage.inputTokenDetails.cacheReadTokens,
-          cacheWriteTokens: usage.inputTokenDetails.cacheWriteTokens,
-        })
-      },
+      onChunk: ({ chunk }) => turn.onChunk(chunk),
+      onError: ({ error }) => turn.onError(error),
+      onStepError: ({ error }) => turn.onError(error),
+      onEnd: (event) => turn.onEnd(event),
+      onAbort: (event) => turn.onAbort(event),
 
       tools: {
         searchPortfolio: {
@@ -240,6 +269,7 @@ export async function POST(req: Request) {
       onError: () => "Chat hit a snag. You can reach me at hi@findmalek.com.",
     })
   } catch (error) {
+    turn.fail(error)
     console.error("Error in chat API:", error)
     return new Response(
       JSON.stringify({ error: "An error occurred processing your request" }),
