@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { parseChatRequest } from "../lib/chatbot-request"
+import { allowChat, parseChatRequest } from "../lib/chatbot-request"
 
 function message(id: number, role = "user", text = "hey") {
   return { id: String(id), role, parts: [{ type: "text", text }] }
@@ -30,6 +30,17 @@ test("bounds history without forwarding visitor-supplied system instructions", a
   assert.equal(result.messages.at(-1)?.id, "19")
   assert.ok(result.messages.every((entry) => entry.role !== "system"))
   assert.equal(result.pageContext?.slug, "example")
+})
+
+test("keeps a current home section and drops a stale one", async () => {
+  const current = await parseChatRequest(
+    request([message(1)], { route: "/", section: "trajectory" })
+  )
+  assert.equal(current.pageContext?.section, "trajectory")
+  const stale = await parseChatRequest(
+    request([message(1)], { route: "/", section: "stack" })
+  )
+  assert.equal(stale.pageContext?.section, null)
 })
 
 test("rejects oversized messages before any model request", async () => {
@@ -91,4 +102,53 @@ test("rejects malformed messages without trusting the client type assertion", as
     parseChatRequest(request([{ id: "1", role: "user", parts: null }])),
     /Invalid chat messages/
   )
+})
+
+test("drops the reserved dashboard test id", async () => {
+  const result = await parseChatRequest(
+    new Request("http://localhost/api/chat", {
+      method: "POST",
+      body: JSON.stringify({
+        messages: [message(1)],
+        conversationId: "test-setup",
+      }),
+    })
+  )
+  assert.equal(result.conversationId, undefined)
+})
+
+test("rate limits one visitor after 10 messages a minute", () => {
+  const headers = new Headers({ "x-forwarded-for": "203.0.113.7" })
+  for (let sent = 0; sent < 10; sent++) assert.ok(allowChat(headers))
+  assert.equal(allowChat(headers), false)
+  assert.ok(allowChat(new Headers({ "x-forwarded-for": "203.0.113.8" })))
+})
+
+test("caps one visitor at 80 messages a day", (t) => {
+  let now = Date.now()
+  t.mock.method(Date, "now", () => now)
+  const headers = new Headers({ "x-forwarded-for": "203.0.113.20" })
+  for (let sent = 0; sent < 80; sent++) {
+    if (sent % 10 === 0) now += 61_000
+    assert.ok(allowChat(headers))
+  }
+  now += 61_000
+  assert.equal(allowChat(headers), false)
+})
+
+test("lets the eval token past the limit, and nothing else", () => {
+  process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN = "eval-token-1234567890"
+  try {
+    const ip = { "x-forwarded-for": "203.0.113.30" }
+    const withToken = new Headers({
+      ...ip,
+      "x-chat-bypass": "eval-token-1234567890",
+    })
+    for (let sent = 0; sent < 12; sent++) assert.ok(allowChat(withToken))
+    const wrong = new Headers({ ...ip, "x-chat-bypass": "guess" })
+    for (let sent = 0; sent < 10; sent++) allowChat(wrong)
+    assert.equal(allowChat(wrong), false)
+  } finally {
+    delete process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+  }
 })
