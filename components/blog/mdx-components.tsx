@@ -25,15 +25,14 @@ function createHeading(Tag: "h2" | "h3") {
   function Heading({ children, ...props }: React.ComponentProps<"h2">) {
     const id = slugify(getText(children))
     return (
-      <Tag id={id} className="group/heading" {...props}>
+      <Tag id={id} className="group/heading relative" {...props}>
         {children}
         <a
           href={`#${id}`}
-          // The heading is already reachable; the "#" is a pointer shortcut and
-          // would otherwise add a tab stop and "#" to the heading's name.
+          // A pointer-only shortcut: a tab stop or "#" in the heading's name would only add noise.
           aria-hidden
           tabIndex={-1}
-          className="heading-anchor text-muted-foreground hover:text-foreground ml-1 inline-block min-w-6 text-center font-normal no-underline opacity-0 transition-opacity focus-visible:opacity-100 group-hover/heading:opacity-100"
+          className="heading-anchor text-muted-foreground hover:text-foreground absolute right-full top-0 w-6 text-center font-normal no-underline opacity-0 transition-opacity group-hover/heading:opacity-100"
         >
           #
         </a>
