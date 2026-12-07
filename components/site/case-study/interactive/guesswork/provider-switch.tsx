@@ -103,42 +103,35 @@ export function ProviderSwitch() {
             </button>
           ))}
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-          <div className="min-h-[11rem] rounded-xl bg-[#0b0d10] p-3.5">
-            <p className="mb-2 font-mono text-[0.625rem] text-[#6b7280]">
+        <div className="mt-4 flex flex-col gap-2">
+          <div className="min-h-[9.5rem] min-w-0 rounded-xl bg-[#0b0d10] p-3.5">
+            <p className="mb-2 font-mono text-[0.625rem] text-[#9ca3af]">
               {provider.runs}
             </p>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.pre
+              <motion.div
                 key={provider.id}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18 }}
-                className="overflow-x-auto font-mono text-[0.6875rem] leading-relaxed text-[#c0caf5]"
+                className="whitespace-pre-wrap break-words font-mono text-[0.6875rem] leading-relaxed text-[#c0caf5]"
               >
                 {provider.request}
-              </motion.pre>
+              </motion.div>
             </AnimatePresence>
           </div>
           <span
             aria-hidden
             className="text-signal text-center font-mono text-[0.75rem]"
           >
-            →
+            ↓ translated back to one shape
           </span>
           <div className="border-signal/40 rounded-xl border p-3.5">
             <p className="text-faint-foreground mb-2 font-mono text-[0.625rem]">
               what the rest of the code sees
             </p>
-            <pre className="font-mono text-[0.6875rem] leading-relaxed">{`{
-  model,
-  answers: {
-    completion,
-    has_completion,
-  },
-  usage,
-}`}</pre>
+            <pre className="whitespace-pre-wrap font-mono text-[0.6875rem] leading-relaxed">{`{ model, answers: { completion, has_completion }, usage }`}</pre>
           </div>
         </div>
       </div>

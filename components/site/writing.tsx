@@ -20,7 +20,6 @@ export function WritingSection() {
     <Section
       id="writing"
       eyebrow="Writing"
-      title="Notes from building"
       aside={
         <Link
           href="/blog"

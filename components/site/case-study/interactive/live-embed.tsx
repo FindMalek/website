@@ -43,7 +43,7 @@ export function LiveEmbed({
           </a>
         </>
       }
-      hint={live ? "Live" : "Click to load"}
+      hint={live ? "Live" : embeddable ? "Click to load" : "Opens in a new tab"}
     >
       <div className="relative w-full" style={{ aspectRatio: aspect }}>
         {live ? (
@@ -51,6 +51,7 @@ export function LiveEmbed({
             src={src}
             title={title}
             loading="lazy"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             allow="autoplay; clipboard-write; fullscreen"
             className="absolute inset-0 h-full w-full"
           />

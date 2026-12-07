@@ -42,6 +42,24 @@ Jobflow is a recruiting platform. I work on the AI side: the pipelines that read
 
 ## Interview confirmation and task extraction
 
+Here it is in the real app. A recruiter writes "let's meet at my office tomorrow at 9am", and a moment later the candidate's iPhone shows a confirmed interview and a task, both created by the pipeline:
+
+<CaseVideo
+  src="/work/jobflow/ai-tasks.mp4"
+  webm="/work/jobflow/ai-tasks.webm"
+  poster="/work/jobflow/ai-tasks-poster.webp"
+  label="Jobflow: a recruiter message becomes an interview and a task in the iOS app"
+  caption="Recorded on a Jobflow preview environment with anonymized data, shared with Jobflow's permission."
+/>
+
+<PhonePair
+  label="On the candidate's iPhone"
+  screens={[
+    { src: "/work/jobflow/ios-task.webp", alt: "The candidate's chat in the Jobflow iOS app with the task the AI created and a button to accept the interview.", title: "The task", caption: "Created from the recruiter's message, with a deadline." },
+    { src: "/work/jobflow/ios-calendar.webp", alt: "The interview detail sheet in the Jobflow iOS app: confirmed, 09:00 to 10:00, at the recruiter's office, bring CV and ID.", title: "The interview", caption: "Confirmed, timed, and with what to bring." },
+  ]}
+/>
+
 ![High-level flow of the message analysis: a recruiter and candidate conversation goes into an interview analyzer and a task extractor. The interview analyzer drives interviews, calendar entries and notifications. The task extractor drives tasks with reminders. Evals and traces cover both analyzers.](/work/jobflow/message-analysis-flow.svg)
 
 The interview analyzer reads a conversation and decides whether an interview was confirmed, moved or missed. When it is confirmed, the platform creates the interview, updates the calendar and sends the notifications. I refactored the analyzer into a pure workflow step and built OCR evals for interview PDFs. I also built the no-show detector and later hardened it with scheduling validation.
@@ -58,7 +76,7 @@ Here is the idea in miniature. Pick the candidate prompt and run it: it reads mo
 
 <EvalPlayground />
 
-And this is what one run looks like as a trace, one span per step:
+And this is the shape of one run as a trace, with illustrative timings, one span per step:
 
 <TraceExplorer />
 

@@ -12,6 +12,7 @@
   --font-display: var(--font-sans);
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
+  --color-signal-text: var(--signal-text);
   --color-faint-foreground: var(--faint-foreground);
   --color-glass: var(--glass);
   --color-glass-border: var(--glass-border);
@@ -34,6 +35,7 @@
   --color-border: var(--border);
   --color-line: var(--line);
   --color-destructive: var(--destructive);
+  --color-destructive-text: var(--destructive-text);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -159,11 +161,15 @@
   --accent-foreground: oklch(0.2 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
+  /* Small text on a --destructive tint needs a darker red to reach 4.5:1. */
+  --destructive-text: oklch(0.5 0.2 27.325);
   --border: oklch(0.9 0 0);
   --input: oklch(0.9 0 0);
   --ring: oklch(0.58 0.19 256);
   --signal: oklch(0.55 0.2 258);
   --signal-soft: oklch(0.55 0.2 258 / 12%);
+  /* Small text on --signal-soft needs a darker blue to reach 4.5:1. */
+  --signal-text: oklch(0.47 0.2 258);
   --glass: oklch(1 0 0 / 80%);
   --glass-border: oklch(0 0 0 / 8%);
   --chart-1: oklch(0.55 0.2 258);
@@ -200,11 +206,13 @@
   --accent-foreground: oklch(0.93 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
+  --destructive-text: var(--destructive);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 13%);
   --ring: oklch(0.68 0.16 256);
   --signal: oklch(0.7 0.15 256);
   --signal-soft: oklch(0.7 0.15 256 / 16%);
+  --signal-text: var(--signal);
   --glass: oklch(0.19 0 0 / 78%);
   --glass-border: oklch(1 0 0 / 9%);
   --chart-1: oklch(0.7 0.15 256);
@@ -439,7 +447,7 @@
 }
 
 @utility eyebrow {
-  @apply text-faint-foreground font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em];
+  @apply text-muted-foreground text-[0.75rem] font-medium uppercase tracking-[0.06em];
 }
 
 @utility glass {
@@ -473,20 +481,20 @@
 
 @keyframes pipeline-flow {
   from {
-    left: -1.5rem;
+    transform: translateX(-1.5rem);
   }
   to {
-    left: 100%;
+    transform: translateX(100%);
   }
 }
 
 @keyframes eq {
   0%,
   100% {
-    height: 30%;
+    transform: scaleY(0.3);
   }
   50% {
-    height: 100%;
+    transform: scaleY(1);
   }
 }
 
@@ -516,8 +524,8 @@ html:not(.cursor-visible) .site-cursor {
 
 /* Display type is Geist too: heavier and tighter instead of a second face. */
 .font-display {
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -0.022em;
 }
 
 /* Scrollbars in the brand: a thin pill in the signal blue on a clear track. */

@@ -28,7 +28,7 @@ export function TrajectorySection() {
   const groups = groupWorkByCompany(sortWorkExperiences(allWorks))
 
   return (
-    <Section id="trajectory" eyebrow="Experience" title="Trajectory">
+    <Section id="trajectory" eyebrow="Experience">
       <TrajectoryRail>
         <ol className="relative">
           {groups.map((group) => {

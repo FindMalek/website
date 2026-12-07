@@ -7,7 +7,7 @@ export interface SelectedWork {
   // Screenshots sit on a soft frame; Jobflow is client work with no public
   // screens, so it gets a drawn diagram instead.
   image?: { src: string; alt: string }
-  visual?: "pipeline"
+  visual?: "pipeline" | "jobflow"
 }
 
 export const SELECTED_WORK: SelectedWork[] = [
@@ -18,7 +18,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Jobflow GmbH, Berlin · 2024 to now",
     description:
       "The pipelines that turn recruiter conversations into confirmed interviews and tasks, with evals and tracing gating every model change.",
-    visual: "pipeline",
+    visual: "jobflow",
   },
   {
     href: "/projects/ceraghit",
@@ -38,7 +38,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     tagline: "A music player for my own server",
     meta: "Personal · Web, iOS, desktop",
     description:
-      "Streams my library from my home lab: gapless playback, offline albums, typo-tolerant search and a shortcut for everything.",
+      "Streams my library from my home lab: gapless playback, the next songs saved for offline, typo-tolerant search and a shortcut for everything.",
     image: {
       src: "/project/lodesong/home.png",
       alt: "lodesong home screen with albums and the player",
@@ -48,7 +48,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     href: "/projects/ritorno",
     title: "Ritorno",
     tagline: "Guest loyalty for small hotels",
-    meta: "Personal · Web, WhatsApp",
+    meta: "Personal · Web, email",
     description:
       "A guest scans a code, says yes to WhatsApp or email, and the hotel hears about a bad stay the same day. Arabic right to left included.",
     image: {
