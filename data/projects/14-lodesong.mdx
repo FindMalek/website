@@ -1,10 +1,10 @@
 ---
 id: 14
-image: "/project/lodesong.png"
+image: "/project/lodesong.jpg"
 name: "lodesong"
 overview: "A monochrome, square-cornered web music player for Navidrome and any Subsonic server. It streams from my own home lab, with gapless playback, a service worker precache, typo-tolerant search and a keyboard shortcut for everything."
 status: "published"
-link: "https://lodesong.findmalek.engineer"
+link: "https://demo.lodesong.findmalek.engineer"
 href: "/projects/lodesong"
 headline: "A music player for my own server"
 tags: ["TypeScript", "React", "Bun", "Navidrome", "Self-hosted", "Open Source"]
@@ -25,7 +25,7 @@ There's also a public demo with a generated library, the same build with demo mo
 
 <LiveEmbed
   src="https://demo.lodesong.findmalek.engineer"
-  poster="/project/lodesong/queue.webp"
+  poster="/project/lodesong/demo-home.webp"
   title="lodesong demo"
   caption="The real player on my home lab, with a generated demo library."
 />
@@ -33,12 +33,15 @@ There's also a public demo with a generated library, the same build with demo mo
 <Gallery
   title="Around the player"
   items={[
-    { src: "/project/lodesong/queue.webp", alt: "Album page of the demo library with the queue panel open on the right, the player bar at the bottom and three upcoming songs marked as saved for offline.", caption: "The queue. The small arrows are songs already saved on this device.", wide: true },
-    { src: "/project/lodesong/lyrics.webp", alt: "The lyrics view.", caption: "Lyrics.", wide: true },
-    { src: "/project/lodesong/search-typo.webp", alt: "Search finding results despite a typo.", caption: "Search that forgives typos.", wide: true },
-    { src: "/project/lodesong/equalizer.webp", alt: "The equalizer panel.", caption: "The equalizer.", wide: true },
-    { src: "/project/lodesong/shortcuts.webp", alt: "The keyboard shortcuts sheet.", caption: "A shortcut for everything.", wide: true },
-    { src: "/project/lodesong/stats.webp", alt: "Listening stats.", caption: "Listening stats.", wide: true },
+    { src: "/project/lodesong/demo-now-playing.webp", alt: "Full-screen now playing in the demo: a large dithered black and white cover on the left, title, artist and controls under it, and synced lyrics on the right with the current line brighter.", caption: "Full-screen now playing, lyrics in time with the song.", wide: true },
+    { src: "/project/lodesong/demo-lyrics.webp", alt: "The Late Night Drive playlist with the lyrics panel open on the right, the current line highlighted, and the player bar at the bottom.", caption: "Lyrics next to whatever page I'm on. [ and ] nudge the timing.", wide: true },
+    { src: "/project/lodesong/demo-search.webp", alt: "The search dialog with the typo distnce typed in, and the album Distance as the top result with its songs listed under it.", caption: "Search that forgives typos: distnce finds Distance.", wide: true },
+    { src: "/project/lodesong/demo-stats.webp", alt: "The stats page for the last 30 days: minutes, plays, songs, streak and skips, a bar chart per day, then top songs, artists, albums and genres.", caption: "Listening stats, from the demo's six months of generated history.", wide: true },
+    { src: "/project/lodesong/demo-equalizer.webp", alt: "The settings page with the equalizer sheet open on the right: ten band sliders set to the late night preset.", caption: "A ten-band equalizer with presets.", wide: true },
+    { src: "/project/lodesong/demo-shortcuts.webp", alt: "The keyboard shortcuts sheet listing playback and navigation shortcuts in two columns, with a filter box at the top.", caption: "A shortcut for everything, and every one can be changed.", wide: true },
+    { src: "/project/lodesong/demo-phone-home.webp", alt: "The home page on a phone: jump back in, then the made for you mixes in a two-column grid.", caption: "Home on a phone.", aspect: 0.46 },
+    { src: "/project/lodesong/demo-phone-album.webp", alt: "An album page on a phone, Paper Moons by North of Nowhere, with the first song playing and the player bar at the bottom.", caption: "An album, playing.", aspect: 0.46 },
+    { src: "/project/lodesong/demo-phone-queue.webp", alt: "The queue on a phone: the song now playing and the next six from the album.", caption: "The queue.", aspect: 0.46 },
   ]}
 />
 
@@ -84,9 +87,14 @@ Now I use lodesong's own iPhone app every day. It started on Oct 31 as a [web vi
 
 _Home, now playing and lyrics, in the simulator against the repo's fake Navidrome. The mock serves grey squares, so a debug flag paints these made-up covers._
 
-![Screen recording from the simulator in an iPhone frame on a light grey background: an album page, a tap on play, the now playing screen opens, then the lyrics, then the next song with no lyrics.](/project/lodesong/ios-play-lyrics.gif)
-
-_Real taps from a UI test on the demo library._
+<CaseVideo
+  src="/project/lodesong/ios-play-lyrics.mp4"
+  webm="/project/lodesong/ios-play-lyrics.webm"
+  poster="/project/lodesong/ios-play-lyrics-poster.webp"
+  aspect="22/25"
+  label="Screen recording from the simulator in an iPhone frame on a light grey background: an album page, a tap on play, the now playing screen opens, then the lyrics, then the next song with no lyrics."
+  caption="Real taps from a UI test on the demo library."
+/>
 
 CI runs `swift test` and builds the app. Anything a simulator can't show goes in a [device checklist](https://github.com/FindMalek/lodesong/blob/6cc09aaf6fde1c52e885254a6e0c97855d1eb6cb/docs/ios-device-checklist.md) of what to do on a real phone and what should happen ([#465](https://github.com/FindMalek/lodesong/pull/465)).
 
