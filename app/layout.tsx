@@ -105,7 +105,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <ChatProvider>
             <Starfield />
             <SiteNav />
-            <div className="relative mx-auto flex min-h-screen w-full max-w-[680px] flex-col px-5 print:max-w-none">
+            <div
+              data-text-column
+              className="relative mx-auto flex min-h-screen w-full max-w-[680px] flex-col px-5 print:max-w-none"
+            >
               <main id="main" tabIndex={-1} className="flex-1 outline-none">
                 {children}
               </main>
