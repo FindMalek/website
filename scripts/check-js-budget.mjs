@@ -1,47 +1,71 @@
 // First-load JS budget: gzip size of every /_next/static script a
-// prerendered page asks for in its HTML. Fails CI when a page goes over.
-// Run after `pnpm build`. Budgets sit about 10% over the sizes on
-// 2026-12-07; lower them when a page gets lighter, raise one only on purpose.
-import { readFileSync } from "node:fs"
+// prerendered page loads (script tags and script preloads; the noModule
+// polyfill is skipped, modern browsers never fetch it). Covers every
+// prerendered public page. Run after `pnpm build`. Budgets sit about 10% over
+// the sizes on 2026-12-07; lower them when pages get lighter, raise one only
+// on purpose.
+import { readdirSync, readFileSync } from "node:fs"
+import { join } from "node:path"
 import { gzipSync } from "node:zlib"
 
-const BUDGET_KB = {
-  "/": 450,
-  "/archive": 445,
-  "/blog": 445,
-  "/blog/why-i-built-findplate": 465,
-  "/work/jobflow": 485,
-  "/projects/lodesong": 485,
+const ROOT = ".next/server/app"
+
+// First match wins.
+const BUDGET_KB = [
+  [/^\/$/, 410],
+  [/^\/(archive|blog|offline)$/, 405],
+  [/^\/blog\//, 425],
+  [/^\/(work|projects)\//, 425],
+]
+
+function pages(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) return entry.name === "api" ? [] : pages(path)
+    return entry.name.endsWith(".html") && !entry.name.startsWith("_")
+      ? [path]
+      : []
+  })
 }
 
-const html = (route) =>
-  `.next/server/app/${route === "/" ? "index" : route.slice(1)}.html`
+const sizes = new Map()
+function gzipKb(src) {
+  if (!sizes.has(src)) {
+    const file = `.next${src.slice("/_next".length)}`
+    sizes.set(src, gzipSync(readFileSync(file)).length)
+  }
+  return sizes.get(src)
+}
 
 let failed = false
-for (const [route, budget] of Object.entries(BUDGET_KB)) {
-  const page = readFileSync(html(route), "utf8")
-  const scripts = new Set(
-    [...page.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+\.js)"/g)].map(
-      (match) => match[1]
-    )
+const files = pages(ROOT)
+if (files.length === 0) throw new Error(`no prerendered pages in ${ROOT}`)
+
+for (const file of files.sort()) {
+  const route =
+    file.slice(ROOT.length, -".html".length).replace(/^\/index$/, "") || "/"
+  const budget = BUDGET_KB.find(([pattern]) => pattern.test(route))?.[1]
+  if (budget === undefined) throw new Error(`${route}: no budget set`)
+  const html = readFileSync(file, "utf8")
+  const scripts = new Set()
+  for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/g)) {
+    if (/noModule/i.test(tag)) continue
+    if (tag.startsWith("<link") && !/as="script"/.test(tag)) continue
+    const src = tag.match(/(?:src|href)="(\/_next\/static\/[^"]+\.js)"/)?.[1]
+    if (src) scripts.add(src)
+  }
+  if (scripts.size === 0) throw new Error(`${route}: no scripts found`)
+  const kb = Math.round(
+    [...scripts].reduce((sum, src) => sum + gzipKb(src), 0) / 1024
   )
-  if (scripts.size === 0) {
-    throw new Error(
-      `${route}: no /_next/static scripts found in ${html(route)}`
-    )
-  }
-  let bytes = 0
-  for (const src of scripts) {
-    bytes += gzipSync(readFileSync(`.next${src.slice("/_next".length)}`)).length
-  }
-  const kb = Math.round(bytes / 1024)
   const over = kb > budget
   if (over) failed = true
-  console.log(
-    `${over ? "over " : "ok   "} ${route.padEnd(30)} ${String(kb).padStart(4)} KB / ${budget} KB (${scripts.size} files)`
-  )
+  if (over || process.env.BUDGET_VERBOSE) {
+    console.log(`${over ? "over" : "ok  "} ${route} ${kb} KB / ${budget} KB`)
+  }
 }
 
+console.log(`${files.length} pages checked`)
 if (failed) {
   console.error(
     "First-load JS is over budget. See scripts/check-js-budget.mjs."
