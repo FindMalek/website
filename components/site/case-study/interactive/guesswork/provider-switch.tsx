@@ -105,11 +105,11 @@ export function ProviderSwitch() {
         </div>
         <div className="mt-4 flex flex-col gap-2">
           <div className="min-h-[9.5rem] min-w-0 rounded-xl bg-[#0b0d10] p-3.5">
-            <p className="mb-2 font-mono text-[0.625rem] text-[#6b7280]">
+            <p className="mb-2 font-mono text-[0.625rem] text-[#9ca3af]">
               {provider.runs}
             </p>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.pre
+              <motion.div
                 key={provider.id}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -118,7 +118,7 @@ export function ProviderSwitch() {
                 className="whitespace-pre-wrap break-words font-mono text-[0.6875rem] leading-relaxed text-[#c0caf5]"
               >
                 {provider.request}
-              </motion.pre>
+              </motion.div>
             </AnimatePresence>
           </div>
           <span

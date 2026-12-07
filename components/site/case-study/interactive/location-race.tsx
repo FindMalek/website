@@ -22,7 +22,6 @@ export function LocationRace() {
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   const start = () => {
-    track("demo-location-race")
     cancelAnimationFrame(raf.current)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setElapsed(BEFORE_MS)
@@ -61,7 +60,10 @@ export function LocationRace() {
           </p>
           <button
             type="button"
-            onClick={start}
+            onClick={() => {
+              track("demo-location-race")
+              start()
+            }}
             disabled={running}
             className="bg-foreground text-background flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[0.75rem] font-medium disabled:opacity-60"
           >

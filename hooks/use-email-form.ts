@@ -30,6 +30,7 @@ export function useEmailForm(toolCall: ToolCallLike) {
       name: "",
       email: "",
       message: "",
+      website: "",
     },
   })
 
@@ -72,12 +73,13 @@ export function useEmailForm(toolCall: ToolCallLike) {
         })
       )
 
-      const result = await sendContactEmailIntroduction(
-        values.email,
-        values.name,
-        values.message,
-        conversationHistory
-      )
+      const result = await sendContactEmailIntroduction({
+        email: values.email,
+        name: values.name,
+        contactPurpose: values.message,
+        conversation: conversationHistory,
+        website: values.website,
+      })
 
       updateState("isSubmitted", true)
 
