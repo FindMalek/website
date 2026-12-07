@@ -43,6 +43,22 @@ function textMessage(
   return { id, role, parts: [{ type: "text", text }] }
 }
 
+const transport = new DefaultChatTransport({
+  api: "/api/chat",
+  prepareSendMessagesRequest: ({ messages, body, trigger }) => {
+    const turn = messages.filter((message) => message.role === "user").length
+    return {
+      body: {
+        ...body,
+        messages: trimChatHistory(messages),
+        conversationId: conversationId(turn, trigger === "regenerate-message"),
+        turn,
+        persona: currentPersona(),
+      },
+    }
+  },
+})
+
 /**
  * Custom hook that extends useChat with safe tool result handling.
  *
@@ -57,26 +73,9 @@ function textMessage(
 export function useChatWithTools(pageContext?: PageContext) {
   const chatState = useAIChat({
     messages: [WELCOME_MESSAGE],
-    transport: new DefaultChatTransport({
-      api: "/api/chat",
-      prepareSendMessagesRequest: ({ messages, body, trigger }) => {
-        const turn = messages.filter(
-          (message) => message.role === "user"
-        ).length
-        return {
-          body: {
-            ...body,
-            messages: trimChatHistory(messages),
-            conversationId: conversationId(
-              turn,
-              trigger === "regenerate-message"
-            ),
-            turn,
-            persona: currentPersona(),
-          },
-        }
-      },
-    }),
+    transport,
+    // Streamed tokens publish at most every 50ms instead of per chunk.
+    throttle: 50,
     onError: (error) => reportError(error, "chat"),
   })
 
