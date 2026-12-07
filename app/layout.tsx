@@ -21,6 +21,9 @@ import { SiteNav } from "@/components/site/site-nav"
 import { Telemetry } from "@/components/site/telemetry"
 import { Toaster } from "@/components/ui/sonner"
 
+const SKIP_LINK =
+  "glass sr-only rounded-full px-4 py-2 text-[0.8125rem] font-medium focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+
 interface RootLayoutProps {
   children: React.ReactNode
 }
@@ -90,12 +93,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
         suppressHydrationWarning
         className="bg-background text-foreground overflow-x-clip font-sans antialiased"
       >
+        <div data-skip-links className="print:hidden">
+          <a href="#main" className={SKIP_LINK}>
+            Skip to content
+          </a>
+          <a href="#dock" className={SKIP_LINK}>
+            Skip to chat and links
+          </a>
+        </div>
         <LayoutWrapper>
           <ChatProvider>
             <Starfield />
             <SiteNav />
             <div className="relative mx-auto flex min-h-screen w-full max-w-[680px] flex-col px-5 print:max-w-none">
-              <main className="flex-1">{children}</main>
+              <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
               <SiteFooter />
             </div>
             <div className="print:hidden">
