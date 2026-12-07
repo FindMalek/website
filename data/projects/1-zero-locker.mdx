@@ -11,26 +11,19 @@ href: "/projects/zero-locker"
 tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Self-Hosted", "Security"]
 ---
 
-**Zero Locker** is a self-hosted, open-source password management solution I built to give people full control over their credentials, payment cards, and secrets without trusting a third-party vault. The entire codebase — server, [database schema](https://github.com/FindMalek/zero-locker/tree/1b912b4/prisma/schema), and [encryption logic](https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/encryption.ts#L13-L74) — is public on [GitHub](https://github.com/FindMalek/zero-locker), so anyone can audit exactly how their data is handled instead of taking a vendor's word for it.
+Zero Locker is a self-hosted password manager I built so people could keep their credentials, payment cards and secrets without trusting a third-party vault. The whole codebase, server, [database schema](https://github.com/FindMalek/zero-locker/tree/1b912b4/prisma/schema) and [encryption logic](https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/encryption.ts#L13-L74), is public on [GitHub](https://github.com/FindMalek/zero-locker), so anyone can read how their data is handled.
 
----
-
-## 🌟 The Problem
+## The problem
 
 Most password managers ask you to trust a closed-source, cloud-hosted vault with your most sensitive data. I wanted an option that was:
 
 - **Auditable** — open-source, so the encryption and storage logic can be inspected line by line
 - **Self-hostable** — runs on your own infrastructure instead of a vendor's servers
 - **Not just passwords** — credentials, payment cards, and arbitrary secrets (API keys, SSH keys, tokens) in one place
-- **Modern to use** — a fast, well-designed dashboard rather than a dated enterprise UI
 
----
+## What it stores
 
-## ✨ Core Features
-
-Straight from the project's own feature set:
-
-- **End-to-end encryption** — [AES-256-GCM](https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/encryption.ts#L36-L74) for all sensitive fields
+- **Encryption** — [AES-256-GCM](https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/encryption.ts#L36-L74) for all sensitive fields
 - **Credential storage** — usernames, passwords, and per-credential metadata (recovery email, phone number, whether 2FA is enabled)
 - **Payment card management** — card number and CVV stored encrypted, alongside card metadata like credit limit, rewards program, and contactless/international payment flags
 - **Secret storage** — typed secrets (API keys, database URLs, SSH keys, JWT secrets, OAuth tokens, webhook secrets, general tokens) with expiry tracking
@@ -39,14 +32,8 @@ Straight from the project's own feature set:
 - **Password history** — [automatic tracking](https://github.com/FindMalek/zero-locker/blob/1b912b4/orpc/routers/credential.ts#L657-L665) of credential changes over time
 - **Tagging** — custom tags across credentials, cards, and secrets
 - **Authentication** — session and account management via [BetterAuth](https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/auth/server.ts#L9-L21)
-- **Dark/light theme, responsive UI** — built with Tailwind CSS and shadcn/ui
-- **Self-hosted deployment** — [Docker Compose](https://github.com/FindMalek/zero-locker/blob/1b912b4/docker-compose.yml#L1-L19) for a local PostgreSQL instance, with the app itself deployable to Vercel or any Node host
 
----
-
-## 🏗️ Technical Architecture
-
-### **Data Model**
+## Data model
 
 The schema is split into focused Prisma files rather than one monolith — `credential.prisma`, `cards.prisma`, `secrets.prisma`, `encryption.prisma`, `auth.prisma` — and centers on a few real design decisions:
 
@@ -56,7 +43,7 @@ The schema is split into focused Prisma files rather than one monolith — `cred
 - **`Platform`** ties a credential to the service it belongs to, with its own approval workflow (`APPROVED` / `PENDING` / `REJECTED`) for platforms added by users rather than pre-seeded.
 - **`UserPlan`** distinguishes `NORMAL` accounts ([limited to 3 default containers](https://github.com/FindMalek/zero-locker/blob/1b912b4/lib/permissions/utils.ts#L30-L40)) from `PRO` accounts (unlimited containers).
 
-### **Tech Stack**
+## Stack
 
 - **Next.js 15** (App Router, Turbopack dev server) and **React 19**
 - **TypeScript** throughout, validated at the boundaries with **Zod**
@@ -67,36 +54,16 @@ The schema is split into focused Prisma files rather than one monolith — `cred
 - **Tailwind CSS** and **shadcn/ui** (Radix primitives) for the interface
 - **Resend** for transactional email, **Vercel Analytics** for usage metrics
 
-### **Security**
+## Security
 
 - **AES-256-GCM encryption** applied to every sensitive field before it's written to the database — credential passwords, [card numbers and CVVs](https://github.com/FindMalek/zero-locker/blob/1b912b4/components/app/dashboard-add-card-dialog.tsx#L83-L96), and secret values
 - Each encrypted value gets its own record in the shared `EncryptedData` table with a unique initialization vector, so encryption isn't reused across fields or users
 - Credential password changes are tracked in a separate [`CredentialHistory`](https://github.com/FindMalek/zero-locker/blob/1b912b4/prisma/schema/credential.prisma#L70-L88) model, itself [encrypted the same way](https://github.com/FindMalek/zero-locker/blob/1b912b4/orpc/routers/credential.ts#L657-L665) as the live value
 
----
+## Self-hosting
 
-## 🚀 Self-Hosting
+The repo has a [`docker-compose.yml`](https://github.com/FindMalek/zero-locker/blob/1b912b4/docker-compose.yml#L1-L19) for a local PostgreSQL, and the same Prisma schema runs against Neon in production. The setup steps are in the [README](https://github.com/FindMalek/zero-locker#readme).
 
-Zero Locker is designed to be run on your own infrastructure:
+## Where it stands
 
-```bash
-git clone https://github.com/FindMalek/zero-locker.git
-cd zero-locker
-pnpm install
-cp .env.example .env   # set DATABASE_URL, BETTER_AUTH_SECRET, etc.
-
-pnpm docker:up          # starts a local PostgreSQL 15 container
-pnpm db:migrate          # applies the Prisma schema
-pnpm dev                 # starts the Next.js dev server on :3000
-```
-
-The included [`docker-compose.yml`](https://github.com/FindMalek/zero-locker/blob/1b912b4/docker-compose.yml#L1-L19) handles local Postgres, and the same Prisma schema runs against Neon in production. Project scripts also cover day-to-day operations — `docker:status`, `docker:logs`, `docker:reset`, `db:reset-and-seed` — for resetting or inspecting the local database during development.
-
----
-
-## 📌 Where It Stands
-
-Zero Locker is open-source, MIT-licensed, and live at [zero-locker.com](https://www.zero-locker.com). The codebase is primarily TypeScript, with the full schema, oRPC routers, and UI available for anyone to read, run, or contribute to on [GitHub](https://github.com/FindMalek/zero-locker) — issues and pull requests are open.
-
-👉 [Try Zero Locker](https://www.zero-locker.com)
-👉 [Star on GitHub](https://github.com/FindMalek/zero-locker)
+I stopped working on it at the end of 2025. The code is still public on [GitHub](https://github.com/FindMalek/zero-locker).
