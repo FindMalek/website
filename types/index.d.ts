@@ -140,7 +140,7 @@ export interface ConversationHistory {
  */
 export interface PageContext {
   route: string
-  section: "work" | "education" | "projects" | "stack" | "about" | null
+  section: (typeof import("@/config/consts").HOME_SECTION_IDS)[number] | null
   slug?: string
 }
 
