@@ -29,8 +29,11 @@ function createHeading(Tag: "h2" | "h3") {
         {children}
         <a
           href={`#${id}`}
-          aria-label="Link to this section"
-          className="heading-anchor text-muted-foreground hover:text-foreground ml-2 font-normal no-underline opacity-0 transition-opacity focus-visible:opacity-100 group-hover/heading:opacity-100"
+          // The heading is already reachable; the "#" is a pointer shortcut and
+          // would otherwise add a tab stop and "#" to the heading's name.
+          aria-hidden
+          tabIndex={-1}
+          className="heading-anchor text-muted-foreground hover:text-foreground ml-1 inline-block min-w-6 text-center font-normal no-underline opacity-0 transition-opacity focus-visible:opacity-100 group-hover/heading:opacity-100"
         >
           #
         </a>

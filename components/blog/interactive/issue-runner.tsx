@@ -190,7 +190,7 @@ export function IssueRunner() {
                   type="button"
                   disabled={!reachable}
                   aria-current={active ? "step" : undefined}
-                  aria-label={`Step ${i + 1}: ${title}${reachable ? "" : ", not reached"}`}
+                  aria-label={`${i + 1} ${title}${reachable ? "" : ", not reached"}`}
                   onClick={() => {
                     trackOnce("stage")
                     stepper.go(i)
