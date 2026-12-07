@@ -41,7 +41,7 @@ The chat panel says chats are saved and asks people not to share private details
 | `chat-tool` | tool | each tool the bot opens (pricing, email, meeting, CV) |
 | `message-sent`, `message-error` | persona, guess | the message box on the homepage |
 | `contact-click`, `dock-click`, `logo-click`, `work-card`, `archive-click`, `post-click`, `oss-click`, `case-next`, `footer-click` | target | `data-umami-event` attributes |
-| `demo-eval-run`, `demo-guesswork`, `demo-compare`, `demo-shot-switch`, `demo-gallery`, `demo-embed-open`, `demo-location-race` | per demo | interactive case-study blocks |
+| `demo-eval-run`, `demo-guesswork`, `demo-compare`, `demo-shot-switch`, `demo-gallery`, `demo-embed-open`, `demo-location-race`, `demo-homelab-map` | per demo | interactive case-study blocks |
 | `scroll-depth` | page, depth (25/50/75/100) | every page |
 | `web-vital` | name, rating, value, page | Core Web Vitals |
 | `theme`, `supernova` | | theme switch, clicking empty sky |
