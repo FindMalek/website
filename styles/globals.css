@@ -457,6 +457,17 @@
   @apply text-muted-foreground text-[0.75rem] font-medium uppercase tracking-[0.06em];
 }
 
+/* Flat tones of the cover dither: 2px cells, half and a quarter of them on. */
+@utility dither-50 {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 0h2v2H0zM2 2h2v2H2z'/%3E%3C/svg%3E");
+  mask-size: 4px 4px;
+}
+
+@utility dither-25 {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 0h2v2H0z'/%3E%3C/svg%3E");
+  mask-size: 4px 4px;
+}
+
 @utility glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
