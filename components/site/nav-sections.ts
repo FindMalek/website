@@ -4,6 +4,7 @@ export const NAV_SECTIONS = [
   { id: "trajectory", label: "Experience", paths: [] },
   { id: "writing", label: "Writing", paths: ["/blog"] },
   { id: "open-source", label: "Open source", paths: [] },
+  { id: "reading", label: "Reading", paths: [] },
 ] as const
 
 export const ARCHIVE_PATH = "/archive"

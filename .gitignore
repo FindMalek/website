@@ -46,3 +46,7 @@ next-env.d.ts
 # content collections
 .content-collections
 actions/.content-collections
+# tests
+/playwright-report
+/test-results
+.lighthouseci

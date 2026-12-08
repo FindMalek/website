@@ -19,6 +19,7 @@ uniform float uDark;
 uniform float uPixel;
 uniform vec2 uCenter;
 uniform float uScale;
+uniform vec4 uShield;
 
 out vec4 outColor;
 
@@ -87,7 +88,7 @@ void main() {
   vec2 hp = uv + vec2(t * 0.006, 0.0);
   float haze = fbm(hp * 1.5 + 3.0) * fbm(hp * 3.1 - 7.0);
   haze *= smoothstep(1.3, 0.1, length(uv - vec2(-0.2, 0.15)));
-  float density = galaxy + haze * 0.42;
+  float density = galaxy + haze * mix(0.3, 0.42, uDark);
 
   float b = clamp(uBirth, 0.0, 1.0);
   float grow = smoothstep(0.18, 1.0, b);
@@ -97,18 +98,25 @@ void main() {
   density = density * grow + flash + shock;
 
   float threshold = bayer8(gl_FragCoord.xy / uPixel);
-  float levels = 4.0;
+  float levels = mix(1.0, 4.0, uDark);
   float tone = floor(clamp(density, 0.0, 1.2) * levels + threshold) / levels;
   tone = clamp(tone, 0.0, 1.0);
 
   float heat = clamp(core * 1.4 + flash, 0.0, 1.0);
   vec3 blue = vec3(0.45, 0.62, 1.0);
   vec3 white = vec3(0.96, 0.97, 1.0);
-  vec3 ink = vec3(0.12, 0.15, 0.24);
-  vec3 inkBlue = vec3(0.16, 0.3, 0.75);
+  vec3 ink = vec3(0.05, 0.08, 0.3);
+  vec3 inkBlue = vec3(0.16, 0.4, 0.95);
 
+  // Light mode prints in ink: the core is the darkest point, like a halftone.
   vec3 color = mix(mix(blue, white, heat), mix(inkBlue, ink, heat), 1.0 - uDark);
-  float alpha = tone * mix(0.42, 0.9, uDark);
+  float body = clamp(galaxy * grow * 2.0 + flash, 0.0, 1.0);
+  float alpha = tone * mix(mix(0.22, mix(0.62, 0.92, heat), body), 0.9, uDark);
+
+  // Behind the bio column the galaxy drops to a faint ghost so text stays readable.
+  float shieldX = 1.0 - smoothstep(uShield.x, uShield.y, abs(uv.x));
+  float shieldY = 1.0 - smoothstep(uShield.w, uShield.z, uv.y);
+  alpha *= 1.0 - mix(0.86, 0.72, uDark) * shieldX * shieldY;
   outColor = vec4(color * alpha, alpha);
 }
 `
