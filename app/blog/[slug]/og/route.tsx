@@ -1,4 +1,4 @@
-import { getPostBySlug, getVisiblePosts } from "@/lib/blog"
+import { getPostBySlug, getPostSlugParams } from "@/lib/blog"
 import { formatPostDate } from "@/lib/format-post-date"
 import { renderOgCard } from "@/lib/og-image"
 
@@ -6,9 +6,10 @@ import { renderOgCard } from "@/lib/og-image"
 // covers. getPostImageUrl points here only for posts without a cover.
 export const dynamic = "force-static"
 export const dynamicParams = false
+export const revalidate = 3600
 
 export function generateStaticParams() {
-  return getVisiblePosts().map((post) => ({ slug: post.slug }))
+  return getPostSlugParams()
 }
 
 export async function GET(

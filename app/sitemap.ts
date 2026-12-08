@@ -3,6 +3,8 @@ import { allProjects, allWorks } from "content-collections"
 import { siteConfig } from "@/config/site"
 import { getVisiblePosts } from "@/lib/blog"
 
+export const revalidate = 3600
+
 export default async function sitemap() {
   try {
     const currentDate = new Date().toISOString()

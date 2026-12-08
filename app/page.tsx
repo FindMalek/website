@@ -6,6 +6,9 @@ import { SelectedWorkSection } from "@/components/site/selected-work"
 import { TrajectorySection } from "@/components/site/trajectory"
 import { WritingSection } from "@/components/site/writing"
 
+// The Writing list picks up scheduled posts on their date, see isPostLive.
+export const revalidate = 3600
+
 export default function Home() {
   return (
     <>
