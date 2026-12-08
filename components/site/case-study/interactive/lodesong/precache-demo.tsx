@@ -375,11 +375,16 @@ export function LodesongPrecache() {
                   }}
                   aria-current={isCurrent ? "true" : undefined}
                   className={cn(
-                    "hover:bg-foreground/[0.03] flex h-11 w-full items-center gap-3 px-3 text-left transition-colors",
+                    "hover:bg-foreground/[0.03] flex h-11 w-full items-center gap-3 px-3 text-left transition-colors focus-visible:-outline-offset-2",
                     isCurrent && "bg-signal-soft"
                   )}
                 >
-                  <span className="text-faint-foreground w-4 font-mono text-[0.6875rem]">
+                  <span
+                    className={cn(
+                      "w-4 font-mono text-[0.6875rem]",
+                      isCurrent ? "text-foreground/80" : "text-faint-foreground"
+                    )}
+                  >
                     {i + 1}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-[0.8125rem]">
@@ -388,7 +393,7 @@ export function LodesongPrecache() {
                   <span
                     className={cn(
                       "hidden font-mono text-[0.6875rem] sm:inline",
-                      isCurrent ? "text-foreground/70" : "text-faint-foreground"
+                      isCurrent ? "text-foreground/80" : "text-faint-foreground"
                     )}
                   >
                     {formatDuration(song.duration)}
@@ -399,7 +404,7 @@ export function LodesongPrecache() {
                       sim.saved[i] && i > sim.current
                         ? "text-signal"
                         : label === "needs network" || isCurrent
-                          ? "text-foreground/70"
+                          ? "text-foreground/80"
                           : "text-faint-foreground"
                     )}
                   >

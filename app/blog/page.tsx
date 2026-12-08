@@ -6,6 +6,9 @@ import { getVisiblePosts, toPostSummary } from "@/lib/blog"
 import { BlogIndex } from "@/components/blog/blog-index"
 import { Reveal } from "@/components/site/reveal"
 
+// Scheduled posts go live on their date, see isPostLive in lib/blog.ts.
+export const revalidate = 3600
+
 const DESCRIPTION =
   "Notes from building things: what broke, what I tried, and what actually worked."
 
@@ -32,7 +35,7 @@ export default function BlogPage() {
           Notes from building
         </h1>
         <p className="text-muted-foreground mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed">
-          {DESCRIPTION}
+          What broke, what I tried, and what actually worked.
         </p>
       </Reveal>
 

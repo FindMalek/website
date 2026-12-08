@@ -12,6 +12,18 @@ test("blocks the call after the limit is used", () => {
   assert.deepEqual(results, [true, true, true, false])
 })
 
+test("says how long until the oldest hit leaves the window", (t) => {
+  const start = Date.now()
+  let now = start
+  t.mock.method(Date, "now", () => now)
+  const limit = { key: "retry:4.4.4.4", limit: 2, windowMs: MINUTE }
+  rateLimit(limit)
+  now += 20_000
+  rateLimit(limit)
+  now += 10_000
+  assert.deepEqual(rateLimit(limit), { ok: false, retryAfterSeconds: 30 })
+})
+
 test("pruning for a short window keeps keys with a longer window", (t) => {
   const message = { key: "prune:2.2.2.2", limit: 1, windowMs: HOUR }
   assert.equal(rateLimit(message).ok, true)

@@ -15,7 +15,11 @@
     "lint": "oxlint --report-unused-disable-directives",
     "doctor": "react-doctor . --yes --no-score --no-supply-chain",
     "eval:chat": "braintrust eval evals/chatbot.eval.ts --no-send-logs",
-    "format": "prettier . --write && oxlint --fix"
+    "format": "prettier . --write && oxlint --fix",
+    "content": "node scripts/content-collections.mjs",
+    "typecheck": "pnpm content && next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.105",
@@ -67,14 +71,12 @@
     "@streamdown/math": "^1.0.2",
     "@streamdown/mermaid": "^1.0.2",
     "@t3-oss/env-nextjs": "^0.13.11",
-    "@tanstack/react-query": "^5.72.1",
     "@zenbase/llml": "^0.4.0",
     "ai": "^7.0.173",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
-    "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.487.0",
     "motion": "^12.6.3",
@@ -89,7 +91,6 @@
     "react-icons": "^5.5.0",
     "react-markdown": "^10.1.0",
     "react-resizable-panels": "^2.1.7",
-    "recharts": "^2.15.2",
     "remark-gfm": "^4.0.1",
     "resend": "^4.3.0",
     "shiki": "3.23.0",
@@ -107,8 +108,10 @@
     "@content-collections/markdown": "0.1.4",
     "@content-collections/next": "^0.2.11",
     "@ianvs/prettier-plugin-sort-imports": "^4.2.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.16",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -120,6 +123,7 @@
     "react-email": "4.0.7",
     "tailwindcss": "^4",
     "turbo": "^2.5.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.0"
   }
 }

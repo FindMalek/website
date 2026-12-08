@@ -2,8 +2,8 @@ import { allPosts, type Post } from "content-collections"
 
 import { siteConfig } from "@/config/site"
 
-// Drafts render under `pnpm dev` so they can be previewed, but are never
-// listed, routed, or put in the sitemap in a production build.
+// Drafts and scheduled posts render under `pnpm dev` so they can be previewed,
+// but are never listed, routed, or put in the sitemap in a production build.
 const SHOW_DRAFTS = process.env.NODE_ENV === "development"
 
 export const BLOG_REPO_URL = "https://github.com/FindMalek/website"
@@ -22,9 +22,30 @@ export type PostSummary = Pick<
   | "readingTimeMinutes"
 >
 
-export function getVisiblePosts() {
+// A published post dated in the future is scheduled: hidden until its date
+// arrives in UTC. Every route that lists or serves posts sets
+// `revalidate = 3600`, so it goes live within the hour without a redeploy.
+export function isPostLive(
+  post: Pick<Post, "status" | "publishedAt">,
+  now = new Date()
+) {
+  return (
+    post.status === "published" &&
+    post.publishedAt <= now.toISOString().slice(0, 10)
+  )
+}
+
+// Scheduled slugs are prerendered too (as a 404 until their date), so the
+// routes can keep `dynamicParams = false`.
+export function getPostSlugParams() {
   return allPosts
     .filter((post) => SHOW_DRAFTS || post.status === "published")
+    .map((post) => ({ slug: post.slug }))
+}
+
+export function getVisiblePosts(now = new Date()) {
+  return allPosts
+    .filter((post) => SHOW_DRAFTS || isPostLive(post, now))
     .sort(
       (a, b) =>
         b.publishedAt.localeCompare(a.publishedAt) ||

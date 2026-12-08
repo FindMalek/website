@@ -1,11 +1,12 @@
 ---
 id: 17
 image: "/project/ritorno.png"
-name: "ritorno"
+name: "Ritorno"
 overview: "Loyalty and guest relationships for small hotels in Tunisia. A guest scans a QR code, says yes to WhatsApp or email, and the hotel can welcome them, send a birthday offer, ask how the stay went and hear about a bad one the same day. English, French and Arabic, right to left included."
 status: "published"
 link: "https://github.com/FindMalek/ritorno"
 href: "/projects/ritorno"
+headline: "WhatsApp and email follow-ups for hotel guests"
 tags:
   [
     "TypeScript",
@@ -72,7 +73,13 @@ In Arabic the sidebar moves to the right and the whole shell mirrors, because ev
 
 This is the part I care about most. I wrote a short brief in [issue #214](https://github.com/FindMalek/ritorno/issues/214): a pixel cloud sky, a big italic headline, a floating pill nav, then a real product shot and a bento section. The brand primitives came in [#246](https://github.com/FindMalek/ritorno/pull/246), the page in [#250](https://github.com/FindMalek/ritorno/pull/250).
 
-![The dithered sky over the hero, with the pixel clouds shifting one cell at a time while the headline stays still.](/project/ritorno/sky.gif)
+<CaseVideo
+  src="/project/ritorno/sky.mp4"
+  webm="/project/ritorno/sky.webm"
+  poster="/project/ritorno/sky-poster.webp"
+  aspect="16/10"
+  label="The dithered sky over the hero, with the pixel clouds shifting one cell at a time while the headline stays still."
+/>
 
 _The clouds step one cell every 900 ms. Recorded on production._
 
@@ -82,7 +89,13 @@ Arabic has no real italic, and I didn't want a fake slant. The display font swit
 
 My first "how it works" was six equal cards and it was weak. [Issue #252](https://github.com/FindMalek/ritorno/issues/252) rebuilt it as one story: Amira, room 12, from the QR scan to her second stay ([#258](https://github.com/FindMalek/ritorno/pull/258)).
 
-![The how it works section scrolling into view. The checklist in the middle card ticks its nine steps one by one, from joined with the room QR code to Google review invite sent, while a progress bar under it fills.](/project/ritorno/journey.gif)
+<CaseVideo
+  src="/project/ritorno/journey.mp4"
+  webm="/project/ritorno/journey.webm"
+  poster="/project/ritorno/journey-poster.webp"
+  aspect="16/10"
+  label="The how it works section scrolling into view. The checklist in the middle card ticks its nine steps one by one, from joined with the room QR code to Google review invite sent, while a progress bar under it fills."
+/>
 
 _The checklist ticks once it scrolls into view. Recorded on production._
 

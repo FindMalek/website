@@ -1,57 +1,44 @@
-# Runner: GitHub-hosted by default. To use the self-hosted runner on the-keep,
-# register a runner for THIS repo (runners are per repo, the ones registered to
-# other repos can't take these jobs) and set the repo variable
-#   CI_RUNS_ON = ["self-hosted","the-keep"]
-# Unset the variable to fall back to GitHub-hosted runners at any time.
+# Every PR and every push to main or staging: five lanes in parallel, each on
+# its own runner, so a lint failure never hides a type or build failure. e2e
+# reuses the build lane's output instead of building again.
 #
-# Runs on every push to main and every PR: install once, then lint and build
-# in parallel jobs so a lint failure doesn't hide a build failure.
-#
-# build uses Turborepo's remote cache when TURBO_TOKEN and TURBO_TEAM are set
-# (any Turborepo remote cache works, e.g. a self-hosted one on the-keep);
-# without them turbo silently falls back to local-only caching.
+# Branch protection only needs one required check: `ci`, which passes when
+# every lane passed (a skipped or cancelled lane counts as a failure).
 #
 # The build needs no secrets: Spotify, GitHub, Resend, chat and logo.dev all
 # degrade when their keys are missing (see docs/deploy.md), same as the
-# Docker build.
+# Docker build. Turborepo's remote cache is used when TURBO_TOKEN and
+# TURBO_TEAM are set, local-only otherwise.
 
-name: CI
+name: ci
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  push:
+    branches: [main, staging]
+
+concurrency:
+  # A new push to a PR cancels its older run; every branch commit keeps its own.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   lint:
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # React Doctor needs the merge base with the PR base branch to report
       # only the issues a PR introduces. blob:none keeps the full history cheap.
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           filter: blob:none
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Lint
-        run: pnpm lint
-
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
       # Fails only on new error-level issues. The doctor script passes
       # --no-score and --no-supply-chain, so the run stays offline.
       - name: React Doctor
@@ -60,33 +47,107 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: pnpm run doctor --blocking error --scope changed --base "origin/$BASE_REF"
 
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # content-collections output and Next's route types, then tsc.
+      - run: pnpm typecheck
+
+  unit:
+    name: unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm content
+      - run: pnpm test
+      - name: Preview comment scripts
+        run: node --test .github/scripts/*.test.mjs
+
   build:
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       SKIP_ENV_VALIDATION: "true"
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_API: ${{ vars.TURBO_API }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-      NODE_ENV: production
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
       NEXT_PUBLIC_LOGO_DEV_TOKEN: ${{ secrets.NEXT_PUBLIC_LOGO_DEV_TOKEN }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # Next's incremental cache (webpack/turbopack, images), keyed per commit
+      # and restored from the newest one.
+      - uses: actions/cache@v6
         with:
-          node-version: "24"
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm exec turbo run build --filter=@findmalek/website
-
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - run: pnpm exec turbo run build --filter=@findmalek/website
+      # First-load JS per prerendered page, see scripts/check-js-budget.mjs.
       - name: First-load JS budget
         run: pnpm budget
+      # What `next start` needs, without the cache and the standalone copy.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: next-build
+          path: |
+            .next
+            !.next/cache
+            !.next/standalone
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+
+  e2e:
+    name: e2e
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Chromium and its system packages ship in the image (same version as
+    # @playwright/test), so nothing is installed with apt on the runner.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v8
+        with:
+          name: next-build
+          path: .next
+      # Desktop Chrome and a Pixel 7, both Chromium.
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  ci:
+    name: ci
+    needs: [lint, typecheck, unit, build, e2e]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every lane passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "lanes: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
