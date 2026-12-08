@@ -59,7 +59,22 @@ export function GalaxyBanner() {
     }
   }, [])
 
+  const [idle, setIdle] = useState(false)
+
+  // Compiling the shader is the heaviest main-thread work on the page, so it
+  // waits until the browser is idle instead of racing hydration.
   useEffect(() => {
+    const ready = () => setIdle(true)
+    if (typeof window.requestIdleCallback !== "function") {
+      const timer = window.setTimeout(ready, 200)
+      return () => window.clearTimeout(timer)
+    }
+    const handle = window.requestIdleCallback(ready, { timeout: 2000 })
+    return () => window.cancelIdleCallback(handle)
+  }, [])
+
+  useEffect(() => {
+    if (!idle) return
     const canvas = canvasRef.current
     const gl = canvas?.getContext("webgl2", {
       premultipliedAlpha: true,
@@ -212,7 +227,7 @@ export function GalaxyBanner() {
       gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
     }
-  }, [dark, reduceMotion, contexts])
+  }, [dark, reduceMotion, contexts, idle])
 
   return (
     <div

@@ -92,6 +92,9 @@ jobs:
           key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm exec turbo run build --filter=@findmalek/website
+      # First-load JS per prerendered page, see scripts/check-js-budget.mjs.
+      - name: First-load JS budget
+        run: pnpm budget
       # What `next start` needs, without the cache and the standalone copy.
       - uses: actions/upload-artifact@v7
         with:

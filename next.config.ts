@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // The Dockerfile copies public/ itself; og-image's dynamic path would otherwise trace all of it in again.
   outputFileTracingExcludes: { "*": ["public/**"] },
   images: {
+    formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 828, 1200, 1920],
     imageSizes: [16, 32, 40, 48, 64, 96, 128, 256],
     remotePatterns: [

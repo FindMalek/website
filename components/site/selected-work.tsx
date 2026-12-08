@@ -1,9 +1,9 @@
-import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { SELECTED_WORK, type SelectedWork } from "@/config/selected-work"
 import { cn } from "@/lib/utils"
 
+import { Link } from "@/components/site/link"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
 import { WorkCover } from "@/components/site/work-cover"

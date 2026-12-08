@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { allProjects } from "content-collections"
 
 import { ARCHIVE } from "@/config/archive"
 import { siteConfig } from "@/config/site"
 
 import { ArchiveList, type ArchiveRow } from "@/components/site/archive-list"
+import { Link } from "@/components/site/link"
 import { Reveal } from "@/components/site/reveal"
 
 export const metadata: Metadata = {

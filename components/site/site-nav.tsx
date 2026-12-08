@@ -1,13 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDownIcon } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
+import { Link } from "@/components/site/link"
 import {
   ARCHIVE_PATH,
   NAV_SECTIONS,

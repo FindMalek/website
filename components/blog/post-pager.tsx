@@ -1,8 +1,9 @@
-import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
 import type { PostSummary } from "@/lib/blog"
 import { cn } from "@/lib/utils"
+
+import { Link } from "@/components/site/link"
 
 interface PostPagerProps {
   previous?: PostSummary

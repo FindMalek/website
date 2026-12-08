@@ -1,10 +1,10 @@
-import Link from "next/link"
 import { allWorks } from "content-collections"
 import { ArrowUpRightIcon, PlusIcon } from "lucide-react"
 
 import { convertWorkType } from "@/config/converter"
 import { groupWorkByCompany, sortWorkExperiences } from "@/lib/utils"
 
+import { Link } from "@/components/site/link"
 import { Reveal } from "@/components/site/reveal"
 import { Section } from "@/components/site/section"
 

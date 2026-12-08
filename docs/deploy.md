@@ -179,6 +179,7 @@ feature behind it degrades instead of failing the build or the container.
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
 | `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`, `NAVIDROME_LISTENER` | runtime | no "listening now" pill or covers |
 | `NEXT_PUBLIC_GLITCHTIP_DSN` | build | no browser error reports |
+| `NEXT_PUBLIC_SW_KILL_SWITCH` | build | `1` replaces the service worker with one that removes itself (see below) |
 | `GLITCHTIP_DSN`, `APP_RELEASE` | runtime | no server error reports / no release tag on them |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces and no chat log (see docs/observability.md) |
 | `OBS_ENVIRONMENT` | runtime | errors, traces and the chat log are tagged with `NODE_ENV`; only exactly `production` logs chats to `website_chat` |
@@ -193,6 +194,32 @@ rebuild.
 the open source section unauthenticated, so if GitHub rate limits it the
 cards show the hand-written PR counts until the first revalidation fetches
 live ones with the token.
+
+## Service worker
+
+`app/sw.js/route.ts` serves `/sw.js`, registered by
+`components/layout/service-worker.tsx` after the page loads (never on
+localhost).
+
+- Hashed `/_next/static` files: cache first, kept across deploys.
+- Images: stale-while-revalidate.
+- Pages: network first. The saved copy is used when the network fails, answers
+  5xx, or takes longer than 1.5 s; a page never opened falls back to
+  `/offline`.
+- Every build is a new worker version, and activating it deletes the previous
+  build's saved pages. A deploy therefore wipes offline copies until each page
+  is opened again. That is on purpose: an old build's HTML never meets the new
+  server.
+
+**Kill switch.** If the worker misbehaves, build with
+`NEXT_PUBLIC_SW_KILL_SWITCH=1` (Dokploy: Build args and Environment) and
+deploy. Browsers pick up the new `/sw.js` on their next visit (it is served
+`no-cache`); it deletes every cache and unregisters itself. The page also
+unregisters any worker and deletes the worker's caches itself, because it
+usually runs before the new `/sw.js` activates. The old worker still controls
+that first page and may refill `static-v1` while it loads, so the caches are
+fully gone from the second page load on. Remove the variable and redeploy to
+turn it back on.
 
 ## Cutting malekgarahellal.com over from Vercel
 

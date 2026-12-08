@@ -1,8 +1,7 @@
-import Link from "next/link"
-
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 
+import { Link } from "@/components/site/link"
 import { NightSky } from "@/components/site/night-sky/night-sky"
 import { NowPlaying } from "@/components/site/now-playing"
 

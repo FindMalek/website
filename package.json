@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start",
     "preview": "next build && next start",
+    "budget": "node scripts/check-js-budget.mjs",
     "lint": "oxlint --report-unused-disable-directives",
     "doctor": "react-doctor . --yes --no-score --no-supply-chain",
     "eval:chat": "braintrust eval evals/chatbot.eval.ts --no-send-logs",

@@ -2,13 +2,14 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import {
   AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
 } from "motion/react"
+
+import { Link } from "@/components/site/link"
 
 export interface WritingRow {
   href: string

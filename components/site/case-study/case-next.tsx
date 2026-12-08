@@ -1,8 +1,9 @@
-import Link from "next/link"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { SELECTED_WORK } from "@/config/selected-work"
 import { cn } from "@/lib/utils"
+
+import { Link } from "@/components/site/link"
 
 type SelectedWork = (typeof SELECTED_WORK)[number]
 

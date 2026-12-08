@@ -1,12 +1,12 @@
 "use client"
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
-import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 
 import type { PostSummary } from "@/lib/blog"
 
 import { Icons } from "@/components/shared/icons"
+import { Link } from "@/components/site/link"
 import { WritingList } from "@/components/site/writing-list"
 import { Button } from "@/components/ui/button"
 

@@ -1,8 +1,8 @@
 "use client"
 
-import Link from "next/link"
-
 import { useNowPlaying } from "@/hooks/use-now-playing"
+
+import { Link } from "@/components/site/link"
 
 function Bars() {
   return (
