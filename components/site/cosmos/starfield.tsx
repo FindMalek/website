@@ -31,6 +31,10 @@ interface Nova {
   duration: number
 }
 
+const ALPHA_STEPS = 16
+const COLUMN_DIM = 0.25
+const COLUMN_FADE = 40
+
 const INTERACTIVE =
   "a,button,input,textarea,select,label,[role=button],[role=radio]"
 
@@ -60,6 +64,30 @@ export function Starfield() {
     let last = performance.now()
     let nextShooter = last + rand(4000, 9000)
     let nextNova = last + rand(18000, 32000)
+    let columnLeft = 0
+    let columnRight = 0
+
+    // Stars behind the text column are dimmed so a bright one never reads as a stray full stop.
+    const measureColumn = () => {
+      columnLeft = 0
+      columnRight = 0
+      const column = document.querySelector<HTMLElement>("[data-text-column]")
+      if (!column) return
+      const rect = column.getBoundingClientRect()
+      // A column as wide as the screen would dim the whole sky.
+      if (rect.width >= document.documentElement.clientWidth) return
+      const style = getComputedStyle(column)
+      columnLeft = rect.left + parseFloat(style.paddingLeft)
+      columnRight = rect.right - parseFloat(style.paddingRight)
+    }
+
+    const columnDim = (x: number) => {
+      if (columnRight === 0) return 1
+      const outside = Math.max(columnLeft - x, x - columnRight)
+      if (outside >= COLUMN_FADE) return 1
+      if (outside <= 0) return COLUMN_DIM
+      return COLUMN_DIM + (1 - COLUMN_DIM) * (outside / COLUMN_FADE)
+    }
 
     const seed = () => {
       const count = Math.round((width * height) / (dark ? 2300 : 5200))
@@ -94,15 +122,23 @@ export function Starfield() {
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       if (reseed) seed()
+      measureColumn()
       if (reduceMotion) frame(performance.now())
     }
 
-    const starColor = (tint: number, alpha: number) => {
-      if (!dark) return `rgba(30, 34, 48, ${alpha * 0.55})`
-      if (tint > 0.9) return `rgba(255, 226, 196, ${alpha})`
-      if (tint > 0.55) return `rgba(196, 214, 255, ${alpha})`
-      return `rgba(240, 244, 255, ${alpha})`
-    }
+    // One prebuilt colour and one path per alpha step keeps a frame at 48 fill() calls at most.
+    const tints = dark
+      ? ["240, 244, 255", "196, 214, 255", "255, 226, 196"]
+      : ["30, 34, 48", "30, 34, 48", "30, 34, 48"]
+    const alphaScale = dark ? 1 : 0.55
+    const palette = tints.flatMap((rgb) =>
+      Array.from(
+        { length: ALPHA_STEPS },
+        (_, i) => `rgba(${rgb}, ${((i + 1) / ALPHA_STEPS) * alphaScale})`
+      )
+    )
+    const buckets: number[][] = palette.map(() => [])
+    const tintIndex = (tint: number) => (tint > 0.9 ? 2 : tint > 0.55 ? 1 : 0)
 
     const drawNova = (nova: Nova) => {
       const t = nova.age / nova.duration
@@ -157,18 +193,29 @@ export function Starfield() {
       const scroll = window.scrollY
       ctx.clearRect(0, 0, width, height)
 
-      for (const star of stars) {
-        const drift = scroll * [0.02, 0.05, 0.1][star.depth]
-        const y = (((star.y - drift) % height) + height) % height
+      for (const bucket of buckets) bucket.length = 0
+      stars.forEach((star, index) => {
         const twinkle = reduceMotion
           ? 0.8
           : 0.55 + 0.45 * Math.sin(now * 0.001 * star.speed + star.phase)
-        const alpha = [0.45, 0.7, 0.95][star.depth] * twinkle
-        ctx.fillStyle = starColor(star.tint, alpha)
+        const alpha =
+          [0.45, 0.7, 0.95][star.depth] * twinkle * columnDim(star.x)
+        const step = Math.max(0, Math.round(alpha * ALPHA_STEPS) - 1)
+        buckets[tintIndex(star.tint) * ALPHA_STEPS + step].push(index)
+      })
+      buckets.forEach((bucket, colour) => {
+        if (bucket.length === 0) return
+        ctx.fillStyle = palette[colour]
         ctx.beginPath()
-        ctx.arc(star.x, y, star.r, 0, Math.PI * 2)
+        for (const index of bucket) {
+          const star = stars[index]
+          const drift = scroll * [0.02, 0.05, 0.1][star.depth]
+          const y = (((star.y - drift) % height) + height) % height
+          ctx.moveTo(star.x + star.r, y)
+          ctx.arc(star.x, y, star.r, 0, Math.PI * 2)
+        }
         ctx.fill()
-      }
+      })
 
       if (!reduceMotion && dark && now > nextShooter) {
         const fromLeft = Math.random() < 0.5
