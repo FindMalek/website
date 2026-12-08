@@ -39,7 +39,7 @@ const PRESETS = [
   },
 ]
 
-function shows(score: number, noul: number) {
+export function shows(score: number, noul: number) {
   if (score < MIN_SCORE) return false
   return noul >= THRESHOLD || score >= STRONG
 }

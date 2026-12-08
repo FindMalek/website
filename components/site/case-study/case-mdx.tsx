@@ -1,7 +1,7 @@
 import { POST_MDX_COMPONENTS } from "@/components/blog/mdx-components"
+import { PhonePair } from "@/components/site/case-study/interactive/phone-pair"
 import {
   CaseVideo,
-  CheckoutSimulator,
   Compare,
   EvalPlayground,
   Gallery,
@@ -9,13 +9,13 @@ import {
   GuessTerminal,
   LiveEmbed,
   LocationRace,
-  OrderJourney,
   ProviderSwitch,
   ShotSwitch,
   TraceExplorer,
 } from "@/components/site/case-study/lazy-blocks"
 import { CERAGHIT_BLOCKS } from "@/components/site/case-study/registry/ceraghit"
 import { DUKKANI_BLOCKS } from "@/components/site/case-study/registry/dukkani"
+import { HOMELAB_BLOCKS } from "@/components/site/case-study/registry/homelab"
 import { LODESONG_BLOCKS } from "@/components/site/case-study/registry/lodesong"
 
 // Building blocks the case-study MDX can use. They render inside
@@ -159,16 +159,18 @@ export function Callout({ children }: { children: React.ReactNode }) {
 
 export const CASE_MDX_COMPONENTS = {
   ...POST_MDX_COMPONENTS,
+  // The case header owns the page's h1.
+  h1: POST_MDX_COMPONENTS.h2,
   ...LODESONG_BLOCKS,
   ...CERAGHIT_BLOCKS,
   ...DUKKANI_BLOCKS,
+  ...HOMELAB_BLOCKS,
   Compare,
   CaseVideo,
   GateLab,
   ProviderSwitch,
-  CheckoutSimulator,
-  OrderJourney,
   ShotSwitch,
+  PhonePair,
   Gallery,
   GuessTerminal,
   EvalPlayground,

@@ -6,13 +6,8 @@ import dynamic from "next/dynamic"
 export const CaseVideo = dynamic(() =>
   import("./interactive/case-video").then((m) => m.CaseVideo)
 )
-export const CheckoutSimulator = dynamic(() =>
-  import("./interactive/ceraghit/checkout-simulator").then(
-    (m) => m.CheckoutSimulator
-  )
-)
-export const OrderJourney = dynamic(() =>
-  import("./interactive/ceraghit/order-journey").then((m) => m.OrderJourney)
+export const PhoneClip = dynamic(() =>
+  import("./interactive/ceraghit/phone-clip").then((m) => m.PhoneClip)
 )
 export const Compare = dynamic(() =>
   import("./interactive/compare").then((m) => m.Compare)
@@ -62,4 +57,7 @@ export const OrderToTelegram = dynamic(() =>
 )
 export const PreviewStack = dynamic(() =>
   import("./interactive/dukkani/preview-stack").then((m) => m.PreviewStack)
+)
+export const ServiceMap = dynamic(() =>
+  import("./interactive/homelab/service-map").then((m) => m.ServiceMap)
 )
