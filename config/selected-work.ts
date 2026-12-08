@@ -1,13 +1,30 @@
+export interface CoverTone {
+  base: string
+  light: string
+  dark: string
+  // Dot grid colour: white on dark tones, black on light ones.
+  ink: "white" | "black"
+}
+
 export interface SelectedWork {
   href: string
   title: string
   tagline: string
   meta: string
   description: string
-  // Screenshots sit on a soft frame; Jobflow is client work with no public
-  // screens, so it gets a drawn diagram instead.
-  image?: { src: string; alt: string }
-  visual?: "pipeline" | "jobflow"
+  // One real screen on the project's own colour, framed like JobflowCover.
+  // guesswork is a shell plugin, so its screen is the terminal from its demo.
+  cover:
+    | { kind: "jobflow" }
+    | {
+        kind: "phone"
+        tone: CoverTone
+        src: string
+        alt: string
+        width: number
+        height: number
+      }
+    | { kind: "terminal"; tone: CoverTone }
 }
 
 export const SELECTED_WORK: SelectedWork[] = [
@@ -18,7 +35,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Jobflow GmbH, Berlin · 2024 to now",
     description:
       "The pipelines that turn recruiter conversations into confirmed interviews and tasks, with evals and tracing gating every model change.",
-    visual: "jobflow",
+    cover: { kind: "jobflow" },
   },
   {
     href: "/projects/ceraghit",
@@ -27,9 +44,13 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Freelance · Web, dashboard, API",
     description:
       "A storefront in French, English and Arabic, an owner dashboard made for a phone, and a preview environment for every pull request.",
-    image: {
-      src: "/project/ceraghit/phones.webp",
-      alt: "Ceraghit storefront on two phones",
+    cover: {
+      kind: "phone",
+      tone: { base: "#c7b28c", light: "#e6d8bb", dark: "#8c7651", ink: "black" },
+      src: "/project/ceraghit/cover-phone.webp",
+      alt: "Ceraghit storefront home on a phone",
+      width: 332,
+      height: 700,
     },
   },
   {
@@ -39,9 +60,13 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Personal · Web, iOS, desktop",
     description:
       "Streams my library from my home lab: gapless playback, the next songs saved for offline, typo-tolerant search and a shortcut for everything.",
-    image: {
-      src: "/project/lodesong/demo-home.webp",
-      alt: "lodesong home screen with albums and the player",
+    cover: {
+      kind: "phone",
+      tone: { base: "#3a3a42", light: "#64646f", dark: "#1c1c21", ink: "white" },
+      src: "/project/lodesong/demo-phone-album.webp",
+      alt: "lodesong on a phone: an album playing",
+      width: 780,
+      height: 1688,
     },
   },
   {
@@ -51,9 +76,13 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Personal · Web, email",
     description:
       "A guest scans a code, says yes to WhatsApp or email, and the hotel hears about a bad stay the same day. Arabic right to left included.",
-    image: {
-      src: "/project/ritorno/dashboard-home.webp",
-      alt: "Ritorno dashboard home",
+    cover: {
+      kind: "phone",
+      tone: { base: "#1f3f8c", light: "#3d62bf", dark: "#0f2257", ink: "white" },
+      src: "/project/ritorno/cover-phone.webp",
+      alt: "Ritorno sign up form a guest sees after scanning the code",
+      width: 548,
+      height: 1240,
     },
   },
   {
@@ -63,9 +92,9 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Open source · zsh plugin",
     description:
       "Type gst, get git status. Ranks your shell history by intent instead of by prefix, across four interchangeable model providers.",
-    image: {
-      src: "/project/guesswork.png",
-      alt: "guesswork landing page with its terminal playground",
+    cover: {
+      kind: "terminal",
+      tone: { base: "#e8792a", light: "#f6a25e", dark: "#a94b0f", ink: "black" },
     },
   },
   {
@@ -75,9 +104,13 @@ export const SELECTED_WORK: SelectedWork[] = [
     meta: "Product · Web, Telegram",
     description:
       "A dashboard, a storefront and Telegram order alerts for merchants who sell through Instagram and Facebook.",
-    image: {
-      src: "/project/dukkani.png",
-      alt: "Dukkani storefront and dashboard",
+    cover: {
+      kind: "phone",
+      tone: { base: "#2c8256", light: "#4fae7c", dark: "#145233", ink: "white" },
+      src: "/project/dukkani/storefront-en.webp",
+      alt: "A Dukkani storefront on a phone",
+      width: 780,
+      height: 1688,
     },
   },
 ]

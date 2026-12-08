@@ -10,6 +10,7 @@ import { PronounceNameButton } from "@/components/app/pronounce-name-button"
 import { HoverNote } from "@/components/site/hover-note"
 import { LocalTime } from "@/components/site/local-time"
 import { MessageBox } from "@/components/site/message-box"
+import { NowStrip } from "@/components/site/now-strip"
 import { Reveal } from "@/components/site/reveal"
 import { Marquee } from "@/components/ui/marquee"
 
@@ -59,14 +60,34 @@ export async function Intro() {
       className="scroll-mt-24 pb-6 pt-[clamp(9rem,26vh,14rem)]"
     >
       <Reveal>
-        <Image
-          src="/author.jpg"
-          alt="Malek Gara-Hellal"
-          width={112}
-          height={112}
-          priority
-          className="ring-glass-border size-14 rounded-2xl object-cover ring-1"
-        />
+        <div className="relative size-14">
+          <svg
+            aria-hidden
+            viewBox="0 0 80 80"
+            className="pointer-events-none absolute -inset-3 size-20 overflow-visible"
+          >
+            <g transform="rotate(-24 40 40)">
+              <ellipse
+                cx="40"
+                cy="40"
+                rx="38"
+                ry="13"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.22"
+              />
+              <circle cx="76.5" cy="44" r="2.25" className="fill-signal" />
+            </g>
+          </svg>
+          <Image
+            src="/author.jpg"
+            alt="Malek Gara-Hellal"
+            width={112}
+            height={112}
+            priority
+            className="ring-glass-border relative size-14 rounded-full object-cover ring-1"
+          />
+        </div>
       </Reveal>
 
       <Reveal delay={0.05} className="mt-6">
@@ -117,6 +138,10 @@ export async function Intro() {
             />
           </a>
         </p>
+      </Reveal>
+
+      <Reveal delay={0.08} className="mt-6">
+        <NowStrip />
       </Reveal>
 
       <Reveal
@@ -210,7 +235,7 @@ export async function Intro() {
         <MessageBox />
       </Reveal>
 
-      <Reveal delay={0.25} className="mt-10">
+      <Reveal delay={0.25} className="mt-8">
         <p className="eyebrow mb-3">Shipped code for</p>
         <div className="-mx-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:hidden sm:mx-0">
           <Marquee
