@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CV_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 
+import { NightSky } from "@/components/site/night-sky/night-sky"
 import { NowPlaying } from "@/components/site/now-playing"
 
 // CV and llms.txt are route handlers, not pages: a plain anchor keeps
@@ -18,12 +19,12 @@ export function SiteFooter() {
   // oxlint-disable-next-line react/purity -- prerendered, so the year is fixed at build time
   const year = new Date().getFullYear()
   return (
-    <footer className="relative pb-36 pt-16 print:hidden">
-      <div className="mb-10 empty:hidden">
+    <footer className="relative pt-16 print:hidden">
+      <div data-now-playing className="mb-10 empty:hidden">
         <NowPlaying />
       </div>
       <p className="font-display text-muted-foreground text-[1.75rem] leading-none">
-        Thanks for stopping by.
+        You made it to the ground. Look up for a minute.
       </p>
       <div className="text-faint-foreground mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem]">
         {LINKS.map((link) => {
@@ -47,6 +48,7 @@ export function SiteFooter() {
           © {year} {siteConfig.author.name} · Built in Monastir
         </span>
       </div>
+      <NightSky />
     </footer>
   )
 }
