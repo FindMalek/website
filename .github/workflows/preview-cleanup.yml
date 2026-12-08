@@ -1,6 +1,7 @@
 name: preview cleanup
 
-# Deletes the PR's Dokploy preview app and marks its deployments inactive.
+# Deletes the PR's Dokploy preview app, marks its deployments inactive and
+# turns the sticky comment to "removed".
 
 on:
   pull_request:
@@ -23,11 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          # A fixed ref: a stacked PR's base branch may already be deleted when it closes.
-          ref: staging
-      - uses: actions/setup-node@v4
+          # The PR's own head: it survives base-branch deletion and always has the scripts.
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: node .github/scripts/preview-cleanup.mjs
@@ -36,3 +37,4 @@ jobs:
           DOKPLOY_URL: ${{ vars.DOKPLOY_URL }}
           DOKPLOY_TOKEN: ${{ secrets.DOKPLOY_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

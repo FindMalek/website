@@ -2,7 +2,7 @@
 
 The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 `Dockerfile` (Next.js `output: "standalone"`, Node 24 alpine, non-root, port
-3000, `HEALTHCHECK` on `/api/health`). Vercel is no longer the host.
+3000, `HEALTHCHECK` on `/api/health`). Vercel stops being the host after the DNS cutover.
 
 ## Production
 
@@ -17,6 +17,31 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
   before DNS points at the box.
 - Env and build args live in the Dokploy app (Environment tab). Nothing secret
   is in the repo.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every PR and every push to `main` or `staging`. Each
+lane is its own job on its own runner, in parallel, with the pnpm store cached
+(`.github/actions/setup`). A newer push to a PR cancels the older run.
+
+| Job | What it runs | Locally |
+| --- | --- | --- |
+| `lint` | oxlint, then React Doctor on PRs (new error-level issues only) | `pnpm lint`, `pnpm run doctor --blocking error --scope changed --base origin/<base>` |
+| `typecheck` | content-collections output, `next typegen`, `tsc --noEmit` | `pnpm typecheck` |
+| `unit tests` | Vitest (`tests/unit`) and the preview comment scripts (`node --test .github/scripts/*.test.mjs`) | `pnpm content && pnpm test` |
+| `build` | `next build` through Turborepo (remote cache when `TURBO_TOKEN`/`TURBO_TEAM` are set), Next's `.next/cache` restored | `SKIP_ENV_VALIDATION=1 pnpm build` |
+| `e2e` | Playwright smoke against `next start` on the build lane's output, desktop Chrome and a Pixel 7, in the Playwright image | `pnpm build && pnpm test:e2e` |
+| `ci` | passes only when every lane above passed | |
+
+Make `ci` the one required check in branch protection: a new lane only has to
+be added to its `needs`.
+
+The e2e smoke checks the homepage, a case study, the dock opening the chat
+input, the archive and the 404 page, and fails any test that logs an uncaught
+error or a `console.error` from the site (hydration mismatches included).
+`E2E_BASE_URL=https://pr-<N>-website.<domain> pnpm test:e2e` runs the same
+specs against a live preview without starting a server. A failed run uploads
+the Playwright report and traces as the `playwright-report` artifact.
 
 ## Staging
 
@@ -34,22 +59,91 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 `.github/workflows/preview.yml` runs on every same-repo PR (opened, reopened,
 synchronize, ready_for_review):
 
-1. finds or creates the Dokploy project `website-previews`,
-2. finds or creates the app `pr-<N>-website` with the domain
-   `pr-<N>-website.preview.findmalek.engineer` (covered by the
-   `*.preview.findmalek.engineer` wildcard cert, nothing new is issued),
+1. sets the sticky PR comment to **Building** for the pushed commit,
+2. finds or creates the Dokploy project `website-previews` and the app
+   `pr-<N>-website` with the domain `pr-<N>-website.<PREVIEW_DOMAIN>`,
 3. points it at the PR branch, sets `NEXT_PUBLIC_APP_URL` to the preview URL
    and `SITE_NOINDEX=1`, deploys and waits for the build,
-4. upserts one sticky PR comment and a GitHub deployment `preview-pr-<N>`.
+4. sets the comment to **Ready**, or **Failed** with Dokploy's error (secrets
+   masked), and the GitHub deployment `preview-pr-<N>` to match,
+5. `lighthouse` scores the live preview (mobile, one run) on `/` and the first
+   page the PR touches (else `/projects/lodesong`) and writes the scores into
+   the comment. Budgets live in `.github/lighthouserc.json`: accessibility and
+   SEO under 95 fail the job, performance under 70 and best practices under
+   90 only warn (the box is not a CDN). `is-crawlable` and `robots-txt` are
+   skipped since previews are noindex on purpose. The full reports go to
+   Lighthouse's temporary public storage (linked from the comment, kept 7
+   days) and the `lighthouse` artifact.
 
-`preview-cleanup.yml` deletes the app when the PR closes.
+The comment is one per PR, edited in place on every push, with the same
+layout as the `vercel[bot]` comment it replaces:
 
-`*.preview.findmalek.engineer` resolves to the tailnet address, so previews
-open only on the tailnet. To make them public, add a public wildcard (e.g.
-`*.preview-website` CNAME `home.findmalek.engineer`) and set the repo
-variable `PREVIEW_DOMAIN=preview-website.findmalek.engineer`; those hosts then
-need a cert of their own (switch the domain to `letsencrypt` or add a
-wildcard router like `preview-wildcard.yml`).
+```md
+The latest updates on your projects. Learn more about [home lab previews](.../docs/deploy.md#pr-previews).
+
+| Project | Deployment | Actions | Updated |
+| :--- | :----- | :------ | :------ |
+| [website](https://dokploy.../services/application/...) | ✅ [Ready](https://github.com/FindMalek/website/actions/runs/...) | [Preview](https://pr-318-website.preview.findmalek.engineer) | Dec 2, 2026 9:41am UTC |
+
+<details><summary>Lighthouse and changed pages</summary> ... </details>
+```
+
+The status is 🔄 Building, ✅ Ready, ❌ Failed (with Dokploy's error below the
+table), 🚫 Canceled (a newer push took over) or ⚪ Deleted (the PR closed), and
+links to the workflow run. The Dokploy dashboard is never linked: the comment is
+public.
+
+Its state (status, commit, links, scores) is JSON in the leading HTML comment
+`<!-- website-preview {...} -->` of the comment posted by `github-actions[bot]`
+(a marker in anyone else's comment is ignored); each job reads it back, merges
+its part and re-renders (`.github/scripts/preview-lib.mjs`). "What changed"
+maps changed `data/{projects,work,blog}/*.mdx` files to their `href` and
+`app/**/page.tsx` to their route. The home line drops a connection now and
+then, so reads from Dokploy and GitHub retry network and 502/503/504 errors;
+writes only retry when the connection never opened, so a retry can't queue a
+second build.
+
+`preview-cleanup.yml` deletes the app when the PR closes and sets the comment
+to **Deleted**.
+
+### Public previews
+
+`*.preview.findmalek.engineer` resolves to the tailnet address
+(`tailnet.findmalek.engineer`), so today previews open only on the tailnet and
+the Lighthouse job reports "skipped" (a GitHub runner can't reach them).
+The other homelab repos serve public previews from their own wildcard pointing
+at the box: ceraghit `*.ceraghit.findmalek.engineer` and ritorno
+`*.preview-ritorno.findmalek.engineer`, both CNAME `home.findmalek.engineer`.
+To do the same here:
+
+1. DNS, in the `findmalek.engineer` zone on Vercel DNS:
+
+   | Name | Type | Value | TTL |
+   | --- | --- | --- | --- |
+   | `*.preview-website` | `CNAME` | `home.findmalek.engineer` | 60 |
+
+2. A wildcard cert, so each preview doesn't cost a Let's Encrypt order (the
+   50 certs/week limit was hit on 2026-10-26). Add to
+   `/etc/dokploy/traefik/dynamic/preview-wildcard.yml` on `the-keep`:
+
+   ```yaml
+       preview-website-wildcard-cert:
+         rule: Host(`preview-website.findmalek.engineer`)
+         entryPoints: [websecure]
+         service: noop@internal
+         tls:
+           certResolver: vercel
+           domains:
+             - main: "*.preview-website.findmalek.engineer"
+   ```
+
+   The preview routers keep `certResolver: vercel` and reuse it.
+3. Repo variable `PREVIEW_DOMAIN=preview-website.findmalek.engineer`. The next
+   push to each open PR adds the new host to its app (the tailnet host stays).
+
+Without step 3 nothing changes. Alternative that keeps previews private:
+add `TS_OAUTH_CLIENT_ID`/`TS_OAUTH_CLIENT_SECRET` (a Tailscale OAuth client
+allowed to tag `tag:ci`) and the Lighthouse job joins the tailnet first.
 
 Repo settings the workflows read:
 
@@ -57,10 +151,12 @@ Repo settings the workflows read:
 | --- | --- | --- |
 | `DOKPLOY_URL` | variable | `https://dokploy.findmalek.engineer` |
 | `DOKPLOY_TOKEN` | secret | Dokploy API key |
-| `PREVIEW_DOMAIN` | variable, optional | defaults to `preview.findmalek.engineer` |
+| `PREVIEW_DOMAIN` | variable, optional | defaults to `preview.findmalek.engineer` (tailnet only) |
 | `PREVIEW_ENV` | secret, optional | extra `KEY=value` lines for previews |
+| `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_CLIENT_SECRET` | secrets, optional | Lighthouse reaches a tailnet-only preview |
+| `TURBO_TOKEN` (secret), `TURBO_TEAM`, `TURBO_API` (variables) | optional | Turborepo remote cache for the build lane |
 
-Without `DOKPLOY_URL`/`DOKPLOY_TOKEN` the job exits green with a note.
+Without `DOKPLOY_URL`/`DOKPLOY_TOKEN` the preview job exits green with a note.
 
 ## Environment
 
@@ -78,18 +174,25 @@ feature behind it degrades instead of failing the build or the container.
 | `GITHUB_TOKEN` (`github_pat_`) | runtime | open source cards use the unauthenticated REST API (60 req/h) |
 | `RESEND_API_KEY` (`re_`) | runtime | contact form reports the email as not sent |
 | `AI_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 |
+| `CHAT_RATE_LIMIT_BYPASS_TOKEN` | runtime | `pnpm eval:chat` against a deployed site hits the chat rate limit |
 | `RXRESUME_API_KEY` | runtime | `/cv.pdf` redirects to the public Reactive Resume page |
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |
 | `NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`, `NAVIDROME_LISTENER` | runtime | no "listening now" pill or covers |
 | `NEXT_PUBLIC_GLITCHTIP_DSN` | build | no browser error reports |
 | `GLITCHTIP_DSN`, `APP_RELEASE` | runtime | no server error reports / no release tag on them |
-| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces |
-| `OBS_ENVIRONMENT` | runtime | errors and traces are tagged with `NODE_ENV` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces and no chat log (see docs/observability.md) |
+| `OBS_ENVIRONMENT` | runtime | errors, traces and the chat log are tagged with `NODE_ENV`; only exactly `production` logs chats to `website_chat` |
+| `OPENOBSERVE_CHAT_STREAM` | runtime | chat log stream is `website_chat` or `website_chat_preview` |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
 revalidates every hour, so runtime secrets added later show up without a
 rebuild.
+
+`GITHUB_TOKEN` stays out of the build args on purpose. The build prerenders
+the open source section unauthenticated, so if GitHub rate limits it the
+cards show the hand-written PR counts until the first revalidation fetches
+live ones with the token.
 
 ## Cutting malekgarahellal.com over from Vercel
 

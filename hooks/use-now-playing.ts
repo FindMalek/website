@@ -26,6 +26,17 @@ function setState(next: NowPlayingState) {
   listeners.forEach((listener) => listener())
 }
 
+function sameTrack(a: NowPlayingTrack | null, b: NowPlayingTrack | null) {
+  if (a === null || b === null) return a === b
+  return (
+    a.title === b.title &&
+    a.artist === b.artist &&
+    a.coverArt === b.coverArt &&
+    a.kind === b.kind &&
+    a.playedAt === b.playedAt
+  )
+}
+
 // One poll for every component that shows the track.
 async function refresh() {
   if (document.visibilityState !== "visible") return
@@ -35,7 +46,9 @@ async function refresh() {
     const next = (await response.json()) as NowPlayingTrack | null
     failingSince = null
     // Nothing playing means nothing shown, not the last song.
-    setState({ track: next?.isLive ? next : null, answered: true })
+    const track = next?.isLive ? next : null
+    if (state.answered && sameTrack(state.track, track)) return
+    setState({ track, answered: true })
   } catch {
     // Keep the last known track through a short outage, then drop it.
     failingSince ??= Date.now()
