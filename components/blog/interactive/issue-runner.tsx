@@ -190,7 +190,6 @@ export function IssueRunner() {
                   type="button"
                   disabled={!reachable}
                   aria-current={active ? "step" : undefined}
-                  aria-label={`Step ${i + 1}: ${title}${reachable ? "" : ", not reached"}`}
                   onClick={() => {
                     trackOnce("stage")
                     stepper.go(i)
@@ -215,9 +214,10 @@ export function IssueRunner() {
                   >
                     {i + 1}
                   </span>
-                  <span className="text-muted-foreground hidden text-[0.625rem] sm:block">
+                  <span className="text-muted-foreground sr-only text-[0.625rem] sm:not-sr-only">
                     {title}
                   </span>
+                  {!reachable && <span className="sr-only">, not reached</span>}
                 </button>
               </li>
             )
