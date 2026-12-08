@@ -1,12 +1,15 @@
 // Inline in <head>, before any chunk can fail. A script or stylesheet from
 // /_next/static that fails to load leaves the page unhydrated with no sign
-// of it. Early in the load (first 10 s, nothing typed, no dialog open) the
-// page reloads once, at most every 30 s; otherwise, or if that fails too, a
+// of it. Before the first click or key press (and within 10 s, with no
+// dialog open and nothing in a field) the page reloads once, at most every 30 s; otherwise, or if that fails too, a
 // plain reload link shows that works without React. Either way the service
 // worker's saved copy of this URL is dropped first, so the reload can't
 // hand back the same stale HTML.
 export const CHUNK_RECOVERY_SCRIPT = `(function(){
-var K="chunk-reload",leaving=false;
+var K="chunk-reload",leaving=false,touched=false;
+function touch(){touched=true}
+addEventListener("pointerdown",touch,{capture:true,once:true});
+addEventListener("keydown",touch,{capture:true,once:true});
 addEventListener("pagehide",function(){leaving=true});
 addEventListener("pageshow",function(){leaving=false});
 function forget(){
@@ -37,7 +40,7 @@ function failed(){
   if(leaving)return;
   try{
     var t=Number(sessionStorage.getItem(K))||0;
-    if(performance.now()<10000&&!busy()&&Date.now()-t>30000){
+    if(!touched&&performance.now()<10000&&!busy()&&Date.now()-t>30000){
       sessionStorage.setItem(K,String(Date.now()));reload();return
     }
   }catch(e){}
