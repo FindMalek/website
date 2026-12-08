@@ -32,7 +32,7 @@ export default function BlogPage() {
           Notes from building
         </h1>
         <p className="text-muted-foreground mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed">
-          {DESCRIPTION}
+          What broke, what I tried, and what actually worked.
         </p>
       </Reveal>
 
