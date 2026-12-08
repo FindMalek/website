@@ -68,6 +68,7 @@ const nextConfig: NextConfig = {
         { source: `/blog/${slug}`, destination: `/blog/databuddy-what-i-built#${anchor}`, permanent: true },
         { source: `/blog/${slug}.md`, destination: "/blog/databuddy-what-i-built.md", permanent: true },
       ]),
+      { source: "/work/function03-ux", destination: "/work/function03", permanent: true },
     ]
   },
 };

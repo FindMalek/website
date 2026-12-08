@@ -19,11 +19,15 @@ const workFrontmatterSchema = z.object({
   company: z.string().min(1),
   position: z.string().min(1),
   overview: z.string().min(1),
+  // One line for the home page ledger, written to fit; overview stays the
+  // case study lead.
+  summary: z.string().min(1).max(100),
   type: z.enum(["full-time", "part-time", "freelance"]),
   startDate: z.string(),
   endDate: z.string(),
   place: z.string().min(1),
   location: z.string().optional(),
+  country: z.string().min(1),
   link: z.url().optional(),
   href: z.string(),
   skills: z.array(z.string()).optional(),

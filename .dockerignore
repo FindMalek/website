@@ -16,3 +16,8 @@ docs
 !.env.example
 Dockerfile
 .dockerignore
+tests
+playwright-report
+test-results
+playwright.config.ts
+vitest.config.mts
