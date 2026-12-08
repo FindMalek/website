@@ -1,11 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import Link from "next/link"
 
-import type { NowPlayingTrack } from "@/lib/navidrome"
-
-const POLL_MS = 20_000
+import { useNowPlaying } from "@/hooks/use-now-playing"
 
 function Bars() {
   return (
@@ -24,31 +21,7 @@ function Bars() {
 // What I'm listening to on my own Navidrome, through lodesong. Hidden when
 // the server isn't configured or doesn't answer.
 export function NowPlaying() {
-  const [track, setTrack] = useState<NowPlayingTrack | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    const refresh = async () => {
-      if (document.visibilityState !== "visible") return
-      try {
-        const response = await fetch("/api/music/now-playing")
-        if (!response.ok) return
-        const next = (await response.json()) as NowPlayingTrack | null
-        // Nothing playing means nothing shown, not the last song.
-        if (!cancelled) setTrack(next?.isLive ? next : null)
-      } catch {
-        // Keep the last known track.
-      }
-    }
-    refresh()
-    const interval = setInterval(refresh, POLL_MS)
-    document.addEventListener("visibilitychange", refresh)
-    return () => {
-      cancelled = true
-      clearInterval(interval)
-      document.removeEventListener("visibilitychange", refresh)
-    }
-  }, [])
+  const { track } = useNowPlaying()
 
   if (!track) return null
 
