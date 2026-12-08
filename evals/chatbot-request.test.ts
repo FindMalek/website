@@ -119,9 +119,9 @@ test("drops the reserved dashboard test id", async () => {
 
 test("rate limits one visitor after 10 messages a minute", () => {
   const headers = new Headers({ "x-forwarded-for": "203.0.113.7" })
-  for (let sent = 0; sent < 10; sent++) assert.ok(allowChat(headers))
-  assert.equal(allowChat(headers), false)
-  assert.ok(allowChat(new Headers({ "x-forwarded-for": "203.0.113.8" })))
+  for (let sent = 0; sent < 10; sent++) assert.ok(allowChat(headers).ok)
+  assert.equal(allowChat(headers).ok, false)
+  assert.ok(allowChat(new Headers({ "x-forwarded-for": "203.0.113.8" })).ok)
 })
 
 test("caps one visitor at 80 messages a day", (t) => {
@@ -130,10 +130,10 @@ test("caps one visitor at 80 messages a day", (t) => {
   const headers = new Headers({ "x-forwarded-for": "203.0.113.20" })
   for (let sent = 0; sent < 80; sent++) {
     if (sent % 10 === 0) now += 61_000
-    assert.ok(allowChat(headers))
+    assert.ok(allowChat(headers).ok)
   }
   now += 61_000
-  assert.equal(allowChat(headers), false)
+  assert.equal(allowChat(headers).ok, false)
 })
 
 test("lets the eval token past the limit, and nothing else", () => {
@@ -144,10 +144,10 @@ test("lets the eval token past the limit, and nothing else", () => {
       ...ip,
       "x-chat-bypass": "eval-token-1234567890",
     })
-    for (let sent = 0; sent < 12; sent++) assert.ok(allowChat(withToken))
+    for (let sent = 0; sent < 12; sent++) assert.ok(allowChat(withToken).ok)
     const wrong = new Headers({ ...ip, "x-chat-bypass": "guess" })
     for (let sent = 0; sent < 10; sent++) allowChat(wrong)
-    assert.equal(allowChat(wrong), false)
+    assert.equal(allowChat(wrong).ok, false)
   } finally {
     delete process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
   }

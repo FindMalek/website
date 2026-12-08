@@ -15,5 +15,6 @@ test("answers 429 with the usual error JSON once a visitor is over the limit", a
   for (let sent = 0; sent < 10; sent++) assert.equal((await send()).status, 400)
   const limited = await send()
   assert.equal(limited.status, 429)
+  assert.ok(Number(limited.headers.get("Retry-After")) >= 1)
   assert.match((await limited.json()).error, /Too many messages/)
 })

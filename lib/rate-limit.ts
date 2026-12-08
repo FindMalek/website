@@ -31,9 +31,18 @@ interface Limit {
 // Every limit must pass before any of them counts, so a blocked request doesn't spend another key's budget.
 export function rateLimit(...limits: Limit[]) {
   const now = Date.now()
+  let waitMs = 0
   for (const { key, limit, windowMs } of limits) {
-    if (recent(key, windowMs, now).length >= limit)
-      return { ok: false as const }
+    const times = recent(key, windowMs, now)
+    if (times.length >= limit) {
+      waitMs = Math.max(waitMs, times[times.length - limit] + windowMs - now)
+    }
+  }
+  if (waitMs > 0) {
+    return {
+      ok: false as const,
+      retryAfterSeconds: Math.max(1, Math.ceil(waitMs / 1000)),
+    }
   }
   for (const { key, windowMs } of limits) {
     const times = [...recent(key, windowMs, now), now]
