@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils"
 
+import { sectionNumber } from "@/components/site/nav-sections"
+
 interface SectionProps {
   id?: string
   eyebrow: string
@@ -17,14 +19,24 @@ export function Section({
   children,
   className,
 }: SectionProps) {
+  const number = id ? sectionNumber(id) : null
+  const label = number ? (
+    <>
+      <span className="text-signal mr-2 font-mono tabular-nums">{number}</span>
+      {eyebrow}
+    </>
+  ) : (
+    eyebrow
+  )
+
   return (
     <section id={id} className={cn("scroll-mt-20 py-12", className)}>
       <div className="mb-7 flex items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
           {title ? (
-            <p className="eyebrow">{eyebrow}</p>
+            <p className="eyebrow">{label}</p>
           ) : (
-            <h2 className="eyebrow">{eyebrow}</h2>
+            <h2 className="eyebrow">{label}</h2>
           )}
           {title && (
             <h2 className="font-display text-[1.5rem] leading-tight">
