@@ -2,7 +2,7 @@
 // prerendered page loads (script tags and script preloads; the noModule
 // polyfill is skipped, modern browsers never fetch it). Covers every
 // prerendered public page. Run after `pnpm build`. Budgets sit about 10% over
-// the sizes on 2026-12-07; lower them when pages get lighter, raise one only
+// the sizes on 2026-12-09; lower them when pages get lighter, raise one only
 // on purpose.
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -12,10 +12,10 @@ const ROOT = ".next/server/app"
 
 // First match wins.
 const BUDGET_KB = [
-  [/^\/$/, 410],
-  [/^\/(archive|blog|offline)$/, 405],
-  [/^\/blog\//, 425],
-  [/^\/(work|projects)\//, 425],
+  [/^\/$/, 300],
+  [/^\/(archive|blog|offline)$/, 290],
+  [/^\/blog\//, 320],
+  [/^\/(work|projects)\//, 310],
 ]
 
 function pages(dir) {
