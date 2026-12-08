@@ -84,9 +84,9 @@ export default async function WorkPageById({ params }: WorkPageByIdProps) {
       <CaseToc />
       <CaseHeader
         eyebrow={
-          work.eyebrow ?? `${work.position} · ${convertWorkType(work.type)}`
+          work.eyebrow ?? `${work.company} · ${convertWorkType(work.type)}`
         }
-        title={work.company}
+        title={work.headline ?? work.company}
         lead={work.overview}
         meta={meta}
         chips={work.chips ?? work.skills}
