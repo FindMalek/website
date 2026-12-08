@@ -74,6 +74,15 @@ async function ensureApplication(environment) {
       })
     ).applicationId
 
+  // dokploy-network is a full /24; previews live on the bigger dokploy-network-2.
+  if (env.DOKPLOY_PREVIEW_NETWORK_ID) {
+    await dokploy("application.update", {
+      applicationId,
+      networkIds: [env.DOKPLOY_PREVIEW_NETWORK_ID],
+      detachDokployNetwork: true,
+    })
+  }
+
   // Checked every run so a failed domain.create gets retried.
   const domains = await dokploy(
     `domain.byApplicationId?applicationId=${applicationId}`

@@ -50,6 +50,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOKPLOY_URL: ${{ vars.DOKPLOY_URL }}
+          DOKPLOY_PREVIEW_NETWORK_ID: ${{ vars.DOKPLOY_PREVIEW_NETWORK_ID }}
           DOKPLOY_TOKEN: ${{ secrets.DOKPLOY_TOKEN }}
           PREVIEW_DOMAIN: ${{ vars.PREVIEW_DOMAIN }}
           PREVIEW_ENV: ${{ secrets.PREVIEW_ENV }}
