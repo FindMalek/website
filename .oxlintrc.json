@@ -17,7 +17,10 @@
     ".claude/worktrees/**",
     ".next/**",
     "**/.content-collections/**",
-    "next-env.d.ts"
+    "next-env.d.ts",
+    "playwright-report/**",
+    "test-results/**",
+    ".lighthouseci/**"
   ],
   "rules": {
     "no-array-constructor": "error",
