@@ -2,7 +2,7 @@
 
 The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 `Dockerfile` (Next.js `output: "standalone"`, Node 24 alpine, non-root, port
-3000, `HEALTHCHECK` on `/api/health`). Vercel stops being the host after the DNS cutover.
+3000, `HEALTHCHECK` on `/api/health`). DNS for every domain is on Cloudflare (DNS only, no proxy).
 
 ## Production
 
@@ -13,7 +13,7 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
   only builds when the pushed branch is `main`.
 - Domains: `website.findmalek.engineer` today, `malekgarahellal.com` and
   `www.malekgarahellal.com` after the cutover below. All use
-  `certResolver: vercel` (DNS-01 through Vercel DNS), so a cert exists
+  `certResolver: cloudflare` (DNS-01 through Cloudflare DNS), so a cert exists
   before DNS points at the box.
 - Env and build args live in the Dokploy app (Environment tab). Nothing secret
   is in the repo.
@@ -46,13 +46,13 @@ the Playwright report and traces as the `playwright-report` artifact.
 ## Staging
 
 - Dokploy app `website-staging`, branch `staging`, Dockerfile build, domain
-  `staging.website.findmalek.engineer` (`certResolver: vercel`).
+  `staging.website.findmalek.engineer` (`certResolver: cloudflare`).
 - Build args: `NEXT_PUBLIC_APP_URL=https://staging.website.findmalek.engineer`
   (canonical and `og:url` follow it) and `SITE_NOINDEX=1`.
 - Runtime: `OBS_ENVIRONMENT=staging`. Browser errors are tagged `staging` from
   the hostname.
-- Public DNS for that name still falls through to the Vercel wildcard, so it
-  is not reachable from outside until a record points it at the box.
+- Public DNS points that name at `tailnet.findmalek.engineer` (the box's
+  Tailscale IP), so it is only reachable from the tailnet.
 
 ## PR previews
 
@@ -196,7 +196,7 @@ live ones with the token.
 
 ## Cutting malekgarahellal.com over from Vercel
 
-The zone is on Vercel DNS (`ns1/ns2.vercel-dns.com`). `home.findmalek.engineer`
+Done on 2026-12-07. The zone is on Cloudflare DNS (`chelsea/olof.ns.cloudflare.com`). `home.findmalek.engineer`
 is the box's public name: an A record kept current by the `keep-ddns` timer on
 `the-keep` (the home IP is dynamic), which is why the records below point at
 it by name instead of pinning the IP.
@@ -205,27 +205,24 @@ Order:
 
 1. In Dokploy, on `website-production`, add the domains
    `malekgarahellal.com` and `www.malekgarahellal.com` (port 3000, HTTPS,
-   certificate `custom`, resolver `vercel`). Traefik issues both certs over
+   certificate `custom`, resolver `cloudflare`). Traefik issues both certs over
    DNS-01 while Vercel still serves the site. Check with
    `curl -sI --resolve www.malekgarahellal.com:443:<home ip> https://www.malekgarahellal.com/api/health`
    from outside the LAN, or from `the-keep` with `127.0.0.1`.
    The canonical host is `www` (`config/site.ts`), so also add a Dokploy
    redirect (Advanced → Redirects, permanent): regex
    `^https?://malekgarahellal.com/(.*)` to `https://www.malekgarahellal.com/${1}`.
-2. Flip DNS at Vercel (Domains → `malekgarahellal.com` → DNS records):
+2. Point DNS at the box (Cloudflare → `malekgarahellal.com` → DNS, DNS only):
 
    | Name | Type | Value | TTL |
    | --- | --- | --- | --- |
-   | (apex, empty name) | `ALIAS` | `home.findmalek.engineer` | 60 |
+   | `@` | `CNAME` (flattened) | `home.findmalek.engineer` | 300 |
    | `www` | `CNAME` | `home.findmalek.engineer` | 60 |
 
-   Remove any existing explicit A/AAAA/CNAME records for those names first. If
-   the domain is still attached to the Vercel project, Vercel keeps answering
-   with its own defaults: remove it from the project's Domains settings (not
-   from the account) so the records above win.
+   Remove any existing explicit A/AAAA/CNAME records for those names first.
    Same for `website.findmalek.engineer` if it should resolve publicly:
    `website` CNAME `home.findmalek.engineer` in the `findmalek.engineer` zone
-   (today it falls through to the Vercel wildcard).
+   (today the `*` wildcard sends it to the tailnet).
 3. Wait for `dig +short www.malekgarahellal.com` to return the home IP, then
    check `https://www.malekgarahellal.com/api/health` and `/sitemap.xml`.
 4. Before or with the flip, check `website-production`'s build arg
