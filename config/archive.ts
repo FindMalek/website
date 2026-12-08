@@ -67,7 +67,7 @@ export const ARCHIVE: ArchiveEntry[] = [
     name: "FindMalek",
     year: 2023,
     state: "Open source",
-    line: "The first version of this site, from 2023. Every version since was rebuilt on the same repo.",
+    line: "The first two versions of this site, from 2023 on. Every version since was rebuilt on the same repo.",
   },
   {
     name: "Syncify",
@@ -77,7 +77,7 @@ export const ARCHIVE: ArchiveEntry[] = [
   },
   {
     name: "StageUp",
-    state: "Live",
-    line: "Matches students with internships, with scrapers that keep the listings fresh.",
+    state: "Open source",
+    line: "Matches students with internships, with scrapers that kept the listings fresh.",
   },
 ]

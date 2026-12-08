@@ -57,6 +57,7 @@ const nextConfig: NextConfig = {
       { source: "/resume", destination: "/cv.pdf", permanent: true },
       { source: "/projects/keep-player", destination: "/projects/lodesong", permanent: true },
       { source: "/projects/spammerjs", destination: "/archive", permanent: true },
+      { source: "/work/function03-ux", destination: "/work/function03", permanent: true },
     ]
   },
 };

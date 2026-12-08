@@ -19,6 +19,8 @@ interface CaseHeaderProps {
   link?: string
 }
 
+// The cover sits right under the lead so part of the work shows on the first
+// screen; role, timeline and link follow it in one compact row.
 export function CaseHeader({
   eyebrow,
   title,
@@ -30,58 +32,19 @@ export function CaseHeader({
   link,
 }: CaseHeaderProps) {
   return (
-    <div id="intro" className="scroll-mt-24 pt-32">
+    <div id="intro" className="scroll-mt-24 pt-24 sm:pt-32">
       <Reveal>
         <p className="eyebrow text-signal">{eyebrow}</p>
-        <h1 className="font-display mt-4 text-balance text-[2.75rem] leading-[1] tracking-[-0.015em] sm:text-[3.25rem]">
+        <h1 className="font-display mt-4 text-balance text-[2.25rem] leading-[1.05] tracking-[-0.015em] sm:text-[3rem]">
           {title}
         </h1>
-        <p className="text-muted-foreground mt-5 text-[1.0625rem] leading-[1.7]">
+        <p className="text-muted-foreground mt-5 text-pretty text-[1rem] leading-[1.65] sm:text-[1.0625rem] sm:leading-[1.7]">
           {lead}
         </p>
       </Reveal>
 
-      <Reveal
-        delay={0.08}
-        className="border-glass-border mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t pt-6 sm:grid-cols-3"
-      >
-        {meta.map((item) => (
-          <div key={item.label}>
-            <p className="eyebrow">{item.label}</p>
-            <p className="mt-2 text-[0.9375rem] leading-snug">{item.value}</p>
-          </div>
-        ))}
-        {link && (
-          <div>
-            <p className="eyebrow">Link</p>
-            <a
-              href={link}
-              target="_blank"
-              rel="noreferrer"
-              title={link}
-              className="link-underline mt-2 block truncate text-[0.9375rem]"
-            >
-              {link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
-            </a>
-          </div>
-        )}
-      </Reveal>
-
-      {chips && chips.length > 0 && (
-        <Reveal delay={0.12} className="mt-6 flex flex-wrap gap-1.5">
-          {chips.map((chip) => (
-            <span
-              key={chip}
-              className="border-glass-border text-muted-foreground rounded-full border px-2.5 py-1 text-[0.75rem]"
-            >
-              {chip}
-            </span>
-          ))}
-        </Reveal>
-      )}
-
       {coverNode && (
-        <Reveal delay={0.16} className="mt-10">
+        <Reveal delay={0.08} className="mt-8 sm:mt-10">
           <div className="ring-glass-border relative aspect-[16/10] overflow-hidden rounded-[18px] ring-1">
             {coverNode}
           </div>
@@ -89,7 +52,7 @@ export function CaseHeader({
       )}
 
       {cover && (
-        <Reveal delay={0.16} className="mt-10">
+        <Reveal delay={0.08} className="mt-8 sm:mt-10">
           <div className="relative overflow-hidden rounded-[22px] p-2.5 sm:p-3">
             <div
               aria-hidden
@@ -106,6 +69,49 @@ export function CaseHeader({
               />
             </div>
           </div>
+        </Reveal>
+      )}
+
+      {(meta.length > 0 || link) && (
+        <Reveal
+          delay={0.12}
+          className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none"
+        >
+          {meta.map((item) => (
+            <div key={item.label} className="min-w-0">
+              <p className="eyebrow">{item.label}</p>
+              <p className="mt-1.5 text-[0.875rem] leading-snug">
+                {item.value}
+              </p>
+            </div>
+          ))}
+          {link && (
+            <div className="min-w-0">
+              <p className="eyebrow">Link</p>
+              <a
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+                title={link}
+                className="link-underline mt-1.5 block truncate text-[0.875rem]"
+              >
+                {link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+              </a>
+            </div>
+          )}
+        </Reveal>
+      )}
+
+      {chips && chips.length > 0 && (
+        <Reveal delay={0.14} className="mt-6 flex flex-wrap gap-1.5">
+          {chips.map((chip) => (
+            <span
+              key={chip}
+              className="border-glass-border text-muted-foreground rounded-full border px-2.5 py-1 text-[0.75rem]"
+            >
+              {chip}
+            </span>
+          ))}
         </Reveal>
       )}
     </div>

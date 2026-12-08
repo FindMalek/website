@@ -32,14 +32,12 @@ export function CaseVideo({
     const video = ref.current
     if (!video) return
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduce) return
+    // Reduced motion never starts it, but a video the visitor started still
+    // stops once it leaves the screen.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !userPaused.current) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
+        if (entry.intersectionRatio < 0.5) video.pause()
+        else if (!reduce && !userPaused.current) video.play().catch(() => {})
       },
       { threshold: 0.5 }
     )
