@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { FRAGMENT, VERTEX } from "@/components/site/cosmos/galaxy-shader"
 import { useCosmosEnv } from "@/components/site/cosmos/use-cosmos-env"
@@ -43,6 +43,21 @@ function markBorn() {
 export function GalaxyBanner() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { dark, reduceMotion } = useCosmosEnv()
+  const [contexts, setContexts] = useState(0)
+
+  // Without preventDefault the browser never restores a lost context.
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const onLost = (event: Event) => event.preventDefault()
+    const onRestored = () => setContexts((count) => count + 1)
+    canvas.addEventListener("webglcontextlost", onLost)
+    canvas.addEventListener("webglcontextrestored", onRestored)
+    return () => {
+      canvas.removeEventListener("webglcontextlost", onLost)
+      canvas.removeEventListener("webglcontextrestored", onRestored)
+    }
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -83,6 +98,7 @@ export function GalaxyBanner() {
       pixel: gl.getUniformLocation(program, "uPixel"),
       center: gl.getUniformLocation(program, "uCenter"),
       scale: gl.getUniformLocation(program, "uScale"),
+      shield: gl.getUniformLocation(program, "uShield"),
     }
 
     // One fragment per dither cell: the canvas is drawn at cell resolution
@@ -94,6 +110,16 @@ export function GalaxyBanner() {
       canvas.width = Math.max(1, Math.round(width / CELL_CSS_PX))
       canvas.height = Math.max(1, Math.round(height / CELL_CSS_PX))
       gl.viewport(0, 0, canvas.width, canvas.height)
+      // Dims the galaxy behind the 640px bio column so the text stays readable.
+      const half = Math.max(0, Math.min(320, width / 2 - 20)) + 8
+      const tall = Math.max(1, height)
+      gl.uniform4f(
+        u.shield,
+        half / tall,
+        (half + 72) / tall,
+        0.5 - 200 / tall,
+        0.5 - 280 / tall
+      )
     }
     resize()
 
@@ -106,6 +132,7 @@ export function GalaxyBanner() {
     let raf = 0
 
     const draw = (now: number) => {
+      if (gl.isContextLost()) return
       // After the Big Bang the galaxy turns slowly; 30fps is plenty.
       if (born && !reduceMotion && now - lastDraw < 33) {
         if (visible && !document.hidden) raf = requestAnimationFrame(draw)
@@ -160,7 +187,14 @@ export function GalaxyBanner() {
       if (reduceMotion) restart()
     }
 
+    // Objects from before a loss are dead after restore; deleting them only logs GL errors.
+    let stale = false
+    const onLost = () => {
+      stale = true
+    }
+
     raf = requestAnimationFrame(draw)
+    canvas.addEventListener("webglcontextlost", onLost)
     window.addEventListener("resize", onResize)
     window.addEventListener("pointermove", onPointerMove, { passive: true })
     document.addEventListener("visibilitychange", restart)
@@ -171,12 +205,14 @@ export function GalaxyBanner() {
       window.removeEventListener("resize", onResize)
       window.removeEventListener("pointermove", onPointerMove)
       document.removeEventListener("visibilitychange", restart)
+      canvas.removeEventListener("webglcontextlost", onLost)
+      if (stale) return
       gl.deleteProgram(program)
       gl.deleteShader(vs)
       gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
     }
-  }, [dark, reduceMotion])
+  }, [dark, reduceMotion, contexts])
 
   return (
     <div
