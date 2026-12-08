@@ -111,8 +111,12 @@ localhost).
 **Kill switch.** If the worker misbehaves, build with
 `NEXT_PUBLIC_SW_KILL_SWITCH=1` (Dokploy: Build args and Environment) and
 deploy. Browsers pick up the new `/sw.js` on their next visit (it is served
-`no-cache`); it deletes every cache and unregisters itself, and the page stops
-registering a worker. Remove the variable and redeploy to turn it back on.
+`no-cache`); it deletes every cache and unregisters itself. The page also
+unregisters any worker and deletes the worker's caches itself, because it
+usually runs before the new `/sw.js` activates. The old worker still controls
+that first page and may refill `static-v1` while it loads, so the caches are
+fully gone from the second page load on. Remove the variable and redeploy to
+turn it back on.
 
 ## Cutting malekgarahellal.com over from Vercel
 

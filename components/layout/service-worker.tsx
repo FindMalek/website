@@ -11,10 +11,25 @@ function isLocalHost(hostname: string) {
   )
 }
 
+// The page usually runs this before the kill worker's activate does, so it
+// clears the worker's caches itself. Only its own names, so other apps on a
+// shared localhost port keep theirs.
+const WORKER_CACHE = /^(pages|static|images)-/
+
 function unregisterAll() {
   navigator.serviceWorker
     .getRegistrations()
-    .then((all) => all.forEach((registration) => registration.unregister()))
+    .then((all) =>
+      Promise.all(all.map((registration) => registration.unregister()))
+    )
+    .then(() => window.caches?.keys() ?? [])
+    .then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => WORKER_CACHE.test(key))
+          .map((key) => window.caches.delete(key))
+      )
+    )
     .catch(() => {})
 }
 
