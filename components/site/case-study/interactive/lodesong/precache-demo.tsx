@@ -375,7 +375,7 @@ export function LodesongPrecache() {
                   }}
                   aria-current={isCurrent ? "true" : undefined}
                   className={cn(
-                    "hover:bg-foreground/[0.03] flex h-11 w-full items-center gap-3 px-3 text-left transition-colors",
+                    "hover:bg-foreground/[0.03] flex h-11 w-full items-center gap-3 px-3 text-left transition-colors focus-visible:-outline-offset-2",
                     isCurrent && "bg-signal-soft"
                   )}
                 >

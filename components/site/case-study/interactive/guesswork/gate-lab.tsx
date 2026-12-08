@@ -130,7 +130,7 @@ export function GateLab() {
             }}
             // The pad lets vertical swipes scroll the page on phones; the
             // handle below is touch-none so it drags on both axes.
-            className="focus-visible:ring-signal/40 relative aspect-square w-full touch-pan-y select-none rounded-xl outline-none focus-visible:ring-2 sm:aspect-[4/3]"
+            className="focus-visible:ring-ring relative aspect-square w-full touch-pan-y select-none rounded-xl outline-none focus-visible:ring-2 sm:aspect-[4/3]"
           >
             <div className="border-glass-border absolute inset-0 overflow-hidden rounded-xl border">
               {/* Shown region: score >= 0.3 and (noul >= 0.5 or score >= 0.9). */}

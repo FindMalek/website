@@ -39,7 +39,7 @@ export function MessageBox() {
   return (
     <div className="glass rounded-2xl" data-message-box>
       <form action={action} className="p-2 pb-1.5">
-        <div className="bg-background/60 dark:bg-background/40 focus-within:ring-signal/40 rounded-xl border transition-shadow focus-within:ring-2">
+        <div className="bg-background/60 dark:bg-background/40 has-[textarea:focus-visible]:outline-ring rounded-xl border has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2">
           <label className="sr-only" htmlFor="message-box-text">
             Message
           </label>

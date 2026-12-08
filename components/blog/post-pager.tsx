@@ -39,7 +39,7 @@ function PagerLink({
       href={post.href}
       rel={isNext ? "next" : "prev"}
       className={cn(
-        "border-glass-border hover:border-signal/40 focus-visible:ring-ring/50 group flex flex-col gap-1.5 rounded-2xl border p-4 outline-none transition-colors focus-visible:ring-[3px]",
+        "border-glass-border hover:border-signal/40 focus-visible:ring-ring group flex flex-col gap-1.5 rounded-2xl border p-4 outline-none transition-colors focus-visible:ring-[3px]",
         isNext && "items-end text-right",
         className
       )}

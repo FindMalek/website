@@ -124,7 +124,7 @@ export function Stats({ items }: StatsProps) {
         <div
           key={item.label}
           tabIndex={item.detail ? 0 : undefined}
-          className="border-glass-border hover:border-signal/40 focus-visible:border-signal/60 group relative flex min-h-[8.5rem] flex-col justify-between overflow-hidden rounded-2xl border p-4 outline-none transition-colors"
+          className="border-glass-border hover:border-signal/40 focus-visible:border-signal/60 group relative flex min-h-[8.5rem] flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-colors"
         >
           <p className="font-display group-hover:text-signal text-[2.25rem] leading-none transition-colors">
             {item.value}
