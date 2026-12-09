@@ -6,12 +6,16 @@ import { useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 
+import { NowPlaying } from "@/components/site/now-playing"
+
 type Mode = "waiting" | "live" | "fallback"
 
 export function NightSky() {
   const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [mode, setMode] = useState<Mode>("waiting")
+  // The loop sets the earbud's spot before either callback; if its chunk never loads, nothing does.
+  const [placed, setPlaced] = useState(false)
 
   useEffect(() => {
     const root = rootRef.current
@@ -39,8 +43,14 @@ export function NightSky() {
             stop = startNightSky(
               canvas,
               root,
-              () => setMode("live"),
-              () => setMode("fallback")
+              () => {
+                setMode("live")
+                setPlaced(true)
+              },
+              () => {
+                setMode("fallback")
+                setPlaced(true)
+              }
             )
           })
           .catch(() => {
@@ -60,15 +70,18 @@ export function NightSky() {
   }, [])
 
   return (
-    <div ref={rootRef} aria-hidden className="night-sky">
-      <canvas
-        ref={canvasRef}
-        className={cn("night-sky-canvas", mode !== "live" && "opacity-0")}
-      />
-      {mode === "fallback" && <StillPair />}
-      <noscript>
-        <StillPair />
-      </noscript>
+    <div ref={rootRef} className="night-sky">
+      <div aria-hidden className="absolute inset-0">
+        <canvas
+          ref={canvasRef}
+          className={cn("night-sky-canvas", mode !== "live" && "opacity-0")}
+        />
+        {mode === "fallback" && <StillPair />}
+        <noscript>
+          <StillPair />
+        </noscript>
+      </div>
+      <NowPlaying placed={placed} />
     </div>
   )
 }

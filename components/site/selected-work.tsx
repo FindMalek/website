@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react"
 
+import { ARCHIVE } from "@/config/archive"
 import { SELECTED_WORK, type SelectedWork } from "@/config/selected-work"
 import { cn } from "@/lib/utils"
 
@@ -82,32 +83,46 @@ function WorkCard({
   )
 }
 
+// The first two lead, full width; the rest sit two to a row under them.
+const FEATURED = 2
+
 export function SelectedWorkSection() {
-  const [featured, ...rest] = SELECTED_WORK
+  const featured = SELECTED_WORK.slice(0, FEATURED)
+  const rest = SELECTED_WORK.slice(FEATURED)
 
   return (
     <Section id="work" eyebrow="Case studies">
-      <Reveal>
-        <WorkCard work={featured} featured />
-      </Reveal>
-      <ul className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2">
+      <ul className="space-y-12">
+        {featured.map((work) => (
+          <Reveal as="li" key={work.href}>
+            <WorkCard work={work} featured />
+          </Reveal>
+        ))}
+      </ul>
+      <ul className="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2">
         {rest.map((work) => (
           <Reveal as="li" key={work.href}>
             <WorkCard work={work} />
           </Reveal>
         ))}
-        <Reveal as="li">
-          <Link
-            href="/archive"
-            className="border-glass-border hover:border-signal/40 text-muted-foreground hover:text-foreground group flex h-full min-h-32 flex-col justify-end rounded-[14px] border border-dashed p-5 text-[0.875rem] leading-relaxed transition-colors"
-          >
-            <span className="eyebrow mb-2">Archive</span>
-            <span>
-              <WithArrow text="Everything else, including the experiments, is in the archive" />
-            </span>
-          </Link>
-        </Reveal>
       </ul>
+      <Reveal className="mt-10">
+        <Link
+          href="/archive"
+          data-umami-event="archive-click"
+          data-umami-event-project="case-studies-row"
+          className="border-glass-border hover:border-signal/40 text-muted-foreground hover:text-foreground group flex h-12 items-center gap-3 border-y border-dashed px-1 text-[0.875rem] transition-colors"
+        >
+          <span className="eyebrow shrink-0">Archive</span>
+          <span className="min-w-0 flex-1 truncate">
+            {ARCHIVE.length} more projects, experiments included
+          </span>
+          <ArrowUpRightIcon
+            aria-hidden
+            className="group-hover:text-signal size-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </Link>
+      </Reveal>
     </Section>
   )
 }

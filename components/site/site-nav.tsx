@@ -8,11 +8,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 import { Link } from "@/components/site/link"
-import {
-  ARCHIVE_PATH,
-  NAV_SECTIONS,
-  sectionNumber,
-} from "@/components/site/nav-sections"
+import { NAV_SECTIONS, sectionNumber } from "@/components/site/nav-sections"
 import { ThemeSwitch } from "@/components/site/theme-switch"
 import { useActiveSection } from "@/components/site/use-active-section"
 import {
@@ -29,7 +25,7 @@ interface IndexEntry {
   label: string
   href: string
   current: boolean
-  ariaCurrent?: "location" | "page" | "true"
+  ariaCurrent?: "location" | "true"
 }
 
 function useIndex(): { entries: IndexEntry[]; current?: IndexEntry } {
@@ -49,15 +45,6 @@ function useIndex(): { entries: IndexEntry[]; current?: IndexEntry } {
       current,
       ariaCurrent: current ? (isHome ? "location" : "true") : undefined,
     }
-  })
-  const onArchive = pathname === ARCHIVE_PATH
-  entries.push({
-    id: "archive",
-    number: null,
-    label: "Archive",
-    href: ARCHIVE_PATH,
-    current: onArchive,
-    ariaCurrent: onArchive ? "page" : undefined,
   })
 
   return { entries, current: entries.find((entry) => entry.current) }
@@ -176,13 +163,7 @@ function PhoneIndex({
         <nav aria-label="Index">
           <ul className="flex flex-col">
             {entries.map((entry) => (
-              <li
-                key={entry.id}
-                className={cn(
-                  entry.id === "archive" &&
-                    "border-glass-border mt-1 border-t pt-1"
-                )}
-              >
+              <li key={entry.id}>
                 <Link
                   href={entry.href}
                   aria-current={entry.ariaCurrent}
@@ -232,14 +213,10 @@ export function SiteNav() {
                 key={entry.id}
                 href={entry.href}
                 aria-current={entry.ariaCurrent}
-                className={cn(
-                  "group flex h-9 items-center gap-1.5 whitespace-nowrap px-2.5 text-[0.8125rem] lg:px-3",
-                  entry.id === "archive" &&
-                    "border-glass-border ml-1 border-l pl-3.5"
-                )}
+                className="group flex h-9 items-center gap-1.5 whitespace-nowrap px-2.5 text-[0.8125rem]"
               >
                 <Marker lit={entry.current} layoutId="site-index" />
-                <EntryLabel entry={entry} numberClassName="hidden lg:inline" />
+                <EntryLabel entry={entry} numberClassName="hidden" />
               </Link>
             ))}
           </nav>

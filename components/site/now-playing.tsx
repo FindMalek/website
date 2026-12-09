@@ -1,6 +1,10 @@
 "use client"
 
+import { useEffect, useId, useRef, useState } from "react"
+import { ArrowUpRightIcon } from "lucide-react"
+
 import { useNowPlaying } from "@/hooks/use-now-playing"
+import { cn } from "@/lib/utils"
 
 import { Link } from "@/components/site/link"
 
@@ -18,42 +22,114 @@ function Bars() {
   )
 }
 
-// What I'm listening to on my own Navidrome, through lodesong. Hidden when
-// the server isn't configured or doesn't answer.
-export function NowPlaying() {
+// Placed on the figure's earbud by night-sky-loop; the scene draws notes while this has a child.
+export function NowPlaying({ placed }: { placed: boolean }) {
   const { track } = useNowPlaying()
+  const [open, setOpen] = useState(false)
+  // Escape hides the card even while hovered or focused, until the bud is reached again.
+  const [dismissed, setDismissed] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const cardId = useId()
+  const live = !!track
 
-  if (!track) return null
+  useEffect(() => {
+    if (!live) return
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target
+      if (target instanceof Node && rootRef.current?.contains(target)) return
+      setOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setOpen(false)
+      setDismissed(true)
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [live])
 
   return (
-    <Link
-      href="/projects/lodesong"
-      className="glass group inline-flex max-w-full items-center gap-3 rounded-full py-1.5 pl-1.5 pr-4"
+    <div
+      ref={rootRef}
+      data-now-playing
+      className={cn(
+        "pointer-events-auto absolute left-[var(--ear-x,30%)] top-[var(--ear-y,75%)]",
+        !placed && "invisible"
+      )}
     >
-      <span className="bg-muted relative size-8 shrink-0 overflow-hidden rounded-full motion-safe:animate-[spin_8s_linear_infinite]">
-        {track.coverArt && (
-          // Proxied through our own route so credentials stay server side.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={`/api/music/cover/${track.coverArt}`}
-            alt=""
-            width={32}
-            height={32}
-            className="h-full w-full object-cover"
+      {track && (
+        <div className="group">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={cardId}
+            aria-label="What I'm listening to"
+            onFocus={() => setDismissed(false)}
+            onPointerEnter={() => setDismissed(false)}
+            onClick={() => {
+              setDismissed(false)
+              setOpen((value) => !value)
+            }}
+            className="focus-visible:ring-signal absolute size-11 -translate-x-1/2 -translate-y-1/2 rounded-full outline-none focus-visible:ring-2"
           />
-        )}
-        <span className="bg-background absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" />
-      </span>
-      <span className="min-w-0 text-[0.8125rem] leading-tight">
-        <span className="text-faint-foreground flex items-center gap-1.5 text-[0.6875rem]">
-          <Bars />
-          Listening now, on my own server
-        </span>
-        <span className="block truncate">
-          {track.title}
-          <span className="text-muted-foreground"> · {track.artist}</span>
-        </span>
-      </span>
-    </Link>
+          <div
+            id={cardId}
+            className={cn(
+              "absolute bottom-[22px] left-0 -translate-x-6 pb-4 transition-[opacity,translate,visibility] duration-200 motion-reduce:transition-none",
+              "invisible translate-y-1 opacity-0 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
+              open && "visible translate-y-0 opacity-100",
+              dismissed && "invisible! opacity-0!"
+            )}
+          >
+            <Link
+              href="/projects/lodesong"
+              data-umami-event="now-click"
+              data-umami-event-target="playing"
+              className="glass group/card relative flex w-max max-w-[min(18rem,calc(100vw-3rem))] items-center gap-3 rounded-2xl py-2 pl-2 pr-3.5"
+            >
+              <span className="bg-muted relative size-9 shrink-0 overflow-hidden rounded-full motion-safe:animate-[spin_8s_linear_infinite]">
+                {track.coverArt && (
+                  // Proxied through our own route so credentials stay server side.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/api/music/cover/${track.coverArt}`}
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="h-full w-full object-cover"
+                  />
+                )}
+                <span className="bg-background absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+              </span>
+              <span className="min-w-0 text-[0.8125rem] leading-tight">
+                <span className="text-faint-foreground flex items-center gap-1.5 text-[0.6875rem]">
+                  <Bars />
+                  In my ears, from my own server
+                </span>
+                <span className="mt-0.5 block truncate">
+                  {track.title}
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · {track.artist}
+                  </span>
+                </span>
+              </span>
+              <ArrowUpRightIcon
+                aria-hidden
+                className="text-faint-foreground group-hover/card:text-signal size-3.5 shrink-0"
+              />
+              <span
+                aria-hidden
+                className="bg-glass-border pointer-events-none absolute -bottom-8 left-6 h-8 w-px"
+              />
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
