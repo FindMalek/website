@@ -109,8 +109,8 @@ export function SelectedWorkSection() {
       <Reveal className="mt-10">
         <Link
           href="/archive"
-          data-umami-event="work-card"
-          data-umami-event-project="Archive"
+          data-umami-event="archive-click"
+          data-umami-event-project="case-studies-row"
           className="border-glass-border hover:border-signal/40 text-muted-foreground hover:text-foreground group flex h-12 items-center gap-3 border-y border-dashed px-1 text-[0.875rem] transition-colors"
         >
           <span className="eyebrow shrink-0">Archive</span>

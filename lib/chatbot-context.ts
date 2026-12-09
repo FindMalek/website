@@ -5,7 +5,7 @@ import { ContributionPullRequest, PageContext } from "@/types"
 
 import { ABOUT_BIO, aboutSegmentsToText } from "@/config/about"
 import { BOOKS, CLIENTS, CONTRIBUTIONS, OVERVIEW_CARDS } from "@/config/consts"
-import { siteConfig, TIMEZONE } from "@/config/site"
+import { CURRENT_LOCATION, siteConfig } from "@/config/site"
 import { STACK_SECTIONS } from "@/config/stack"
 import { getPostMarkdown, getPostUrl, getVisiblePosts } from "@/lib/blog"
 import {
@@ -146,7 +146,8 @@ function getPersonalData() {
   return {
     bio: ABOUT_BIO.map(aboutSegmentsToText),
     facts: {
-      timezone: TIMEZONE,
+      timezone: CURRENT_LOCATION.timeZone,
+      currentlyIn: `${CURRENT_LOCATION.city}, ${CURRENT_LOCATION.country}`,
       recognition:
         "#1 open-source contributor in Tunisia on Gitista (https://gitista.com/search/?country=TN&handle=FindMalek)",
       githubActivity:

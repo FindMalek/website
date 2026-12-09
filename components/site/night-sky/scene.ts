@@ -16,6 +16,10 @@ const DEPTH = {
   leaf: 0.9,
 }
 
+// The man's head at rest and the earbud off it, in his own units; ear() reads both too.
+const HEAD: Vec = { x: -38.5, y: -10.5 }
+const BUD: Vec = { x: -0.8, y: 0.4 }
+
 type Layout = {
   /** Stage size in scene units; the stage is centred and scaled to fit. */
   width: number
@@ -222,9 +226,8 @@ export class NightSkyScene {
     const m = this.layout.man
     const sc = this.layout.manScale
     const slope = Math.atan2(this.groundY(m + 20) - this.groundY(m - 20), 40)
-    // drawMan's head (-38.5, -10.5) plus the bud's offset (-0.8, 0.4).
-    const px = -39.3
-    const py = -10.1
+    const px = HEAD.x + BUD.x
+    const py = HEAD.y + BUD.y
     const x = m + (px * Math.cos(slope) - py * Math.sin(slope)) * sc
     const y =
       this.groundY(m) +
@@ -686,7 +689,7 @@ export class NightSkyScene {
     // Contact shadow: no light at all on the grass under him.
     blob(-2, 1.8, 50, 2.6, 0, tone(0, DEPTH.earth))
 
-    const head = { x: -38.5, y: -10.5 - nod * 0.6 }
+    const head = { x: HEAD.x, y: HEAD.y - nod * 0.6 }
     const f = (dx: number, dy: number) => ({ x: head.x + dx, y: head.y + dy })
 
     // Far arm folded behind his head, the elbow just showing past it.
@@ -815,7 +818,7 @@ export class NightSkyScene {
     limb([filter, tip], 1.4, tone(1, D.lit))
 
     // Wired earphones: bud in the ear, cable down to the hoodie pocket.
-    const ear = f(-0.8, 0.4)
+    const ear = f(BUD.x, BUD.y)
     ctx.strokeStyle = tone(0.55, D.lit)
     ctx.lineWidth = Math.max(0.6, 1 / (this.k * sc))
     ctx.beginPath()

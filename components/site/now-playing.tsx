@@ -22,9 +22,7 @@ function Bars() {
   )
 }
 
-// Sits on the earbud of the figure in the footer scene (--ear-x/--ear-y come
-// from night-sky-loop). Only there while a track is live on my Navidrome; the
-// scene draws notes off the bud whenever this has a child.
+// Placed on the figure's earbud by night-sky-loop; the scene draws notes while this has a child.
 export function NowPlaying({ placed }: { placed: boolean }) {
   const { track } = useNowPlaying()
   const [open, setOpen] = useState(false)
@@ -69,8 +67,7 @@ export function NowPlaying({ placed }: { placed: boolean }) {
             type="button"
             aria-expanded={open}
             aria-controls={cardId}
-            aria-label={`Now playing on my headphones: ${track.title} by ${track.artist}`}
-            data-cursor="Now playing"
+            aria-label="What I'm listening to"
             onFocus={() => setDismissed(false)}
             onPointerEnter={() => setDismissed(false)}
             onClick={() => {
@@ -82,10 +79,10 @@ export function NowPlaying({ placed }: { placed: boolean }) {
           <div
             id={cardId}
             className={cn(
-              "absolute bottom-[22px] left-0 -translate-x-6 pb-4 opacity-0 transition-[opacity,translate] duration-200 motion-reduce:transition-none",
-              "pointer-events-none translate-y-1 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100",
-              open && "pointer-events-auto translate-y-0 opacity-100",
-              dismissed && "pointer-events-none! opacity-0!"
+              "absolute bottom-[22px] left-0 -translate-x-6 pb-4 transition-[opacity,translate,visibility] duration-200 motion-reduce:transition-none",
+              "invisible translate-y-1 opacity-0 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
+              open && "visible translate-y-0 opacity-100",
+              dismissed && "invisible! opacity-0!"
             )}
           >
             <Link

@@ -26,11 +26,18 @@ function placeEar(root: HTMLElement, x: string, y: string) {
     root.style.setProperty("--ear-y", y)
 }
 
+const stillEars = new Map<boolean, [number, number]>()
+
 // The stills are cover-cropped from the bottom centre, so map the bud through that crop.
 function placeStillEar(root: HTMLElement) {
   const narrow = window.matchMedia("(max-width: 639px)").matches
   const [cols, rows] = narrow ? [188, 170] : [720, 220]
-  const [fx, fy] = new NightSkyScene(cols, rows, narrow).ear(1)
+  let ear = stillEars.get(narrow)
+  if (!ear) {
+    ear = new NightSkyScene(cols, rows, narrow).ear(1)
+    stillEars.set(narrow, ear)
+  }
+  const [fx, fy] = ear
   const { width, height } = root.getBoundingClientRect()
   const scale = Math.max(width / cols, height / rows)
   const x = (width - cols * scale) / 2 + fx * cols * scale

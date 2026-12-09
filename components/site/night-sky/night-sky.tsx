@@ -14,6 +14,8 @@ export function NightSky() {
   const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [mode, setMode] = useState<Mode>("waiting")
+  // The loop sets the earbud's spot before either callback; if its chunk never loads, nothing does.
+  const [placed, setPlaced] = useState(false)
 
   useEffect(() => {
     const root = rootRef.current
@@ -41,8 +43,14 @@ export function NightSky() {
             stop = startNightSky(
               canvas,
               root,
-              () => setMode("live"),
-              () => setMode("fallback")
+              () => {
+                setMode("live")
+                setPlaced(true)
+              },
+              () => {
+                setMode("fallback")
+                setPlaced(true)
+              }
             )
           })
           .catch(() => {
@@ -73,7 +81,7 @@ export function NightSky() {
           <StillPair />
         </noscript>
       </div>
-      <NowPlaying placed={mode !== "waiting"} />
+      <NowPlaying placed={placed} />
     </div>
   )
 }
