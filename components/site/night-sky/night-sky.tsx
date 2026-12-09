@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 
+import { NowPlaying } from "@/components/site/now-playing"
+
 type Mode = "waiting" | "live" | "fallback"
 
 export function NightSky() {
@@ -60,15 +62,18 @@ export function NightSky() {
   }, [])
 
   return (
-    <div ref={rootRef} aria-hidden className="night-sky">
-      <canvas
-        ref={canvasRef}
-        className={cn("night-sky-canvas", mode !== "live" && "opacity-0")}
-      />
-      {mode === "fallback" && <StillPair />}
-      <noscript>
-        <StillPair />
-      </noscript>
+    <div ref={rootRef} className="night-sky">
+      <div aria-hidden className="absolute inset-0">
+        <canvas
+          ref={canvasRef}
+          className={cn("night-sky-canvas", mode !== "live" && "opacity-0")}
+        />
+        {mode === "fallback" && <StillPair />}
+        <noscript>
+          <StillPair />
+        </noscript>
+      </div>
+      <NowPlaying placed={mode !== "waiting"} />
     </div>
   )
 }

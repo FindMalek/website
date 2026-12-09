@@ -3,7 +3,7 @@ import Link from "next/link"
 import { allProjects } from "content-collections"
 import { ArrowUpRightIcon, TrophyIcon } from "lucide-react"
 
-import { siteConfig, TIMEZONE } from "@/config/site"
+import { CURRENT_LOCATION, siteConfig } from "@/config/site"
 import { getResumeData } from "@/lib/get-resume-data"
 
 import { PronounceNameButton } from "@/components/app/pronounce-name-button"
@@ -122,7 +122,7 @@ export async function Intro() {
           )}
         </p>
         <p className="text-faint-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem]">
-          <LocalTime timeZone={TIMEZONE} />
+          <LocalTime timeZone={CURRENT_LOCATION.timeZone} />
           <a
             href={OSS_RANK_URL}
             target="_blank"

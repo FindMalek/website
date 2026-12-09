@@ -3,7 +3,6 @@ import { siteConfig } from "@/config/site"
 
 import { Link } from "@/components/site/link"
 import { NightSky } from "@/components/site/night-sky/night-sky"
-import { NowPlaying } from "@/components/site/now-playing"
 
 // CV and llms.txt are route handlers, not pages: a plain anchor keeps
 // Next from prefetching them on every page view.
@@ -19,9 +18,6 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
   return (
     <footer className="relative pt-16 print:hidden">
-      <div data-now-playing className="mb-10 empty:hidden">
-        <NowPlaying />
-      </div>
       <p className="font-display text-muted-foreground text-[1.75rem] leading-none">
         You made it to the ground. Look up for a minute.
       </p>

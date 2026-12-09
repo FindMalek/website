@@ -1,4 +1,5 @@
 import { createRenderer } from "@/components/site/night-sky/renderer"
+import { NightSkyScene } from "@/components/site/night-sky/scene"
 
 // Hand down with a thread of smoke going up: the frame the stills show.
 export const STILL_T = 3
@@ -17,6 +18,26 @@ function readGround(): [number, number, number] {
   return [r / 255, g / 255, b / 255]
 }
 
+// The earbud's spot, for the now playing button that sits on it.
+function placeEar(root: HTMLElement, x: string, y: string) {
+  if (root.style.getPropertyValue("--ear-x") !== x)
+    root.style.setProperty("--ear-x", x)
+  if (root.style.getPropertyValue("--ear-y") !== y)
+    root.style.setProperty("--ear-y", y)
+}
+
+// The stills are cover-cropped from the bottom centre, so map the bud through that crop.
+function placeStillEar(root: HTMLElement) {
+  const narrow = window.matchMedia("(max-width: 639px)").matches
+  const [cols, rows] = narrow ? [188, 170] : [720, 220]
+  const [fx, fy] = new NightSkyScene(cols, rows, narrow).ear(1)
+  const { width, height } = root.getBoundingClientRect()
+  const scale = Math.max(width / cols, height / rows)
+  const x = (width - cols * scale) / 2 + fx * cols * scale
+  const y = height - rows * scale + fy * rows * scale
+  placeEar(root, `${x.toFixed(1)}px`, `${y.toFixed(1)}px`)
+}
+
 export function startNightSky(
   canvas: HTMLCanvasElement,
   root: HTMLElement,
@@ -25,8 +46,11 @@ export function startNightSky(
 ): () => void {
   let renderer = createRenderer(canvas)
   if (!renderer) {
+    const place = () => placeStillEar(root)
+    place()
+    window.addEventListener("resize", place)
     onFail()
-    return () => {}
+    return () => window.removeEventListener("resize", place)
   }
 
   const html = document.documentElement
@@ -48,14 +72,26 @@ export function startNightSky(
   }
 
   const draw = () => {
-    if (!renderer) return
+    if (!renderer) {
+      placeStillEar(root)
+      return
+    }
+    const r = motion.matches ? 1 : rise()
     renderer.draw({
       t: motion.matches ? STILL_T : t,
-      rise: motion.matches ? 1 : rise(),
+      rise: r,
       dark,
       note,
       ground,
     })
+    const ear = renderer.ear(r)
+    if (ear) {
+      placeEar(
+        root,
+        `${(ear[0] * 100).toFixed(2)}%`,
+        `${(ear[1] * 100).toFixed(2)}%`
+      )
+    }
     if (!ready) {
       ready = true
       onReady()
@@ -122,6 +158,7 @@ export function startNightSky(
     raf = 0
     renderer = null
     ready = false
+    placeStillEar(root)
     onFail()
   }
   const onRestored = () => {

@@ -2,6 +2,15 @@ import { SiteConfig } from "@/types"
 
 export const TIMEZONE = "Africa/Tunis"
 
+// Where I am right now, shown on the home page. Only the current stop, never the next one.
+export const CURRENT_LOCATION = {
+  city: "Chiang Mai",
+  country: "Thailand",
+  latitude: 18.79,
+  longitude: 98.99,
+  timeZone: "Asia/Bangkok",
+}
+
 const url = (
   process.env.NEXT_PUBLIC_APP_URL || "https://www.malekgarahellal.com"
 ).replace(/\/$/, "")

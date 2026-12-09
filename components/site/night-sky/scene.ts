@@ -212,6 +212,28 @@ export class NightSkyScene {
     return [(x + this.ox) * this.k, y * this.k, r * this.k]
   }
 
+  // Whole cells only, so the dither pattern on the ground doesn't swim.
+  private sink(rise: number) {
+    return Math.round((1 - smooth(rise)) * 64 * this.k) / this.k
+  }
+
+  /** The earbud at rest as a fraction of the canvas, from the top left. */
+  ear(rise: number): [number, number] {
+    const m = this.layout.man
+    const sc = this.layout.manScale
+    const slope = Math.atan2(this.groundY(m + 20) - this.groundY(m - 20), 40)
+    // drawMan's head (-38.5, -10.5) plus the bud's offset (-0.8, 0.4).
+    const px = -39.3
+    const py = -10.1
+    const x = m + (px * Math.cos(slope) - py * Math.sin(slope)) * sc
+    const y =
+      this.groundY(m) +
+      0.5 +
+      (px * Math.sin(slope) + py * Math.cos(slope)) * sc +
+      this.sink(rise)
+    return [((x + this.ox) * this.k) / this.cols, (y * this.k) / this.rows]
+  }
+
   /** Height of the earth's surface at x, in stage units. */
   private groundY(x: number) {
     const { width, horizon, radius } = this.layout
@@ -235,9 +257,7 @@ export class NightSkyScene {
     ctx.setTransform(k, 0, 0, k, this.ox * k, 0)
     this.drawStars(ctx, t)
 
-    // Whole cells only, so the dither pattern on the ground doesn't swim.
-    const sink = Math.round((1 - smooth(rise)) * 64 * k) / k
-    ctx.setTransform(k, 0, 0, k, this.ox * k, sink * k)
+    ctx.setTransform(k, 0, 0, k, this.ox * k, this.sink(rise) * k)
     this.drawAirglow(ctx)
     this.drawEarth(ctx, t)
     this.drawDish(ctx, t)

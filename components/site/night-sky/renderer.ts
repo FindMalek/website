@@ -35,6 +35,7 @@ export type Frame = {
 export type NightSkyRenderer = {
   resize(): void
   draw(frame: Frame): void
+  ear(rise: number): [number, number] | null
   destroy(): void
 }
 
@@ -134,6 +135,9 @@ export function createRenderer(
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+    },
+    ear(rise) {
+      return scene?.ear(rise) ?? null
     },
     destroy() {
       gl.deleteProgram(program)
