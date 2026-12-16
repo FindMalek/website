@@ -1,6 +1,7 @@
 import { trace } from "@opentelemetry/api"
 import type { LanguageModelUsage } from "ai"
 
+import { classifyModelError, type FallbackEvent } from "@/lib/ai-fallback"
 import { obsEnvironment as environment } from "@/lib/obs-environment"
 import type { Persona } from "@/lib/persona"
 
@@ -147,6 +148,13 @@ export function scrub(failure: Failure) {
   return safe
 }
 
+const FALLBACK_REPORT_MS = 10 * 60_000
+const lastFallbackReport = new Map<string, number>()
+
+function providerOf(id: string) {
+  return id.slice(0, Math.max(0, id.indexOf(":")))
+}
+
 const PAGE = /^\/[A-Za-z0-9/_.~-]{0,119}$/
 const LOCALE = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8}){0,2}$/
 
@@ -203,6 +211,7 @@ export function startChatTurn(info: ChatTurnInfo) {
   let answer = ""
   const tools: { name: string; query?: string; topics?: string }[] = []
   const failures: Failure[] = []
+  const fallbacks: FallbackEvent[] = []
 
   let settle = () => {}
   const settled = new Promise<void>((resolve) => (settle = resolve))
@@ -211,30 +220,76 @@ export function startChatTurn(info: ChatTurnInfo) {
     settle()
   }
 
-  async function report(failure: Failure) {
+  async function withSentry(
+    capture: (
+      sentry: typeof import("@sentry/node"),
+      scope: import("@sentry/node").Scope
+    ) => void
+  ) {
     if (!process.env.GLITCHTIP_DSN) return
     try {
       const sentry = await import("@sentry/node")
       if (!sentry.getClient()) return
       sentry.withScope((scope) => {
-        scope.setLevel(failure.kind === "abort" ? "info" : "error")
         scope.setTags({
           conversation_id: info.conversationId,
-          chat_failure: failure.kind,
-          ...(model ? { model } : {}),
           ...(info.persona ? { persona: info.persona } : {}),
           ...(traceId ? { trace_id: traceId } : {}),
         })
-        if (failure.kind === "abort") sentry.captureMessage("chat.aborted")
-        else sentry.captureException(scrub(failure))
+        capture(sentry, scope)
       })
       await sentry.flush(2000)
     } catch {}
   }
 
+  function report(failure: Failure) {
+    return withSentry((sentry, scope) => {
+      scope.setLevel(failure.kind === "abort" ? "info" : "error")
+      scope.setTags({
+        chat_failure: failure.kind,
+        fallback_used: fallbacks.length > 0,
+        ...(model ? { model, provider: providerOf(model) } : {}),
+        ...(failure.kind === "provider"
+          ? { reason: classifyModelError(failure.error) ?? "other" }
+          : {}),
+      })
+      if (failure.kind === "abort") sentry.captureMessage("chat.aborted")
+      else sentry.captureException(scrub(failure))
+    })
+  }
+
+  // One issue per failing model and reason, and one event per window, so an
+  // empty balance doesn't send an event for every visitor message.
+  function reportFallback(event: FallbackEvent) {
+    const key = `${event.from}:${event.reason}`
+    const now = Date.now()
+    if (now - (lastFallbackReport.get(key) ?? -Infinity) < FALLBACK_REPORT_MS) {
+      return
+    }
+    lastFallbackReport.set(key, now)
+    return withSentry((sentry, scope) => {
+      scope.setLevel("warning")
+      scope.setTags({
+        provider: providerOf(event.from),
+        model: event.from,
+        fallback_model: event.to,
+        reason: event.reason,
+      })
+      scope.setFingerprint(["chat.fallback", event.from, event.reason])
+      sentry.captureMessage("chat.fallback")
+    })
+  }
+
   return {
     setModel(id: string) {
       model = id
+    },
+    fallback(event: FallbackEvent) {
+      fallbacks.push(event)
+      model = event.to
+    },
+    get fallbackReason() {
+      return fallbacks[0]?.reason
     },
     onChunk(chunk: { type: string; [key: string]: unknown }) {
       if (chunk.type === "text-start" && answer && !answer.endsWith("\n")) {
@@ -325,6 +380,9 @@ export function startChatTurn(info: ChatTurnInfo) {
         tool_names: tools.map((tool) => tool.name).join(","),
         tool_calls: tools.length ? JSON.stringify(tools) : undefined,
         model,
+        fallback_from: fallbacks[0]?.from,
+        fallback_reason:
+          fallbacks.map((event) => event.reason).join(",") || undefined,
         input_tokens: usage?.inputTokens,
         output_tokens: usage?.outputTokens,
         cache_read_tokens: usage?.inputTokenDetails.cacheReadTokens,
@@ -361,7 +419,11 @@ export function startChatTurn(info: ChatTurnInfo) {
         costUsd: cost,
       })
 
-      await Promise.all([send(record), ...failures.map(report)])
+      await Promise.all([
+        send(record),
+        ...fallbacks.map(reportFallback),
+        ...failures.map(report),
+      ])
     },
   }
 }

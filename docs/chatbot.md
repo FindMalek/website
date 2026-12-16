@@ -18,11 +18,46 @@ redeployment. Visitors cannot override it through the chat request.
 | Groq      | `groq:openai/gpt-oss-120b`   | `GROQ_API_KEY`      |
 | OpenAI    | `openai:gpt-4.1-mini`        | `OPENAI_API_KEY`    |
 
-Only the selected provider needs a key. Leave unused keys unset, not empty.
-When `AI_MODEL` is absent, it defaults to `anthropic:claude-haiku-5-5`.
-Unknown providers, malformed values, and missing selected-provider keys are
-configuration errors. Missing keys make chat return a friendly 503 response;
-there is no automatic fallback that might spend credits on another provider.
+Leave unused keys unset, not empty. When `AI_MODEL` is absent, it defaults to
+`anthropic:claude-haiku-5-5`. Unknown providers and malformed values are
+configuration errors.
+
+## Fallback
+
+`AI_FALLBACK_MODEL` (default `groq:openai/gpt-oss-120b`, needs `GROQ_API_KEY`)
+answers when the primary can't. `lib/ai-fallback.ts` wraps both into one model
+for `streamText`, so tools, steps and streaming work the same on either.
+
+The turn moves to the fallback when the primary fails **before its first
+token** with:
+
+- no key for the primary (it's skipped without a call)
+- out of credit or over the workspace spend limit: Anthropic's 400 "credit
+  balance is too low" or "reached your specified API usage limits", 402,
+  `billing_error`
+- 401 or 403 (bad or revoked key), 404 (model gone)
+- 429 rate limit, 529 or `overloaded_error`, any 5xx
+- 408, or no token within 10 seconds
+- network errors (connection refused, reset, DNS)
+
+Any other 4xx (bad request, prompt too large) doesn't fall back, since the
+fallback would reject it too. Neither does a visitor cancelling. Once a model
+has sent a token the turn stays on it: a failure after that ends the answer
+with the usual "Chat hit a snag" line and is recorded, it isn't retried.
+After a fallback, the turn's later tool steps stay on the fallback. After an
+out-of-credit, bad-key or missing-model failure, the next minute of turns skips
+the primary and goes straight to the fallback. GPT-OSS reasoning is never sent
+to the browser.
+
+With neither key set the chat answers its friendly 503. Each fallback shows up
+in the OpenObserve chat log, as a `chat.model_call` span, as a `chat.fallback`
+GlitchTip warning (at most one per model and reason every 10 minutes) and as a
+`chat-fallback` Umami event; see
+`docs/observability.md`. Groq's GPT-OSS runs with low reasoning effort so its
+thinking fits the 600-token step cap. It costs more per token than Haiku 5.5
+(`MODEL_PRICES` in `lib/chat-telemetry.ts`), so a long stretch on the fallback
+shows up in the cost panel. Set `AI_FALLBACK_MODEL` to the same value as
+`AI_MODEL` to turn the fallback off; an invalid value is ignored with a warning.
 
 Model IDs are passed through to the provider. Check that the selected model is
 available to the account and supports streaming and tools. For example, the
@@ -109,7 +144,8 @@ drafts are cut to the same length.
 - At most three model steps per response: up to two tool rounds, then an answer
   with tool calling disabled on the final step.
 - At most 600 output tokens per step, including tool arguments and any reasoning.
-- No automatic model-request retries.
+- No automatic model-request retries; a failing primary falls back once to
+  `AI_FALLBACK_MODEL` (above).
 - In-memory rate limit (`allowChat` in `lib/chatbot-request.ts`): 10 messages a
   minute and 80 a day per IP, 30 a minute and 500 a day across everyone, then
   a 429.

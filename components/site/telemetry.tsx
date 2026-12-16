@@ -86,6 +86,18 @@ export function Telemetry() {
   useEffect(() => {
     const scan = () => {
       for (const message of session.get()?.messages ?? []) {
+        // The server marks answers that came from the fallback model.
+        const metadata = message.metadata
+        if (
+          typeof metadata === "object" &&
+          metadata &&
+          "fallback" in metadata &&
+          metadata.fallback === true &&
+          !seenTools.current.has(`fallback:${message.id}`)
+        ) {
+          seenTools.current.add(`fallback:${message.id}`)
+          track("chat-fallback", { page: window.location.pathname })
+        }
         for (const part of message.parts ?? []) {
           if (!part.type.startsWith("tool-")) continue
           const id =
