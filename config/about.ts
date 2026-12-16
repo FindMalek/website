@@ -29,8 +29,10 @@ export const ABOUT_BIO: AboutSegment[][] = [
     "More recently I've been building ",
     { text: "Dukkani", href: "/projects/dukkani" },
     ", which gives Instagram and Facebook sellers in Tunisia a storefront, and ",
+    { text: "lodesong", href: "/projects/lodesong" },
+    ", a music player that streams from my own server. It replaced ",
     { text: "Sonaraem", href: "/projects/sonaraem" },
-    ", which classifies and clusters a Spotify library with an LLM.",
+    ", which classified and clustered a Spotify library with an LLM until I retired it in December 2026.",
   ],
   [
     "I like systems that stay maintainable: typed boundaries, evals for anything that involves a model, and previews that clean up after themselves. I write about the details on the blog.",
