@@ -173,7 +173,7 @@ feature behind it degrades instead of failing the build or the container.
 | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_USER_ID` | runtime | music section is empty |
 | `GITHUB_TOKEN` (`github_pat_`) | runtime | open source cards use the unauthenticated REST API (60 req/h) |
 | `RESEND_API_KEY` (`re_`) | runtime | contact form reports the email as not sent |
-| `AI_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 |
+| `AI_MODEL`, `AI_FALLBACK_MODEL` + `ANTHROPIC_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` | runtime | `/api/chat` answers 503 when neither model has its key; with only `GROQ_API_KEY` it runs on the Groq fallback |
 | `CHAT_RATE_LIMIT_BYPASS_TOKEN` | runtime | `pnpm eval:chat` against a deployed site hits the chat rate limit |
 | `RXRESUME_API_KEY` | runtime | `/cv.pdf` redirects to the public Reactive Resume page |
 | `GITHUB_CONTRIBUTIONS_API_URL` | runtime | uses the public contributions API |

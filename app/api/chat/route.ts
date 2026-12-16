@@ -69,8 +69,8 @@ export async function POST(req: Request) {
 
   let selected: ReturnType<typeof getChatModel>
   try {
-    selected = getChatModel()
-    turn.setModel(selected.id)
+    selected = getChatModel((event) => turn.fallback(event))
+    turn.setModel(selected.ids[0])
   } catch (error) {
     turn.fail(error)
     console.error(
@@ -172,13 +172,18 @@ export async function POST(req: Request) {
       },
       maxRetries: 0,
       abortSignal: req.signal,
-      ...(selected.id === "anthropic:claude-haiku-5-5"
-        ? {
-            providerOptions: {
+      // Each provider reads only its own key, so both can ride along when
+      // the turn may fall back from Haiku to GPT-OSS.
+      providerOptions: {
+        ...(selected.ids.includes("anthropic:claude-haiku-5-5")
+          ? {
               anthropic: { thinking: { type: "disabled" }, effort: "medium" },
-            },
-          }
-        : {}),
+            }
+          : {}),
+        ...(selected.ids.some((id) => id.startsWith("groq:openai/gpt-oss"))
+          ? { groq: { reasoningEffort: "low" } }
+          : {}),
+      },
       experimental_transform: smoothStream({ chunking: "word", delayInMs: 12 }),
       onChunk: ({ chunk }) => turn.onChunk(chunk),
       onError: ({ error }) => turn.onError(error),
@@ -281,6 +286,12 @@ export async function POST(req: Request) {
     })
 
     return result.toUIMessageStreamResponse({
+      // GPT-OSS reasons in the open and would echo the system prompt's rules.
+      sendReasoning: false,
+      messageMetadata: ({ part }) =>
+        part.type === "finish" && turn.fallbackReason
+          ? { fallback: true }
+          : undefined,
       onError: () => "Chat hit a snag. You can reach me at hi@findmalek.com.",
     })
   } catch (error) {

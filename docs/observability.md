@@ -19,12 +19,15 @@ Each `/api/chat` request writes one record to OpenObserve's JSON ingest (`<endpo
 | `turn`, `page`, `persona`, `locale` | user message count in the chat, route, the persona guess, the first `Accept-Language` tag |
 | `message`, `answer` | what the visitor and the bot said, emails (except `@findmalek.com`) and phone numbers replaced with `[email]` / `[phone]`. Never the system prompt or retrieved passages |
 | `tool_names`, `tool_calls` | tools the bot called, with the search query and topics (JSON string) |
+| `fallback_from`, `fallback_reason` | set when the turn left its primary model (see `docs/chatbot.md`), e.g. `anthropic:claude-haiku-5-5` and `billing`; `model` is then the fallback that answered |
 | `model`, `input_tokens`, `output_tokens`, `cache_read_tokens`, `cache_write_tokens`, `reasoning_tokens`, `cost_usd` | usage summed over every step; cost from `MODEL_PRICES` in `lib/chat-telemetry.ts` (prices and their source date in the comment there). `cost_usd` is null for an unknown model id, and for a turn aborted before its first step finished (the provider reports no usage for it) |
 | `ttft_ms`, `latency_ms` | time to the first answer text and to the end of the turn, from the request |
 | `finish_reason`, `failed`, `error`, `error_kind` | `stop`, `tool-calls`, `length`, `error`, or `aborted` when the visitor closes or interrupts the reply (the partial answer is kept); `error_kind` is `provider`, `tool` or `route` |
 | `trace_id`, `environment` | the request's trace in the default stream, and `production` / `preview` |
 
-Failures also go to GlitchTip, tagged `conversation_id`, `chat_failure`, `model`, `persona` and `trace_id`. Aborts go there as one `chat.aborted` info event. The request span and the AI SDK spans carry `chat.conversation_id` / `chat.persona` (`ai.settings.context.*` on AI SDK spans), so a record leads to its trace and back.
+Failures also go to GlitchTip, tagged `conversation_id`, `chat_failure`, `model`, `provider`, `reason` (provider failures), `fallback_used`, `persona` and `trace_id`. Aborts go there as one `chat.aborted` info event. Each fallback is a `chat.fallback` warning tagged `provider`, `model` (the one that failed), `fallback_model` and `reason`, grouped into one issue per model and reason and sent at most once per 10 minutes for each.
+
+Every model attempt also gets its own `chat.model_call` span (`lib/ai-fallback.ts`) with `gen_ai.provider.name`, `gen_ai.request.model`, `chat.model_id`, `chat.fallback_used`, `chat.fallback_from`, `chat.failure_reason` (on a failed attempt), `chat.latency_ms`, `chat.ttft_ms`, `chat.finish_reason` and `gen_ai.usage.input_tokens` / `output_tokens`. A visitor abort marks the attempt `chat.aborted` instead of failed. The request span and the AI SDK spans carry `chat.conversation_id` / `chat.persona` (`ai.settings.context.*` on AI SDK spans), so a record leads to its trace and back.
 
 Logging never blocks or breaks the chat: it runs after the response, times out after 5 s, and a failed ingest is one `chat.log failed` warning in the container log. Every turn also prints `chat.usage` (tokens and cost) to the container log.
 
@@ -39,6 +42,7 @@ The chat panel says chats are saved and asks people not to share private details
 | `chat-open` | page | first focus of the dock input |
 | `chat-message` | persona, guess, turn, length (short/medium/long), page | each message sent to the bot |
 | `chat-tool` | tool | each tool the bot opens (pricing, email, meeting, CV) |
+| `chat-fallback` | page | an answer that came from the fallback model, once per answer |
 | `message-sent`, `message-error` | persona, guess | the message box on the homepage |
 | `contact-click`, `dock-click`, `logo-click`, `work-card`, `archive-click`, `post-click`, `oss-click`, `case-next`, `footer-click` | target | `data-umami-event` attributes |
 | `demo-eval-run`, `demo-guesswork`, `demo-compare`, `demo-shot-switch`, `demo-gallery`, `demo-embed-open`, `demo-location-race`, `demo-homelab-map` | per demo | interactive case-study blocks |
