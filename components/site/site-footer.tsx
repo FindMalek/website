@@ -9,6 +9,7 @@ import { NightSky } from "@/components/site/night-sky/night-sky"
 const LINKS = [
   { label: "Archive", href: "/archive", page: true },
   { label: "Writing", href: "/blog", page: true },
+  { label: "Travel", href: "/travel", page: true },
   { label: "CV", href: CV_URL, page: false },
   { label: "llms.txt", href: "/llms.txt", page: false },
 ]
@@ -40,7 +41,7 @@ export function SiteFooter() {
           )
         })}
         <span className="ml-auto">
-          © {year} {siteConfig.author.name} · Built in Monastir
+          © {year} {siteConfig.author.name}
         </span>
       </div>
       <NightSky />

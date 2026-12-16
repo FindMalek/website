@@ -14,6 +14,7 @@ const ROOT = ".next/server/app"
 const BUDGET_KB = [
   [/^\/$/, 300],
   [/^\/(archive|blog|offline)$/, 290],
+  [/^\/travel$/, 300],
   [/^\/blog\//, 320],
   [/^\/(work|projects)\//, 310],
 ]
