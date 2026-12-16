@@ -5,7 +5,7 @@ import { ContributionPullRequest, PageContext } from "@/types"
 
 import { ABOUT_BIO, aboutSegmentsToText } from "@/config/about"
 import { BOOKS, CLIENTS, CONTRIBUTIONS, OVERVIEW_CARDS } from "@/config/consts"
-import { CURRENT_LOCATION, siteConfig } from "@/config/site"
+import { siteConfig } from "@/config/site"
 import { STACK_SECTIONS } from "@/config/stack"
 import { getPostMarkdown, getPostUrl, getVisiblePosts } from "@/lib/blog"
 import {
@@ -15,6 +15,7 @@ import {
 import { getResumeData, type ResumeData } from "@/lib/get-resume-data"
 import { getContributionCounts } from "@/lib/github"
 import { getUserPlaylists } from "@/lib/spotify"
+import { getCurrentLocation } from "@/lib/travel"
 
 type Project = (typeof allProjects)[number]
 type Work = (typeof allWorks)[number]
@@ -143,11 +144,12 @@ async function getOpenSourceContributionsData() {
 }
 
 function getPersonalData() {
+  const location = getCurrentLocation()
   return {
     bio: ABOUT_BIO.map(aboutSegmentsToText),
     facts: {
-      timezone: CURRENT_LOCATION.timeZone,
-      currentlyIn: `${CURRENT_LOCATION.city}, ${CURRENT_LOCATION.country}`,
+      timezone: location.timeZone,
+      currentlyIn: `${location.city}, ${location.country}`,
       recognition:
         "#1 open-source contributor in Tunisia on Gitista (https://gitista.com/search/?country=TN&handle=FindMalek)",
       githubActivity:

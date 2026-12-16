@@ -3,8 +3,9 @@ import Link from "next/link"
 import { allProjects } from "content-collections"
 import { ArrowUpRightIcon, TrophyIcon } from "lucide-react"
 
-import { CURRENT_LOCATION, siteConfig } from "@/config/site"
+import { siteConfig } from "@/config/site"
 import { getResumeData } from "@/lib/get-resume-data"
+import { getCurrentLocation } from "@/lib/travel"
 
 import { PronounceNameButton } from "@/components/app/pronounce-name-button"
 import { HoverNote } from "@/components/site/hover-note"
@@ -122,7 +123,7 @@ export async function Intro() {
           )}
         </p>
         <p className="text-faint-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem]">
-          <LocalTime timeZone={CURRENT_LOCATION.timeZone} />
+          <LocalTime timeZone={getCurrentLocation().timeZone} />
           <a
             href={OSS_RANK_URL}
             target="_blank"

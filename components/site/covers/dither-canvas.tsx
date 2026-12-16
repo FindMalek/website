@@ -4,7 +4,11 @@ import { useEffect, useRef } from "react"
 
 import { cn } from "@/lib/utils"
 
-import { FIELDS, type FieldName } from "@/components/site/covers/fields"
+import {
+  FIELDS,
+  type Field,
+  type FieldName,
+} from "@/components/site/covers/fields"
 
 // Same cell size and matrix as the galaxy banner, so the covers share its grain.
 const CELL_CSS_PX = 2
@@ -56,7 +60,8 @@ export function DitherCanvas({
   field,
   className,
 }: {
-  field: FieldName
+  // A custom field must keep its identity across renders (useMemo).
+  field: FieldName | Field
   className?: string
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -65,7 +70,7 @@ export function DitherCanvas({
     const canvas = ref.current
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
-    const { image, paint } = FIELDS[field]
+    const { image, paint } = typeof field === "string" ? FIELDS[field] : field
     let sample: ((x: number, y: number) => number) | undefined
     let cancelled = false
     let painted = ""

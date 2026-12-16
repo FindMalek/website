@@ -22,6 +22,12 @@ export default async function sitemap() {
         changeFrequency: "monthly",
         priority: 0.6,
       },
+      {
+        url: `${siteConfig.url}/travel`,
+        lastModified: currentDate,
+        changeFrequency: "weekly",
+        priority: 0.5,
+      },
     ]
 
     const workUrls = allWorks.map((work) => ({
