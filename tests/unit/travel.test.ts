@@ -1,7 +1,15 @@
-import { describe, expect, it } from "vitest"
+import TravelPage from "@/app/travel/page"
+import { renderToStaticMarkup } from "react-dom/server"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
-import type { TravelStop } from "@/config/travel"
-import { getCurrentStop, getVisibleStops } from "@/lib/travel"
+import { TRAVEL, type TravelStop } from "@/config/travel"
+import {
+  formatTripLabel,
+  getCurrentStop,
+  getTravel,
+  getVisibleStops,
+  parseTravelStops,
+} from "@/lib/travel"
 
 const stop = (city: string, dates: Partial<TravelStop> = {}): TravelStop => ({
   city,
@@ -54,20 +62,86 @@ describe("travel stops", () => {
     ).toEqual(["A"])
   })
 
-  it("only goes home after the last planned stop ends", () => {
+  it("goes home when a trip ends, not between stops of the same trip", () => {
     const stops = [
       stop("A", { from: "2027-01-05", to: "2027-01-10" }),
-      stop("B", { from: "2027-01-20", to: "2027-01" }),
+      stop("B", { from: "2027-01-12", to: "2027-01-20" }),
+      stop("C", { from: "2027-03-01", to: "2027-03" }),
+    ]
+    const at = (date: string) =>
+      getCurrentStop(stops, new Date(`${date}T12:00:00Z`))?.city
+
+    expect(at("2027-01-11")).toBe("A")
+    expect(at("2027-02-01")).toBe(undefined)
+    expect(at("2027-03-31")).toBe("C")
+    expect(at("2027-04-01")).toBe(undefined)
+  })
+
+  it("splits stops into trips and labels them", () => {
+    const { trips } = getTravel(new Date("2027-03-05T12:00:00Z"), [
+      stop("A", { country: "X", from: "2026-10-28", to: "2026-11-01" }),
+      stop("B", { country: "X", from: "2026-11-01", to: "2026-11-02" }),
+      stop("C", { country: "Y", from: "2027-02-27", to: "2027-03-01" }),
+      stop("D", { country: "Z", from: "2027-03-02", to: "2027-03-09" }),
+    ])
+
+    expect(trips.map((trip) => cities(trip))).toEqual([
+      ["A", "B"],
+      ["C", "D"],
+    ])
+    expect(formatTripLabel(trips[0], false)).toBe("X · Oct – Nov 2026")
+    expect(formatTripLabel(trips[1], true)).toBe("Y & Z · Since Feb 2027")
+  })
+})
+
+describe("TRAVEL_STOPS", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
+  it("never sends a planned stop or its departure date to the page", () => {
+    vi.useFakeTimers({ now: new Date("2027-03-05T12:00:00Z") })
+    vi.stubEnv(
+      "TRAVEL_STOPS",
+      JSON.stringify([
+        stop("Started", { from: "2027-03-01", to: "2027-03-09" }),
+        stop("Planned", { from: "2027-03-10", to: "2027-03-20" }),
+      ])
+    )
+
+    const html = renderToStaticMarkup(TravelPage())
+    const props = JSON.stringify(getTravel())
+
+    expect(html).toContain("Started")
+    expect(html).toContain("Since 1 Mar 2027")
+    for (const output of [html, props]) {
+      expect(output).not.toContain("Planned")
+      expect(output).not.toMatch(/2027-03-(09|10|20)|(9|10|20) Mar/)
+    }
+  })
+
+  it("shows the departure date once the stop has ended", () => {
+    const stops = [
+      stop("A", { from: "2027-03-01", to: "2027-03-09" }),
+      stop("B", { from: "2027-03-12" }),
     ]
 
-    expect(getCurrentStop(stops, new Date("2027-01-15T12:00:00Z"))?.city).toBe(
-      "A"
+    expect(getTravel(new Date("2027-03-09T12:00:00Z"), stops).current).toEqual(
+      stop("A", { from: "2027-03-01" })
     )
-    expect(getCurrentStop(stops, new Date("2027-01-31T12:00:00Z"))?.city).toBe(
-      "B"
-    )
-    expect(getCurrentStop(stops, new Date("2027-02-01T12:00:00Z"))).toBe(
-      undefined
-    )
+    expect(
+      getTravel(new Date("2027-03-10T12:00:00Z"), stops).stops[0]?.to
+    ).toBe("2027-03-09")
+  })
+
+  it("falls back to config/travel.ts when the value is broken", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+
+    expect(parseTravelStops("[{")).toBe(TRAVEL)
+    expect(parseTravelStops(JSON.stringify([{ city: "Secret" }]))).toBe(TRAVEL)
+    expect(warn).toHaveBeenCalledTimes(2)
+    expect(JSON.stringify(warn.mock.calls)).not.toContain("Secret")
   })
 })

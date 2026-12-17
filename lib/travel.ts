@@ -1,4 +1,12 @@
-import { HOME, TRAVEL, type Place, type TravelStop } from "@/config/travel"
+import { z } from "zod/v3"
+
+import {
+  HOME,
+  TRAVEL,
+  travelStopSchema,
+  type Place,
+  type TravelStop,
+} from "@/config/travel"
 
 const MONTHS = [
   "Jan",
@@ -28,6 +36,28 @@ function todayIn(timeZone: string, now: Date) {
 }
 
 const isMonth = (date: string) => date.length === 7
+const endOf = (date: string) => (isMonth(date) ? `${date}-31` : date)
+
+// Never log the value: it holds the planned itinerary.
+export function parseTravelStops(raw: string | undefined): TravelStop[] {
+  if (!raw) return TRAVEL
+  let json: unknown
+  try {
+    json = JSON.parse(raw)
+  } catch {
+    console.warn("TRAVEL_STOPS is not valid JSON, using config/travel.ts")
+    return TRAVEL
+  }
+  const result = z.array(travelStopSchema).safeParse(json)
+  if (result.success) return result.data
+  const paths = result.error.issues.map((issue) => issue.path.join("."))
+  console.warn(
+    `TRAVEL_STOPS is invalid at ${paths.join(", ")}, using config/travel.ts`
+  )
+  return TRAVEL
+}
+
+export const getTravelStops = () => parseTravelStops(process.env.TRAVEL_STOPS)
 
 // A full date has started on that day. A month-only one could mean any day
 // in it, so it only counts as started once the month is over.
@@ -47,22 +77,74 @@ export function getVisibleStops(stops: TravelStop[], now = new Date()) {
   })
 }
 
-// A finished `to` only sends me home when nothing else is planned after it,
-// so a gap between two stops doesn't flip the site back to Monastir.
+// More than a week between two stops means I went home in between.
+const TRIP_GAP_DAYS = 7
+
+function dayNumber(date: string, endOfMonth = false) {
+  const [year, month, day] = date.split("-").map(Number)
+  const utc = day
+    ? Date.UTC(year, month - 1, day)
+    : Date.UTC(year, endOfMonth ? month : month - 1, endOfMonth ? 0 : 1)
+  return utc / 86_400_000
+}
+
+function startsNewTrip(previous: TravelStop, next: TravelStop) {
+  if (!previous.to || !next.from) return false
+  return dayNumber(next.from) - dayNumber(previous.to, true) > TRIP_GAP_DAYS
+}
+
+// A finished `to` sends me home when the trip is over, so a night between two
+// stops of the same trip doesn't flip the site back to Monastir.
 export function getCurrentStop(stops: TravelStop[], now = new Date()) {
   const visible = getVisibleStops(stops, now)
   const last = visible.at(-1)
   if (!last) return undefined
-  const isLastPlanned = stops.at(-1) === last
-  const end = last.to && (isMonth(last.to) ? `${last.to}-31` : last.to)
-  if (isLastPlanned && end && end < todayIn(last.timeZone, now)) {
+  const next = stops[stops.indexOf(last) + 1]
+  const isTripOver = !next || startsNewTrip(last, next)
+  const end = last.to && endOf(last.to)
+  if (isTripOver && end && end < todayIn(last.timeZone, now)) {
     return undefined
   }
   return last
 }
 
+// A `to` still ahead gives away the departure date, so it stays hidden until
+// it has passed, or until the day it ends once the next stop has started.
+function withPublicDates(
+  stop: TravelStop,
+  isCurrent: boolean,
+  now: Date
+): TravelStop {
+  const { to, ...rest } = stop
+  if (!to) return rest
+  const end = endOf(to)
+  const today = todayIn(stop.timeZone, now)
+  return end < today || (!isCurrent && end <= today) ? stop : rest
+}
+
+// Everything the site may show. Only this leaves the server, never the raw list.
+export function getTravel(now = new Date(), stops = getTravelStops()) {
+  const visible = getVisibleStops(stops, now)
+  const current = getCurrentStop(stops, now)
+  const shown = visible.map((stop) =>
+    withPublicDates(stop, stop === current, now)
+  )
+  const trips: TravelStop[][] = []
+  shown.forEach((stop, i) => {
+    if (i === 0 || startsNewTrip(visible[i - 1], visible[i])) trips.push([])
+    trips[trips.length - 1].push(stop)
+  })
+  return {
+    stops: shown,
+    trips,
+    current: current && shown[visible.indexOf(current)],
+  }
+}
+
 export function getCurrentLocation(now = new Date()): Place {
-  return getCurrentStop(TRAVEL, now) ?? HOME
+  const { city, country, latitude, longitude, timeZone } =
+    getCurrentStop(getTravelStops(), now) ?? HOME
+  return { city, country, latitude, longitude, timeZone }
 }
 
 export function formatStopDates({ from, to }: TravelStop) {
@@ -74,6 +156,22 @@ export function formatStopDates({ from, to }: TravelStop) {
   if (!from) return undefined
   if (!to) return format(from)
   return `${format(from)} – ${format(to)}`
+}
+
+// "Turkey · Oct – Nov 2025", or "Thailand · Since Dec 2026" while I'm on it.
+export function formatTripLabel(trip: TravelStop[], ongoing: boolean) {
+  const countries = [...new Set(trip.map((stop) => stop.country))].join(" & ")
+  const first = trip[0]?.from
+  const last = trip.at(-1)?.to ?? trip.at(-1)?.from
+  if (!first) return countries
+  const [fromYear, fromMonth] = first.split("-").map(Number)
+  const start = MONTHS[fromMonth - 1]
+  if (ongoing || !last) return `${countries} · Since ${start} ${fromYear}`
+  const [toYear, toMonth] = last.split("-").map(Number)
+  const end = `${MONTHS[toMonth - 1]} ${toYear}`
+  if (fromYear !== toYear) return `${countries} · ${start} ${fromYear} – ${end}`
+  if (fromMonth !== toMonth) return `${countries} · ${start} – ${end}`
+  return `${countries} · ${end}`
 }
 
 export function formatCoordinates(latitude: number, longitude: number) {

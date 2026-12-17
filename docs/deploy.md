@@ -184,11 +184,21 @@ feature behind it degrades instead of failing the build or the container.
 | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_SERVICE_NAME` | runtime | no traces and no chat log (see docs/observability.md) |
 | `OBS_ENVIRONMENT` | runtime | errors, traces and the chat log are tagged with `NODE_ENV`; only exactly `production` logs chats to `website_chat` |
 | `OPENOBSERVE_CHAT_STREAM` | runtime | chat log stream is `website_chat` or `website_chat_preview` |
+| `TRAVEL_STOPS` | runtime | `/travel` and the "Now in" pill use the started stops in `config/travel.ts` |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
 **Build args** as well as **Environment**. The homepage is prerendered and
 revalidates every hour, so runtime secrets added later show up without a
 rebuild.
+
+`TRAVEL_STOPS` is a single-line JSON array of stops shaped like `TRAVEL` in
+`config/travel.ts`, planned ones included. It stays out of the build args so
+the itinerary never ends up in an image layer; the build renders from the
+committed list and the first hourly revalidation switches to the env list.
+Each stop appears on its start date in its own time zone, a stop's end date
+only shows once it has passed, and only started stops are sent to the
+browser. Invalid JSON or a bad stop logs a warning (without the value) and
+falls back to `config/travel.ts`.
 
 `GITHUB_TOKEN` stays out of the build args on purpose. The build prerenders
 the open source section unauthenticated, so if GitHub rate limits it the
