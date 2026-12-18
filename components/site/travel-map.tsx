@@ -143,8 +143,8 @@ const RANK: Record<MapPoint["kind"], number> = { current: 0, home: 1, stop: 2 }
 const FLIP_AT = 0.75
 
 // Rough label bounds in frame units, sized for the narrowest (375px) frame.
-function labelBox({ x, y, city }: Placed, flipped: boolean) {
-  const width = (city.length + 1) * 0.019
+function labelBox({ x, y, city, kind }: Placed, flipped: boolean) {
+  const width = (city.length + (kind === "home" ? 6 : 1)) * 0.019
   return flipped
     ? {
         left: x - 0.02 - width,
@@ -160,10 +160,7 @@ type Box = ReturnType<typeof labelBox>
 const overlaps = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
-// One marker per place, however often I went back. Labels go to the current
-// stop, then home, then the most recently visited places. A label moves to the
-// left of its marker when the right would cover another label or marker, and
-// is skipped when both would.
+// Labels go to now, home, then the latest visits; a label that fits neither side is dropped.
 function toMarkers(placed: Placed[]) {
   const byPlace = new Map<string, Placed & { order: number }>()
   placed.forEach((point, order) => {
@@ -207,8 +204,7 @@ function toMarkers(placed: Placed[]) {
   return markers
 }
 
-// Trips that share a leg (home to Istanbul twice) draw it once, as strongly as
-// its latest trip. Only the latest trip is bright, the leg into now brightest.
+// A leg shared by several trips is drawn once, as bright as its latest trip.
 function toLegs(
   routes: MapRoute[],
   project: ReturnType<typeof fitView>["project"]

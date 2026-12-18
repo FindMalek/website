@@ -197,7 +197,9 @@ the itinerary never ends up in an image layer; the build renders from the
 committed list and the first hourly revalidation switches to the env list.
 Each stop appears on its start date in its own time zone, a stop's end date
 only shows once it has passed, and only started stops are sent to the
-browser. Invalid JSON or a bad stop logs a warning (without the value) and
+browser. Keep the list in travel order and give each stop a `to`: more than a
+week between one stop's `to` and the next `from` is a trip home, which is how
+the site knows to show Monastir in between. Invalid JSON or a bad stop logs a warning (without the value) and
 falls back to `config/travel.ts`.
 
 `GITHUB_TOKEN` stays out of the build args on purpose. The build prerenders

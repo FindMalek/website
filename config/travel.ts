@@ -9,7 +9,16 @@ function isTimeZone(timeZone: string) {
   }
 }
 
-const travelDateSchema = z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/)
+function isCalendarDate(date: string) {
+  const [year, month, day = 1] = date.split("-").map(Number)
+  const parsed = new Date(Date.UTC(year, month - 1, day))
+  return parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day
+}
+
+const travelDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}(-\d{2})?$/)
+  .refine(isCalendarDate, "Not a real date")
 
 export const placeSchema = z.object({
   city: z.string().min(1),
@@ -21,8 +30,7 @@ export const placeSchema = z.object({
 
 export type Place = z.infer<typeof placeSchema>
 
-// "2026-12-11", or "2026-12" when the day is unknown. The repo is public, so
-// planned stops go in the TRAVEL_STOPS env var, never here.
+// The repo is public: planned stops go in TRAVEL_STOPS, never here.
 export const travelStopSchema = placeSchema.extend({
   from: travelDateSchema.optional(),
   to: travelDateSchema.optional(),
@@ -41,9 +49,7 @@ export const HOME: Place = {
 
 export const TRAVEL_DESCRIPTION = `Where I'm working from lately. Home is ${HOME.city}, ${HOME.country}; these are the stops on the road since.`
 
-// Oldest first, only stops that have started. More than a week between two
-// stops starts a new trip from home. TRAVEL_STOPS replaces this list
-// when set. The last started stop is where I am now.
+// Oldest first; more than a week between two stops starts a new trip from home.
 export const TRAVEL: TravelStop[] = [
   {
     city: "Istanbul",

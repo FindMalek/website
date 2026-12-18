@@ -53,6 +53,18 @@ describe("travel stops", () => {
     )
   })
 
+  it("never shows a future month listed before a started stop", () => {
+    const stops = [
+      stop("A", { from: "2027-05" }),
+      stop("B", { from: "2027-03" }),
+      stop("C", { from: "2027-03-01" }),
+    ]
+
+    expect(
+      cities(getVisibleStops(stops, new Date("2027-03-05T12:00:00Z")))
+    ).toEqual(["B", "C"])
+  })
+
   it("keeps a month-only stop hidden until that month is over", () => {
     const stops = [stop("A", { from: "2027-02" })]
 
@@ -141,7 +153,10 @@ describe("TRAVEL_STOPS", () => {
 
     expect(parseTravelStops("[{")).toBe(TRAVEL)
     expect(parseTravelStops(JSON.stringify([{ city: "Secret" }]))).toBe(TRAVEL)
-    expect(warn).toHaveBeenCalledTimes(2)
+    expect(
+      parseTravelStops(JSON.stringify([stop("Secret", { from: "2027-02-30" })]))
+    ).toBe(TRAVEL)
+    expect(warn).toHaveBeenCalledTimes(3)
     expect(JSON.stringify(warn.mock.calls)).not.toContain("Secret")
   })
 })

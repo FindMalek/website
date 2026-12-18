@@ -57,22 +57,29 @@ export function parseTravelStops(raw: string | undefined): TravelStop[] {
   return TRAVEL
 }
 
-export const getTravelStops = () => parseTravelStops(process.env.TRAVEL_STOPS)
+// Parsed once per value, so a broken one warns once instead of on every render.
+let parsed: { raw: string | undefined; stops: TravelStop[] } | undefined
+export function getTravelStops() {
+  const raw = process.env.TRAVEL_STOPS
+  if (parsed && parsed.raw === raw) return parsed.stops
+  parsed = { raw, stops: parseTravelStops(raw) }
+  return parsed.stops
+}
 
-// A full date has started on that day. A month-only one could mean any day
-// in it, so it only counts as started once the month is over.
+// A month-only date could mean any day in it, so it starts once the month ends.
 function hasStarted({ from, timeZone }: TravelStop, now: Date) {
   if (!from) return false
   const today = todayIn(timeZone, now)
   return isMonth(from) ? `${from}-31` < today : from <= today
 }
 
-// Future stops never render. A stop with no date, or only a month, shows once
-// a stop listed after it has started, since the list is in travel order.
+// Future stops never render; an undated or month-only stop waits for a later one.
 export function getVisibleStops(stops: TravelStop[], now = new Date()) {
   const lastStarted = stops.findLastIndex((stop) => hasStarted(stop, now))
   return stops.slice(0, lastStarted + 1).filter((stop) => {
-    if (!stop.from || isMonth(stop.from)) return true
+    if (!stop.from) return true
+    // A month-only stop listed before a started one still can't leak its month.
+    if (isMonth(stop.from)) return stop.from <= todayIn(stop.timeZone, now)
     return hasStarted(stop, now)
   })
 }
@@ -93,8 +100,7 @@ function startsNewTrip(previous: TravelStop, next: TravelStop) {
   return dayNumber(next.from) - dayNumber(previous.to, true) > TRIP_GAP_DAYS
 }
 
-// A finished `to` sends me home when the trip is over, so a night between two
-// stops of the same trip doesn't flip the site back to Monastir.
+// A night between two stops of the same trip doesn't send me home.
 export function getCurrentStop(stops: TravelStop[], now = new Date()) {
   const visible = getVisibleStops(stops, now)
   const last = visible.at(-1)
@@ -108,8 +114,7 @@ export function getCurrentStop(stops: TravelStop[], now = new Date()) {
   return last
 }
 
-// A `to` still ahead gives away the departure date, so it stays hidden until
-// it has passed, or until the day it ends once the next stop has started.
+// A `to` still ahead gives away the departure date.
 function withPublicDates(
   stop: TravelStop,
   isCurrent: boolean,
