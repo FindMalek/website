@@ -15,6 +15,11 @@ export interface MapPoint {
   kind: "home" | "stop" | "current"
 }
 
+export interface MapRoute {
+  points: Pick<MapPoint, "latitude" | "longitude">[]
+  ongoing: boolean
+}
+
 const ASPECT = 16 / 9
 const MIN_HEIGHT_DEG = 34
 const PADDING = 0.14
@@ -126,7 +131,10 @@ function arc(
   const my = (a.y + b.y) / 2
   const cx = mx + (dy * bend) / ASPECT
   const cy = my - dx * bend
-  return `M ${a.x * 100} ${a.y * 100} Q ${cx * 100} ${cy * 100} ${b.x * 100} ${b.y * 100}`
+  // Rounded so the server and the browser agree on the path when hydrating.
+  const at = (x: number, y: number) =>
+    `${(x * 100).toFixed(3)} ${(y * 100).toFixed(3)}`
+  return `M ${at(a.x, a.y)} Q ${at(cx, cy)} ${at(b.x, b.y)}`
 }
 
 type Placed = MapPoint & { x: number; y: number }
@@ -135,9 +143,9 @@ const RANK: Record<MapPoint["kind"], number> = { current: 0, home: 1, stop: 2 }
 const FLIP_AT = 0.75
 
 // Rough label bounds in frame units, sized for the narrowest (375px) frame.
-function labelBox({ x, y, city }: Placed) {
-  const width = (city.length + 1) * 0.019
-  return x > FLIP_AT
+function labelBox({ x, y, city, kind }: Placed, flipped: boolean) {
+  const width = (city.length + (kind === "home" ? 6 : 1)) * 0.019
+  return flipped
     ? {
         left: x - 0.02 - width,
         right: x - 0.01,
@@ -147,49 +155,86 @@ function labelBox({ x, y, city }: Placed) {
     : { left: x + 0.01, right: x + 0.02 + width, top: y, bottom: y + 0.08 }
 }
 
-// One marker per place, however often I went back. Labels go to the current
-// stop, then home, then the latest stops, skipping any that would sit on top
-// of one already placed.
+type Box = ReturnType<typeof labelBox>
+
+const overlaps = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+
+// Labels go to now, home, then the latest visits; a label that fits neither side is dropped.
 function toMarkers(placed: Placed[]) {
-  const byPlace = new Map<string, Placed>()
-  for (const point of placed) {
+  const byPlace = new Map<string, Placed & { order: number }>()
+  placed.forEach((point, order) => {
     const key = `${point.latitude},${point.longitude}`
     const seen = byPlace.get(key)
-    byPlace.set(
-      key,
+    const kept =
       seen && RANK[seen.kind] <= RANK[point.kind]
         ? seen
         : { ...point, city: seen?.city ?? point.city }
-    )
-  }
-  const markers = [...byPlace.values()].map((point, order) => ({
+    byPlace.set(key, { ...kept, order })
+  })
+  const markers = [...byPlace.values()].map((point) => ({
     ...point,
-    order,
     labelled: false,
+    flipped: point.x > FLIP_AT,
   }))
   const byPriority = markers.toSorted(
     (a, b) => RANK[a.kind] - RANK[b.kind] || b.order - a.order
   )
-  const placedLabels: ReturnType<typeof labelBox>[] = []
+  const placedLabels: Box[] = []
   for (const marker of byPriority) {
-    const box = labelBox(marker)
-    marker.labelled = !placedLabels.some(
-      (other) =>
-        box.left < other.right &&
-        other.left < box.right &&
-        box.top < other.bottom &&
-        other.top < box.bottom
-    )
-    if (marker.labelled) placedLabels.push(box)
+    const sides = marker.flipped ? [true] : [false, true]
+    const side = sides.find((flipped) => {
+      const box = labelBox(marker, flipped)
+      const dot = (m: Placed): Box => ({
+        left: m.x - 0.005,
+        right: m.x + 0.005,
+        top: m.y - 0.01,
+        bottom: m.y + 0.01,
+      })
+      return (
+        !placedLabels.some((other) => overlaps(box, other)) &&
+        !markers.some((other) => other !== marker && overlaps(box, dot(other)))
+      )
+    })
+    if (side === undefined) continue
+    marker.labelled = true
+    marker.flipped = side
+    placedLabels.push(labelBox(marker, side))
   }
   return markers
 }
 
+// A leg shared by several trips is drawn once, as bright as its latest trip.
+function toLegs(
+  routes: MapRoute[],
+  project: ReturnType<typeof fitView>["project"]
+) {
+  const legs = new Map<string, { d: string; opacity: number }>()
+  routes.forEach(({ points, ongoing }, r) => {
+    const recent = r === routes.length - 1 ? 0.55 : 0.3
+    const placed = points.map((p) => project(p.longitude, p.latitude))
+    placed.slice(1).forEach((point, i) => {
+      const from = placed[i]
+      const isLast = i === placed.length - 2
+      const key = [points[i], points[i + 1]]
+        .map((p) => `${p.latitude},${p.longitude}`)
+        .join(" ")
+      legs.set(key, {
+        d: arc(from, point),
+        opacity: ongoing ? (isLast ? 0.9 : 0.55) : recent,
+      })
+    })
+  })
+  return [...legs.entries()]
+}
+
 export function TravelMap({
   points,
+  routes,
   className,
 }: {
   points: MapPoint[]
+  routes: MapRoute[]
   className?: string
 }) {
   const view = useMemo(() => fitView(points), [points])
@@ -199,6 +244,7 @@ export function TravelMap({
     ...view.project(point.longitude, point.latitude),
   }))
   const markers = toMarkers(placed)
+  const legs = toLegs(routes, view.project)
 
   return (
     <div
@@ -214,18 +260,17 @@ export function TravelMap({
         preserveAspectRatio="none"
         className="text-signal absolute inset-0 h-full w-full overflow-visible"
       >
-        {placed.slice(1).map((point, i) => (
+        {legs.map(([key, { d, opacity }]) => (
           <path
-            // Legs repeat when a city is revisited.
-            key={i}
-            d={arc(placed[i], point)}
+            key={key}
+            d={d}
             fill="none"
             stroke="currentColor"
             strokeWidth={1.25}
             strokeDasharray="3 4"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            opacity={point.kind === "current" ? 0.9 : 0.55}
+            opacity={opacity}
           />
         ))}
       </svg>
@@ -233,7 +278,10 @@ export function TravelMap({
         <span
           key={`${point.city} ${point.latitude} ${point.longitude}`}
           className="absolute"
-          style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
+          style={{
+            left: `${(point.x * 100).toFixed(2)}%`,
+            top: `${(point.y * 100).toFixed(2)}%`,
+          }}
         >
           <span
             className={cn(
@@ -254,8 +302,7 @@ export function TravelMap({
                 point.kind === "current"
                   ? "text-foreground"
                   : "text-muted-foreground",
-                point.x > FLIP_AT &&
-                  "left-auto right-2.5 top-0 -translate-y-1/2"
+                point.flipped && "left-auto right-2.5 top-0 -translate-y-1/2"
               )}
             >
               {point.city}

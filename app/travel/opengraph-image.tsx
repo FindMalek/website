@@ -1,10 +1,10 @@
-import { TRAVEL, TRAVEL_DESCRIPTION } from "@/config/travel"
+import { TRAVEL_DESCRIPTION } from "@/config/travel"
 import {
   OG_IMAGE_CONTENT_TYPE,
   OG_IMAGE_SIZE,
   renderOgCard,
 } from "@/lib/og-image"
-import { getCurrentLocation, getVisibleStops } from "@/lib/travel"
+import { getCurrentLocation, getTravel } from "@/lib/travel"
 
 export const alt = "Where Malek Gara-Hellal is working from lately"
 export const size = OG_IMAGE_SIZE
@@ -21,7 +21,7 @@ export default function Image() {
     description: TRAVEL_DESCRIPTION,
     specs: [
       { label: "Now", value: `${location.city}, ${location.country}` },
-      { label: "Stops", value: String(getVisibleStops(TRAVEL, now).length) },
+      { label: "Stops", value: String(getTravel(now).stops.length) },
     ],
   })
 }
