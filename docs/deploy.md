@@ -205,10 +205,10 @@ week between one stop's `to` and the next `from` is a trip home, which is how
 the site knows to show Monastir in between. Invalid JSON or a bad stop logs a warning (without the value) and
 falls back to `config/travel.ts`.
 
-`GITHUB_TOKEN` stays out of the build args on purpose. The build prerenders
-the open source section unauthenticated, so if GitHub rate limits it the
-cards show the hand-written PR counts until the first revalidation fetches
-live ones with the token.
+`GITHUB_TOKEN` stays out of the build args on purpose: it is only needed at
+runtime. The open source section caches its GitHub fetches for an hour, and if
+GitHub rate limits one the cards show the hand-written PR counts until the
+next fetch.
 
 ## Service worker
 
