@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
     const assets = [
       {
         source:
-          "/:dir(project|work|blog|about|logos)/:file(.+\\.(?:png|jpe?g|webp|avif|gif|svg|mp4|webm))",
+          "/:dir(project|work|blog|about|logos|books|footer|favicons|clients|certificates|audio)/:file(.+\\.(?:png|jpe?g|webp|avif|gif|svg|ico|mp3|mp4|webm))",
         headers: [
           {
             key: "Cache-Control",
