@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { createPortal } from "react-dom"
 
 import { useHoverPreview } from "@/hooks/use-hover-preview"
 
@@ -31,6 +32,7 @@ export function WritingList({
     top,
     left,
     listRef,
+    container,
     listProps,
     rowProps,
   } = useHoverPreview<WritingRow>({ height: 220, offset: 90 })
@@ -72,35 +74,41 @@ export function WritingList({
         ))}
       </ul>
 
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            key={hovered.href}
-            aria-hidden
-            initial={
-              reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="glass pointer-events-none fixed z-30 hidden w-[260px] overflow-hidden rounded-2xl shadow-2xl xl:block"
-            style={{ left, top }}
-          >
-            <div className="relative aspect-[1200/630] w-full">
-              <Image
-                src={hovered.image}
-                alt=""
-                fill
-                sizes="260px"
-                className="object-cover"
-              />
-            </div>
-            <p className="text-muted-foreground line-clamp-3 p-3 text-[0.75rem] leading-relaxed">
-              {hovered.excerpt}
-            </p>
-          </motion.div>
+      {container &&
+        createPortal(
+          <AnimatePresence>
+            {hovered && (
+              <motion.div
+                key={hovered.href}
+                aria-hidden
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 8, scale: 0.96 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                className="glass pointer-events-none fixed z-30 hidden w-[260px] overflow-hidden rounded-2xl shadow-2xl xl:block"
+                style={{ left, top }}
+              >
+                <div className="relative aspect-[1200/630] w-full">
+                  <Image
+                    src={hovered.image}
+                    alt=""
+                    fill
+                    sizes="260px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="text-muted-foreground line-clamp-3 p-3 text-[0.75rem] leading-relaxed">
+                  {hovered.excerpt}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          container
         )}
-      </AnimatePresence>
     </div>
   )
 }

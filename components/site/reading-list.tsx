@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { createPortal } from "react-dom"
 
 import { BOOKS } from "@/config/consts"
 import { useHoverPreview } from "@/hooks/use-hover-preview"
@@ -18,6 +19,7 @@ export function ReadingList() {
     top,
     left,
     listRef,
+    container,
     listProps,
     rowProps,
   } = useHoverPreview<Book>({ height: COVER_HEIGHT, offset: 120 })
@@ -58,32 +60,38 @@ export function ReadingList() {
         ))}
       </ul>
 
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            key={hovered.id}
-            aria-hidden
-            initial={
-              reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="glass pointer-events-none fixed z-30 hidden w-[160px] overflow-hidden rounded-2xl p-2 shadow-2xl xl:block"
-            style={{ left, top }}
-          >
-            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg">
-              <Image
-                src={hovered.image}
-                alt=""
-                fill
-                sizes="160px"
-                className="object-cover"
-              />
-            </div>
-          </motion.div>
+      {container &&
+        createPortal(
+          <AnimatePresence>
+            {hovered && (
+              <motion.div
+                key={hovered.id}
+                aria-hidden
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 8, scale: 0.96 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                className="glass pointer-events-none fixed z-30 hidden w-[160px] overflow-hidden rounded-2xl p-2 shadow-2xl xl:block"
+                style={{ left, top }}
+              >
+                <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg">
+                  <Image
+                    src={hovered.image}
+                    alt=""
+                    fill
+                    sizes="160px"
+                    className="object-cover"
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          container
         )}
-      </AnimatePresence>
     </div>
   )
 }
