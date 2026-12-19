@@ -58,7 +58,7 @@ async function fetchLiveResumeData(): Promise<ResumeData | null> {
  * Revalidates every 5 min so edits in Reactive Resume reach the site, the
  * chatbot and /cv.pdf without a redeploy; the json fetch is cheap.
  */
-export const getResumeData = unstable_cache(
+const getCachedResumeData = unstable_cache(
   async (): Promise<ResumeData> => {
     const live = await fetchLiveResumeData()
     return live ?? resumeFallback
@@ -66,3 +66,23 @@ export const getResumeData = unstable_cache(
   ["resume-data"],
   { revalidate: RESUME_REVALIDATE_SECONDS }
 )
+
+// The RxResume API takes 15-20s from the home lab, so an empty cache (every
+// fresh deploy) held the home page for the whole 5s timeout. Past this wait the
+// snapshot renders and the fetch keeps filling the cache in the background.
+export const RESUME_COLD_WAIT_MS = 500
+
+export async function getResumeData(): Promise<ResumeData> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const snapshot = new Promise<ResumeData>((resolve) => {
+    timer = setTimeout(() => resolve(resumeFallback), RESUME_COLD_WAIT_MS)
+  })
+  try {
+    return await Promise.race([
+      getCachedResumeData().catch(() => resumeFallback),
+      snapshot,
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
+}
