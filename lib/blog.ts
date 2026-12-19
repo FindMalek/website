@@ -23,8 +23,8 @@ export type PostSummary = Pick<
 > & { cover: string }
 
 // A published post dated in the future is scheduled: hidden until its date
-// arrives in UTC. Every route that lists or serves posts sets
-// `revalidate = 3600`, so it goes live within the hour without a redeploy.
+// arrives in UTC. Routes that list or serve posts revalidate hourly (the
+// homepage renders per request), so it goes live without a redeploy.
 export function isPostLive(
   post: Pick<Post, "status" | "publishedAt">,
   now = new Date()
