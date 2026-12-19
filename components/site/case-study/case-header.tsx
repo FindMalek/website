@@ -34,7 +34,7 @@ export function CaseHeader({
   return (
     <div id="intro" className="scroll-mt-24 pt-24 sm:pt-32">
       <Reveal>
-        <p className="eyebrow text-signal">{eyebrow}</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h1 className="font-display mt-4 text-balance text-[2.25rem] leading-[1.05] tracking-[-0.015em] sm:text-[3rem]">
           {title}
         </h1>
@@ -56,7 +56,7 @@ export function CaseHeader({
           <div className="relative overflow-hidden rounded-[22px] p-2.5 sm:p-3">
             <div
               aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,var(--signal-soft),transparent_60%),linear-gradient(to_bottom,color-mix(in_oklch,var(--foreground)_6%,transparent),color-mix(in_oklch,var(--foreground)_2%,transparent))]"
+              className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--foreground)_6%,transparent),color-mix(in_oklch,var(--foreground)_2%,transparent))]"
             />
             <div className="ring-glass-border bg-background relative aspect-[16/10] overflow-hidden rounded-[14px] ring-1">
               <Image

@@ -140,8 +140,8 @@
 }
 
 /* Monochrome with one signal colour. Everything is a neutral grey (chroma 0)
-   except --signal, the blue used for focus, the active nav pill, the
-   timeline and highlighted words. */
+   except --signal, the blue used for focus, the timeline and highlighted
+   words. */
 :root {
   --radius: 0.75rem;
   --background: oklch(0.985 0 0);
@@ -454,7 +454,7 @@
 }
 
 @utility eyebrow {
-  @apply text-muted-foreground text-[0.75rem] font-medium uppercase tracking-[0.06em];
+  @apply text-muted-foreground text-[0.8125rem];
 }
 
 /* Flat tones of the cover dither: 2px cells, half and a quarter of them on. */
@@ -478,14 +478,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal .reveal {
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-      filter 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+      opacity 0.5s ease-out var(--reveal-delay, 0s),
+      transform 0.5s ease-out var(--reveal-delay, 0s);
   }
   .js-reveal .reveal:not(.is-in) {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(6px);
+    transform: translateY(6px);
   }
 }
 
@@ -493,7 +491,6 @@
   .reveal {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }
 
@@ -516,40 +513,16 @@
   }
 }
 
-/* components/site/cursor.tsx draws the cursor; the system one hides only
-   while it's on screen, so leaving the window never loses the pointer. */
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor.cursor-visible,
-  html.has-cursor.cursor-visible * {
-    cursor: none !important;
-  }
-}
-
-html:not(.cursor-visible) .site-cursor {
-  opacity: 0;
-}
-
-@keyframes star-spark {
-  0% {
-    opacity: 1;
-    transform: rotate(var(--spark-angle)) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--spark-angle)) translateY(-12px);
-  }
-}
-
 /* Display type is Geist too: heavier and tighter instead of a second face. */
 .font-display {
   font-weight: 500;
   letter-spacing: -0.022em;
 }
 
-/* Scrollbars in the brand: a thin pill in the signal blue on a clear track. */
+/* Thin neutral scrollbars on a clear track. */
 html {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--signal) 55%, transparent)
+  scrollbar-color: color-mix(in oklch, var(--foreground) 22%, transparent)
     transparent;
 }
 
@@ -563,13 +536,13 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--signal) 55%, transparent);
+  background: color-mix(in oklch, var(--foreground) 22%, transparent);
   border: 3px solid var(--background);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--signal);
+  background: color-mix(in oklch, var(--foreground) 40%, transparent);
 }
 
 ::-webkit-scrollbar-corner {

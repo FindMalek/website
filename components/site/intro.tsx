@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { allProjects } from "content-collections"
-import { ArrowUpRightIcon, TrophyIcon } from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
 import { getResumeData } from "@/lib/get-resume-data"
@@ -10,10 +10,8 @@ import { getCurrentLocation } from "@/lib/travel"
 import { PronounceNameButton } from "@/components/app/pronounce-name-button"
 import { HoverNote } from "@/components/site/hover-note"
 import { LocalTime } from "@/components/site/local-time"
-import { MessageBox } from "@/components/site/message-box"
 import { NowStrip } from "@/components/site/now-strip"
 import { Reveal } from "@/components/site/reveal"
-import { Marquee } from "@/components/ui/marquee"
 
 const SHIPPED_FOR = [
   { name: "Jobflow", href: "https://jobflow.de", logo: "/work/jobflow.svg" },
@@ -58,37 +56,17 @@ export async function Intro() {
   return (
     <section
       id="intro"
-      className="scroll-mt-24 pb-6 pt-[clamp(9rem,26vh,14rem)]"
+      className="scroll-mt-24 pb-6 pt-[clamp(6.5rem,17vh,9.5rem)]"
     >
       <Reveal>
-        <div className="relative size-14">
-          <svg
-            aria-hidden
-            viewBox="0 0 80 80"
-            className="pointer-events-none absolute -inset-3 size-20 overflow-visible"
-          >
-            <g transform="rotate(-24 40 40)">
-              <ellipse
-                cx="40"
-                cy="40"
-                rx="38"
-                ry="13"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.22"
-              />
-              <circle cx="76.5" cy="44" r="2.25" className="fill-signal" />
-            </g>
-          </svg>
-          <Image
-            src="/author.jpg"
-            alt="Malek Gara-Hellal"
-            width={112}
-            height={112}
-            priority
-            className="ring-glass-border relative size-14 rounded-full object-cover ring-1"
-          />
-        </div>
+        <Image
+          src="/author.jpg"
+          alt="Malek Gara-Hellal"
+          width={112}
+          height={112}
+          priority
+          className="ring-glass-border size-14 rounded-full object-cover ring-1"
+        />
       </Reveal>
 
       <Reveal delay={0.05} className="mt-6">
@@ -131,7 +109,6 @@ export async function Intro() {
             data-umami-event="oss-rank-click"
             className="hover:text-foreground group/rank inline-flex items-center gap-1.5 transition-colors"
           >
-            <TrophyIcon aria-hidden className="size-3.5" />
             #1 open source contributor in Tunisia
             <ArrowUpRightIcon
               aria-hidden
@@ -232,51 +209,18 @@ export async function Intro() {
         </p>
       </Reveal>
 
-      <Reveal delay={0.2} className="mt-8">
-        <MessageBox />
-      </Reveal>
-
-      <Reveal delay={0.25} className="mt-8">
-        <p className="eyebrow mb-3">Shipped code for</p>
-        <div className="-mx-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:hidden sm:mx-0">
-          <Marquee
-            pauseOnHover
-            repeat={3}
-            className="p-0 [--duration:28s] [--gap:0.5rem]"
-          >
-            {SHIPPED_FOR.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                data-umami-event="logo-click"
-                data-umami-event-target={item.name}
-                className="border-glass-border text-muted-foreground hover:text-foreground hover:border-signal/40 group/logo flex h-10 shrink-0 items-center gap-2.5 rounded-full border py-1 pl-1 pr-4 text-[0.875rem] transition-colors"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.logo}
-                  alt=""
-                  width={28}
-                  height={28}
-                  loading="lazy"
-                  className="size-7 rounded-full bg-white object-contain p-[3px] grayscale transition-[filter] group-hover/logo:grayscale-0"
-                />
-                {item.name}
-              </a>
-            ))}
-          </Marquee>
-        </div>
-        {/* Reduced motion: the same logos, wrapped, all visible. */}
-        <ul className="hidden flex-wrap gap-2 motion-reduce:flex">
+      <Reveal delay={0.15} className="mt-8">
+        <p className="eyebrow mb-2">Shipped code for</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {SHIPPED_FOR.map((item) => (
             <li key={item.name}>
               <a
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="border-glass-border text-muted-foreground hover:text-foreground flex h-10 items-center gap-2.5 rounded-full border py-1 pl-1 pr-4 text-[0.875rem]"
+                data-umami-event="logo-click"
+                data-umami-event-target={item.name}
+                className="text-muted-foreground hover:text-foreground group/logo flex h-9 items-center gap-2 text-[0.875rem] transition-colors"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -285,7 +229,7 @@ export async function Intro() {
                   width={28}
                   height={28}
                   loading="lazy"
-                  className="size-7 rounded-full bg-white object-contain p-[3px]"
+                  className="size-6 rounded-full bg-white object-contain p-[3px] grayscale transition-[filter] group-hover/logo:grayscale-0"
                 />
                 {item.name}
               </a>

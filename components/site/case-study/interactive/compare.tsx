@@ -56,7 +56,6 @@ export function Compare({
             moveTo(event.clientX)
           }
         }}
-        data-cursor="Drag"
       >
         <Image
           src={after.src}

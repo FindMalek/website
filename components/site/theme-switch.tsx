@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react"
 import { MoonIcon, SunIcon } from "lucide-react"
-import { motion } from "motion/react"
 import { useTheme } from "next-themes"
 import { flushSync } from "react-dom"
 
@@ -54,47 +53,20 @@ export function ThemeSwitch({ className }: { className?: string }) {
     })
   }
 
+  const next: Mode = current === "dark" ? "light" : "dark"
+  const Icon = current === "dark" ? MoonIcon : SunIcon
+
   return (
-    <div
-      role="group"
-      aria-label="Theme"
+    <button
+      type="button"
+      aria-label={`Switch to ${next} theme`}
+      onClick={(event) => choose(next, event)}
       className={cn(
-        "glass flex items-center gap-0.5 rounded-full p-1",
+        "text-muted-foreground hover:text-foreground grid size-11 place-items-center rounded-full transition-colors",
         className
       )}
     >
-      {(
-        [
-          { mode: "light", label: "Light", Icon: SunIcon },
-          { mode: "dark", label: "Dark", Icon: MoonIcon },
-        ] as const
-      ).map(({ mode, label, Icon }) => {
-        const selected = mounted && current === mode
-        return (
-          <button
-            key={mode}
-            type="button"
-            aria-pressed={selected}
-            aria-label={`${label} theme`}
-            onClick={(event) => choose(mode, event)}
-            className={cn(
-              "relative grid size-7 place-items-center rounded-full transition-colors",
-              selected
-                ? "text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {selected && (
-              <motion.span
-                layoutId="theme-switch-pill"
-                className="bg-foreground/10 absolute inset-0 rounded-full"
-                transition={{ type: "spring", bounce: 0.2, duration: 0.45 }}
-              />
-            )}
-            <Icon className="relative size-3.5" aria-hidden />
-          </button>
-        )
-      })}
-    </div>
+      <Icon className="size-4" aria-hidden />
+    </button>
   )
 }
