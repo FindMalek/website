@@ -190,7 +190,7 @@ describe("TRAVEL_STOPS", () => {
       const pill = renderToStaticMarkup(NowStrip({ location }))
       const page = renderToStaticMarkup(await TravelPage())
       const nowRow = page.match(
-        /font-medium">([^<]+)<\/span>(?:(?!<li).)*?>Now</
+        /font-medium">([^<]+)<\/span>(?:(?!<li).)*?>here now</
       )
 
       expect(pill).toMatch(new RegExp(`>${city}(<!-- -->)?,`))

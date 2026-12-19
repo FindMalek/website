@@ -92,26 +92,16 @@ function fitView(points: MapPoint[]) {
   }
 }
 
+// A sparse grid of land dots, one every few cells, with the sea left empty.
+const DOT_EVERY = 3
+
 function landField(unproject: ReturnType<typeof fitView>["unproject"]) {
   const field: Field = {
     paint: ({ cols, rows, ink }) => {
-      const half = (1 / cols) * 0.5
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
+      for (let r = 1; r < rows; r += DOT_EVERY) {
+        for (let c = 1; c < cols; c += DOT_EVERY) {
           const { lon, lat } = unproject((c + 0.5) / cols, (r + 0.5) / rows)
-          const land = landAt(lon, lat)
-          const i = r * cols + c
-          ink[i] = land * 0.3
-          if (land < 0.5) {
-            // A faint 10° graticule over the sea, like a chart's grid.
-            const a = unproject((c + 0.5) / cols - half, 0).lon
-            const b = unproject((c + 0.5) / cols + half, 0).lon
-            const onMeridian = Math.floor(a / 10) !== Math.floor(b / 10)
-            const latA = unproject(0, (r + 0.5) / rows - 0.5 / rows).lat
-            const latB = unproject(0, (r + 0.5) / rows + 0.5 / rows).lat
-            const onParallel = Math.floor(latA / 10) !== Math.floor(latB / 10)
-            if (onMeridian || onParallel) ink[i] = Math.max(ink[i], 0.14)
-          }
+          if (landAt(lon, lat) >= 0.5) ink[r * cols + c] = 1
         }
       }
     },
@@ -192,6 +182,8 @@ function toMarkers(placed: Placed[]) {
         bottom: m.y + 0.01,
       })
       return (
+        box.left >= 0 &&
+        box.right <= 1 &&
         !placedLabels.some((other) => overlaps(box, other)) &&
         !markers.some((other) => other !== marker && overlaps(box, dot(other)))
       )
@@ -211,7 +203,7 @@ function toLegs(
 ) {
   const legs = new Map<string, { d: string; opacity: number }>()
   routes.forEach(({ points, ongoing }, r) => {
-    const recent = r === routes.length - 1 ? 0.55 : 0.3
+    const recent = r === routes.length - 1 ? 0.5 : 0.25
     const placed = points.map((p) => project(p.longitude, p.latitude))
     placed.slice(1).forEach((point, i) => {
       const from = placed[i]
@@ -221,7 +213,7 @@ function toLegs(
         .join(" ")
       legs.set(key, {
         d: arc(from, point),
-        opacity: ongoing ? (isLast ? 0.9 : 0.55) : recent,
+        opacity: ongoing ? (isLast ? 0.7 : 0.5) : recent,
       })
     })
   })
@@ -250,15 +242,15 @@ export function TravelMap({
     <div
       aria-hidden
       className={cn(
-        "bg-foreground/[0.035] border-glass-border relative isolate aspect-[16/9] w-full overflow-hidden rounded-xl border",
+        "border-glass-border relative isolate aspect-[16/9] w-full overflow-hidden rounded-xl border",
         className
       )}
     >
-      <DitherCanvas field={field} className="text-foreground/70" />
+      <DitherCanvas field={field} className="text-foreground/25" />
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="text-signal absolute inset-0 h-full w-full overflow-visible"
+        className="text-foreground absolute inset-0 h-full w-full overflow-visible"
       >
         {legs.map(([key, { d, opacity }]) => (
           <path
@@ -266,8 +258,7 @@ export function TravelMap({
             d={d}
             fill="none"
             stroke="currentColor"
-            strokeWidth={1.25}
-            strokeDasharray="3 4"
+            strokeWidth={1}
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
             opacity={opacity}
@@ -288,19 +279,17 @@ export function TravelMap({
               "absolute block -translate-x-1/2 -translate-y-1/2 rounded-full",
               point.kind === "home" &&
                 "border-foreground bg-background size-2.5 border-[1.5px]",
-              point.kind === "stop" && "bg-foreground size-1.5",
-              point.kind === "current" && "bg-signal size-2"
+              point.kind === "stop" && "bg-foreground/70 size-1.5",
+              point.kind === "current" &&
+                "bg-signal ring-signal-soft size-2 ring-4"
             )}
           />
-          {point.kind === "current" && (
-            <span className="bg-signal absolute block size-2 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 motion-safe:animate-ping" />
-          )}
           {point.labelled && (
             <span
               className={cn(
-                "bg-background/70 absolute left-2 top-1 whitespace-nowrap rounded-sm px-1 py-0.5 font-mono text-[0.625rem] leading-none tracking-tight sm:text-[0.6875rem]",
+                "absolute left-2 top-1 whitespace-nowrap px-1 py-0.5 text-[0.6875rem] leading-none [text-shadow:0_0_2px_var(--background),0_0_4px_var(--background),0_0_6px_var(--background)] sm:text-[0.75rem]",
                 point.kind === "current"
-                  ? "text-foreground"
+                  ? "text-foreground font-medium"
                   : "text-muted-foreground",
                 point.flipped && "left-auto right-2.5 top-0 -translate-y-1/2"
               )}

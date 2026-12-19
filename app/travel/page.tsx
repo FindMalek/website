@@ -75,42 +75,57 @@ export default async function TravelPage() {
           <Row
             city={HOME.city}
             country={HOME.country}
-            meta={current ? "Home base" : "Home, now"}
+            meta={current ? "Home base" : "Home"}
             coordinates={formatCoordinates(HOME.latitude, HOME.longitude)}
             home
             now={!current}
           />
-          {trips.map((trip, t) => (
-            // Trips have no id, and only ever get appended.
-            <li key={t}>
-              <p className="text-faint-foreground pb-2 pt-5 font-mono text-[0.6875rem] uppercase tracking-[0.06em]">
-                {formatTripLabel(trip, !!current && trip.includes(current))}
-              </p>
-              <ol className="divide-glass-border border-glass-border divide-y border-t">
-                {trip.map((stop, i) => {
-                  const dates = formatStopDates(stop)
-                  const isNow = stop === current
-                  return (
-                    <Row
-                      // The same city can come up twice.
-                      key={i}
-                      city={stop.city}
-                      country={stop.country}
-                      meta={
-                        isNow && dates && !stop.to ? `Since ${dates}` : dates
-                      }
-                      coordinates={formatCoordinates(
-                        stop.latitude,
-                        stop.longitude
-                      )}
-                      note={stop.note}
-                      now={isNow}
-                    />
-                  )
-                })}
-              </ol>
-            </li>
-          ))}
+        </ol>
+        <ol className="mt-10 space-y-10">
+          {trips.map((trip, t) => {
+            const [place, when] = formatTripLabel(
+              trip,
+              !!current && trip.includes(current)
+            ).split(" · ")
+            return (
+              // Trips have no id, and only ever get appended.
+              <li key={t}>
+                <h2 className="flex items-baseline justify-between gap-4 pb-3">
+                  <span className="text-foreground text-[1.0625rem] font-semibold tracking-[-0.01em]">
+                    {place}
+                  </span>
+                  {when && (
+                    <span className="text-muted-foreground text-[0.8125rem] tabular-nums">
+                      {when}
+                    </span>
+                  )}
+                </h2>
+                <ol className="divide-glass-border border-glass-border divide-y border-y">
+                  {trip.map((stop, i) => {
+                    const dates = formatStopDates(stop)
+                    const isNow = stop === current
+                    return (
+                      <Row
+                        // The same city can come up twice.
+                        key={i}
+                        city={stop.city}
+                        country={stop.country}
+                        meta={
+                          isNow && dates && !stop.to ? `Since ${dates}` : dates
+                        }
+                        coordinates={formatCoordinates(
+                          stop.latitude,
+                          stop.longitude
+                        )}
+                        note={stop.note}
+                        now={isNow}
+                      />
+                    )
+                  })}
+                </ol>
+              </li>
+            )
+          })}
         </ol>
       </Reveal>
     </div>
@@ -141,39 +156,35 @@ function Row({
   now?: boolean
 }) {
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 py-3">
-      <span aria-hidden className="relative flex size-2 translate-y-[-1px]">
-        {now && (
-          <span className="bg-signal absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping" />
+    <li className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-0.5 py-3.5">
+      <span
+        aria-hidden
+        className={cn(
+          "size-1.5 translate-y-[-2px] rounded-full",
+          now
+            ? "bg-signal"
+            : home
+              ? "border-foreground/60 border"
+              : "bg-foreground/35"
         )}
-        <span
-          className={cn(
-            "relative size-2 rounded-full",
-            now
-              ? "bg-signal"
-              : home
-                ? "border-foreground border-[1.5px]"
-                : "bg-foreground/60"
-          )}
-        />
-      </span>
+      />
       <span className="min-w-0">
         <span className="text-foreground font-medium">{city}</span>
         <span className="text-muted-foreground">, {country}</span>
         {now && (
-          <span className="text-signal-text bg-signal-soft ml-2 rounded-full px-1.5 py-0.5 align-[1px] font-mono text-[0.625rem] uppercase tracking-wider">
-            Now
+          <span className="text-signal-text ml-2 text-[0.8125rem]">
+            here now
           </span>
         )}
       </span>
-      <span className="text-faint-foreground text-right font-mono text-[0.6875rem] tabular-nums">
+      <span className="text-muted-foreground text-right text-[0.8125rem] tabular-nums">
         {meta}
       </span>
-      <span className="text-faint-foreground col-start-2 font-mono text-[0.6875rem] tabular-nums">
+      <span className="text-faint-foreground col-start-2 text-[0.75rem] tabular-nums">
         {coordinates}
       </span>
       {note && (
-        <span className="text-muted-foreground col-span-2 col-start-2 text-[0.9375rem] leading-relaxed">
+        <span className="text-muted-foreground col-span-2 col-start-2 mt-1 text-[0.9375rem] leading-relaxed">
           {note}
         </span>
       )}
