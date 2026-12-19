@@ -187,14 +187,17 @@ feature behind it degrades instead of failing the build or the container.
 | `TRAVEL_STOPS` | runtime | `/travel` and the "Now in" pill use the started stops in `config/travel.ts` |
 
 Build-time values are inlined by `next build`, so in Dokploy they go in
-**Build args** as well as **Environment**. The homepage is prerendered and
-revalidates every hour, so runtime secrets added later show up without a
-rebuild.
+**Build args** as well as **Environment**. The homepage and `/travel` render
+on every request (they show where I am today), so runtime values added later
+show up without a rebuild.
 
 `TRAVEL_STOPS` is a single-line JSON array of stops shaped like `TRAVEL` in
 `config/travel.ts`, planned ones included. It stays out of the build args so
-the itinerary never ends up in an image layer; the build renders from the
-committed list and the first hourly revalidation switches to the env list.
+the itinerary never ends up in an image layer. Every page that shows a stop
+reads it through `getLiveTravel()` in `lib/travel.ts`, which renders per
+request: a prerendered or ISR copy would come from the build (no env, so the
+committed list) or from an earlier day, and the header and `/travel` would
+disagree.
 Each stop appears on its start date in its own time zone, a stop's end date
 only shows once it has passed, and only started stops are sent to the
 browser. Keep the list in travel order and give each stop a `to`: more than a
