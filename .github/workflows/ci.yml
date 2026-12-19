@@ -95,6 +95,9 @@ jobs:
       # First-load JS per prerendered page, see scripts/check-js-budget.mjs.
       - name: First-load JS budget
         run: pnpm budget
+      # The Now pill and /travel read TRAVEL_STOPS at runtime, see scripts/check-live-pages.mjs.
+      - name: Travel pages render per request
+        run: node scripts/check-live-pages.mjs
       # What `next start` needs, without the cache and the standalone copy.
       - uses: actions/upload-artifact@v7
         with:

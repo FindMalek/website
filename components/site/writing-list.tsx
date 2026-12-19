@@ -1,13 +1,10 @@
 "use client"
 
-import { useRef, useState } from "react"
 import Image from "next/image"
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { createPortal } from "react-dom"
+
+import { useHoverPreview } from "@/hooks/use-hover-preview"
 
 import { Link } from "@/components/site/link"
 
@@ -17,7 +14,7 @@ export interface WritingRow {
   date: string
   dateLabel: string
   excerpt: string
-  image?: string
+  image: string
   imageAlt?: string
   meta?: string
 }
@@ -30,33 +27,29 @@ export function WritingList({
   posts: WritingRow[]
   showExcerpt?: boolean
 }) {
-  const [hovered, setHovered] = useState<WritingRow | null>(null)
-  const top = useMotionValue(0)
-  const left = useMotionValue(0)
-  const listRef = useRef<HTMLUListElement>(null)
+  const {
+    item: hovered,
+    top,
+    left,
+    listRef,
+    container,
+    listProps,
+    rowProps,
+    focusProps,
+  } = useHoverPreview<WritingRow>({ height: 220, offset: 90 })
   const reduceMotion = useReducedMotion()
 
   return (
     <div className="relative">
-      <ul
-        ref={listRef}
-        className="-mx-3"
-        onPointerMove={(event) => {
-          if (event.pointerType !== "mouse") return
-          top.set(event.clientY - 90)
-          left.set((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
-        }}
-        onPointerLeave={() => setHovered(null)}
-      >
+      <ul ref={listRef} className="-mx-3" {...listProps}>
         {posts.map((post) => (
           <li key={post.href}>
             <Link
               href={post.href}
               data-umami-event="post-click"
               data-umami-event-post={post.href}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setHovered(post)
-              }}
+              {...rowProps(post)}
+              {...focusProps(post)}
               className="hover:bg-foreground/[0.04] group flex items-baseline justify-between gap-6 rounded-xl px-3 py-3 transition-colors"
             >
               <span className="flex min-w-0 flex-col gap-1">
@@ -83,35 +76,41 @@ export function WritingList({
         ))}
       </ul>
 
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            key={hovered.href}
-            aria-hidden
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="glass pointer-events-none fixed z-30 hidden w-[260px] overflow-hidden rounded-2xl shadow-2xl xl:block"
-            style={{ left, top }}
-          >
-            {hovered.image && (
-              <div className="relative aspect-[1200/630] w-full">
-                <Image
-                  src={hovered.image}
-                  alt=""
-                  fill
-                  sizes="260px"
-                  className="object-cover"
-                />
-              </div>
+      {container &&
+        createPortal(
+          <AnimatePresence>
+            {hovered && (
+              <motion.div
+                key={hovered.href}
+                aria-hidden
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 8, scale: 0.96 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                className="glass pointer-events-none fixed z-30 hidden w-[260px] overflow-hidden rounded-2xl shadow-2xl xl:block"
+                style={{ left, top }}
+              >
+                <div className="relative aspect-[1200/630] w-full">
+                  <Image
+                    src={hovered.image}
+                    alt=""
+                    fill
+                    sizes="260px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="text-muted-foreground line-clamp-3 p-3 text-[0.75rem] leading-relaxed">
+                  {hovered.excerpt}
+                </p>
+              </motion.div>
             )}
-            <p className="text-muted-foreground line-clamp-3 p-3 text-[0.75rem] leading-relaxed">
-              {hovered.excerpt}
-            </p>
-          </motion.div>
+          </AnimatePresence>,
+          container
         )}
-      </AnimatePresence>
     </div>
   )
 }

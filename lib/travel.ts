@@ -1,3 +1,4 @@
+import { connection } from "next/server"
 import { z } from "zod/v3"
 
 import {
@@ -146,10 +147,20 @@ export function getTravel(now = new Date(), stops = getTravelStops()) {
   }
 }
 
-export function getCurrentLocation(now = new Date()): Place {
-  const { city, country, latitude, longitude, timeZone } =
-    getCurrentStop(getTravelStops(), now) ?? HOME
+function placeOf({ city, country, latitude, longitude, timeZone }: Place) {
   return { city, country, latitude, longitude, timeZone }
+}
+
+export function getCurrentLocation(now = new Date()): Place {
+  return placeOf(getTravel(now).current ?? HOME)
+}
+
+// Per request, never prerendered: the build has no TRAVEL_STOPS, and an ISR
+// copy from an earlier day would disagree with a fresher page.
+export async function getLiveTravel() {
+  await connection()
+  const travel = getTravel(new Date())
+  return { ...travel, location: placeOf(travel.current ?? HOME) }
 }
 
 export function formatStopDates({ from, to }: TravelStop) {

@@ -1,56 +1,37 @@
 "use client"
 
-import { useRef, useState } from "react"
 import Image from "next/image"
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { createPortal } from "react-dom"
 
 import { BOOKS } from "@/config/consts"
+import { useHoverPreview } from "@/hooks/use-hover-preview"
 
 type Book = (typeof BOOKS)[number]
 
 // 160px wide card: 8px padding around a 2:3 cover.
 const COVER_HEIGHT = 232
-const EDGE = 8
 
 // Hovering a row floats the full cover beside the list, like WritingList.
 export function ReadingList() {
-  const [hovered, setHovered] = useState<Book | null>(null)
-  const top = useMotionValue(0)
-  const left = useMotionValue(0)
-  const listRef = useRef<HTMLUListElement>(null)
+  const {
+    item: hovered,
+    top,
+    left,
+    listRef,
+    container,
+    listProps,
+    rowProps,
+  } = useHoverPreview<Book>({ height: COVER_HEIGHT, offset: 120 })
   const reduceMotion = useReducedMotion()
 
   return (
     <div className="relative">
-      <ul
-        ref={listRef}
-        className="-mx-3"
-        onPointerMove={(event) => {
-          if (event.pointerType !== "mouse") return
-          top.set(
-            Math.max(
-              EDGE,
-              Math.min(
-                event.clientY - 120,
-                window.innerHeight - COVER_HEIGHT - EDGE
-              )
-            )
-          )
-          left.set((listRef.current?.getBoundingClientRect().right ?? 0) + 32)
-        }}
-        onPointerLeave={() => setHovered(null)}
-      >
+      <ul ref={listRef} className="-mx-3" {...listProps}>
         {BOOKS.map((book) => (
           <li
             key={book.id}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") setHovered(book)
-            }}
+            {...rowProps(book)}
             className="group flex items-center gap-4 rounded-xl px-3 py-2.5"
           >
             <Image
@@ -79,30 +60,38 @@ export function ReadingList() {
         ))}
       </ul>
 
-      <AnimatePresence>
-        {hovered && (
-          <motion.div
-            key={hovered.id}
-            aria-hidden
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="glass pointer-events-none fixed z-30 hidden w-[160px] overflow-hidden rounded-2xl p-2 shadow-2xl xl:block"
-            style={{ left, top }}
-          >
-            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg">
-              <Image
-                src={hovered.image}
-                alt=""
-                fill
-                sizes="160px"
-                className="object-cover"
-              />
-            </div>
-          </motion.div>
+      {container &&
+        createPortal(
+          <AnimatePresence>
+            {hovered && (
+              <motion.div
+                key={hovered.id}
+                aria-hidden
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 8, scale: 0.96 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                className="glass pointer-events-none fixed z-30 hidden w-[160px] overflow-hidden rounded-2xl p-2 shadow-2xl xl:block"
+                style={{ left, top }}
+              >
+                <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg">
+                  <Image
+                    src={hovered.image}
+                    alt=""
+                    fill
+                    sizes="160px"
+                    className="object-cover"
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          container
         )}
-      </AnimatePresence>
     </div>
   )
 }

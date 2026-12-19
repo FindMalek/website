@@ -1,8 +1,11 @@
-import type { Post } from "content-collections"
+import { existsSync, readdirSync } from "node:fs"
+import { join } from "node:path"
+
+import { allPosts, type Post } from "content-collections"
 import { describe, expect, it } from "vitest"
 
 import { siteConfig } from "@/config/site"
-import { getPostMarkdown } from "@/lib/blog"
+import { getPostCover, getPostMarkdown, getPostSlugParams } from "@/lib/blog"
 
 const post = (content: string) => ({ title: "Title", content }) as Post
 
@@ -36,5 +39,26 @@ describe("getPostMarkdown", () => {
     expect(markdown).toContain(`[a](${siteConfig.url}/blog/x)`)
     expect(markdown).toContain("[b](//cdn.example.com/y)")
     expect(markdown).toContain("[c](https://example.com)")
+  })
+})
+
+describe("getPostCover", () => {
+  // content-collections skips a post that fails to load instead of failing.
+  it("loads every post file", () => {
+    const files = readdirSync("data/blog").filter((file) =>
+      file.endsWith(".mdx")
+    )
+    expect(allPosts).toHaveLength(files.length)
+  })
+
+  it("gives every post a cover file or its generated card", () => {
+    const generated = getPostSlugParams().map(({ slug }) => `/blog/${slug}/og`)
+
+    for (const post of allPosts) {
+      const cover = getPostCover(post)
+      if (post.image)
+        expect(existsSync(join("public", cover)), cover).toBe(true)
+      else if (post.status === "published") expect(generated).toContain(cover)
+    }
   })
 })

@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react"
 
-import { getVisiblePosts } from "@/lib/blog"
+import { getPostCover, getVisiblePosts } from "@/lib/blog"
 
 import { Link } from "@/components/site/link"
 import { Reveal } from "@/components/site/reveal"
@@ -37,7 +37,7 @@ export function WritingSection() {
             date: post.publishedAt,
             dateLabel: dateFormat.format(new Date(post.publishedAt)),
             excerpt: post.excerpt,
-            image: post.image,
+            image: getPostCover(post),
             imageAlt: post.imageAlt,
           }))}
         />

@@ -240,7 +240,7 @@ function BlogIndexView({
             date: post.publishedAt,
             dateLabel: dateFormat.format(new Date(post.publishedAt)),
             excerpt: post.excerpt,
-            image: post.image,
+            image: post.cover,
             imageAlt: post.imageAlt,
             meta: `${post.readingTimeMinutes} min`,
           }))}

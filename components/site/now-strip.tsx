@@ -1,11 +1,11 @@
 import { ArrowRightIcon } from "lucide-react"
 
-import { getCurrentLocation } from "@/lib/travel"
+import type { Place } from "@/config/travel"
 
 import { Link } from "@/components/site/link"
 
-export function NowStrip() {
-  const { city, country } = getCurrentLocation()
+export function NowStrip({ location }: { location: Place }) {
+  const { city, country } = location
 
   return (
     <Link

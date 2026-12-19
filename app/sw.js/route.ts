@@ -87,16 +87,19 @@ async function trim(name, max) {
   }
 }
 
-function cacheable(response) {
+// Pages rendered per request (/, /travel) are no-store for HTTP caches, but
+// the offline copy is still ours to keep.
+function cacheable(response, name) {
   return (
     response.ok &&
     response.type === "basic" &&
-    !/no-store/.test(response.headers.get("Cache-Control") || "")
+    (name === PAGES ||
+      !/no-store/.test(response.headers.get("Cache-Control") || ""))
   )
 }
 
 async function put(name, request, response, max) {
-  if (!cacheable(response)) return
+  if (!cacheable(response, name)) return
   if (
     name === PAGES &&
     !(response.headers.get("Content-Type") || "").startsWith("text/html")

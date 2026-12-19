@@ -6,7 +6,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { BOOK_A_CALL_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { getResumeData } from "@/lib/get-resume-data"
-import { getCurrentLocation } from "@/lib/travel"
+import { getLiveTravel } from "@/lib/travel"
 
 import { PronounceNameButton } from "@/components/app/pronounce-name-button"
 import { HoverNote } from "@/components/site/hover-note"
@@ -43,7 +43,10 @@ function splitLocation(location: string) {
 }
 
 export async function Intro() {
-  const resume = await getResumeData()
+  const [resume, { location }] = await Promise.all([
+    getResumeData(),
+    getLiveTravel(),
+  ])
   const { place, note } = splitLocation(resume.basics?.location ?? "")
   const school = resume.sections?.education?.items?.find(
     (item) => !item.hidden && item.school?.includes("ISIMM")
@@ -102,7 +105,7 @@ export async function Intro() {
           )}
         </p>
         <p className="text-faint-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem]">
-          <LocalTime timeZone={getCurrentLocation().timeZone} />
+          <LocalTime timeZone={location.timeZone} />
           <a
             href={OSS_RANK_URL}
             target="_blank"
@@ -120,7 +123,7 @@ export async function Intro() {
       </Reveal>
 
       <Reveal delay={0.08} className="mt-6">
-        <NowStrip />
+        <NowStrip location={location} />
       </Reveal>
 
       <Reveal
