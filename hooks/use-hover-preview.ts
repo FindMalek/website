@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  useEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -14,11 +15,7 @@ const EDGE = 8
 
 const subscribe = () => () => {}
 
-// A floating card beside a list that follows the mouse. It is placed before
-// it renders, so it never paints at (0, 0) first: scrolling a row under a
-// still cursor fires pointerenter without any pointermove. It renders into
-// `container` (body): inside a Reveal that is still transforming in, `fixed`
-// would be relative to the Reveal box instead of the viewport.
+// Placed before it shows: a row scrolled under a still cursor gets pointerenter but no pointermove.
 export function useHoverPreview<T>({
   height,
   offset,
@@ -30,6 +27,7 @@ export function useHoverPreview<T>({
   const top = useMotionValue(0)
   const left = useMotionValue(0)
   const listRef = useRef<HTMLUListElement>(null)
+  // Not inside the list: a Reveal still transforming in would anchor `fixed` to itself.
   const container = useSyncExternalStore(
     subscribe,
     () => document.body,
@@ -47,6 +45,23 @@ export function useHoverPreview<T>({
     setItem(value)
   }
 
+  // Focus fires before the browser scrolls the row into view.
+  const focused = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const row = focused.current
+    if (!item || !row) return
+    const follow = () => {
+      const box = row.getBoundingClientRect()
+      place(box.top + box.height / 2)
+    }
+    const frame = requestAnimationFrame(follow)
+    window.addEventListener("scroll", follow, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", follow)
+    }
+  })
+
   return {
     item,
     top,
@@ -61,14 +76,23 @@ export function useHoverPreview<T>({
     },
     rowProps: (value: T) => ({
       onPointerEnter: (event: PointerEvent) => {
-        if (event.pointerType === "mouse") show(value, event.clientY)
+        if (event.pointerType !== "mouse") return
+        focused.current = null
+        show(value, event.clientY)
       },
+    }),
+    focusProps: (value: T) => ({
       onFocus: (event: FocusEvent<HTMLElement>) => {
         if (!event.currentTarget.matches(":focus-visible")) return
+        focused.current = event.currentTarget
         const row = event.currentTarget.getBoundingClientRect()
         show(value, row.top + row.height / 2)
       },
-      onBlur: () => setItem(null),
+      onBlur: (event: FocusEvent<HTMLElement>) => {
+        if (focused.current !== event.currentTarget) return
+        focused.current = null
+        setItem(null)
+      },
     }),
   }
 }

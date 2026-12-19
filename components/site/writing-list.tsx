@@ -35,6 +35,7 @@ export function WritingList({
     container,
     listProps,
     rowProps,
+    focusProps,
   } = useHoverPreview<WritingRow>({ height: 220, offset: 90 })
   const reduceMotion = useReducedMotion()
 
@@ -48,6 +49,7 @@ export function WritingList({
               data-umami-event="post-click"
               data-umami-event-post={post.href}
               {...rowProps(post)}
+              {...focusProps(post)}
               className="hover:bg-foreground/[0.04] group flex items-baseline justify-between gap-6 rounded-xl px-3 py-3 transition-colors"
             >
               <span className="flex min-w-0 flex-col gap-1">
