@@ -193,7 +193,7 @@ describe("TRAVEL_STOPS", () => {
         /font-medium">([^<]+)<\/span>(?:(?!<li).)*?>Now</
       )
 
-      expect(pill).toContain(`>${city}<`)
+      expect(pill).toMatch(new RegExp(`>${city}(<!-- -->)?,`))
       expect(nowRow?.[1]).toBe(city)
       if (current) expect(stops.at(-1)?.city).toBe(city)
     }

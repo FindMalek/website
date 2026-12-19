@@ -14,8 +14,6 @@ import { CHUNK_RECOVERY_SCRIPT } from "@/components/layout/chunk-recovery"
 import { LayoutWrapper } from "@/components/layout/layout-wrapper"
 import { ServiceWorker } from "@/components/layout/service-worker"
 import { TailwindIndicator } from "@/components/layout/tailwind-indicator"
-import { Starfield } from "@/components/site/cosmos/starfield"
-import { Cursor } from "@/components/site/cursor"
 import { Dock } from "@/components/site/dock"
 import { REVEAL_SCRIPT } from "@/components/site/reveal"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -106,7 +104,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </div>
         <LayoutWrapper>
           <ChatProvider>
-            <Starfield />
             <SiteNav />
             <div
               data-text-column
@@ -119,7 +116,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
             </div>
             <div className="print:hidden">
               <Dock />
-              <Cursor />
               <Analytics />
               <ServiceWorker />
               <Telemetry />

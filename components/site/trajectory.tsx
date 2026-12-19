@@ -34,7 +34,7 @@ export function TrajectorySection() {
               <li key={group.company} className="border-glass-border border-b">
                 <details className="group/row">
                   <summary className="hover:bg-foreground/[0.03] -mx-2 grid cursor-pointer list-none grid-cols-[1fr_auto] gap-x-4 rounded-lg px-2 py-4 transition-colors sm:grid-cols-[6.5rem_1fr_auto] [&::-webkit-details-marker]:hidden">
-                    <span className="text-faint-foreground col-span-2 font-mono text-[0.75rem] leading-6 tabular-nums sm:col-span-1 sm:pt-px">
+                    <span className="text-faint-foreground col-span-2 text-[0.8125rem] tabular-nums leading-6 sm:col-span-1">
                       {span(earliest.startDate, latest.endDate)}
                     </span>
                     <span className="min-w-0">
@@ -51,7 +51,7 @@ export function TrajectorySection() {
                     </span>
                     <span
                       aria-hidden
-                      className="border-glass-border text-faint-foreground group-hover/row:text-foreground group-open/row:text-signal mt-0.5 grid size-6 place-items-center self-start rounded-full border transition-colors"
+                      className="text-faint-foreground group-hover/row:text-foreground group-open/row:text-foreground mt-0.5 grid size-6 place-items-center self-start transition-colors"
                     >
                       <PlusIcon className="size-3.5 transition-transform group-open/row:rotate-45 motion-reduce:transition-none" />
                     </span>

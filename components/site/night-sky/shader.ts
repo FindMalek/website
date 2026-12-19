@@ -5,7 +5,7 @@ void main() {
 }
 `
 
-// Dithers the scene's tone map into the galaxy banner's dots, palette and Bayer matrix.
+// Dithers the scene's tone map into dots with a Bayer matrix.
 export const FRAGMENT = `#version 300 es
 precision highp float;
 
@@ -115,7 +115,7 @@ void main() {
   // One-cell ink contour plus a halftone that opens where the light falls.
   if (solidInk > 0.0) density = edge > 0.0 ? 0.8 : 0.62 - light * 1.1 - bevel * 0.35;
 
-  // Open sky reuses the banner's galaxy: same arms, haze and core.
+  // Open sky: the far galaxy's arms, haze and core.
   if (depth <= 0.02) {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
     float top = gl_FragCoord.y / uRes.y;
@@ -160,7 +160,7 @@ void main() {
   vec3 color = mix(mix(blue, white, h), mix(inkBlue, ink, h), 1.0 - uDark);
   float alpha = tone * mix(mix(0.62, 0.92, h), 0.9, uDark);
 
-  // Solid ground hides the page's starfield; open sky lets it through.
+  // Solid ground is opaque; open sky lets the page show through.
   float solid = depth > 0.02 ? 1.0 : 0.0;
   vec3 rgb = color * alpha + uGround * solid * (1.0 - alpha);
   float a = max(alpha, solid);
