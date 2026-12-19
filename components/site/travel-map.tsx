@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 import { LAND } from "@/lib/world-land"
@@ -93,7 +93,7 @@ function fitView(points: MapPoint[]) {
 }
 
 // A sparse grid of land dots, one every few cells, with the sea left empty.
-const DOT_EVERY = 3
+const DOT_EVERY = 2
 
 function landField(unproject: ReturnType<typeof fitView>["unproject"]) {
   const field: Field = {
@@ -132,9 +132,14 @@ type Placed = MapPoint & { x: number; y: number }
 const RANK: Record<MapPoint["kind"], number> = { current: 0, home: 1, stop: 2 }
 const FLIP_AT = 0.75
 
-// Rough label bounds in frame units, sized for the narrowest (375px) frame.
-function labelBox({ x, y, city, kind }: Placed, flipped: boolean) {
-  const width = (city.length + (kind === "home" ? 6 : 1)) * 0.019
+// About 7px a character, in frame units of the measured map width.
+const CHAR_PX = 7
+// What the server assumes before the browser measures: the desktop column.
+const DEFAULT_WIDTH = 680
+
+// Rough label bounds in frame units.
+function labelBox({ x, y, city }: Placed, flipped: boolean, charWidth: number) {
+  const width = (city.length + 1) * charWidth
   return flipped
     ? {
         left: x - 0.02 - width,
@@ -151,7 +156,7 @@ const overlaps = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
 // Labels go to now, home, then the latest visits; a label that fits neither side is dropped.
-function toMarkers(placed: Placed[]) {
+function toMarkers(placed: Placed[], charWidth: number) {
   const byPlace = new Map<string, Placed & { order: number }>()
   placed.forEach((point, order) => {
     const key = `${point.latitude},${point.longitude}`
@@ -174,7 +179,7 @@ function toMarkers(placed: Placed[]) {
   for (const marker of byPriority) {
     const sides = marker.flipped ? [true] : [false, true]
     const side = sides.find((flipped) => {
-      const box = labelBox(marker, flipped)
+      const box = labelBox(marker, flipped, charWidth)
       const dot = (m: Placed): Box => ({
         left: m.x - 0.005,
         right: m.x + 0.005,
@@ -191,7 +196,7 @@ function toMarkers(placed: Placed[]) {
     if (side === undefined) continue
     marker.labelled = true
     marker.flipped = side
-    placedLabels.push(labelBox(marker, side))
+    placedLabels.push(labelBox(marker, side, charWidth))
   }
   return markers
 }
@@ -203,7 +208,7 @@ function toLegs(
 ) {
   const legs = new Map<string, { d: string; opacity: number }>()
   routes.forEach(({ points, ongoing }, r) => {
-    const recent = r === routes.length - 1 ? 0.5 : 0.25
+    const recent = r === routes.length - 1 ? 0.5 : 0.15
     const placed = points.map((p) => project(p.longitude, p.latitude))
     placed.slice(1).forEach((point, i) => {
       const from = placed[i]
@@ -235,11 +240,23 @@ export function TravelMap({
     ...point,
     ...view.project(point.longitude, point.latitude),
   }))
-  const markers = toMarkers(placed)
+  const frame = useRef<HTMLDivElement>(null)
+  const [frameWidth, setFrameWidth] = useState(DEFAULT_WIDTH)
+  useEffect(() => {
+    const el = frame.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) =>
+      setFrameWidth(Math.round(entry.contentRect.width) || DEFAULT_WIDTH)
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  const markers = toMarkers(placed, CHAR_PX / frameWidth)
   const legs = toLegs(routes, view.project)
 
   return (
     <div
+      ref={frame}
       aria-hidden
       className={cn(
         "border-glass-border relative isolate aspect-[16/9] w-full overflow-hidden rounded-xl border",
@@ -287,7 +304,7 @@ export function TravelMap({
           {point.labelled && (
             <span
               className={cn(
-                "absolute left-2 top-1 whitespace-nowrap px-1 py-0.5 text-[0.6875rem] leading-none [text-shadow:0_0_2px_var(--background),0_0_4px_var(--background),0_0_6px_var(--background)] sm:text-[0.75rem]",
+                "bg-background absolute left-2 top-1 whitespace-nowrap px-1 py-0.5 text-[0.6875rem] leading-none sm:text-[0.75rem]",
                 point.kind === "current"
                   ? "text-foreground font-medium"
                   : "text-muted-foreground",
@@ -295,12 +312,6 @@ export function TravelMap({
               )}
             >
               {point.city}
-              {point.kind === "home" && (
-                <span className="text-faint-foreground max-sm:hidden">
-                  {" "}
-                  home
-                </span>
-              )}
             </span>
           )}
         </span>

@@ -87,6 +87,8 @@ export default async function TravelPage() {
               trip,
               !!current && trip.includes(current)
             ).split(" · ")
+            // One country: the heading already names it.
+            const mixed = new Set(trip.map((stop) => stop.country)).size > 1
             return (
               // Trips have no id, and only ever get appended.
               <li key={t}>
@@ -109,7 +111,7 @@ export default async function TravelPage() {
                         // The same city can come up twice.
                         key={i}
                         city={stop.city}
-                        country={stop.country}
+                        country={mixed ? stop.country : undefined}
                         meta={
                           isNow && dates && !stop.to ? `Since ${dates}` : dates
                         }
@@ -148,7 +150,7 @@ function Row({
   now,
 }: {
   city: string
-  country: string
+  country?: string
   meta?: string
   coordinates: string
   note?: string
@@ -156,7 +158,7 @@ function Row({
   now?: boolean
 }) {
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-0.5 py-3.5">
+    <li className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-0.5 py-3.5 sm:grid-cols-[auto_1fr_auto]">
       <span
         aria-hidden
         className={cn(
@@ -170,21 +172,21 @@ function Row({
       />
       <span className="min-w-0">
         <span className="text-foreground font-medium">{city}</span>
-        <span className="text-muted-foreground">, {country}</span>
+        {country && <span className="text-muted-foreground">, {country}</span>}
         {now && (
           <span className="text-signal-text ml-2 text-[0.8125rem]">
             here now
           </span>
         )}
       </span>
-      <span className="text-muted-foreground text-right text-[0.8125rem] tabular-nums">
+      <span className="text-muted-foreground col-start-2 text-[0.8125rem] tabular-nums sm:col-start-3 sm:text-right">
         {meta}
       </span>
       <span className="text-faint-foreground col-start-2 text-[0.75rem] tabular-nums">
         {coordinates}
       </span>
       {note && (
-        <span className="text-muted-foreground col-span-2 col-start-2 mt-1 text-[0.9375rem] leading-relaxed">
+        <span className="text-muted-foreground col-start-2 mt-1 text-[0.9375rem] leading-relaxed sm:col-end-4">
           {note}
         </span>
       )}
