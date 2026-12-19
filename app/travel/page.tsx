@@ -6,7 +6,7 @@ import {
   formatCoordinates,
   formatStopDates,
   formatTripLabel,
-  getTravel,
+  getLiveTravel,
 } from "@/lib/travel"
 import { cn } from "@/lib/utils"
 
@@ -16,9 +16,6 @@ import {
   type MapPoint,
   type MapRoute,
 } from "@/components/site/travel-map"
-
-// A stop appears on its start date without a redeploy.
-export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: "Travel",
@@ -38,10 +35,8 @@ export const metadata: Metadata = {
   },
 }
 
-export default function TravelPage() {
-  // oxlint-disable-next-line react/purity -- revalidated hourly, so "today" is per render on purpose
-  const now = new Date()
-  const { stops, trips, current } = getTravel(now)
+export default async function TravelPage() {
+  const { stops, trips, current } = await getLiveTravel()
   const points: MapPoint[] = [
     { ...pointOf(HOME), kind: current ? "home" : "current" },
     ...stops.map(

@@ -6,10 +6,16 @@ import { TRAVEL, type TravelStop } from "@/config/travel"
 import {
   formatTripLabel,
   getCurrentStop,
+  getLiveTravel,
   getTravel,
   getVisibleStops,
   parseTravelStops,
 } from "@/lib/travel"
+
+import { NowStrip } from "@/components/site/now-strip"
+
+// connection() needs a request scope that vitest doesn't have.
+vi.mock("next/server", () => ({ connection: async () => {} }))
 
 const stop = (city: string, dates: Partial<TravelStop> = {}): TravelStop => ({
   city,
@@ -113,7 +119,7 @@ describe("TRAVEL_STOPS", () => {
     vi.restoreAllMocks()
   })
 
-  it("never sends a planned stop or its departure date to the page", () => {
+  it("never sends a planned stop or its departure date to the page", async () => {
     vi.useFakeTimers({ now: new Date("2027-03-05T12:00:00Z") })
     vi.stubEnv(
       "TRAVEL_STOPS",
@@ -123,7 +129,7 @@ describe("TRAVEL_STOPS", () => {
       ])
     )
 
-    const html = renderToStaticMarkup(TravelPage())
+    const html = renderToStaticMarkup(await TravelPage())
     const props = JSON.stringify(getTravel())
 
     expect(html).toContain("Started")
@@ -159,4 +165,37 @@ describe("TRAVEL_STOPS", () => {
     expect(warn).toHaveBeenCalledTimes(3)
     expect(JSON.stringify(warn.mock.calls)).not.toContain("Secret")
   })
+
+  // The header and /travel once disagreed: one was a cached copy of an earlier day.
+  it.each([
+    ["2027-01-11T12:00:00Z", "A"],
+    ["2027-01-15T12:00:00Z", "B"],
+    ["2027-02-01T12:00:00Z", "Monastir"],
+    ["2027-03-05T12:00:00Z", "C"],
+  ])(
+    "puts the pill and the /travel Now row in one place on %s",
+    async (date, city) => {
+      vi.useFakeTimers({ now: new Date(date) })
+      vi.stubEnv(
+        "TRAVEL_STOPS",
+        JSON.stringify([
+          stop("A", { from: "2027-01-05", to: "2027-01-10" }),
+          stop("B", { from: "2027-01-12", to: "2027-01-20" }),
+          stop("C", { from: "2027-03-01", to: "2027-03-09" }),
+          stop("D", { from: "2027-03-10" }),
+        ])
+      )
+
+      const { location, stops, current } = await getLiveTravel()
+      const pill = renderToStaticMarkup(NowStrip({ location }))
+      const page = renderToStaticMarkup(await TravelPage())
+      const nowRow = page.match(
+        /font-medium">([^<]+)<\/span>(?:(?!<li).)*?>Now</
+      )
+
+      expect(pill).toContain(`>${city}<`)
+      expect(nowRow?.[1]).toBe(city)
+      if (current) expect(stops.at(-1)?.city).toBe(city)
+    }
+  )
 })
