@@ -25,17 +25,17 @@ export function SiteNav() {
   return (
     <header
       data-site-nav
-      className="bg-background/85 fixed inset-x-0 top-0 z-40 backdrop-blur-sm print:hidden"
+      className="bg-background fixed inset-x-0 top-0 z-40 print:hidden"
     >
-      <div className="mx-auto flex h-14 max-w-[680px] items-center justify-between gap-4 px-5">
+      <div className="mx-auto flex h-14 max-w-[680px] items-center justify-between gap-3 px-5">
         <Link
           href="/"
           className="text-foreground text-[0.9375rem] font-medium tracking-[-0.01em]"
         >
-          Malek<span className="hidden sm:inline"> Gara-Hellal</span>
+          Malek
         </Link>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5 sm:gap-1">
           <nav aria-label="Main" className="flex items-center">
             {NAV_SECTIONS.map((section) => {
               const current = isHome
@@ -49,7 +49,7 @@ export function SiteNav() {
                     current ? (isHome ? "location" : "true") : undefined
                   }
                   className={cn(
-                    "flex h-11 items-center px-2 text-[0.875rem] underline-offset-[6px] transition-colors sm:px-2.5",
+                    "flex h-11 items-center px-1.5 text-[0.875rem] underline-offset-[6px] transition-colors sm:px-2.5",
                     current
                       ? "text-foreground underline decoration-1"
                       : "text-muted-foreground hover:text-foreground"

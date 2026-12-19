@@ -55,7 +55,7 @@ const smoothstep = (a: number, b: number, x: number) => {
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
 
-// A dithered glow, like the galaxy's core, kept out of the label band.
+// A dithered glow kept out of the label band.
 function glow(
   { cols, rows, ink }: FieldInput,
   cx: number,

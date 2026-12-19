@@ -5,7 +5,7 @@ void main() {
 }
 `
 
-// Dithers the scene's tone map into the galaxy banner's dots, palette and Bayer matrix.
+// Dithers the scene's tone map into dots with a Bayer matrix.
 export const FRAGMENT = `#version 300 es
 precision highp float;
 
@@ -115,7 +115,7 @@ void main() {
   // One-cell ink contour plus a halftone that opens where the light falls.
   if (solidInk > 0.0) density = edge > 0.0 ? 0.8 : 0.62 - light * 1.1 - bevel * 0.35;
 
-  // Open sky reuses the banner's galaxy: same arms, haze and core.
+  // Open sky: the far galaxy's arms, haze and core.
   if (depth <= 0.02) {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
     float top = gl_FragCoord.y / uRes.y;

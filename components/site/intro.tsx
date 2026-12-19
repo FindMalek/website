@@ -3,6 +3,7 @@ import Link from "next/link"
 import { allProjects } from "content-collections"
 import { ArrowUpRightIcon } from "lucide-react"
 
+import { BOOK_A_CALL_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { getResumeData } from "@/lib/get-resume-data"
 import { getCurrentLocation } from "@/lib/travel"
@@ -209,6 +210,30 @@ export async function Intro() {
         </p>
       </Reveal>
 
+      <Reveal
+        delay={0.12}
+        className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]"
+      >
+        <a
+          href="#contact"
+          data-umami-event="hero-cta"
+          data-umami-event-target="write"
+          className="link-underline text-foreground"
+        >
+          Write to me
+        </a>
+        <a
+          href={BOOK_A_CALL_URL}
+          target="_blank"
+          rel="noreferrer"
+          data-umami-event="hero-cta"
+          data-umami-event-target="call"
+          className="link-underline text-foreground"
+        >
+          Book a call
+        </a>
+      </Reveal>
+
       <Reveal delay={0.15} className="mt-8">
         <p className="eyebrow mb-2">Shipped code for</p>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -229,7 +254,7 @@ export async function Intro() {
                   width={28}
                   height={28}
                   loading="lazy"
-                  className="size-6 rounded-full bg-white object-contain p-[3px] grayscale transition-[filter] group-hover/logo:grayscale-0"
+                  className="ring-glass-border size-6 rounded-full bg-white object-contain p-[3px] ring-1 grayscale transition-[filter] group-hover/logo:grayscale-0"
                 />
                 {item.name}
               </a>

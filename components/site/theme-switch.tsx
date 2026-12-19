@@ -53,20 +53,19 @@ export function ThemeSwitch({ className }: { className?: string }) {
     })
   }
 
-  const next: Mode = current === "dark" ? "light" : "dark"
-  const Icon = current === "dark" ? MoonIcon : SunIcon
-
   return (
     <button
       type="button"
-      aria-label={`Switch to ${next} theme`}
-      onClick={(event) => choose(next, event)}
+      aria-label="Dark theme"
+      aria-pressed={current === "dark"}
+      onClick={(event) => choose(current === "dark" ? "light" : "dark", event)}
       className={cn(
         "text-muted-foreground hover:text-foreground grid size-11 place-items-center rounded-full transition-colors",
         className
       )}
     >
-      <Icon className="size-4" aria-hidden />
+      <SunIcon className="size-4 dark:hidden" aria-hidden />
+      <MoonIcon className="hidden size-4 dark:block" aria-hidden />
     </button>
   )
 }

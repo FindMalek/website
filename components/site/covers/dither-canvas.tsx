@@ -10,7 +10,7 @@ import {
   type FieldName,
 } from "@/components/site/covers/fields"
 
-// Same cell size and matrix as the galaxy banner, so the covers share its grain.
+// One cell size and matrix for every cover, so they share a grain.
 const CELL_CSS_PX = 2
 const LEVELS = 3
 const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
@@ -96,7 +96,7 @@ export function DitherCanvas({
         dark,
       })
 
-      // Four tones like the galaxy: off, and three inks the Bayer matrix
+      // Four tones: off, and three inks the Bayer matrix
       // dithers between.
       const inks = [new Path2D(), new Path2D(), new Path2D()]
       const accentPath = new Path2D()
