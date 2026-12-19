@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 import { LAND } from "@/lib/world-land"
@@ -92,26 +92,16 @@ function fitView(points: MapPoint[]) {
   }
 }
 
+// A sparse grid of land dots, one every few cells, with the sea left empty.
+const DOT_EVERY = 2
+
 function landField(unproject: ReturnType<typeof fitView>["unproject"]) {
   const field: Field = {
     paint: ({ cols, rows, ink }) => {
-      const half = (1 / cols) * 0.5
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
+      for (let r = 1; r < rows; r += DOT_EVERY) {
+        for (let c = 1; c < cols; c += DOT_EVERY) {
           const { lon, lat } = unproject((c + 0.5) / cols, (r + 0.5) / rows)
-          const land = landAt(lon, lat)
-          const i = r * cols + c
-          ink[i] = land * 0.3
-          if (land < 0.5) {
-            // A faint 10° graticule over the sea, like a chart's grid.
-            const a = unproject((c + 0.5) / cols - half, 0).lon
-            const b = unproject((c + 0.5) / cols + half, 0).lon
-            const onMeridian = Math.floor(a / 10) !== Math.floor(b / 10)
-            const latA = unproject(0, (r + 0.5) / rows - 0.5 / rows).lat
-            const latB = unproject(0, (r + 0.5) / rows + 0.5 / rows).lat
-            const onParallel = Math.floor(latA / 10) !== Math.floor(latB / 10)
-            if (onMeridian || onParallel) ink[i] = Math.max(ink[i], 0.14)
-          }
+          if (landAt(lon, lat) >= 0.5) ink[r * cols + c] = 1
         }
       }
     },
@@ -142,9 +132,14 @@ type Placed = MapPoint & { x: number; y: number }
 const RANK: Record<MapPoint["kind"], number> = { current: 0, home: 1, stop: 2 }
 const FLIP_AT = 0.75
 
-// Rough label bounds in frame units, sized for the narrowest (375px) frame.
-function labelBox({ x, y, city, kind }: Placed, flipped: boolean) {
-  const width = (city.length + (kind === "home" ? 6 : 1)) * 0.019
+// About 7px a character, in frame units of the measured map width.
+const CHAR_PX = 7
+// What the server assumes before the browser measures: the desktop column.
+const DEFAULT_WIDTH = 680
+
+// Rough label bounds in frame units.
+function labelBox({ x, y, city }: Placed, flipped: boolean, charWidth: number) {
+  const width = (city.length + 1) * charWidth
   return flipped
     ? {
         left: x - 0.02 - width,
@@ -161,7 +156,7 @@ const overlaps = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
 // Labels go to now, home, then the latest visits; a label that fits neither side is dropped.
-function toMarkers(placed: Placed[]) {
+function toMarkers(placed: Placed[], charWidth: number) {
   const byPlace = new Map<string, Placed & { order: number }>()
   placed.forEach((point, order) => {
     const key = `${point.latitude},${point.longitude}`
@@ -184,7 +179,7 @@ function toMarkers(placed: Placed[]) {
   for (const marker of byPriority) {
     const sides = marker.flipped ? [true] : [false, true]
     const side = sides.find((flipped) => {
-      const box = labelBox(marker, flipped)
+      const box = labelBox(marker, flipped, charWidth)
       const dot = (m: Placed): Box => ({
         left: m.x - 0.005,
         right: m.x + 0.005,
@@ -192,6 +187,8 @@ function toMarkers(placed: Placed[]) {
         bottom: m.y + 0.01,
       })
       return (
+        box.left >= 0 &&
+        box.right <= 1 &&
         !placedLabels.some((other) => overlaps(box, other)) &&
         !markers.some((other) => other !== marker && overlaps(box, dot(other)))
       )
@@ -199,7 +196,7 @@ function toMarkers(placed: Placed[]) {
     if (side === undefined) continue
     marker.labelled = true
     marker.flipped = side
-    placedLabels.push(labelBox(marker, side))
+    placedLabels.push(labelBox(marker, side, charWidth))
   }
   return markers
 }
@@ -211,7 +208,7 @@ function toLegs(
 ) {
   const legs = new Map<string, { d: string; opacity: number }>()
   routes.forEach(({ points, ongoing }, r) => {
-    const recent = r === routes.length - 1 ? 0.55 : 0.3
+    const recent = r === routes.length - 1 ? 0.5 : 0.15
     const placed = points.map((p) => project(p.longitude, p.latitude))
     placed.slice(1).forEach((point, i) => {
       const from = placed[i]
@@ -221,7 +218,7 @@ function toLegs(
         .join(" ")
       legs.set(key, {
         d: arc(from, point),
-        opacity: ongoing ? (isLast ? 0.9 : 0.55) : recent,
+        opacity: ongoing ? (isLast ? 0.7 : 0.5) : recent,
       })
     })
   })
@@ -243,22 +240,34 @@ export function TravelMap({
     ...point,
     ...view.project(point.longitude, point.latitude),
   }))
-  const markers = toMarkers(placed)
+  const frame = useRef<HTMLDivElement>(null)
+  const [frameWidth, setFrameWidth] = useState(DEFAULT_WIDTH)
+  useEffect(() => {
+    const el = frame.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) =>
+      setFrameWidth(Math.round(entry.contentRect.width) || DEFAULT_WIDTH)
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  const markers = toMarkers(placed, CHAR_PX / frameWidth)
   const legs = toLegs(routes, view.project)
 
   return (
     <div
+      ref={frame}
       aria-hidden
       className={cn(
-        "bg-foreground/[0.035] border-glass-border relative isolate aspect-[16/9] w-full overflow-hidden rounded-xl border",
+        "border-glass-border relative isolate aspect-[16/9] w-full overflow-hidden rounded-xl border",
         className
       )}
     >
-      <DitherCanvas field={field} className="text-foreground/70" />
+      <DitherCanvas field={field} className="text-foreground/25" />
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="text-signal absolute inset-0 h-full w-full overflow-visible"
+        className="text-foreground absolute inset-0 h-full w-full overflow-visible"
       >
         {legs.map(([key, { d, opacity }]) => (
           <path
@@ -266,8 +275,7 @@ export function TravelMap({
             d={d}
             fill="none"
             stroke="currentColor"
-            strokeWidth={1.25}
-            strokeDasharray="3 4"
+            strokeWidth={1}
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
             opacity={opacity}
@@ -288,30 +296,22 @@ export function TravelMap({
               "absolute block -translate-x-1/2 -translate-y-1/2 rounded-full",
               point.kind === "home" &&
                 "border-foreground bg-background size-2.5 border-[1.5px]",
-              point.kind === "stop" && "bg-foreground size-1.5",
-              point.kind === "current" && "bg-signal size-2"
+              point.kind === "stop" && "bg-foreground/70 size-1.5",
+              point.kind === "current" &&
+                "bg-signal ring-signal-soft size-2 ring-4"
             )}
           />
-          {point.kind === "current" && (
-            <span className="bg-signal absolute block size-2 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 motion-safe:animate-ping" />
-          )}
           {point.labelled && (
             <span
               className={cn(
-                "bg-background/70 absolute left-2 top-1 whitespace-nowrap rounded-sm px-1 py-0.5 font-mono text-[0.625rem] leading-none tracking-tight sm:text-[0.6875rem]",
+                "bg-background absolute left-2 top-1 whitespace-nowrap px-1 py-0.5 text-[0.6875rem] leading-none sm:text-[0.75rem]",
                 point.kind === "current"
-                  ? "text-foreground"
+                  ? "text-foreground font-medium"
                   : "text-muted-foreground",
                 point.flipped && "left-auto right-2.5 top-0 -translate-y-1/2"
               )}
             >
               {point.city}
-              {point.kind === "home" && (
-                <span className="text-faint-foreground max-sm:hidden">
-                  {" "}
-                  home
-                </span>
-              )}
             </span>
           )}
         </span>
