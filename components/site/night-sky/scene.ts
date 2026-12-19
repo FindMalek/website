@@ -199,7 +199,7 @@ export class NightSkyScene {
   }
 
   private seedStars() {
-    const count = Math.round(this.units * 0.1)
+    const count = Math.round(this.units * 0.04)
     for (let i = 0; i < count; i++) {
       this.stars.push({
         x: rand(i, 21) * this.units - this.ox,
@@ -273,7 +273,7 @@ export class NightSkyScene {
   private drawStars(ctx: CanvasRenderingContext2D, t: number) {
     const px = 1 / this.k
     for (const s of this.stars) {
-      const tw = 0.55 + 0.45 * Math.sin(t * (0.7 + s.m) + s.phase)
+      const tw = 0.85 + 0.15 * Math.sin(t * 0.3 + s.phase)
       ctx.fillStyle = tone(s.m * tw, 0)
       ctx.fillRect(s.x, s.y, px, px)
     }

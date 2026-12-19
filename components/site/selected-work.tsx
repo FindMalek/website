@@ -45,7 +45,6 @@ function WorkCard({
       className="group block h-full"
     >
       <div
-        data-cursor="Open case study"
         className={cn(
           "ring-glass-border relative overflow-hidden ring-1",
           featured
@@ -64,7 +63,11 @@ function WorkCard({
         >
           {work.title}{" "}
           <span className="text-faint-foreground font-normal">
-            · <WithArrow text={work.tagline} className="group-hover:text-signal" />
+            ·{" "}
+            <WithArrow
+              text={work.tagline}
+              className="group-hover:text-signal"
+            />
           </span>
         </h3>
         <p className="text-faint-foreground mt-0.5 text-[0.8125rem]">

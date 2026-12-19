@@ -15,29 +15,6 @@ function repoName(url: string) {
 
 const compact = new Intl.NumberFormat("en", { notation: "compact" })
 
-function Star() {
-  return (
-    <span className="relative grid size-4 place-items-center" aria-hidden>
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        className="text-faint-foreground group-hover:text-signal size-3.5 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-[144deg] group-hover:scale-125"
-        fill="currentColor"
-      >
-        <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
-      </svg>
-      {[0, 72, 144, 216, 288].map((angle) => (
-        <span
-          key={angle}
-          className="bg-signal absolute size-[3px] rounded-full opacity-0 transition-all duration-500 group-hover:opacity-0 motion-safe:group-hover:animate-[star-spark_0.6s_ease-out]"
-          style={{ "--spark-angle": `${angle}deg` } as React.CSSProperties}
-        />
-      ))}
-    </span>
-  )
-}
-
 // Matches the counted number: merged PRs, or open ones when none merged yet.
 function linkFor(contribution: Contribution, { merged }: PullRequestCounts) {
   const state = merged > 0 ? "is:merged" : "is:open"
@@ -70,7 +47,7 @@ export async function OpenSourceSection() {
 
   return (
     <Section id="open-source" eyebrow="Open source">
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="border-t">
         {featured.map((contribution) => {
           const { owner, name } = repoName(contribution.repo)
           const counts = countsFor(contribution)
@@ -79,59 +56,46 @@ export async function OpenSourceSection() {
           const href = linkFor(contribution, counts)
           const external = !href.startsWith("/")
           return (
-            <Reveal as="li" key={contribution.repo}>
+            <Reveal as="li" key={contribution.repo} className="border-b">
               <a
                 href={href}
                 target={external ? "_blank" : undefined}
                 rel="noreferrer"
                 data-umami-event="oss-click"
                 data-umami-event-repo={`${owner}/${name}`}
-                className="hover:border-signal/40 group flex h-full flex-col justify-between gap-3 rounded-2xl border p-4 transition-colors"
+                className="group flex items-baseline justify-between gap-4 py-3.5"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-faint-foreground font-mono text-[0.6875rem]">
-                      {owner}/
-                    </p>
-                    <p className="group-hover:text-signal font-medium transition-colors">
+                <span className="min-w-0">
+                  <span className="block truncate">
+                    <span className="text-faint-foreground">{owner}/</span>
+                    <span className="decoration-current/40 font-medium underline-offset-4 group-hover:underline">
                       {name}
-                    </p>
-                  </div>
-                  {typeof stars === "number" && stars > 0 && (
-                    <span
-                      className="text-muted-foreground flex items-center gap-1 font-mono text-[0.75rem]"
-                      title={`${stars} stars on GitHub`}
-                    >
-                      <Star />
-                      {compact.format(stars)}
                     </span>
-                  )}
-                </div>
-                <p className="text-muted-foreground text-[0.8125rem]">
-                  {mergedLabel(merged)}
-                  {open > 0 && (
-                    <span className="text-faint-foreground">
-                      {" "}
-                      · {open} open
-                    </span>
-                  )}
-                  {contribution.archive && (
-                    <span className="text-faint-foreground">
-                      {" "}
-                      · now closed source
-                    </span>
-                  )}
-                </p>
+                  </span>
+                  <span className="text-muted-foreground mt-0.5 block text-[0.8125rem]">
+                    {mergedLabel(merged)}
+                    {open > 0 && `, ${open} open`}
+                    {contribution.archive && ", now closed source"}
+                  </span>
+                </span>
+                {typeof stars === "number" && stars > 0 && (
+                  <span
+                    className="text-faint-foreground shrink-0 text-[0.8125rem] tabular-nums"
+                    title={`${stars} stars on GitHub`}
+                  >
+                    {compact.format(stars)} stars
+                  </span>
+                )}
               </a>
             </Reveal>
           )
         })}
       </ul>
       {more.length > 0 && (
-        <Reveal className="mt-2">
-          <details className="group/more rounded-2xl border">
-            <summary className="hover:text-signal flex cursor-pointer list-none items-center justify-between gap-3 p-4 transition-colors [&::-webkit-details-marker]:hidden">
-              <span className="font-medium">And {more.length} more</span>
+        <Reveal>
+          <details className="group/more border-b">
+            <summary className="hover:text-foreground text-muted-foreground flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 transition-colors [&::-webkit-details-marker]:hidden">
+              <span>And {more.length} more</span>
               <span className="text-muted-foreground flex items-center gap-2 text-[0.8125rem]">
                 {moreMerged} merged · {moreOpen} open
                 <ChevronDownIcon
@@ -140,7 +104,7 @@ export async function OpenSourceSection() {
                 />
               </span>
             </summary>
-            <ul className="border-t px-2 py-2">
+            <ul className="pb-2">
               {more.map((contribution) => {
                 const { owner, name } = repoName(contribution.repo)
                 const counts = countsFor(contribution)
@@ -153,23 +117,21 @@ export async function OpenSourceSection() {
                       rel="noreferrer"
                       data-umami-event="oss-click"
                       data-umami-event-repo={`${owner}/${name}`}
-                      className="hover:bg-foreground/[0.04] group flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors"
+                      className="group flex items-center justify-between gap-3 py-2"
                     >
                       <span className="min-w-0 truncate text-[0.875rem]">
-                        <span className="text-faint-foreground font-mono text-[0.6875rem]">
-                          {owner}/
-                        </span>
-                        <span className="group-hover:text-signal transition-colors">
+                        <span className="text-faint-foreground">{owner}/</span>
+                        <span className="decoration-current/40 underline-offset-4 group-hover:underline">
                           {name}
                         </span>
                       </span>
                       {merged > 0 ? (
-                        <span className="text-muted-foreground shrink-0 font-mono text-[0.75rem]">
+                        <span className="text-muted-foreground shrink-0 text-[0.8125rem] tabular-nums">
                           {merged} merged
                           {open > 0 && ` · ${open} open`}
                         </span>
                       ) : (
-                        <span className="border-glass-border text-muted-foreground rounded-full border px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider">
+                        <span className="text-muted-foreground shrink-0 text-[0.8125rem] tabular-nums">
                           {open} open
                         </span>
                       )}

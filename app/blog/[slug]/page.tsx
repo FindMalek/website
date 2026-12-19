@@ -148,7 +148,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         <div className="mt-10">
-          <p className="eyebrow text-signal">
+          <p className="eyebrow">
             <time dateTime={publishedAt}>{formatPostDate(publishedAt)}</time>
             {" · "}
             {readingTimeMinutes} min read
