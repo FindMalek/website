@@ -3,7 +3,6 @@ import Link from "next/link"
 import { allProjects } from "content-collections"
 import { ArrowUpRightIcon } from "lucide-react"
 
-import { BOOK_A_CALL_URL } from "@/config/links"
 import { siteConfig } from "@/config/site"
 import { getResumeData } from "@/lib/get-resume-data"
 import { getLiveTravel } from "@/lib/travel"
@@ -11,6 +10,7 @@ import { getLiveTravel } from "@/lib/travel"
 import { PronounceNameButton } from "@/components/app/pronounce-name-button"
 import { HoverNote } from "@/components/site/hover-note"
 import { LocalTime } from "@/components/site/local-time"
+import { MessageBox } from "@/components/site/message-box"
 import { NowStrip } from "@/components/site/now-strip"
 import { Reveal } from "@/components/site/reveal"
 
@@ -60,17 +60,37 @@ export async function Intro() {
   return (
     <section
       id="intro"
-      className="scroll-mt-24 pb-6 pt-[clamp(6.5rem,17vh,9.5rem)]"
+      className="scroll-mt-24 pb-6 pt-[clamp(9rem,26vh,14rem)]"
     >
       <Reveal>
-        <Image
-          src="/author.jpg"
-          alt="Malek Gara-Hellal"
-          width={112}
-          height={112}
-          priority
-          className="ring-glass-border size-14 rounded-full object-cover ring-1"
-        />
+        <div className="relative size-14">
+          <svg
+            aria-hidden
+            viewBox="0 0 80 80"
+            className="pointer-events-none absolute -inset-3 size-20 overflow-visible"
+          >
+            <g transform="rotate(-24 40 40)">
+              <ellipse
+                cx="40"
+                cy="40"
+                rx="38"
+                ry="13"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.22"
+              />
+              <circle cx="76.5" cy="44" r="2.25" className="fill-signal" />
+            </g>
+          </svg>
+          <Image
+            src="/author.jpg"
+            alt="Malek Gara-Hellal"
+            width={112}
+            height={112}
+            priority
+            className="ring-glass-border relative size-14 rounded-full object-cover ring-1"
+          />
+        </div>
       </Reveal>
 
       <Reveal delay={0.05} className="mt-6">
@@ -213,28 +233,8 @@ export async function Intro() {
         </p>
       </Reveal>
 
-      <Reveal
-        delay={0.12}
-        className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]"
-      >
-        <a
-          href="#contact"
-          data-umami-event="hero-cta"
-          data-umami-event-target="write"
-          className="link-underline text-foreground"
-        >
-          Write to me
-        </a>
-        <a
-          href={BOOK_A_CALL_URL}
-          target="_blank"
-          rel="noreferrer"
-          data-umami-event="hero-cta"
-          data-umami-event-target="call"
-          className="link-underline text-foreground"
-        >
-          Book a call
-        </a>
+      <Reveal delay={0.12} className="mt-8">
+        <MessageBox />
       </Reveal>
 
       <Reveal delay={0.15} className="mt-8">

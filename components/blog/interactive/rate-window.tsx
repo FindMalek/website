@@ -170,6 +170,7 @@ export function RateWindow() {
         <div
           ref={track}
           className="relative h-[124px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+          data-cursor="Drag"
           onPointerDown={(event) => {
             takeOver("drag")
             event.currentTarget.setPointerCapture(event.pointerId)
