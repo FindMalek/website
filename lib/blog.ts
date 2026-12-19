@@ -20,7 +20,7 @@ export type PostSummary = Pick<
   | "image"
   | "imageAlt"
   | "readingTimeMinutes"
->
+> & { cover: string }
 
 // A published post dated in the future is scheduled: hidden until its date
 // arrives in UTC. Every route that lists or serves posts sets
@@ -68,6 +68,7 @@ export function toPostSummary(post: Post): PostSummary {
     status: post.status,
     image: post.image,
     imageAlt: post.imageAlt,
+    cover: getPostCover(post),
     readingTimeMinutes: post.readingTimeMinutes,
   }
 }
@@ -96,10 +97,12 @@ export function getPostMarkdownUrl(post: Pick<Post, "href">) {
 
 // Posts without a hand-made cover get the generated card from
 // app/blog/[slug]/og/route.tsx.
+export function getPostCover(post: Pick<Post, "image" | "href">) {
+  return post.image ?? `${post.href}/og`
+}
+
 export function getPostImageUrl(post: Pick<Post, "image" | "href">) {
-  return post.image
-    ? `${siteConfig.url}${post.image}`
-    : `${getPostUrl(post)}/og`
+  return `${siteConfig.url}${getPostCover(post)}`
 }
 
 // Root-relative links and images are made absolute so the markdown still
