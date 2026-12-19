@@ -94,6 +94,7 @@ export function GateLab() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuetext={`score ${score.toFixed(2)}, match ${noul.toFixed(2)}`}
+            data-cursor="Drag"
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId)
               const handle = handleRef.current

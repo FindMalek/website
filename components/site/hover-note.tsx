@@ -123,6 +123,7 @@ export function HoverNote({
         type="button"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
+        data-cursor="More"
         className={cn(
           "hover:text-foreground decoration-current/40 cursor-default whitespace-nowrap underline decoration-dotted underline-offset-4 transition-colors",
           open && "text-foreground",
