@@ -1,0 +1,76 @@
+---
+title: "A cover cache that made every cover wait"
+href: /blog/a-cover-cache-that-made-every-cover-wait
+excerpt: "Album covers in my music player got slow once the service worker's cache filled up. The cache was trimming itself before answering each request, and listing a full cache costs more than fetching a cover."
+publishedAt: "2026-12-09"
+tags: ["lodesong", "service-worker", "performance", "pwa"]
+status: published
+---
+
+[lodesong](https://github.com/FindMalek/lodesong) is the music player I built for my own library. It runs as a web app with a service worker, so covers and the next few songs are kept on the device. One day album covers started loading super slow. The cause was in the service worker, and it grew with how long I'd been using the app.
+
+## The cache trimmed itself on every miss
+
+Covers go through the service worker. On a miss it fetches the cover, saves it in a cache called `covers-v1`, and keeps that cache under a limit. This was the old version in `sw.ts`:
+
+```ts
+async function coverResponse(request: Request): Promise<Response> {
+  const cache = await caches.open(COVERS);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) {
+    await cache.put(request, response.clone());
+    const keys = await cache.keys();
+    for (const key of keys.slice(0, Math.max(0, keys.length - COVER_LIMIT))) await cache.delete(key);
+  }
+  return response;
+}
+```
+
+Read the order. The cover has arrived, and before it goes back to the page, the worker writes it, then calls `cache.keys()` to list every entry, then deletes whatever is past 2,000. Only then does it return.
+
+With an empty cache that's nothing. With a full one, `cache.keys()` returns 2,000 requests, and every new cover waits on that. In a WebKit benchmark from the [PR](https://github.com/FindMalek/lodesong/pull/741), 30 covers took about 4.7 s with the scan and 12 ms without it.
+
+So the cache made things slower the longer I used the app, which is the opposite of what a cache is for. On a fresh install, with an empty cache, you'd never see it.
+
+## The fix
+
+Three changes, in a new [`cover-cache.ts`](https://github.com/FindMalek/lodesong/blob/4455cfbb8fa907adbc97a6646fa0b11a8f5d43e8/apps/player/src/lib/cover-cache.ts) ([`4455cfb`](https://github.com/FindMalek/lodesong/commit/4455cfbb8fa907adbc97a6646fa0b11a8f5d43e8)):
+
+- The cover is returned as soon as it arrives. The write and the trim happen in `event.waitUntil`, which keeps the worker alive for them without making the page wait.
+- The cache is only listed on every 200th write, and then trimmed down to 90% of the limit, so the next trim is a while away.
+- The limit went from 2,000 to 10,000.
+
+```ts
+export async function coverResponse(
+  cache: Cache,
+  request: Request,
+  keep: (work: Promise<unknown>) => void,
+  limit = COVER_LIMIT,
+): Promise<Response> {
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) keep(store(cache, request, response.clone(), limit).catch(() => undefined));
+  return response;
+}
+```
+
+`keep` is `event.waitUntil` in the worker and a plain array in the test. That made the function testable without a real service worker.
+
+There's one case where trimming can't wait for the 200th write: when the browser refuses the write because the storage quota is full. `store` catches `QuotaExceededError` and trims right then. Any other error still throws. A dropped download shouldn't cost the covers that are already saved.
+
+## The test
+
+The [test](https://github.com/FindMalek/lodesong/blob/4455cfbb8fa907adbc97a6646fa0b11a8f5d43e8/apps/player/src/lib/cover-cache.test.ts) uses a fake cache whose `put` doesn't finish until the test says so. It asks for a cover and expects the body back while the write is still stuck. Then it lets the writes finish and checks two things: the cache was listed once for two writes, and it was trimmed to 90% of a limit of 10.
+
+With the old order, write first and answer after, that first request would wait on a `put` that never resolves. That's the bug, in a test.
+
+## What I didn't do
+
+I didn't time the new code in the PR, so I don't have an "after" number for real use, and I'm not going to make one up.
+
+Trimming still drops the oldest saved covers, not the least recently seen ones. A cover I look at every day can be deleted because I first saw it a long time ago. That's an [open issue](https://github.com/FindMalek/lodesong/issues/743), along with [placeholders](https://github.com/FindMalek/lodesong/issues/744), [fetching covers before they scroll in](https://github.com/FindMalek/lodesong/issues/745) and [making sizes ahead of time](https://github.com/FindMalek/lodesong/issues/746).
+
+The lesson is small and I keep relearning it: housekeeping doesn't belong on the path that answers the user. If a cleanup can wait, it should, and if its cost grows with the data, it should run rarely.

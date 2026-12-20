@@ -29,8 +29,10 @@ export const ABOUT_BIO: AboutSegment[][] = [
     "More recently I've been building ",
     { text: "Dukkani", href: "/projects/dukkani" },
     ", which gives Instagram and Facebook sellers in Tunisia a storefront, and ",
+    { text: "lodesong", href: "/projects/lodesong" },
+    ", a music player that streams from my own server. It replaced ",
     { text: "Sonaraem", href: "/projects/sonaraem" },
-    ", which classifies and clusters a Spotify library with an LLM.",
+    ", which classified and clustered a Spotify library with an LLM until I retired it in December 2026.",
   ],
   [
     "I like systems that stay maintainable: typed boundaries, evals for anything that involves a model, and previews that clean up after themselves. I write about the details on the blog.",
@@ -88,6 +90,6 @@ export const ABOUT_STAMPS: AboutStamp[] = [
     value: "2026",
     caption: "Qorelo seed",
     story:
-      "QTech AI, where I was CTO, is now Qorelo, and it raised a $3.5M seed in June 2026.",
+      "I was a founding engineer at QTech AI before it became Qorelo. The team went on to raise a $3.5M seed in June 2026.",
   },
 ]

@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site"
 import { getPostMarkdownUrl, getVisiblePosts } from "@/lib/blog"
 
 export const dynamic = "force-static"
+export const revalidate = 3600
 
 export function GET() {
   const posts = getVisiblePosts()

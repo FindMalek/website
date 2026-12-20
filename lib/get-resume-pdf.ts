@@ -1,11 +1,14 @@
+import { createHash } from "node:crypto"
+
 import { unstable_cache } from "next/cache"
 
 import { RESUME_SLUG } from "@/config/consts"
+import { getResumeData } from "@/lib/get-resume-data"
 
 const RXRESUME_API = "https://rxresu.me/api/openapi"
 const TIMEOUT_MS = 15000
 
-async function fetchResumePdfBase64(): Promise<string> {
+async function fetchResumePdfBase64(contentHash: string): Promise<string> {
   const apiKey = process.env.RXRESUME_API_KEY
   if (!apiKey) throw new Error("RXRESUME_API_KEY is not set")
 
@@ -25,7 +28,9 @@ async function fetchResumePdfBase64(): Promise<string> {
     headers,
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
-  if (!pdfRes.ok) throw new Error(`pdf export failed: ${pdfRes.status}`)
+  if (!pdfRes.ok) {
+    throw new Error(`pdf export failed for ${contentHash}: ${pdfRes.status}`)
+  }
 
   const bytes = Buffer.from(await pdfRes.arrayBuffer())
   if (bytes.subarray(0, 4).toString() !== "%PDF") {
@@ -34,13 +39,21 @@ async function fetchResumePdfBase64(): Promise<string> {
   return bytes.toString("base64")
 }
 
-/**
- * The exact PDF Reactive Resume renders for the master resume. Throws on any
- * failure so a bad response is never cached; the route falls back instead.
- * Same 6h revalidate as the resume json.
- */
-export const getResumePdfBase64 = unstable_cache(
+// Keyed by the resume content hash: an edit in Reactive Resume changes the
+// hash (picked up within getResumeData's revalidate window) and forces a fresh
+// export, while an unchanged resume keeps reusing the cached PDF. Throws on
+// any failure so a bad response is never cached; the route falls back instead.
+const getCachedResumePdfBase64 = unstable_cache(
   fetchResumePdfBase64,
   ["resume-pdf"],
-  { revalidate: 21600 }
+  { revalidate: 60 * 60 * 24 * 7 }
 )
+
+export async function getResumePdfBase64() {
+  const resume = await getResumeData()
+  const contentHash = createHash("sha256")
+    .update(JSON.stringify(resume))
+    .digest("hex")
+    .slice(0, 16)
+  return getCachedResumePdfBase64(contentHash)
+}

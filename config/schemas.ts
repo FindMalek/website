@@ -9,11 +9,13 @@ export const workSchema = z.object({
   company: z.string().min(1),
   position: z.string().min(1),
   overview: z.string().min(1),
+  summary: z.string().min(1).max(100),
   type: workType,
   startDate: z.string(),
   endDate: z.string(),
   place: z.string().min(1),
   location: z.string().optional(),
+  country: z.string().min(1),
   link: z.string().url().optional(),
   href: z.string(),
   skills: z.array(z.string()).optional(),
@@ -40,6 +42,7 @@ export const emailFormSchema = z.object({
   name: z.string().min(1, { message: "Name is required" }),
   email: z.string().email({ message: "Invalid email address" }),
   message: z.string().min(1, { message: "Message is required" }),
+  website: z.string().optional(),
 })
 
 export type EmailFormValues = z.infer<typeof emailFormSchema>

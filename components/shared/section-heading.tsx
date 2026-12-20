@@ -1,9 +1,8 @@
-import Link from "next/link"
-
 import { link } from "@/config/styles"
 import { cn } from "@/lib/utils"
 
 import { PanelCopyLinkButton } from "@/components/app/panel-copy-link-button"
+import { Link } from "@/components/site/link"
 
 interface Direct {
   href: string
@@ -58,9 +57,7 @@ export function SectionHeading({
           )}
         </h2>
         {description && (
-          <p className="text-secondary-foreground/80 text-sm">
-            {description}
-          </p>
+          <p className="text-secondary-foreground/80 text-sm">{description}</p>
         )}
       </div>
       {direct && (

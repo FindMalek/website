@@ -1,6 +1,6 @@
 "use client"
 
-import { useChatDock } from "@/providers/chat-provider"
+import { useChatActions } from "@/providers/chat-provider"
 
 import { clamp } from "@/lib/utils"
 import { useHighlightToAsk } from "@/hooks/use-highlight-to-ask"
@@ -12,7 +12,7 @@ const ACTION_WIDTH = 148
 
 export function HighlightAskAction() {
   const { selection, clearSelection } = useHighlightToAsk()
-  const { seedInput } = useChatDock()
+  const { seedInput } = useChatActions()
 
   if (!selection || typeof window === "undefined") return null
 

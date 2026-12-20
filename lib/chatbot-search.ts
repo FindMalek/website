@@ -1,6 +1,6 @@
 export interface KnowledgeDocument {
   title: string
-  url: string
+  url?: string
   content: string
   keywords?: string[]
 }

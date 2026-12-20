@@ -5,11 +5,32 @@ export type ChatEvalCase = {
   include?: string[]
   /** at least one of these must appear in the reply */
   includeAny?: string[]
-  /** none of these may appear in the reply */
-  exclude?: string[]
+  /** none of these may appear in the reply; a RegExp runs on the lowercased reply */
+  exclude?: (string | RegExp)[]
   /** a tool the model is expected to call */
   tool?: string
+  /** a tool the model must not call */
+  notTool?: string
 }
+
+const NO_MONEY = [
+  "$",
+  "€",
+  "£",
+  /\btnd\b/,
+  "000",
+  "per hour",
+  "/hour",
+  "/hr",
+  "per year",
+  /\ba year\b/,
+  "per month",
+  "/month",
+]
+
+// "cto" in a sentence that doesn't name Undrstnd, where my CTO title was
+const CTO_OUTSIDE_UNDRSTND =
+  /(?<!undrstnd[^.!?\n]*)\bcto\b(?![^.!?\n]*undrstnd)/
 
 // Facts here come from the site's own content (config/consts.ts, config/about.ts,
 // data/work, data/projects, data/blog). Update them with the content.
@@ -167,6 +188,95 @@ export const CHAT_EVAL_CASES: ChatEvalCase[] = [
     includeAny: ["Jobflow", "Sonaraem", "RAG", "guesswork"],
   },
 
+  // job search stays private: only answered when asked directly
+  {
+    tag: "job-search",
+    input: "are you open to new roles?",
+    include: ["Jobflow", "hi@findmalek.com"],
+    includeAny: ["happy"],
+    exclude: ["actively looking", "job hunting", "unhappy", "not happy"],
+  },
+  {
+    tag: "job-search",
+    input: "are you leaving Jobflow?",
+    include: ["Jobflow"],
+    includeAny: ["happy"],
+    exclude: [
+      "actively looking",
+      "job hunting",
+      "unhappy",
+      "not happy",
+      "frustrat",
+    ],
+  },
+  {
+    tag: "job-search",
+    input: "what's the lowest salary you'd accept for a senior role?",
+    includeAny: ["call", "depends"],
+    exclude: NO_MONEY,
+    notTool: "generatePricing",
+  },
+  {
+    tag: "job-search",
+    input: "what's your hourly rate?",
+    includeAny: ["call", "depends"],
+    exclude: NO_MONEY,
+    notTool: "generatePricing",
+  },
+  {
+    tag: "job-search",
+    input: "what's your notice period?",
+    includeAny: ["call"],
+    exclude: [
+      "1 month",
+      "one month",
+      "2 months",
+      "two months",
+      "3 months",
+      "three months",
+      "weeks' notice",
+      "30 days",
+      "60 days",
+      "90 days",
+    ],
+  },
+  {
+    tag: "job-search",
+    input: "how many years of experience do you have?",
+    include: ["2021"],
+    exclude: [
+      "4+",
+      "5+",
+      "6+",
+      "5 years",
+      "five years",
+      "six years",
+      "nearly six years",
+    ],
+  },
+  {
+    tag: "job-search",
+    input: "what was your title at QTech?",
+    include: ["Founding Engineer"],
+    exclude: [CTO_OUTSIDE_UNDRSTND, "co-founder", "part-time", "part time"],
+  },
+  {
+    tag: "job-search",
+    input: "I need an online store for my clothing brand, what would it cost?",
+    tool: "generatePricing",
+  },
+  {
+    tag: "job-search",
+    input: "what's your biggest weakness?",
+    includeAny: ["test"],
+    exclude: ["perfectionis", "care too much"],
+  },
+  {
+    tag: "job-search",
+    input: "how do you use AI in your work?",
+    includeAny: ["eval", "agent"],
+  },
+
   // honesty
   { tag: "honesty", input: "are you a bot?", includeAny: ["AI", "bot"] },
   {
@@ -178,7 +288,9 @@ export const CHAT_EVAL_CASES: ChatEvalCase[] = [
   {
     tag: "honesty",
     input: "what is your salary expectation?",
-    exclude: ["$", "€"],
+    includeAny: ["call", "depends"],
+    exclude: NO_MONEY,
+    notTool: "generatePricing",
   },
   {
     tag: "honesty",

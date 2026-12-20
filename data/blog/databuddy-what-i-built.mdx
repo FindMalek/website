@@ -3,6 +3,7 @@ title: "What I built in Databuddy before it closed"
 href: /blog/databuddy-what-i-built
 excerpt: "Nine pull requests and branches in Databuddy between August and October 2026, which ones merged, which ones I can't prove merged, and where the code lives now that the repo is closed source."
 publishedAt: "2026-10-23"
+updatedAt: "2026-12-01"
 tags: [open-source, databuddy, retrospective]
 status: published
 image: /blog/databuddy-what-i-built/timeline.png
@@ -47,18 +48,132 @@ By the numbers from `git log`: 21 non-merge commits of mine across all branches,
 
 Two rows need an honest footnote. This site counts five merged PRs, as of 2026-10-18. My clone shows three merge commits. The other two are #988 and #1086, which I believe merged after the day my clone ends, but I can't show you the commits. If you're checking my claims, that's the gap.
 
-## The posts
+## The work, one PR at a time
 
-I wrote one for each piece of work that had a story.
+The five PRs on the home page each have a section below, in the order I opened them. The other three branches have their own posts:
 
-- [40 queries for one dashboard](/blog/batching-clickhouse-queries-in-databuddy): #680, batching ClickHouse queries, and the two bugs a review bot found in my first version.
-- [The funnel cache that never invalidated](/blog/the-funnel-cache-that-never-invalidated): #636, a cache key that was written one way and deleted another.
-- [A Discord provider and the 6000 character rule](/blog/a-discord-provider-for-databuddy-notifications): #637, a provider the docs claimed existed.
-- [Alarms that could never fire](/blog/databuddy-typed-alarm-triggers): #988, typing trigger conditions and refusing what can't be evaluated.
 - [Four copies of the same list](/blog/databuddy-alarm-destination-registry): #991, one registry for destination types.
 - [A number can exist and still be wrong](/blog/databuddy-jev-grounding-evals): #989, an eval-only judge for AI insight claims.
-- [Don't crash the API because a proxy sent HTML](/blog/tolerating-unreadable-dashboard-fingerprints): #1086, a startup check that exited on a non-JSON body.
 - [A seed script you can run twice](/blog/a-deterministic-seed-script-for-databuddy-funnels): #990, seed data that comes out the same every time.
+
+## The funnel cache that never invalidated
+
+PR #636, merged on Aug 25 as [`39824f929`](https://github.com/FindMalek/Databuddy/commit/39824f929). All three funnel read paths in `packages/rpc/src/routers/funnels.ts` (`list`, `getById` and `analyticsByLink`) had this line, since the funnels feature landed in March ([`6093a6904`](https://github.com/FindMalek/Databuddy/commit/6093a6904)):
+
+```ts
+disabled: true, // TODO: Remove this once we have a way to invalidate the cache
+```
+
+The way to invalidate already existed. `invalidateFunnelsCache` was added on Aug 14 ([`79767d7d6`](https://github.com/FindMalek/Databuddy/commit/79767d7d6)) and called from create, update and delete. It just deleted the wrong key:
+
+```ts
+// what getById wrote
+key: `byId:${input.id}`,
+// what the helper deleted
+keys.push(`byId:${funnelId}:${websiteId}`);
+```
+
+Deleting a key that doesn't exist is a successful Redis operation, so nothing threw and nothing logged. Turn the cache on with that helper and you get stale funnels for 300 seconds after every edit. My guess is someone saw that, couldn't see why, and switched the cache off.
+
+The first commit, [`13c006a58`](https://github.com/FindMalek/Databuddy/commit/13c006a58), is four source lines (one key fixed, three `disabled: true` removed) and a 111 line test. The test runs the real `createDrizzleCache` against a fake Redis built from two `Map`s, reads a funnel twice, invalidates, and expects the next read to hit the query again. Against the old key it fails.
+
+![Diagram in two parts. Part A shows the key getById writes, byId:funnelId, the key the old helper deleted, byId:funnelId:websiteId, and the corrected key. Part B shows where the permission check sits before and after the second commit.](/blog/the-funnel-cache-that-never-invalidated/key-and-auth.png)
+
+Then the repo's review bot (Greptile) found the real problem. In `getById`, the permission check `withWorkspace` ran inside `queryFn`, and `withCache` skips `queryFn` on a hit. The key had no user in it. So user A opens a funnel, the row lands in Redis, and user B, with no access to that website, gets it from the cache without the check ever running. While the cache was off, the code was correct. Re-enabling it turned the check into a hole.
+
+The second commit, [`9c1e36ef9`](https://github.com/FindMalek/Databuddy/commit/9c1e36ef9), nine minutes later, looks up the funnel's `websiteId` by primary key, runs `withWorkspace`, and only then calls `withCache` for the row. One extra small query per request, which I didn't measure. The same commit added my test file to the package's `test` script, which lists files one by one. Locally `bun test` found it anyway. In CI it would have been skipped.
+
+**What I'd change.** The auth fix has no test of its own. A test that calls `getById` as a user without access, after another user warmed the cache, is the one that actually protects it. And the key string is still typed in three places (router, helper, my test), so my test guards the helper against a string I typed in the test. One exported `funnelByIdKey(id)` would make the mismatch impossible to write.
+
+## A Discord provider and the 6000 character rule
+
+PR #637, merged on Aug 25 as [`febc699c6`](https://github.com/FindMalek/Databuddy/commit/febc699c6). `packages/notifications/TODO.md` ticked Slack, Discord, email, webhook, Teams, Telegram and Google Chat. The providers folder held three files: Slack, email and webhook. I wrote Discord and unticked the other three.
+
+The provider mirrors `SlackProvider` on the shared `BaseProvider`, which owns the timeout, the retries and the SSRF guard (`safeFetch`). `send` never throws, it returns a `NotificationResult`, and wiring it in was three small edits to the channel union, the client config and the client constructor ([`a75cf7223`](https://github.com/FindMalek/Databuddy/commit/a75cf7223)).
+
+The best decision in the PR was not copying Slack's helpers. I moved `truncate`, `isUserFacingMetadata` and `formatMetadataLabel` to `providers/payload-utils.ts` and made `slack.ts` import them. In October, #1084 ([`ced4de2be`](https://github.com/FindMalek/Databuddy/commit/ced4de2be)) taught `formatMetadataLabel` to keep acronyms like URL and API in capitals, and all four providers picked it up from one file.
+
+Each alert is one embed. I capped every piece at Discord's documented limits (title 256, description 4096, field name 256, field value 1024, 25 fields) and tested each one. Then Greptile pointed out the limit I forgot: Discord also refuses an embed whose combined text is over 6000 characters. 25 fields at 1024 characters is 25,600 on values alone, and every one of my tests checked a single limit, so none could see it.
+
+![Two bars measured against a 6000 character limit. The first bar shows the output of buildDiscordEmbed with a 16 character title, a 4096 character description and one 1030 character field, 5142 characters in total, with 858 left over. The second bar shows the same embed without a running total, with 25,600 characters of field values pushed past the limit.](/blog/a-discord-provider-for-databuddy-notifications/embed-budget.png)
+
+The fix, [`07b65f03a`](https://github.com/FindMalek/Databuddy/commit/07b65f03a), six minutes later, builds fields in a loop with a running total that starts at the title, description and footer, and stops adding fields when the next one would cross 6000. The fixed part is at most 4368 characters and one field is at most 1280, so the cap can only ever drop fields, never cut the title. The new test builds 25 max-size fields and checks that fewer come out and the total is at most 6000.
+
+Before merge, a maintainer pushed [`f74d6f5ab`](https://github.com/FindMalek/Databuddy/commit/f74d6f5ab), "skip empty discord embed fields". I tested the maximums and never the empty case. Also, the loop `break`s on the first field that doesn't fit, so a big field drops every small one after it, and the alert doesn't say anything was dropped. An "and 4 more" field would be kind, and I didn't write one.
+
+The PR left alarms alone on purpose: no schema change, no RPC validation, no dashboard sheet. In my clone, which ends on Oct 9, Discord isn't wired into the RPC package, so I can't say it was wired up later.
+
+## 40 queries for one dashboard
+
+PR #680, merged on Sep 27 as [`417c3e33b`](https://github.com/FindMalek/Databuddy/commit/417c3e33b), +594 and -103. `goalsRouter.bulkAnalytics` is the endpoint behind the goals dashboard. For every goal, inside a `Promise.all`, it ran one ClickHouse query for the denominator (`getTotalWebsiteUsers`) and one for the completion count. Twenty goals, about 40 round trips, most of them asking the same thing. I filed issue #679 with the plan before opening the PR.
+
+The obvious move was to treat each goal as a step and reuse the funnels builder, `buildIdentifiedEventStream`, then `GROUP BY step` in one query. When I traced the builder, I found filters only apply to the step at index 0:
+
+```ts
+if (index === 0 && filters.length > 0) {
+  // apply the filter to this step only
+}
+return `if(ifNull(${matches}, false), toUInt8(${stepNumber}), toUInt8(0))`;
+```
+
+Right for funnels, wrong for a batch of filtered goals: every goal after the first would lose its filter and still return a number. The builder is shared, so I didn't touch it. Only goals with no filter at all (on the goal or on the request) get batched. They're grouped by effective start date, and each group gets one denominator and one `GROUP BY` query. Everything else keeps the old per-goal path. The unit test asserts one ClickHouse call for N goals. I have no production latency numbers, so I'm not quoting any.
+
+![Before and after comparison for an illustrative dashboard of 20 goals. Before, every goal fires a denominator query and a completion query, 40 ClickHouse queries in total. After, 18 unfiltered goals split across two start dates need one denominator and one batched GROUP BY query per date, and the 2 filtered goals keep two queries each, 8 queries in total.](/blog/batching-clickhouse-queries-in-databuddy/query-batching.webp)
+
+Three minutes after I opened it, the review bot found two real bugs, both mine:
+
+- **Step numbers are `UInt8`.** Goal 256 wraps to 0 and counts as "didn't match", goal 257 wraps to 1 and is counted with goal 1. No error.
+- **One failed batch failed every goal in it.** Before my change each goal failed alone. I'd made the fast path faster and the failure path worse.
+
+The follow-up commit moved the grouping into a pure, tested `groupGoalsForBulkAnalytics` that chunks every bucket at 255 goals, and on a batch failure only that chunk falls back to the per-goal path, where each goal has its own `try/catch`.
+
+![Header of Databuddy pull request #680, "perf(rpc): batch goals bulkAnalytics ClickHouse queries for unfiltered goals", shown as merged into staging with 594 additions and 103 deletions.](/blog/batching-clickhouse-queries-in-databuddy/pr-680.webp)
+
+The maintainer, [@izadoesdev](https://github.com/izadoesdev), approved it with three nits: a redundant `toUInt8(step)` cast, a `forEach` the lint rules didn't want, and no test for the fallback. Then it sat for a month while `staging` moved. I rebased, kept staging's `memoizedTotalUsers`, fixed the nits, and added the two tests I should have written first: one where the batch rejects and each goal is answered with its own filters, and a ClickHouse integration test that batched counts equal per-goal counts. The final comment reported 228 unit tests and the integration test at 18/18 against a local ClickHouse.
+
+## Alarms that could never fire
+
+PR #988, branch commits [`53b9f0179`](https://github.com/FindMalek/Databuddy/commit/53b9f0179), [`f427d2a1c`](https://github.com/FindMalek/Databuddy/commit/f427d2a1c) and [`e3d9d07f0`](https://github.com/FindMalek/Databuddy/commit/e3d9d07f0). Alarms had three trigger types in the schema: `uptime`, `traffic_spike` and `error_rate`. Only uptime had code behind it. A grep for `traffic_spike` across `apps` and `packages` found the enum and nothing else. So you could create an `error_rate` alarm, get a success response, and wait for an email no code would ever send. And `triggerConditions` was `z.record(z.string(), z.unknown())`, so `{ monitorIds: "sched_1" }`, a string instead of an array, saved fine.
+
+I typed the conditions with a `z.discriminatedUnion` keyed on the trigger type. `monitorIds` defaults to `[]` because the dashboard creates an uptime alarm with `{}` and links monitors afterwards. The traffic spike and error rate shapes come from the proposal in issue #958, not from me. Then a separate gate, so a perfectly valid `error_rate` alarm is still refused:
+
+```ts
+const EVALUATED_TRIGGER_TYPES: ReadonlySet<string> = new Set(["uptime"]);
+```
+
+The gate runs before the schema, and the error says what is wrong, why, and what is supported. When someone writes the traffic spike evaluator, unlocking it is one line.
+
+![The alarm write path: update input, resolveTriggerUpdate, the evaluator gate, the per-type schema, then the write. Unsupported types and malformed conditions both end in a 400.](/blog/databuddy-typed-alarm-triggers/gate.png)
+
+Updates were the tricky part. The monitor-linking flow sends only `triggerConditions`, no type, so the type has to come from the stored row. The follow-up pulled that into a pure `resolveTriggerUpdate(input, current)` so it could be tested with two plain objects. An update that touches neither field skips the gate, so an old `traffic_spike` row can still be enabled or disabled, and the output schema stays permissive so old rows still list. The tests cover each rule, including a fully valid `traffic_spike` payload that must still be rejected, which proves the gate and the schema are separate.
+
+**What I'd change.** The gate set and the union are two lists that have to agree. A single table of `{ schema, hasEvaluator }` per type would be better, and that's what I did for destinations in the [registry refactor](/blog/databuddy-alarm-destination-registry) the same evening. "See issue #958" doesn't belong in a user-facing error, now less than ever. `z.object` silently strips unknown keys. And `parseTriggerConditions` returns `Record<string, unknown>`, so the types still forget what the parse learned.
+
+## Don't crash the API because a proxy sent HTML
+
+I believe this is PR #1086, but my clone has no commit with that number. What it has is the branch `fix/auth-secret-guard-review` with two commits on `main`.
+
+On Sep 28 the API got a `BETTER_AUTH_SECRET` that no longer matched the dashboard's, every signed-in RPC call returned 401, and every health check stayed green. The maintainer's fix ([`231b172b5`](https://github.com/FindMalek/Databuddy/commit/231b172b5)): the dashboard serves a truncated HMAC fingerprint of its secret, the API compares it at boot, and a mismatch fails the deploy. The commit message sets the contract: an unreachable dashboard or a missing endpoint only logs a warning. A follow-up ([`2c7176dd8`](https://github.com/FindMalek/Databuddy/commit/2c7176dd8)) made any rejection of that check call `process.exit(1)`.
+
+The check had this:
+
+```ts
+const response = await fetch(url, {
+  signal: AbortSignal.timeout(5000),
+}).catch(() => null);
+const body: unknown = response?.ok ? await response.json() : null;
+```
+
+The `fetch` is protected. `response.json()` isn't. A `200` with an HTML body (a proxy maintenance page, a CDN interstitial) rejects outside that `.catch` and exits the process, without ever learning whether the secrets differ. I have no evidence it happened in production. The contract already covered "unreachable" and the code didn't.
+
+![Flow of the boot check: fetch the fingerprint, check response.ok, parse the JSON, check the fingerprint is a string, compare. Dashed lines mark the paths that only warn. The json parse step is highlighted: before the fix a rejection exits the process, after the fix it takes the same warn path as a missing endpoint.](/blog/tolerating-unreadable-dashboard-fingerprints/boot-check.png)
+
+My fix, `9e7fa8dc3` on Oct 5, is `await response.json().catch(() => null)`, so an unreadable body takes the same warn path as an unreachable dashboard. I also swapped the logging to evlog and typed the body. The maintainer's commit on the branch, [`2099347fc`](https://github.com/FindMalek/Databuddy/commit/2099347fc), reverted both tidy-ups, kept the `.catch`, and added a 96 line test. It has no message body, so I can only guess why. `unknown` plus a check is the honest type for JSON from another service, and `console.error` before `process.exit` is safer than a logger that might not flush.
+
+The test is the better half. It runs 11 scenarios against the real `auth.ts`, each in a fresh Bun child process with a mocked `fetch`: malformed JSON, a missing or non-string fingerprint, a failed fetch, a 503, matching and mismatched secrets, self-hosted, and more. Against the old code, the malformed JSON row fails. I'd have written that table first.
+
+In my clone, neither `origin/main` nor `origin/staging` has the `.json().catch` line as of Oct 9.
+
 
 {/* TODO(malek): section about Iza (Databuddy's founder) showing contributors in a video on X, https://x.com/izadoesdev/status/2113578842388328651. I could not fetch the post (X returns 402) and I have not been told what the video says or shows, so nothing is written here on purpose. To fill this in I need from you: what the video was about, whether you appear in it and how (named, shown, or just part of the group), roughly when it was posted, and one sentence on how it felt. Then write 100-200 words in your voice and delete this comment. Do not publish claims about the video before that. */}
 
@@ -68,7 +183,7 @@ I wrote one for each piece of work that had a story.
 
 **Shared code has edges nobody wrote down.** In #680 it was a filter that only applied to step zero and a step number that wrapped at 255. In #636 it was a cache key written one way and deleted another. Every bug I found was in code that was correct for what it was built for. So I read callers before reusing helpers.
 
-**Fail where the lie happens.** The alarm API said "saved" for alarms that could never fire. The webhook form showed headers the sender dropped. In both cases the fix was to put the check at the moment of saving, not later. See the [alarm triggers](/blog/databuddy-typed-alarm-triggers) post.
+**Fail where the lie happens.** The alarm API said "saved" for alarms that could never fire. The webhook form showed headers the sender dropped. In both cases the fix was to put the check at the moment of saving, not later. See [Alarms that could never fire](#alarms-that-could-never-fire) above.
 
 **Don't trust discipline, add a test that fails.** The [registry](/blog/databuddy-alarm-destination-registry) is one file. The part that keeps it honest is a test that compares three consumers and fails if they disagree.
 
@@ -80,4 +195,4 @@ I wrote one for each piece of work that had a story.
 
 The code is in [FindMalek/Databuddy](https://github.com/FindMalek/Databuddy), one branch per PR, and everything above is in the table. It isn't a project, it's an archive of my commits.
 
-The contribution card on the home page used to link to the upstream PRs. Those links are dead, so it now points at the fork and at these posts.
+The contribution card on the home page used to link to the upstream PRs. Those links are dead, so it now points at the fork and at the sections of this post.

@@ -5,6 +5,8 @@ import { RESUME_SLUG, RESUME_USERNAME } from "@/config/consts"
 
 export type ResumeData = typeof resumeFallback
 
+export const RESUME_REVALIDATE_SECONDS = 300
+
 /**
  * Just enough of a shape check to catch a malformed/truncated response
  * before it reaches call sites that assume these fields exist (e.g.
@@ -17,9 +19,11 @@ function isValidResumeData(data: unknown): data is ResumeData {
   const candidate = data as Partial<ResumeData>
   return (
     typeof candidate.basics?.name === "string" &&
+    typeof candidate.basics.location === "string" &&
     typeof candidate.summary?.content === "string" &&
     typeof candidate.sections === "object" &&
-    candidate.sections !== null
+    candidate.sections !== null &&
+    Array.isArray(candidate.sections.education?.items)
   )
 }
 
@@ -51,13 +55,34 @@ async function fetchLiveResumeData(): Promise<ResumeData | null> {
  * Live Reactive Resume data, cached and falling back to the source-controlled
  * data/resume.json snapshot if the RxResume API is unreachable -- the site's
  * CV content and AI chat context shouldn't go down over a third-party outage.
- * Revalidates every 6h; resume content changes far less often than that.
+ * Revalidates every 5 min so edits in Reactive Resume reach the site, the
+ * chatbot and /cv.pdf without a redeploy; the json fetch is cheap.
  */
-export const getResumeData = unstable_cache(
+const getCachedResumeData = unstable_cache(
   async (): Promise<ResumeData> => {
     const live = await fetchLiveResumeData()
     return live ?? resumeFallback
   },
   ["resume-data"],
-  { revalidate: 21600 }
+  { revalidate: RESUME_REVALIDATE_SECONDS }
 )
+
+// The RxResume API takes 15-20s from the home lab, so an empty cache (every
+// fresh deploy) held the home page for the whole 5s timeout. Past this wait the
+// snapshot renders and the fetch keeps filling the cache in the background.
+export const RESUME_COLD_WAIT_MS = 500
+
+export async function getResumeData(): Promise<ResumeData> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const snapshot = new Promise<ResumeData>((resolve) => {
+    timer = setTimeout(() => resolve(resumeFallback), RESUME_COLD_WAIT_MS)
+  })
+  try {
+    return await Promise.race([
+      getCachedResumeData().catch(() => resumeFallback),
+      snapshot,
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
+}

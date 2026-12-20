@@ -5,7 +5,7 @@ export type ChatActivity =
   | { type: "focus" }
   | { type: "blur" }
   | { type: "keystroke" }
-  | { type: "submit" }
+  | { type: "submit"; text: string }
   | { type: "reply-start" }
   | { type: "reply-chunk" }
   | { type: "reply-end" }

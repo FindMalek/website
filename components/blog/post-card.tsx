@@ -1,9 +1,8 @@
-import Link from "next/link"
-
 import type { PostSummary } from "@/lib/blog"
 import { formatPostDate } from "@/lib/format-post-date"
 
 import { PostCover } from "@/components/blog/post-cover"
+import { Link } from "@/components/site/link"
 import { Badge } from "@/components/ui/badge"
 
 export function PostCard({
@@ -16,7 +15,7 @@ export function PostCard({
   return (
     <Link
       href={post.href}
-      className="focus-visible:ring-ring/50 group flex h-full flex-col gap-3 rounded-lg outline-none focus-visible:ring-[3px]"
+      className="focus-visible:ring-ring group flex h-full flex-col gap-3 rounded-lg outline-none focus-visible:ring-[3px]"
     >
       <PostCover
         post={post}

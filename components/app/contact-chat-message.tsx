@@ -1,5 +1,6 @@
 "use client"
 
+import { memo } from "react"
 import type { UIMessage } from "ai"
 
 import { getToolActivityLabel } from "@/lib/chatbot-activity"
@@ -34,7 +35,7 @@ type ToolPart = UIMessage["parts"][number] & {
   output?: Record<string, unknown>
 }
 
-export function ContactChatMessage({ message }: ChatMessageProps) {
+function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === "user"
   const text = getMessageText(message)
 
@@ -148,3 +149,6 @@ export function ContactChatMessage({ message }: ChatMessageProps) {
     </div>
   )
 }
+
+// Finished messages keep their identity while the next one streams.
+export const ContactChatMessage = memo(ChatMessage)

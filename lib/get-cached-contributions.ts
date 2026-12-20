@@ -1,6 +1,10 @@
 import { unstable_cache } from "next/cache"
 
-import type { Activity } from "@/components/app/contribution-graph"
+export type Activity = {
+  date: string
+  count: number
+  level: number
+}
 
 type GitHubContributionsResponse = {
   contributions: Activity[]

@@ -1,0 +1,752 @@
+{
+  "version": 8,
+  "title": "Website chat",
+  "description": "Chat turns from the website (website_chat stream): volume, cost, latency, failures, tools, personas and the latest questions and answers.",
+  "role": "",
+  "owner": "",
+  "tabs": [
+    {
+      "tabId": "default",
+      "name": "Default",
+      "panels": [
+        {
+          "id": "Panel_1",
+          "type": "bar",
+          "title": "Conversations and turns per day",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT histogram(_timestamp, '1 day') AS day, count(distinct conversation_id) AS conversations, count(*) AS turns, sum(CASE WHEN failed THEN 1 ELSE 0 END) AS failed_turns FROM \"website_chat\" WHERE conversation_id != 'test-setup' GROUP BY day ORDER BY day",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Day",
+                    "alias": "day",
+                    "column": "day",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Conversations",
+                    "alias": "conversations",
+                    "column": "conversations",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Turns",
+                    "alias": "turns",
+                    "column": "turns",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Failed turns",
+                    "alias": "failed_turns",
+                    "column": "failed_turns",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "w": 96,
+            "h": 18,
+            "i": 1
+          }
+        },
+        {
+          "id": "Panel_2",
+          "type": "bar",
+          "title": "Cost per day (USD)",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "decimals": 4
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT histogram(_timestamp, '1 day') AS day, sum(cost_usd) AS cost_usd FROM \"website_chat\" WHERE conversation_id != 'test-setup' GROUP BY day ORDER BY day",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Day",
+                    "alias": "day",
+                    "column": "day",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Cost usd",
+                    "alias": "cost_usd",
+                    "column": "cost_usd",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 96,
+            "y": 0,
+            "w": 64,
+            "h": 18,
+            "i": 2
+          }
+        },
+        {
+          "id": "Panel_3",
+          "type": "metric",
+          "title": "Cost this month (USD)",
+          "description": "Month to date. Pick a time range that covers the whole month.",
+          "config": {
+            "show_legends": false,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null,
+            "decimals": 4
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT coalesce(sum(cost_usd), 0) AS cost_usd FROM \"website_chat\" WHERE conversation_id != 'test-setup' AND to_timestamp_micros(_timestamp) >= date_trunc('month', now())",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [],
+                "y": [
+                  {
+                    "label": "Cost usd",
+                    "alias": "cost_usd",
+                    "column": "cost_usd",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 160,
+            "y": 0,
+            "w": 32,
+            "h": 18,
+            "i": 3
+          }
+        },
+        {
+          "id": "Panel_4",
+          "type": "line",
+          "title": "Latency p50 / p95 (ms)",
+          "description": "Total turn time and time to the first answer text. Failed and aborted turns excluded.",
+          "config": {
+            "show_legends": true,
+            "legends_position": null,
+            "unit": "milliseconds",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT histogram(_timestamp, '1 day') AS day, approx_percentile_cont(latency_ms, 0.5) AS latency_p50, approx_percentile_cont(latency_ms, 0.95) AS latency_p95, approx_percentile_cont(ttft_ms, 0.5) AS ttft_p50, approx_percentile_cont(ttft_ms, 0.95) AS ttft_p95 FROM \"website_chat\" WHERE conversation_id != 'test-setup' AND failed = false AND finish_reason != 'aborted' GROUP BY day ORDER BY day",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Day",
+                    "alias": "day",
+                    "column": "day",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Latency p50",
+                    "alias": "latency_p50",
+                    "column": "latency_p50",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Latency p95",
+                    "alias": "latency_p95",
+                    "column": "latency_p95",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Ttft p50",
+                    "alias": "ttft_p50",
+                    "column": "ttft_p50",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Ttft p95",
+                    "alias": "ttft_p95",
+                    "column": "ttft_p95",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 18,
+            "w": 96,
+            "h": 18,
+            "i": 4
+          }
+        },
+        {
+          "id": "Panel_5",
+          "type": "pie",
+          "title": "Persona split (conversations)",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT persona, count(distinct conversation_id) AS conversations FROM \"website_chat\" WHERE conversation_id != 'test-setup' GROUP BY persona ORDER BY conversations DESC",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Persona",
+                    "alias": "persona",
+                    "column": "persona",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Conversations",
+                    "alias": "conversations",
+                    "column": "conversations",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 96,
+            "y": 18,
+            "w": 32,
+            "h": 18,
+            "i": 5
+          }
+        },
+        {
+          "id": "Panel_6",
+          "type": "pie",
+          "title": "Tools used",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT tool, count(*) AS calls FROM (SELECT unnest(string_to_array(tool_names, ',')) AS tool FROM \"website_chat\" WHERE conversation_id != 'test-setup' AND tool_names != '') GROUP BY tool ORDER BY calls DESC",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Tool",
+                    "alias": "tool",
+                    "column": "tool",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Calls",
+                    "alias": "calls",
+                    "column": "calls",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 128,
+            "y": 18,
+            "w": 32,
+            "h": 18,
+            "i": 6
+          }
+        },
+        {
+          "id": "Panel_7",
+          "type": "pie",
+          "title": "Finish reasons",
+          "description": "",
+          "config": {
+            "show_legends": true,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT finish_reason, count(*) AS turns FROM \"website_chat\" WHERE conversation_id != 'test-setup' GROUP BY finish_reason ORDER BY turns DESC",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Finish reason",
+                    "alias": "finish_reason",
+                    "column": "finish_reason",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Turns",
+                    "alias": "turns",
+                    "column": "turns",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 160,
+            "y": 18,
+            "w": 32,
+            "h": 18,
+            "i": 7
+          }
+        },
+        {
+          "id": "Panel_8",
+          "type": "table",
+          "title": "Top questions",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT lower(trim(message)) AS question, count(*) AS asked, count(distinct conversation_id) AS conversations FROM \"website_chat\" WHERE conversation_id != 'test-setup' GROUP BY question ORDER BY asked DESC LIMIT 25",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": "Question",
+                    "alias": "question",
+                    "column": "question",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Asked",
+                    "alias": "asked",
+                    "column": "asked",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Conversations",
+                    "alias": "conversations",
+                    "column": "conversations",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 36,
+            "w": 96,
+            "h": 22,
+            "i": 8
+          }
+        },
+        {
+          "id": "Panel_9",
+          "type": "table",
+          "title": "Failed turns",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT _timestamp, conversation_id, turn, finish_reason, error_kind, error, message, model, trace_id FROM \"website_chat\" WHERE conversation_id != 'test-setup' AND failed = true ORDER BY _timestamp DESC LIMIT 50",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": " timestamp",
+                    "alias": "_timestamp",
+                    "column": "_timestamp",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Conversation id",
+                    "alias": "conversation_id",
+                    "column": "conversation_id",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Turn",
+                    "alias": "turn",
+                    "column": "turn",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Finish reason",
+                    "alias": "finish_reason",
+                    "column": "finish_reason",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Error kind",
+                    "alias": "error_kind",
+                    "column": "error_kind",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Error",
+                    "alias": "error",
+                    "column": "error",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Message",
+                    "alias": "message",
+                    "column": "message",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Model",
+                    "alias": "model",
+                    "column": "model",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Trace id",
+                    "alias": "trace_id",
+                    "column": "trace_id",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 96,
+            "y": 36,
+            "w": 96,
+            "h": 22,
+            "i": 9
+          }
+        },
+        {
+          "id": "Panel_10",
+          "type": "table",
+          "title": "Latest turns",
+          "description": "",
+          "config": {
+            "show_legends": false,
+            "legends_position": null,
+            "unit": "numbers",
+            "base_map": null,
+            "map_view": null
+          },
+          "queryType": "sql",
+          "queries": [
+            {
+              "query": "SELECT _timestamp, conversation_id, turn, persona, page, message, answer, tool_names, cost_usd, latency_ms, finish_reason FROM \"website_chat\" WHERE conversation_id != 'test-setup' ORDER BY _timestamp DESC LIMIT 100",
+              "vrlFunctionQuery": null,
+              "customQuery": true,
+              "fields": {
+                "stream": "website_chat",
+                "stream_type": "logs",
+                "x": [
+                  {
+                    "label": " timestamp",
+                    "alias": "_timestamp",
+                    "column": "_timestamp",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Conversation id",
+                    "alias": "conversation_id",
+                    "column": "conversation_id",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Turn",
+                    "alias": "turn",
+                    "column": "turn",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Persona",
+                    "alias": "persona",
+                    "column": "persona",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Page",
+                    "alias": "page",
+                    "column": "page",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Message",
+                    "alias": "message",
+                    "column": "message",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Answer",
+                    "alias": "answer",
+                    "column": "answer",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Tool names",
+                    "alias": "tool_names",
+                    "column": "tool_names",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Finish reason",
+                    "alias": "finish_reason",
+                    "column": "finish_reason",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "y": [
+                  {
+                    "label": "Cost usd",
+                    "alias": "cost_usd",
+                    "column": "cost_usd",
+                    "color": null,
+                    "isDerived": false
+                  },
+                  {
+                    "label": "Latency ms",
+                    "alias": "latency_ms",
+                    "column": "latency_ms",
+                    "color": null,
+                    "isDerived": false
+                  }
+                ],
+                "z": [],
+                "filter": {
+                  "filterType": "group",
+                  "logicalOperator": "AND",
+                  "conditions": []
+                }
+              },
+              "config": {
+                "promql_legend": ""
+              }
+            }
+          ],
+          "layout": {
+            "x": 0,
+            "y": 58,
+            "w": 192,
+            "h": 30,
+            "i": 10
+          }
+        }
+      ]
+    }
+  ]
+}

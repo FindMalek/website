@@ -35,6 +35,10 @@ SDK and MCP generators turn operation ids into tool names, and names like that a
 
 It writes three things: one file per tag, one file per operation, and a 59K character index with one line per operation. An agent reads the index (about 15K tokens), picks an id, and loads only that operation with the schemas it needs (a median of about 6K tokens).
 
+Pick an operation to see the name it gets and what an agent loads to call it.
+
+<SpecSlicer />
+
 A few things I checked, because a renamer that breaks the spec is worse than no renamer:
 
 - All 547 single-operation files and all 23 tag slices pass a validator, and so does the original spec.
@@ -71,6 +75,10 @@ So I wrote a client-side guard. Each agent gets a share of the budget. It sends 
 
 My first version was a token bucket, and a test caught the problem. A bucket that holds 10 and refills 10 per minute can send about 20 in the first minute. GitCafe documents a sliding window, so I switched to a sliding-window log that matches it. An agent with 10% of the budget now never exceeds 10% in any window.
 
+Drag the 60 second window across both limiters and count what fits inside.
+
+<RateWindow />
+
 The benchmark: two agents, 14 requests each, each limited to 1% of the budget. All 28 returned 200, and each agent peaked at exactly 10 in any 60 seconds. That's under 3% of one minute's budget, which is why I could run it without worrying about the policy.
 
 I didn't test a real 429. Causing one on purpose would break the policy I'd just read. That path is covered by unit tests only.
@@ -85,6 +93,10 @@ GitCafe has stacked pull requests, `cafe stack submit --dry-run`, and issue assi
 4. Run the agent in it.
 5. Run `cafe stack submit --dry-run`. Stop there unless I pass `--submit`.
 6. Submit, link the pull requests to the issue, and comment with the agent, model, run id, commits and pull requests.
+
+Here's a replay of those steps, with the ways a run can end.
+
+<IssueRunner />
 
 It ran end to end twice on a private repo. The first real run also found a bug that my fake `cafe` in the tests had hidden. To find the pull request numbers, I'd guessed at the shape of the submit output, and picked up a stray `number`. The comment said `#3, #2` when only `#2` existed. Now it lists pull requests by their branch name (`cafe/<name>/<n>`) and only reports links that worked. I left the wrong comment on that test issue as a reminder.
 

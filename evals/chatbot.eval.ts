@@ -24,7 +24,12 @@ type ChatResult = { text: string; tools: string[] }
 async function askChatbot(question: string): Promise<ChatResult> {
   const res = await fetch(`${BASE_URL}/api/chat`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN
+        ? { "x-chat-bypass": process.env.CHAT_RATE_LIMIT_BYPASS_TOKEN }
+        : {}),
+    },
     body: JSON.stringify({
       messages: [
         {
@@ -82,7 +87,9 @@ Eval("findmalek-chatbot", {
     ({ output, expected }: { output: ChatResult; expected?: ChatEvalCase }) => {
       const reply = normalize(output.text)
       const clean = !(expected?.exclude ?? []).some((fact) =>
-        reply.includes(normalize(fact))
+        typeof fact === "string"
+          ? reply.includes(normalize(fact))
+          : fact.test(reply)
       )
       return { name: "avoids_forbidden", score: clean ? 1 : 0 }
     },
@@ -95,6 +102,17 @@ Eval("findmalek-chatbot", {
     }) => ({
       name: "calls_expected_tool",
       score: !expected?.tool || output.tools.includes(expected.tool) ? 1 : 0,
+    }),
+    ({
+      output,
+      expected,
+    }: {
+      output: ChatResult
+      expected?: ChatEvalCase
+    }) => ({
+      name: "avoids_wrong_tool",
+      score:
+        expected?.notTool && output.tools.includes(expected.notTool) ? 0 : 1,
     }),
     ({ output }: { output: ChatResult }) => ({
       name: "text_with_tool_call",

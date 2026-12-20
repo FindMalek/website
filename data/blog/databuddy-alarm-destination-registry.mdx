@@ -22,7 +22,7 @@ An alarm in Databuddy has destinations. Slack, email or a custom webhook. When I
 - `packages/notifications`: a long `if / else if` chain in `buildAlarmNotificationTargets` that turns a stored destination into something that can send.
 - the dashboard alarm sheet: a map of labels, placeholders and icons, plus a hand-written validator per type.
 
-Four copies. Add a fourth destination type and you have to remember all four places. (I'd just [written a Discord provider](/blog/a-discord-provider-for-databuddy-notifications) for the notifications package, so this was not a hypothetical.) Forget one and the failure is quiet: the form lets you pick it, the API rejects it, or the API accepts it and delivery skips it.
+Four copies. Add a fourth destination type and you have to remember all four places. (I'd just [written a Discord provider](/blog/databuddy-what-i-built#a-discord-provider-and-the-6000-character-rule) for the notifications package, so this was not a hypothetical.) Forget one and the failure is quiet: the form lets you pick it, the API rejects it, or the API accepts it and delivery skips it.
 
 I found a real example of that drift before I'd written any code.
 

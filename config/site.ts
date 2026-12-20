@@ -2,15 +2,20 @@ import { SiteConfig } from "@/types"
 
 export const TIMEZONE = "Africa/Tunis"
 
+const url = (
+  process.env.NEXT_PUBLIC_APP_URL || "https://www.malekgarahellal.com"
+).replace(/\/$/, "")
+
 export const siteConfig: SiteConfig = {
   name: "Malek Gara-Hellal — Senior Full-Stack Engineer, AI Products",
   description:
-    "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals, search, and full products like Dukkani and Sonaraem. Explore his work, projects and writing.",
-  url: "https://www.findmalek.com",
+    "Malek Gara-Hellal is a senior full-stack engineer in Tunisia building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno. Explore his work, case studies and writing.",
+  url,
   images: {
-    default: "https://www.findmalek.com/og.png",
-    notFound: "https://www.findmalek.com/not-found.png",
-    logo: "https://www.findmalek.com/about/author.png",
+    // Rendered by app/opengraph-image.tsx.
+    default: `${url}/opengraph-image`,
+    notFound: `${url}/opengraph-image`,
+    logo: `${url}/about/author.png`,
   },
   links: {
     twitter: "https://go.findmalek.com/x",
@@ -23,7 +28,7 @@ export const siteConfig: SiteConfig = {
   },
   author: {
     name: "Malek Gara-Hellal",
-    url: "https://www.findmalek.com",
+    url: "https://www.malekgarahellal.com",
     email: "hi@findmalek.com",
     github: "https://go.findmalek.com/gh",
   },
