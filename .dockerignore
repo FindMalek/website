@@ -1,0 +1,16 @@
+.git
+.github
+.cursor
+node_modules
+.next
+out
+build
+coverage
+.turbo
+.vercel
+.env
+.env.*
+!.env.example
+*.pem
+Dockerfile
+.dockerignore

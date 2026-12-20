@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { createContentCollectionPlugin } from "@content-collections/next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   images: {
     deviceSizes: [640, 828, 1200, 1920],
     imageSizes: [16, 32, 40, 48, 64, 96, 128, 256],
