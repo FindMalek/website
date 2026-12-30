@@ -457,12 +457,27 @@
 /* See components/site/reveal.tsx. */
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal .reveal {
+    animation: reveal-in 0.5s ease-out var(--reveal-delay, 0s) backwards;
+  }
+  .js-reveal .reveal.reveal-wait {
+    animation: none;
+  }
+  .js-reveal .reveal.reveal-wait.is-in {
     transition:
       opacity 0.5s ease-out var(--reveal-delay, 0s),
       transform 0.5s ease-out var(--reveal-delay, 0s);
   }
-  .js-reveal .reveal:not(.is-in) {
+  .js-reveal .reveal.reveal-wait:not(.is-in) {
     opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Not 0: Chrome skips text painted at opacity 0 for LCP and only counts it
+   once the animation ends. */
+@keyframes reveal-in {
+  from {
+    opacity: 0.01;
     transform: translateY(6px);
   }
 }
