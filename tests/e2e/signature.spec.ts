@@ -16,11 +16,20 @@ test("the copied signature points at the live site", async ({
   })
   const sources = [...html.matchAll(/src="([^"]+)"/g)].map((match) => match[1])
   expect(sources).toEqual([
-    "https://www.malekgarahellal.com/signature/avatar.png",
-    "https://www.malekgarahellal.com/signature/galaxy.gif",
+    "https://www.malekgarahellal.com/signature/banner.gif",
   ])
+  expect(html).toContain('href="https://github.com/FindMalek"')
+  expect(html).toContain('href="https://www.linkedin.com/in/findmalek/"')
   for (const source of sources) {
     const image = await page.request.get(new URL(source).pathname)
     expect(image.headers()["content-type"]).toMatch(/^image\//)
   }
 })
+
+// Emails already sent and signatures saved in Gmail point at these.
+for (const file of ["galaxy.gif", "avatar.png"]) {
+  test(`earlier signatures still load ${file}`, async ({ page }) => {
+    const image = await page.request.get(`/signature/${file}`)
+    expect(image.headers()["content-type"]).toMatch(/^image\//)
+  })
+}
