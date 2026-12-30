@@ -19,8 +19,11 @@ import {
   MessageResponse,
 } from "@/components/ui/message"
 
+const WORD_FADE = { duration: 250, stagger: 12 }
+
 interface ChatMessageProps {
   message: UIMessage
+  isStreaming?: boolean
 }
 
 type ToolPart = UIMessage["parts"][number] & {
@@ -35,7 +38,7 @@ type ToolPart = UIMessage["parts"][number] & {
   output?: Record<string, unknown>
 }
 
-function ChatMessage({ message }: ChatMessageProps) {
+function ChatMessage({ message, isStreaming = false }: ChatMessageProps) {
   const isUser = message.role === "user"
   const text = getMessageText(message)
 
@@ -132,7 +135,12 @@ function ChatMessage({ message }: ChatMessageProps) {
             if (part.type === "text" && part.text.length > 0) {
               return (
                 <MessageContent key={index}>
-                  <MessageResponse>{part.text}</MessageResponse>
+                  <MessageResponse
+                    animated={WORD_FADE}
+                    isAnimating={isStreaming && part.state === "streaming"}
+                  >
+                    {part.text}
+                  </MessageResponse>
                 </MessageContent>
               )
             }
