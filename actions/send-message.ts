@@ -59,7 +59,7 @@ export async function sendMessage(
 
   try {
     const { error } = await new Resend(apiKey).emails.send({
-      from: "malekgarahellal.com <no-reply@findmalek.com>",
+      from: "malek.engineer <no-reply@findmalek.com>",
       to: [siteConfig.author.email],
       replyTo: parsed.data.email,
       subject: `New message from ${parsed.data.email}`,

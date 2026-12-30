@@ -29,7 +29,7 @@ export const env = createEnv({
     NEXT_PUBLIC_APP_URL: z
       .string()
       .url()
-      .default("https://www.malekgarahellal.com"),
+      .default("https://malek.engineer"),
     NEXT_PUBLIC_LOGO_DEV_TOKEN: z.string().startsWith("pk_").optional(),
     NEXT_PUBLIC_UMAMI_URL: z.string().url().optional(),
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: z.string().uuid().optional(),

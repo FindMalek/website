@@ -21,9 +21,6 @@ import { Frame } from "../frame"
 
 type Origin = "internet" | "wifi" | "tailnet"
 
-// Flip once public DNS for malekgarahellal.com points at the box.
-const CUTOVER_DONE = false
-
 interface Service {
   id: string
   name: string
@@ -40,7 +37,7 @@ const SERVICES: Service[] = [
     id: "website",
     name: "This website",
     kind: "Next.js",
-    host: "malekgarahellal.com",
+    host: "malek.engineer",
     tailnetOnly: false,
     what: "A standalone Next.js image built from the repo Dockerfile. Dokploy rebuilds it on every push to main.",
     replaced: "Vercel",
@@ -136,23 +133,6 @@ function route(origin: Origin, service: Service): Route {
     state,
   })
 
-  if (service.id === "website" && !CUTOVER_DONE) {
-    return {
-      steps: [
-        origin === "internet"
-          ? { Icon: GlobeIcon, label: "Visitor", state: "ok" }
-          : { Icon: LaptopIcon, label: "My laptop", state: "ok" },
-        { Icon: SignpostIcon, label: "Public DNS", state: "fail" },
-        { Icon: RouterIcon, label: "Router", state: "off" },
-        traefik("off"),
-        target("off"),
-      ],
-      status: "Cutover pending",
-      ok: false,
-      note: "Built and running on the box. Public DNS for malekgarahellal.com still points at Vercel, so the box doesn't serve it yet.",
-    }
-  }
-
   if (origin === "wifi" && service.id === "website") {
     return {
       steps: [
@@ -176,7 +156,7 @@ function route(origin: Origin, service: Service): Route {
         { Icon: LaptopIcon, label: "My laptop", state: "ok" },
         ...outside.steps.slice(1),
       ],
-      note: "AdGuard leaves malekgarahellal.com to public DNS, so my laptop takes the same path as any visitor.",
+      note: "AdGuard leaves malek.engineer to public DNS, so my laptop takes the same path as any visitor.",
     }
   }
 
@@ -265,7 +245,7 @@ function route(origin: Origin, service: Service): Route {
     ],
     status: "200",
     ok: true,
-    note: "Public DNS points at home.findmalek.engineer, which a timer keeps on my current home IP. The router forwards the request to the box, and Traefik matches the host and answers with a wildcard certificate.",
+    note: "Public DNS points at home.findmalek.engineer, which a timer keeps on my current home IP. The router forwards the request to the box, and Traefik matches the host and answers with its certificate.",
   }
 }
 
@@ -482,11 +462,7 @@ export function ServiceMap() {
                 Who can open it
               </dt>
               <dd className="text-foreground/90 mt-0.5 text-[0.875rem]">
-                {service.id === "website" && !CUTOVER_DONE
-                  ? "Cutover pending"
-                  : service.tailnetOnly
-                    ? "Only my tailnet"
-                    : "Anyone"}
+                {service.tailnetOnly ? "Only my tailnet" : "Anyone"}
                 {service.host && (
                   <span className="text-muted-foreground block break-all font-mono text-[0.6875rem]">
                     {service.host}
@@ -502,7 +478,7 @@ export function ServiceMap() {
                 {service.memory}
               </dd>
             </div>
-            {service.replaced && (service.id !== "website" || CUTOVER_DONE) && (
+            {service.replaced && (
               <div>
                 <dt className="text-faint-foreground text-[0.75rem]">
                   Replaced
