@@ -19,6 +19,8 @@ export const workSchema = z.object({
   link: z.string().url().optional(),
   href: z.string(),
   skills: z.array(z.string()).optional(),
+  publishedAt: z.string().date(),
+  updatedAt: z.string().date(),
 })
 
 export type WorkRo = z.infer<typeof workSchema>
@@ -34,6 +36,8 @@ export const projectSchema = z.object({
   tags: z.array(z.string()).optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),
+  publishedAt: z.string().date(),
+  updatedAt: z.string().date(),
 })
 
 export type ProjectRo = z.infer<typeof projectSchema>
