@@ -23,6 +23,7 @@ const WORD_FADE = { duration: 250, stagger: 12 }
 
 interface ChatMessageProps {
   message: UIMessage
+  isStreaming?: boolean
 }
 
 type ToolPart = UIMessage["parts"][number] & {
@@ -37,7 +38,7 @@ type ToolPart = UIMessage["parts"][number] & {
   output?: Record<string, unknown>
 }
 
-function ChatMessage({ message }: ChatMessageProps) {
+function ChatMessage({ message, isStreaming = false }: ChatMessageProps) {
   const isUser = message.role === "user"
   const text = getMessageText(message)
 
@@ -136,7 +137,7 @@ function ChatMessage({ message }: ChatMessageProps) {
                 <MessageContent key={index}>
                   <MessageResponse
                     animated={WORD_FADE}
-                    isAnimating={part.state === "streaming"}
+                    isAnimating={isStreaming && part.state === "streaming"}
                   >
                     {part.text}
                   </MessageResponse>

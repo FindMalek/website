@@ -23,11 +23,15 @@ import { ChatActivityStatus } from "@/components/app/chat-activity-status"
 import { ContactSuggestedPrompts } from "@/components/app/contact-suggeted-prompts"
 import { Icons } from "@/components/shared/icons"
 
+type ChatMessageComponent = ComponentType<{
+  message: UIMessage
+  isStreaming?: boolean
+}>
+
 // The transcript renderer pulls in markdown, code highlighting and math, so
 // it only loads once someone shows intent to chat. If its chunk fails, the
 // transcript falls back to plain text instead of taking the page down.
-let chatMessagePromise: Promise<ComponentType<{ message: UIMessage }>> | null =
-  null
+let chatMessagePromise: Promise<ChatMessageComponent> | null = null
 export const loadChatMessage = () =>
   (chatMessagePromise ??= import("@/components/app/contact-chat-message").then(
     (m) => m.ContactChatMessage,
@@ -64,12 +68,14 @@ const selectStatus = (chat: ChatEngineValue | null) => chat?.status
 // the row that is streaming re-renders.
 const TranscriptRow = memo(function TranscriptRow({
   message,
+  isStreaming,
 }: {
   message: Message
+  isStreaming: boolean
 }) {
   return (
     <div data-message-id={message.id}>
-      <ContactChatMessage message={message} />
+      <ContactChatMessage message={message} isStreaming={isStreaming} />
     </div>
   )
 })
@@ -170,7 +176,13 @@ export function ChatTranscript({
           onSuggestionClick={onSuggestionClick}
         />
         {transcript.map((message) => (
-          <TranscriptRow key={message.id} message={message} />
+          <TranscriptRow
+            key={message.id}
+            message={message}
+            isStreaming={
+              status === "streaming" && message.id === messages.at(-1)?.id
+            }
+          />
         ))}
         <ActivityStatus label={activityLabel} />
       </div>

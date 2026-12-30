@@ -3,6 +3,14 @@ import { expect, test } from "./fixtures"
 test("a streaming answer fades in word by word", async ({ page }) => {
   test.slow()
   await page.addInitScript(() => {
+    const fades: Record<string, number> = {}
+    Object.assign(window, { fades })
+    document.addEventListener("transitionend", (event) => {
+      const word = event.target as HTMLElement
+      if (word.matches("[data-sd-animate]") && event.elapsedTime >= 0.2) {
+        fades[word.innerText] = (fades[word.innerText] ?? 0) + 1
+      }
+    })
     const realFetch = window.fetch
     window.fetch = async (input, init) => {
       if (!String(input).endsWith("/api/chat")) return realFetch(input, init)
@@ -36,15 +44,10 @@ test("a streaming answer fades in word by word", async ({ page }) => {
   await input.fill("hello")
   await input.press("Enter")
 
-  const words = page.locator("[data-sd-animate]")
-  await expect(words.first()).toHaveCSS("animation-name", "sd-fadeIn")
   await expect(page.getByText("word60")).toBeVisible({ timeout: 30_000 })
-  await expect
-    .poll(() =>
-      words.evaluateAll(
-        (all) =>
-          all.filter((word) => getComputedStyle(word).opacity !== "1").length
-      )
-    )
-    .toBe(0)
+  const fades = await page.evaluate(
+    () => (window as unknown as { fades: Record<string, number> }).fades
+  )
+  expect(Object.keys(fades).length).toBeGreaterThan(20)
+  expect(Math.max(...Object.values(fades))).toBe(1)
 })

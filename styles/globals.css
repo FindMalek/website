@@ -542,16 +542,15 @@ html {
   background: transparent;
 }
 
-@keyframes sd-fadeIn {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Streamdown wraps each streamed chat word in this span. */
+/* Streamdown wraps each streamed chat word in this span and zeroes its
+   duration on the next redraw. A transition keeps the timing it started with;
+   an animation would jump to the end. */
 @media (prefers-reduced-motion: no-preference) {
   [data-sd-animate] {
-    animation: var(--sd-animation) var(--sd-duration) var(--sd-easing)
-      var(--sd-delay, 0ms) both;
+    transition: opacity var(--sd-duration) ease var(--sd-delay, 0ms);
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 }
