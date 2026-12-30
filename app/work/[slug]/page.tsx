@@ -3,8 +3,10 @@ import { MDXContent } from "@content-collections/mdx/react"
 import { allWorks } from "content-collections"
 
 import { convertWorkType } from "@/config/converter"
+import { getArticleJsonLd } from "@/lib/structured-data"
 
 import { ArticleContent } from "@/components/app/article-content"
+import { JsonLd } from "@/components/app/json-ld"
 import {
   CaseHeader,
   type CaseMeta,
@@ -81,6 +83,15 @@ export default async function WorkPageById({ params }: WorkPageByIdProps) {
 
   return (
     <article>
+      <JsonLd
+        data={getArticleJsonLd({
+          href: work.href,
+          headline: `${work.company}: ${work.position}`,
+          description: work.overview,
+          publishedAt: work.publishedAt,
+          updatedAt: work.updatedAt,
+        })}
+      />
       <CaseToc />
       <CaseHeader
         eyebrow={
