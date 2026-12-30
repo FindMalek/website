@@ -40,7 +40,7 @@ export function Avatar({
       style={style}
     >
       <Image
-        src={"/about/author.png"}
+        src={"/about/malek.jpg"}
         alt="Malek Gara-Hellal avatar"
         sizes={large ? "4rem" : "2.25rem"}
         className={cn(

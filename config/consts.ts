@@ -495,15 +495,6 @@ export const OVERVIEW_CARDS: CardData[] = [
       "I trained this on hundreds of my own photos, and it still can't fake the tired look I actually had that week.",
   },
   {
-    id: 3,
-    type: "image",
-    imageUrl: "/author.jpg",
-    backgroundColor: "#2d4a22",
-    textColor: "#ffffff",
-    story:
-      "That ferry ride to Üsküdar is still the calmest twenty minutes I've had all year.",
-  },
-  {
     id: 4,
     type: "image",
     imageUrl: "/about/jbal-rsas-summit.jpg",

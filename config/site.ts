@@ -15,7 +15,7 @@ export const siteConfig: SiteConfig = {
     // Rendered by app/opengraph-image.tsx.
     default: `${url}/opengraph-image`,
     notFound: `${url}/opengraph-image`,
-    logo: `${url}/about/author.png`,
+    logo: `${url}/about/malek.jpg`,
   },
   links: {
     twitter: "https://go.findmalek.com/x",
