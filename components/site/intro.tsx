@@ -83,7 +83,7 @@ export async function Intro() {
             </g>
           </svg>
           <Image
-            src="/author.jpg"
+            src="/about/malek.jpg"
             alt="Malek Gara-Hellal"
             width={112}
             height={112}

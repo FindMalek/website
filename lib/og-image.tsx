@@ -76,7 +76,7 @@ async function loadAssets() {
       font("GeistMono-Regular.ttf"),
       // The homepage banner, rendered by scripts/galaxy-banner.mjs.
       readDataUrl(join(process.cwd(), "assets", "og", "galaxy-dark.png")),
-      readPublicImage("/author.jpg"),
+      readPublicImage("/about/malek.jpg"),
     ])
   return {
     galaxy,

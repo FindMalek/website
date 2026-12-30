@@ -115,10 +115,10 @@ function LogoIcon({
 }) {
   return (
     <Image
-      src="/about/author.png"
+      src="/about/malek.jpg"
       alt="Logo"
-      width={1024}
-      height={768}
+      width={640}
+      height={640}
       className={className}
       {...props}
     />

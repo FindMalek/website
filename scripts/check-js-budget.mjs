@@ -13,7 +13,7 @@ const ROOT = ".next/server/app"
 // First match wins.
 const BUDGET_KB = [
   [/^\/$/, 300],
-  [/^\/(archive|blog|offline)$/, 290],
+  [/^\/(archive|blog|offline|signature)$/, 290],
   [/^\/travel$/, 300],
   [/^\/blog\//, 320],
   [/^\/(work|projects)\//, 310],
