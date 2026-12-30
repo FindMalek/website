@@ -35,7 +35,7 @@ const DRIFT = 0.45
 const LINES = ["I build AI products", "and the systems", "underneath them."]
 const TEXT = { size: 30, leading: 38, tracking: -0.02, x: 32, bottom: 36 }
 const PORTRAIT_LEFT = 424
-const LOOPS = 3
+const PLAYS = 3
 
 const TONES = [
   [10, 12, 17],
@@ -261,7 +261,8 @@ function encodeGif(frames) {
     colors,
     Buffer.from([0x21, 0xff, 11]),
     Buffer.from("NETSCAPE2.0", "ascii"),
-    Buffer.from([3, 1, ...u16(LOOPS), 0]),
+    // The loop count is how often it repeats after the first play.
+    Buffer.from([3, 1, ...u16(PLAYS - 1), 0]),
   ]
   frames.forEach((pixels, i) => {
     const last = frames[i - 1]
