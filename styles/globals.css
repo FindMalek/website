@@ -541,3 +541,16 @@ html {
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+/* Streamdown wraps each streamed chat word in this span and zeroes its
+   duration on the next redraw. A transition keeps the timing it started with;
+   an animation would jump to the end. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-sd-animate] {
+    transition: opacity var(--sd-duration) ease var(--sd-delay, 0ms);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
