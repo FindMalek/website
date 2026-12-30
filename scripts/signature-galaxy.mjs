@@ -23,15 +23,15 @@ const OUT = join(
   "signature"
 )
 
-// Shown at 420x84, so every dither cell is 2 CSS px like on the site.
-const COLS = 210
-const ROWS = 42
-const CELL = 4
+// Shown at 320x80, which fits the narrowest phone inbox without scaling.
+const COLS = 320
+const ROWS = 80
+const CELL = 2
 const FRAMES = 72
 const FRAME_CS = 14
 const LEVELS = 4
-const CENTER = [1.35, 0.02]
-const ZOOM = 1.05
+const CENTER = [1.15, 0.02]
+const ZOOM = 0.95
 
 const BACKGROUND = [10, 10, 10]
 const BLUE = [115, 158, 255]
@@ -95,6 +95,17 @@ function density(col, row, loop) {
   return { value: galaxy * 1.25, heat: clamp(core * 1.4, 0, 1) }
 }
 
+// Outlook on Windows ignores border-radius, so the corners are cut into the
+// image itself. Cells left transparent in the first frame are never painted.
+const RADIUS = 7
+const CORNERS = Array.from({ length: COLS * ROWS }, (_, i) => i).filter((i) => {
+  const x = i % COLS
+  const y = Math.floor(i / COLS)
+  const dx = RADIUS - 0.5 - Math.min(x, COLS - 1 - x)
+  const dy = RADIUS - 0.5 - Math.min(y, ROWS - 1 - y)
+  return dx > 0 && dy > 0 && Math.hypot(dx, dy) > RADIUS
+})
+
 function renderCells(loop) {
   const cells = new Uint8Array(COLS * ROWS)
   for (const { cell, tone, phase } of STARS) {
@@ -113,6 +124,7 @@ function renderCells(loop) {
         cells[row * COLS + col] = 1 + Math.round(heat * 2) * LEVELS + tone - 1
     }
   }
+  for (const i of CORNERS) cells[i] = TRANSPARENT
   return cells
 }
 

@@ -24,17 +24,17 @@ export function signatureHtml(variant: SignatureVariant, assetBase: string) {
 
   const dot = `<span style="${MUTED}"> &middot; </span>`
   return [
-    `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;${FONT}">`,
+    `<table cellpadding="0" cellspacing="0" border="0" width="320" role="presentation" style="width:320px;border-collapse:collapse;color:inherit;${FONT}">`,
     `<tr>`,
-    `<td width="96" valign="middle" style="width:96px;padding:0 0 12px"><img src="${assetBase}/signature/avatar.png" width="80" height="80" alt="" style="display:block;border:0"></td>`,
-    `<td valign="middle" style="padding:0 0 12px">`,
+    `<td width="96" valign="middle" style="width:96px;padding:0 0 12px"><a href="${author.url}" target="_blank" style="text-decoration:none"><img src="${assetBase}/signature/avatar.png" width="84" height="72" alt="${author.name}" style="display:block;border:0;width:84px;height:72px"></a></td>`,
+    `<td width="224" valign="middle" style="width:224px;padding:0 0 12px">`,
     `<div style="font-size:16px;line-height:22px"><strong>${author.name}</strong></div>`,
-    `<div style="font-size:13px;line-height:20px;${MUTED}">${TITLE}</div>`,
-    `<div style="font-size:13px;line-height:20px">${site}${dot}${link(links.github, "GitHub")}${dot}${link(links.linkedin, "LinkedIn")}</div>`,
+    `<div style="font-size:12px;line-height:18px;${MUTED}">${TITLE}</div>`,
+    `<div style="font-size:12px;line-height:18px">${site}${dot}${link(links.github, "GitHub")}${dot}${link(links.linkedin, "LinkedIn")}</div>`,
     `</td>`,
     `</tr>`,
     `<tr>`,
-    `<td colspan="2"><a href="${author.url}" target="_blank" style="text-decoration:none"><img src="${assetBase}/signature/galaxy.gif" width="420" height="84" alt="" style="display:block;border:0;border-radius:8px;width:100%;max-width:420px;height:auto"></a></td>`,
+    `<td colspan="2" width="320" style="width:320px"><a href="${author.url}" target="_blank" style="text-decoration:none"><img src="${assetBase}/signature/galaxy.gif" width="320" height="80" alt="${SITE_LABEL}" style="display:block;border:0;width:320px;height:80px"></a></td>`,
     `</tr>`,
     `</table>`,
   ].join("")
