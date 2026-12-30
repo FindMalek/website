@@ -21,6 +21,10 @@ self.addEventListener("activate", (event) => {
 })
 `
 
+// These hosts redirect to malek.engineer, all but /sw.js: a worker update that
+// redirects is rejected, so their old worker would serve saved pages forever.
+const RETIRED_HOST = "(^|\\\\.)malekgarahellal\\\\.com$"
+
 const SCRIPT = `const VERSION = "${VERSION}"
 const PAGES = \`pages-\${VERSION}\`
 // Hashed file names never change content, so these survive deploys.
@@ -183,7 +187,11 @@ self.addEventListener("fetch", (event) => {
 
 export function GET() {
   const kill = process.env.NEXT_PUBLIC_SW_KILL_SWITCH === "1"
-  return new Response(kill ? KILL_SCRIPT : SCRIPT, {
+  const script = `if (new RegExp("${RETIRED_HOST}").test(self.location.hostname)) {
+${KILL_SCRIPT}} else {
+${SCRIPT}}
+`
+  return new Response(kill ? KILL_SCRIPT : script, {
     headers: {
       "Content-Type": "application/javascript; charset=utf-8",
       "Cache-Control": "no-cache",

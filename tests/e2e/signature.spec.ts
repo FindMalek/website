@@ -16,7 +16,7 @@ test("the copied signature points at the live site", async ({
   })
   const sources = [...html.matchAll(/src="([^"]+)"/g)].map((match) => match[1])
   expect(sources).toEqual([
-    "https://www.malekgarahellal.com/signature/banner.gif",
+    "https://malek.engineer/signature/banner.gif",
   ])
   expect(html).toContain('href="https://github.com/FindMalek"')
   expect(html).toContain('href="https://www.linkedin.com/in/findmalek/"')

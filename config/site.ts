@@ -3,7 +3,7 @@ import { SiteConfig } from "@/types"
 export const TIMEZONE = "Africa/Tunis"
 
 const url = (
-  process.env.NEXT_PUBLIC_APP_URL || "https://www.malekgarahellal.com"
+  process.env.NEXT_PUBLIC_APP_URL || "https://malek.engineer"
 ).replace(/\/$/, "")
 
 export const siteConfig: SiteConfig = {
@@ -28,7 +28,7 @@ export const siteConfig: SiteConfig = {
   },
   author: {
     name: "Malek Gara-Hellal",
-    url: "https://www.malekgarahellal.com",
+    url: "https://malek.engineer",
     email: "hi@findmalek.com",
     github: "https://go.findmalek.com/gh",
   },
