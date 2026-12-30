@@ -541,3 +541,17 @@ html {
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+@keyframes sd-fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Streamdown wraps each streamed chat word in this span. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-sd-animate] {
+    animation: var(--sd-animation) var(--sd-duration) var(--sd-easing)
+      var(--sd-delay, 0ms) both;
+  }
+}

@@ -19,6 +19,8 @@ import {
   MessageResponse,
 } from "@/components/ui/message"
 
+const WORD_FADE = { duration: 250, stagger: 12 }
+
 interface ChatMessageProps {
   message: UIMessage
 }
@@ -132,7 +134,12 @@ function ChatMessage({ message }: ChatMessageProps) {
             if (part.type === "text" && part.text.length > 0) {
               return (
                 <MessageContent key={index}>
-                  <MessageResponse>{part.text}</MessageResponse>
+                  <MessageResponse
+                    animated={WORD_FADE}
+                    isAnimating={part.state === "streaming"}
+                  >
+                    {part.text}
+                  </MessageResponse>
                 </MessageContent>
               )
             }
