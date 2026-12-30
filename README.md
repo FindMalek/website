@@ -1,4 +1,4 @@
-<a href="https://www.malekgarahellal.com">
+<a href="https://malek.engineer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.png">
     <img alt="Malek Gara-Hellal, senior full-stack engineer in Monastir, Tunisia" src=".github/readme/banner-light.png" width="100%">
@@ -6,22 +6,22 @@
 </a>
 
 <p align="center">
-  <a href="https://www.malekgarahellal.com">Website</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.malekgarahellal.com/#work">Work</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.malekgarahellal.com/blog">Writing</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.malekgarahellal.com/archive">Archive</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="mailto:hi@findmalek.com">hi@findmalek.com</a>
+  <a href="https://malek.engineer">Website</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://malek.engineer/#work">Work</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://malek.engineer/blog">Writing</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://malek.engineer/archive">Archive</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="mailto:hi@findmalek.com">hi@findmalek.com</a>
 </p>
 
 <br>
 
 I build AI products and the systems underneath them: LLM pipelines with evals, search, and the interfaces people actually use. Right now I'm at [Jobflow](https://jobflow.de) (Berlin, remote), turning recruiter conversations into confirmed interviews.
 
-This repo is the code behind [malekgarahellal.com](https://www.malekgarahellal.com). I care about the parts nobody screenshots, so they live here too: typed boundaries, a preview for every pull request, and the home lab that runs it all.
+This repo is the code behind [malek.engineer](https://malek.engineer). I care about the parts nobody screenshots, so they live here too: typed boundaries, a preview for every pull request, and the home lab that runs it all.
 
 <br>
 
 ## Selected work
 
-<a href="https://www.malekgarahellal.com/work/jobflow"><img src=".github/readme/work/jobflow.png" width="49%" alt="Jobflow: AI recruiting pipelines"></a>&nbsp;<a href="https://www.malekgarahellal.com/projects/ceraghit"><img src=".github/readme/work/ceraghit.png" width="49%" alt="Ceraghit: a ceramics studio's shop"></a>
-<a href="https://www.malekgarahellal.com/projects/lodesong"><img src=".github/readme/work/lodesong.png" width="49%" alt="lodesong: a music player for my own server"></a>&nbsp;<a href="https://www.malekgarahellal.com/projects/ritorno"><img src=".github/readme/work/ritorno.png" width="49%" alt="Ritorno: guest loyalty for small hotels"></a>
-<a href="https://www.malekgarahellal.com/projects/guesswork"><img src=".github/readme/work/guesswork.png" width="49%" alt="guesswork: shell suggestions ranked by a model"></a>&nbsp;<a href="https://www.malekgarahellal.com/projects/dukkani"><img src=".github/readme/work/dukkani.png" width="49%" alt="Dukkani: storefronts for Tunisian sellers"></a>
+<a href="https://malek.engineer/work/jobflow"><img src=".github/readme/work/jobflow.png" width="49%" alt="Jobflow: AI recruiting pipelines"></a>&nbsp;<a href="https://malek.engineer/projects/ceraghit"><img src=".github/readme/work/ceraghit.png" width="49%" alt="Ceraghit: a ceramics studio's shop"></a>
+<a href="https://malek.engineer/projects/lodesong"><img src=".github/readme/work/lodesong.png" width="49%" alt="lodesong: a music player for my own server"></a>&nbsp;<a href="https://malek.engineer/projects/ritorno"><img src=".github/readme/work/ritorno.png" width="49%" alt="Ritorno: guest loyalty for small hotels"></a>
+<a href="https://malek.engineer/projects/guesswork"><img src=".github/readme/work/guesswork.png" width="49%" alt="guesswork: shell suggestions ranked by a model"></a>&nbsp;<a href="https://malek.engineer/projects/dukkani"><img src=".github/readme/work/dukkani.png" width="49%" alt="Dukkani: storefronts for Tunisian sellers"></a>
 
 <sub>Each card is that page's own Open Graph image, rendered by the site.</sub>
 

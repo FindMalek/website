@@ -19,8 +19,8 @@
     "phone": "+216 52277662",
     "location": "Monastir, Tunisia (Remote)",
     "website": {
-      "url": "https://www.findmalek.com",
-      "label": "findmalek.com"
+      "url": "https://malek.engineer",
+      "label": "malek.engineer"
     },
     "customFields": []
   },
@@ -98,7 +98,7 @@
             "label": "jobflow.de",
             "inlineLink": true
           },
-          "description": "<ul><li><p>Build the AI pipelines behind <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/work/jobflow#interview-confirmation-and-task-extraction\">interview confirmation and task extraction</a>: refactored the interview analyzer and built the task extractor, scored by eval datasets and rolled out behind a feature flag.</p></li><li><p>Retired the old v1 to v3 pipelines after rollout, <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/work/jobflow#interview-confirmation-and-task-extraction\">deleting about 16,000 lines</a>.</p></li><li><p>Cut the admin user-search query <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/work/jobflow#search-that-stopped-being-slow\">from an estimated 90 s to 100 ms</a> on near-production data (about 900x), with a PostGIS geography column and a partial GIST index.</p></li><li><p>Run the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/work/jobflow#evals-and-tracing\">Braintrust evaluation and tracing setup</a> for the AI services: fixture datasets, an end-to-end chain eval with an LLM judge, and production traces. Evals also gated a switch to cheaper models for non-sensitive prompts.</p></li><li><p>Extended the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/work/jobflow#cv-and-cover-letter-rendering\">CV and cover letter smoke tests</a> to render every template to PDF.</p></li><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/work/jobflow#by-the-numbers\">332 merged PRs and 315 PRs reviewed</a>, top 10 of 47 contributors by commits.</p></li></ul><p></p>",
+          "description": "<ul><li><p>Build the AI pipelines behind <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/work/jobflow#interview-confirmation-and-task-extraction\">interview confirmation and task extraction</a>: refactored the interview analyzer and built the task extractor, scored by eval datasets and rolled out behind a feature flag.</p></li><li><p>Retired the old v1 to v3 pipelines after rollout, <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/work/jobflow#interview-confirmation-and-task-extraction\">deleting about 16,000 lines</a>.</p></li><li><p>Cut the admin user-search query <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/work/jobflow#search-that-stopped-being-slow\">from an estimated 90 s to 100 ms</a> on near-production data (about 900x), with a PostGIS geography column and a partial GIST index.</p></li><li><p>Run the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/work/jobflow#evals-and-tracing\">Braintrust evaluation and tracing setup</a> for the AI services: fixture datasets, an end-to-end chain eval with an LLM judge, and production traces. Evals also gated a switch to cheaper models for non-sensitive prompts.</p></li><li><p>Extended the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/work/jobflow#cv-and-cover-letter-rendering\">CV and cover letter smoke tests</a> to render every template to PDF.</p></li><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/work/jobflow#by-the-numbers\">332 merged PRs and 315 PRs reviewed</a>, top 10 of 47 contributors by commits.</p></li></ul><p></p>",
           "roles": []
         },
         {
@@ -118,7 +118,7 @@
             "label": "ceraghit.com",
             "inlineLink": true
           },
-          "description": "<ul><li><p>Built the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/ceraghit\">online shop for a ceramics studio</a>: storefront in French, English and Arabic (right to left), a phone-first owner dashboard and the oRPC API behind both.</p></li><li><p>Each piece has a dinar and a euro price set by the owner, never converted. Cash on delivery in Tunisia, bank transfer from abroad, confirmed in the dashboard.</p></li><li><p>Production on Vercel, Neon PostgreSQL and Cloudflare R2. Staging runs on my homelab, and every pull request gets its own preview with its own database and demo data.</p></li><li><p>Traces, logs and metrics go to OpenObserve over OpenTelemetry, errors to GlitchTip. 262 merged PRs.</p></li></ul>",
+          "description": "<ul><li><p>Built the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/projects/ceraghit\">online shop for a ceramics studio</a>: storefront in French, English and Arabic (right to left), a phone-first owner dashboard and the oRPC API behind both.</p></li><li><p>Each piece has a dinar and a euro price set by the owner, never converted. Cash on delivery in Tunisia, bank transfer from abroad, confirmed in the dashboard.</p></li><li><p>Production on Vercel, Neon PostgreSQL and Cloudflare R2. Staging runs on my homelab, and every pull request gets its own preview with its own database and demo data.</p></li><li><p>Traces, logs and metrics go to OpenObserve over OpenTelemetry, errors to GlitchTip. 262 merged PRs.</p></li></ul>",
           "roles": []
         },
         {
@@ -356,7 +356,7 @@
             "label": "dukkani.co",
             "inlineLink": true
           },
-          "description": "<ul><li><p>Multi-tenant storefronts for Instagram and Facebook sellers in Tunisia. 200+ merged PRs, 4 contributors (I hired one and review the PRs). Every pull request gets its own <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/blog/a-database-per-pull-request\">database branch and preview stack</a>.</p></li></ul>"
+          "description": "<ul><li><p>Multi-tenant storefronts for Instagram and Facebook sellers in Tunisia. 200+ merged PRs, 4 contributors (I hired one and review the PRs). Every pull request gets its own <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/blog/a-database-per-pull-request\">database branch and preview stack</a>.</p></li></ul>"
         },
         {
           "id": "6299f891-2819-47a7-b3fb-7a435ee32c2a",
@@ -390,7 +390,7 @@
             "label": "github.com/FindMalek/ritorno",
             "inlineLink": true
           },
-          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/ritorno\">Loyalty and guest relationships for hotels</a> in Tunisia. A guest scans a QR code, and gives consent per channel, in French, Arabic or English. Email is wired; WhatsApp waits on Meta's template approval.</p></li><li><p>Consent lives in an append-only log, every message has an unsubscribe. Every merge deploys staging, every PR gets a preview. 167 merged PRs.</p></li></ul>"
+          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/projects/ritorno\">Loyalty and guest relationships for hotels</a> in Tunisia. A guest scans a QR code, and gives consent per channel, in French, Arabic or English. Email is wired; WhatsApp waits on Meta's template approval.</p></li><li><p>Consent lives in an append-only log, every message has an unsubscribe. Every merge deploys staging, every PR gets a preview. 167 merged PRs.</p></li></ul>"
         },
         {
           "id": "2468c418-3a93-4dc8-b3fb-2926d0cb70c0",
@@ -407,7 +407,7 @@
             "label": "github.com/FindMalek/lodesong",
             "inlineLink": true
           },
-          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/projects/lodesong\">Web music player</a> for self-hosted Navidrome: virtualized lists (about 40 rows mounted for a 10,000-song test library), typo-tolerant search, offline audio cache, gapless playback. 48 unit test files and 46 e2e specs.</p></li><li><p>Native iPhone app (a SwiftUI shell that keeps playing with the screen locked), plus Mac, Android, Linux and Windows apps around the same player.</p></li><li><p>Opt-in diagnostics: errors go to your own GlitchTip, logs to OpenObserve, never song titles or tokens.</p></li></ul>"
+          "description": "<ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/projects/lodesong\">Web music player</a> for self-hosted Navidrome: virtualized lists (about 40 rows mounted for a 10,000-song test library), typo-tolerant search, offline audio cache, gapless playback. 48 unit test files and 46 e2e specs.</p></li><li><p>Native iPhone app (a SwiftUI shell that keeps playing with the screen locked), plus Mac, Android, Linux and Windows apps around the same player.</p></li><li><p>Opt-in diagnostics: errors go to your own GlitchTip, logs to OpenObserve, never song titles or tokens.</p></li></ul>"
         },
         {
           "id": "9efc05f3-b353-4aa7-baa0-2b59beaff86b",
@@ -446,7 +446,7 @@
         {
           "id": "a03952aa-7af2-48df-95a0-f099c7509a50",
           "hidden": false,
-          "name": "findmalek.com",
+          "name": "malek.engineer",
           "period": "September 2023 – Present",
           "dates": {
             "start": "2023-09",
@@ -475,7 +475,7 @@
             "label": "github.com/FindMalek/Databuddy",
             "inlineLink": true
           },
-          "description": "<ul><li><p>5 merged PRs in the Databuddy analytics platform (1,200+ stars). My commits live in my public fork, e.g. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/FindMalek/Databuddy/commit/417c3e33b\">batching goal analytics queries into ClickHouse</a> (+594 / -103), written up in <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.findmalek.com/blog/databuddy-what-i-built#40-queries-for-one-dashboard\">a blog post</a>.</p></li></ul>"
+          "description": "<ul><li><p>5 merged PRs in the Databuddy analytics platform (1,200+ stars). My commits live in my public fork, e.g. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/FindMalek/Databuddy/commit/417c3e33b\">batching goal analytics queries into ClickHouse</a> (+594 / -103), written up in <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://malek.engineer/blog/databuddy-what-i-built#40-queries-for-one-dashboard\">a blog post</a>.</p></li></ul>"
         }
       ]
     },

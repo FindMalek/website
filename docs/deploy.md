@@ -11,10 +11,10 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
 - Auto deploy: a GitHub `push` webhook on the repo calls
   `https://dokploy.findmalek.engineer/api/deploy/<refreshToken>`; Dokploy
   only builds when the pushed branch is `main`.
-- Domains: `website.findmalek.engineer` today, `malekgarahellal.com` and
-  `www.malekgarahellal.com` after the cutover below. All use
-  `certResolver: cloudflare` (DNS-01 through Cloudflare DNS), so a cert exists
-  before DNS points at the box.
+- Domains: `malek.engineer` is the canonical host. `www.malek.engineer`,
+  `malekgarahellal.com`, `findmalek.com` and `malek.engineering` (with and
+  without `www`) redirect to it through the app's Dokploy redirects.
+  `website.findmalek.engineer` serves the site too.
 - Env and build args live in the Dokploy app (Environment tab). Nothing secret
   is in the repo.
 
@@ -166,7 +166,7 @@ feature behind it degrades instead of failing the build or the container.
 
 | Variable | When | Without it |
 | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | build | defaults to `https://www.malekgarahellal.com` |
+| `NEXT_PUBLIC_APP_URL` | build | defaults to `https://malek.engineer` |
 | `NEXT_PUBLIC_LOGO_DEV_TOKEN` | build | stack logos don't load (text chips still render) |
 | `NEXT_PUBLIC_UMAMI_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | build | no analytics script |
 | `SITE_NOINDEX` | build | `1` disallows all in `robots.txt` and sends `X-Robots-Tag: noindex` |
@@ -238,7 +238,8 @@ turn it back on.
 
 ## Cutting malekgarahellal.com over from Vercel
 
-Done on 2026-12-07. The zone is on Cloudflare DNS (`chelsea/olof.ns.cloudflare.com`). `home.findmalek.engineer`
+Done on 2026-12-07, and superseded on 2026-12-30 when `malek.engineer` became
+the canonical host. The zone is on Cloudflare DNS (`chelsea/olof.ns.cloudflare.com`). `home.findmalek.engineer`
 is the box's public name: an A record kept current by the `keep-ddns` timer on
 `the-keep` (the home IP is dynamic), which is why the records below point at
 it by name instead of pinning the IP.

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Project overview
 
-Malek Gara-Hellal's personal portfolio — `findmalek.com`. Single Next.js app, not a monorepo. No `apps/`/`packages/` split.
+Malek Gara-Hellal's personal portfolio — `malek.engineer`. Single Next.js app, not a monorepo. No `apps/`/`packages/` split.
 
 ## Stack
 
