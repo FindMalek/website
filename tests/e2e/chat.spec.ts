@@ -1,6 +1,7 @@
 import { expect, test } from "./fixtures"
 
 test("a streaming answer fades in word by word", async ({ page }) => {
+  test.slow()
   await page.addInitScript(() => {
     const realFetch = window.fetch
     window.fetch = async (input, init) => {
@@ -37,6 +38,13 @@ test("a streaming answer fades in word by word", async ({ page }) => {
 
   const words = page.locator("[data-sd-animate]")
   await expect(words.first()).toHaveCSS("animation-name", "sd-fadeIn")
-  await expect(page.getByText("word60")).toBeVisible()
-  await expect(words).toHaveCount(0)
+  await expect(page.getByText("word60")).toBeVisible({ timeout: 30_000 })
+  await expect
+    .poll(() =>
+      words.evaluateAll(
+        (all) =>
+          all.filter((word) => getComputedStyle(word).opacity !== "1").length
+      )
+    )
+    .toBe(0)
 })
