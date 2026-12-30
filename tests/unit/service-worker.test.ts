@@ -15,7 +15,8 @@ async function listenersOn(hostname: string) {
 }
 
 test("the worker removes itself on the retired host only", async () => {
-  expect(await listenersOn("www.malekgarahellal.com")).not.toContain("fetch")
-  expect(await listenersOn("malekgarahellal.com")).not.toContain("fetch")
+  const removal = ["install", "activate"]
+  expect(await listenersOn("www.malekgarahellal.com")).toEqual(removal)
+  expect(await listenersOn("malekgarahellal.com")).toEqual(removal)
   expect(await listenersOn("malek.engineer")).toContain("fetch")
 })
