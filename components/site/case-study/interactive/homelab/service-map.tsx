@@ -245,7 +245,7 @@ function route(origin: Origin, service: Service): Route {
     ],
     status: "200",
     ok: true,
-    note: "Public DNS points at home.findmalek.engineer, which a timer keeps on my current home IP. The router forwards the request to the box, and Traefik matches the host and answers with a wildcard certificate.",
+    note: "Public DNS points at home.findmalek.engineer, which a timer keeps on my current home IP. The router forwards the request to the box, and Traefik matches the host and answers with its certificate.",
   }
 }
 

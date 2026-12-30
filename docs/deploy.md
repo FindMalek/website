@@ -15,6 +15,11 @@ The site runs on the homelab (`the-keep`) under Dokploy, built from the repo
   `malekgarahellal.com`, `findmalek.com` and `malek.engineering` (with and
   without `www`) redirect to it through the app's Dokploy redirects.
   `website.findmalek.engineer` serves the site too.
+- `NEXT_PUBLIC_APP_URL` (Environment and Build args) must be
+  `https://malek.engineer` or unset: canonical URLs, the sitemap, OG images and
+  the only host Umami counts all come from it.
+- The `malekgarahellal.com` redirect skips `/sw.js`, so browsers that still have
+  that host's service worker can fetch the version that removes itself.
 - Env and build args live in the Dokploy app (Environment tab). Nothing secret
   is in the repo.
 
@@ -116,7 +121,7 @@ at the box: ceraghit `*.ceraghit.findmalek.engineer` and ritorno
 `*.preview-ritorno.findmalek.engineer`, both CNAME `home.findmalek.engineer`.
 To do the same here:
 
-1. DNS, in the `findmalek.engineer` zone on Vercel DNS:
+1. DNS, in the `findmalek.engineer` zone on Cloudflare:
 
    | Name | Type | Value | TTL |
    | --- | --- | --- | --- |
