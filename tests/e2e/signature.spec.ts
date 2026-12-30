@@ -6,9 +6,14 @@ test("the copied signature points at the live site", async ({
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.goto("/signature")
-  await page.getByRole("button", { name: "Copy full signature HTML" }).click()
-  await expect(page.getByText("HTML copied")).toBeVisible()
-  const html = await page.evaluate(() => navigator.clipboard.readText())
+  await page
+    .getByRole("button", { name: "Copy full signature", exact: true })
+    .click()
+  await expect(page.getByText("Signature copied")).toBeVisible()
+  const html = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read()
+    return (await item.getType("text/html")).text()
+  })
   const sources = [...html.matchAll(/src="([^"]+)"/g)].map((match) => match[1])
   expect(sources).toEqual([
     "https://www.malekgarahellal.com/signature/avatar.png",

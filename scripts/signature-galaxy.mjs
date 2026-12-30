@@ -166,6 +166,7 @@ function lzw(pixels, minCodeSize) {
     prefix = pixels[i]
   }
   emit(prefix)
+  if (next === 1 << size && size < 12) size++
   emit(clear + 1)
   if (bitCount) bytes.push(bits & 255)
   return Buffer.from(bytes)
